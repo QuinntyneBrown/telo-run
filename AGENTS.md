@@ -68,6 +68,7 @@ package manifest, test suite or CI yet.
 | [README.md](README.md) | Introduction for people; still template text |
 | [LICENSE](LICENSE) | MIT licence |
 | [docs/project-brief.md](docs/project-brief.md) | Product brief |
+| [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
 | [docs/assets/](docs/assets/) | README logos; still template artwork |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
@@ -228,7 +229,8 @@ all of it, except where this file overrides it.
 
 The skills came from another project, Tutti. Here:
 
-- Use a Telo Run design in Magic Patterns, not the "Tutti Peer Network Branding" file.
+- Use the Telo Run file in Magic Patterns, linked from [docs/designs.md](docs/designs.md), not the
+  "Tutti Peer Network Branding" file.
 - There is no `VERSION` file, commit hook or automatic local deployment.
 - `implementing-incrementally` mentions the skills `git-workflow-and-versioning` and
   `test-driven-development`, and a shared definition-of-done reference. None is in this

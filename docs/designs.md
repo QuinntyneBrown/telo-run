@@ -1,0 +1,19 @@
+# Designs
+
+The Telo Run designs live in one Magic Patterns file:
+
+**[Telo Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N)** (`qXJhE5isq9GYVAvjPP1Q6N`)
+
+Use this file for all Telo Run design work. The link uses the file's permanent ID. Opening it
+requires signing in to a Magic Patterns account that has access.
+
+| Frame | Kind | Contents |
+| --- | --- | --- |
+| [Project Brief](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jyXkBsBhJ4QhAB9wYsWnrH) | Document | Copy of [project-brief.md](project-brief.md) |
+
+There are no screen designs yet. Add each new design to this table.
+
+The repository's brief is the source of truth. When it changes, update the copy in Magic Patterns.
+
+The file started from the workspace's default environment, `QuinntyneBrown/giddy`, which belongs to
+another product. Do not treat that product's styling as Telo Run's.
