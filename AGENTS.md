@@ -69,6 +69,8 @@ package manifest, test suite or CI yet.
 | [LICENSE](LICENSE) | MIT licence |
 | [docs/project-brief.md](docs/project-brief.md) | Product brief |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
+| [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
+| [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
 | [docs/assets/](docs/assets/) | Template logos, not used by the README |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
@@ -80,8 +82,6 @@ Planned locations. The skills expect most of these paths, so use them as written
 | `frontend/` | Angular workspace with the app and its libraries under `frontend/projects/` |
 | `tools/blender/` | Repeatable Blender scripts for the course and runners |
 | `tools/issues-viewer/` | Local viewer for the issues |
-| `docs/issues/` | Numbered issues, `TEMPLATE.md` and `README.md` |
-| `docs/definition-of-done.md` | Detailed completion steps |
 | `docs/specs/` | L1 and L2 requirements |
 | `docs/journeys.md` | Runner journeys with effort and completion |
 | `docs/mocks/` | HTML mocks of every screen and state |
@@ -156,22 +156,24 @@ adds tooling also adds a `.gitignore` for dependencies, build output and test re
 
 ## Issue tracking
 
-Track work as numbered Markdown files in `docs/issues/` (planned). Do not use GitHub Issues.
+Track work as numbered Markdown files in [docs/issues/](docs/issues/README.md). Do not use GitHub Issues.
 
 - Every software change needs an issue. Changes to documentation or instructions alone do not.
-- Create issues with the `creating-issues` skill, from `docs/issues/TEMPLATE.md` (planned). Its
-  source is the [bundled template](.agents/skills/creating-issues-viewer/assets/TEMPLATE.md).
+- Create issues with the `creating-issues` skill, from
+  [TEMPLATE.md](docs/issues/TEMPLATE.md), and add them to the index in
+  [README.md](docs/issues/README.md).
 - Name files `NNN-short-slug.md`, numbered from `001`. Never reuse a number.
 - Keep the line `**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day`
   in that format, because the viewer reads it. Status is `Open` or `Completed`.
+- Link the issues that must be completed first under `## Dependencies`, or write `- None`.
 - Split any slice larger than three days, or make it an epic.
-- If `docs/issues/` or the viewer is missing, set it up with the `creating-issues-viewer` skill.
+- If the viewer is missing, set it up with the `creating-issues-viewer` skill.
 
 ## Definition of done
 
 An issue is done when every step that applies is complete, in this order. Mark a step that does not
-apply `N/A — <reason>` in the issue. `docs/definition-of-done.md` (planned) will hold the details
-and must agree with this list.
+apply `N/A — <reason>` in the issue. The [definition of done](docs/definition-of-done.md) holds the
+details and must agree with this list.
 
 1. L1 and L2 requirements are written or updated, with acceptance criteria and a status.
 2. The affected journeys are updated.
