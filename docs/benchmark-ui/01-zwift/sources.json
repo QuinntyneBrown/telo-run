@@ -313,6 +313,208 @@
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/34/af/5f/34af5fcc-b32a-9707-2adc-8848c7745863/AppIcon-0-0-1x_U007emarketing-0-5-sRGB-85-220.png/512x512bb.jpg",
       "collected": "2026-12-31",
       "bytes": 13766
+    },
+    {
+      "file": "help-run-hud-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 447,
+      "page": "https://support.zwift.com/en_us/using-the-heads-up-display-when-running-rk7qR2zvr",
+      "collected": "2026-12-31",
+      "bytes": 71043,
+      "image": "https://content-cdn.zwift.com/support/EN/Running/Resources/Images/Running%20HUD%20Numbers%201.73.png",
+      "alt": "Heads Up Display"
+    },
+    {
+      "file": "help-first-launch-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 444,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 118059,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.32%20License%20Agreement.png",
+      "alt": "Review License Agreement"
+    },
+    {
+      "file": "help-first-launch-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 448,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 37863,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.32%20Tell%20Us%20About%20Yourself.png",
+      "alt": "Select from four categories: runner, cyclist, both, triathlete"
+    },
+    {
+      "file": "help-first-launch-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 448,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 33355,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.32%20What%20Brings%20You%20to%20Zwift%20-%20OK.png",
+      "alt": "Select an optin then select OK"
+    },
+    {
+      "file": "help-first-launch-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 447,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 33783,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.32%20Select%20Gender.png",
+      "alt": "Select gender"
+    },
+    {
+      "file": "help-first-launch-05.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 448,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 49700,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.32%20Body%20Measurements.png",
+      "alt": "Enter your height and weight"
+    },
+    {
+      "file": "help-first-launch-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 449,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 44072,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.64%20Cycling%20-%20Customize%20Avatar%20New%20Account.png",
+      "alt": "Select your avatar's head, body, and hair"
+    },
+    {
+      "file": "help-first-launch-07.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 767,
+      "height": 446,
+      "page": "https://support.zwift.com/en_us/launching-zwift-for-the-first-time-SJdaHbd6o",
+      "collected": "2026-12-31",
+      "bytes": 67775,
+      "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/1.32%20Cycling%20Customize%20Bike.png",
+      "alt": "Select your frame"
+    },
+    {
+      "file": "help-run-routes-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1152,
+      "height": 667,
+      "page": "https://support.zwift.com/en_us/selecting-a-world-and-route-for-your-run-HkmmGH83t",
+      "collected": "2026-12-31",
+      "bytes": 80048,
+      "image": "https://content-cdn.zwift.com/support/EN/Running/Resources/Images/Running%20-%20Home%20Screen%20Routes%201.122.png",
+      "alt": "Home screen showing routes option"
+    },
+    {
+      "file": "help-run-routes-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 450,
+      "page": "https://support.zwift.com/en_us/selecting-a-world-and-route-for-your-run-HkmmGH83t",
+      "collected": "2026-12-31",
+      "bytes": 37537,
+      "image": "https://content-cdn.zwift.com/support/EN/Running/Resources/Images/Running%20-%20Routes%20Start%20Run%201.1.15.png",
+      "alt": "Select START RUN"
+    },
+    {
+      "file": "help-footpod-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 384,
+      "height": 258,
+      "page": "https://support.zwift.com/en_us/calibrating-your-footpod-SJlrnnfwH",
+      "collected": "2026-12-31",
+      "bytes": 18932,
+      "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Running/Resources/Legacy_Images/Zwift/Images/3pt_Run%20Calibration_One.png"
+    },
+    {
+      "file": "help-footpod-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 480,
+      "height": 321,
+      "page": "https://support.zwift.com/en_us/calibrating-your-footpod-SJlrnnfwH",
+      "collected": "2026-12-31",
+      "bytes": 15591,
+      "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Running/Resources/Legacy_Images/Zwift/Images/3pt_Run%20Calibration_Success.png"
+    },
+    {
+      "file": "site-home-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://www.zwift.com/ca",
+      "collected": "2026-12-31",
+      "bytes": 244647
+    },
+    {
+      "file": "site-run-page-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://www.zwift.com/ca/run",
+      "collected": "2026-12-31",
+      "bytes": 138583
+    },
+    {
+      "file": "site-sign-up-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://www.zwift.com/ca/create-account",
+      "collected": "2026-12-31",
+      "bytes": 72606
+    },
+    {
+      "file": "site-home-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://www.zwift.com/ca",
+      "collected": "2026-12-31",
+      "bytes": 153553
+    },
+    {
+      "file": "site-run-page-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://www.zwift.com/ca/run",
+      "collected": "2026-12-31",
+      "bytes": 110785
+    },
+    {
+      "file": "site-sign-up-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://www.zwift.com/ca/create-account",
+      "collected": "2026-12-31",
+      "bytes": 72995
     }
   ]
 }
