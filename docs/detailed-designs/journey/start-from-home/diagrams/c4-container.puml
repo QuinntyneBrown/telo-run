@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Start from Home
+Person(runner, "Runner", "Sets the speed and presses Start")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Home, race setup, run, results and progress")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Profile, runs and settings")
+  Container(world, "World module", "Three.js, loaded on demand", "Draws the course once a run opens")
+}
+Rel(runner, app, "Starts a run in")
+Rel(app, idb, "Reads the last run and saves the plan in")
+Rel(app, world, "Loads after Start")
+@enduml

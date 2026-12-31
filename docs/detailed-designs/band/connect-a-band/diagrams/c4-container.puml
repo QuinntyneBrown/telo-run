@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Connect a band
+Person(runner, "Runner", "Presses Connect and picks the device")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Band screen, support rules and drivers")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Remembered devices")
+}
+System_Ext(band, "Fitness band", "Sends heart rate, steps and calories")
+Rel(runner, app, "Connects a band in")
+Rel(app, band, "Subscribes to", "Web Bluetooth")
+Rel(app, idb, "Remembers and forgets devices in")
+@enduml

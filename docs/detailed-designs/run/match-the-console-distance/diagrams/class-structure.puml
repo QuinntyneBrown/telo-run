@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Match the console's distance
+class StoredRun {
+  +distanceM: number
+  +correction: DistanceCorrection | null
+}
+class DistanceCorrection {
+  +factor: number
+  +enteredM: number
+}
+class RunPoints
+class CorrectedRun {
+  +distanceM: number
+  +points: RunPoints
+  +correctedByRunner: boolean
+}
+class DistanceRule <<functions>> {
+  +distanceCorrection(run, enteredM): CorrectionCheck
+  +correctedRun(run, points): CorrectedRun
+}
+interface RunRepository {
+  +correct(id, correction | null): Promise<void>
+}
+StoredRun *-- "0..1" DistanceCorrection
+StoredRun *-- RunPoints
+DistanceRule ..> StoredRun
+DistanceRule --> CorrectedRun
+RunRepository ..> DistanceCorrection
+@enduml

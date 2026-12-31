@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — A new runner starts from an empty browser
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "HomePage" as page
+  participant "HomeStore" as store
+  participant "RunStarter" as starter
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "homeView" as view
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "Repositories" as repo
+end box
+r -> page : Open the app
+page -> store : load()
+store -> repo : Read profile, newest run, settings
+repo --> store : Nothing stored
+store -> view : homeView(no facts)
+view --> store : First run, 5 km against 7 steady (L2-001 AC1)
+store --> page : HomeView
+page --> r : Course, safety notice, speed and Start
+r -> page : Set 9.0 km/h, press Start
+page -> starter : start(plan)
+alt speed is set
+  starter --> r : Countdown opens (L2-001 AC2)
+else no speed
+  starter --> page : Speed needed
+  page --> r : Focus moves to the speed control
+end
+@enduml

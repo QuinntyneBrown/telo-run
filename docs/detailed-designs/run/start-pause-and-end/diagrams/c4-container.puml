@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Start, pause and end a run
+Person(runner, "Runner", "Starts, pauses and ends")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Run screen, session and engine")
+  Container(world, "World module", "Three.js, loaded on demand", "Stands still during a hold")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Stored runs")
+}
+Rel(runner, app, "Controls the run in")
+Rel(app, world, "Sends race frames to")
+Rel(app, idb, "Stores the ended run in")
+@enduml

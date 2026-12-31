@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Telo Run
+Person(runner, "Runner", "Sets speed, runs, reviews")
+System_Boundary(telo, "Telo Run in the browser") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Screens, run session, rules, device drivers")
+  Container(world, "World module", "Three.js", "Draws the course and runners")
+  Container(worker, "Heartbeat worker", "Web Worker", "Ticks once a second")
+  Container(sw, "Service worker", "Angular service worker", "Keeps one app version offline")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "All personal data")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Course and runner files")
+}
+System_Ext(host, "Static host", "Published files")
+System_Ext(band, "Fitness band or monitor", "Heart rate, steps, calories")
+System_Ext(youtube, "YouTube", "Embedded player")
+Rel(runner, app, "Uses", "Touch, keyboard")
+Rel(app, world, "Sends race frames")
+Rel(app, idb, "Reads and writes")
+Rel(app, cache, "Fills and removes")
+Rel(world, cache, "Reads course files")
+Rel(worker, app, "Sends heartbeat")
+Rel(sw, host, "Downloads versions", "HTTPS")
+Rel(app, host, "Downloads course", "HTTPS")
+Rel(app, band, "Subscribes", "Web Bluetooth")
+Rel(app, youtube, "Loads player after consent", "HTTPS")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Simulate a band
+Person(runner, "Runner", "Chooses the simulated band")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Simulated band, models and labels")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Runs with a mark on each reading")
+}
+Rel(runner, app, "Tries the app with")
+Rel(app, idb, "Stores marked readings in")
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Keep the runner safe
+Person(runner, "Runner", "Reads the notice, controls the console")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Notice, console line and wording")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Whether a finished run exists")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Search code and text")
+}
+System_Ext(console, "Treadmill console", "Belt and safety key")
+Rel(runner, console, "Controls the belt with")
+Rel(runner, app, "Reads safety text in")
+Rel(app, idb, "Looks for a finished run in")
+Rel(checks, app, "Searches")
+@enduml

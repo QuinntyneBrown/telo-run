@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Connect a band
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(band, "Fitness band", "Brookstone band that speaks FitPro over Bluetooth")
+System_Ext(monitor, "Heart rate monitor", "Standard Bluetooth Heart Rate Service")
+Rel(runner, telo, "Connects a band in")
+Rel(telo, band, "Subscribes to")
+Rel(telo, monitor, "Subscribes to")
+@enduml

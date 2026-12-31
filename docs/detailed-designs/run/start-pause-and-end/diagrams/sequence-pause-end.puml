@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — The runner pauses, resumes and ends
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunPage" as page
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "RunEngine" as engine
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+end box
+r -> page : Pause run
+page -> session : pause()
+session -> engine : pause(now)
+engine --> r : Everything holds within 200 ms (L2-033 AC1)
+r -> page : Resume
+session -> engine : resume(now)
+engine --> r : Countdown of 5, then running (L2-033 AC3)
+r -> page : End run
+page --> r : "End this run?" while it goes on (L2-034 AC4)
+alt go on
+  r -> page : Keep running
+else end
+  r -> page : End run
+  session -> engine : end(now)
+  session -> repo : save(run, points)
+  alt saved
+    repo --> r : Results within 2 s (L2-034 AC1)
+  else storage full
+    repo --> r : Results, "Not stored yet"
+  end
+end
+@enduml

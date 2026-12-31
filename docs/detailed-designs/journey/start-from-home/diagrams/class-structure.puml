@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Start from Home
+class HomePage
+class HomeStore {
+  +view: Signal<HomeView>
+  +setSpeed(kmh: number): void
+}
+class HomeView {
+  +layout: 'firstRun' | 'readyToRun'
+  +race: RunPlan
+  +offers: Offer[]
+  +ghostOfLastRun: RunId | null
+}
+class RunPlan {
+  +distanceM: number | null
+  +field: FieldPlan | null
+  +ghosts: RunId[]
+  +speedKmh: number | null
+}
+class RunStarter {
+  +start(plan: RunPlan): StartResult
+}
+interface ProfileRepository
+interface RunRepository
+interface SettingsRepository
+HomePage --> HomeStore
+HomePage --> RunStarter
+HomeStore --> HomeView : publishes
+HomeView *-- RunPlan : race
+HomeStore ..> ProfileRepository
+HomeStore ..> RunRepository
+HomeStore ..> SettingsRepository
+RunStarter ..> RunPlan : checks
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Set speed and incline
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(console, "Treadmill console", "Controls the belt; has no link to Telo Run")
+Rel(runner, telo, "Sets speed and incline in")
+Rel(runner, console, "Controls the belt and reads its speed at")
+@enduml

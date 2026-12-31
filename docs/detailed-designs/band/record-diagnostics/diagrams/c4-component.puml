@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Record diagnostics
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(driver, "FitProBand", "Driver", "Calls the tap with each frame")
+  Component(rec, "DiagnosticRecorder", "Service", "Stores entries in batches")
+  Component(saver, "BrowserFileSaver", "Service", "Downloads text")
+}
+Container_Boundary(b_api, "api library") {
+  Component(tap, "FrameTap", "Interface", "Receives frames")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(limit, "RecordingLimit", "Class", "Entry and size limits")
+  Component(text, "recordingText", "Function", "Builds the file")
+}
+Container_Boundary(b_components, "components library") {
+  Component(panel, "DiagnosticsPanel", "Angular component", "Switch, note, save, delete")
+}
+Rel(driver, tap, "Calls")
+Rel(rec, tap, "Implements")
+Rel(rec, limit, "Trims with")
+Rel(panel, rec, "Turns on, notes and saves through")
+Rel(rec, text, "Formats with")
+Rel(rec, saver, "Downloads through")
+@enduml

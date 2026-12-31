@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Record diagnostics
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(band, "Fitness band", "Brookstone band that speaks FitPro over Bluetooth")
+System_Ext(files, "Runner's files", "Folder the browser saves to and reads from")
+Rel(runner, telo, "Records raw frames in")
+Rel(telo, band, "Copies frames of")
+Rel(telo, files, "Saves the recording to")
+@enduml

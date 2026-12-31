@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Keep the runner safe
+Container_Boundary(b_components, "components library") {
+  Component(notice, "SafetyNotice", "Angular component", "Full notice")
+  Component(line, "ConsoleLine", "Angular component", "One line for the state")
+  Component(speed, "SpeedPanel", "Angular component", "Speed control with its sentence")
+}
+Container_Boundary(b_run, "run application") {
+  Component(home, "HomePage", "Angular component", "Start and the notice")
+  Component(session, "RunSession", "Service", "State of the run")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(text, "safetyText", "Constants", "Every sentence")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(words, "safety-words.check.mjs", "Node.js", "Forbidden wording")
+  Component(none, "no-treadmill.check.mjs", "Node.js", "Forbidden code")
+}
+Rel(home, notice, "Shows until a run is finished")
+Rel(notice, text, "Reads")
+Rel(line, text, "Reads")
+Rel(speed, text, "Reads")
+Rel(line, session, "Follows the state of")
+Rel(words, text, "Checks")
+Rel(none, session, "Checks callers of setSpeed in")
+@enduml

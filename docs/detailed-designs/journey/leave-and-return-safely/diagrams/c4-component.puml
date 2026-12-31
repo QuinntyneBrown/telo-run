@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Leave and return safely
+Container_Boundary(b_run, "run application") {
+  Component(guard, "confirmLeaveRun", "Route guard", "Holds a navigation until the runner answers")
+  Component(warn, "LeaveWarning", "Service", "Requests the browser's close warning")
+  Component(session, "RunSession", "Service", "Owns the run and its state")
+  Component(home, "HomePage", "Angular component", "Offers Start, or says a run is elsewhere")
+}
+Container_Boundary(b_components, "components library") {
+  Component(dialog, "LeaveRunDialog", "Angular component", "Keep running or End run")
+  Component(notice, "RunElsewhereNotice", "Angular component", "Replaces Start in a second tab")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(lock, "WebRunLock", "Web Locks API", "One lock for all tabs")
+}
+Rel(guard, dialog, "Opens")
+Rel(guard, session, "Reads state and ends through")
+Rel(warn, session, "Follows the state of")
+Rel(session, lock, "Acquires and releases")
+Rel(home, lock, "Reads heldElsewhere from")
+Rel(home, notice, "Shows")
+@enduml

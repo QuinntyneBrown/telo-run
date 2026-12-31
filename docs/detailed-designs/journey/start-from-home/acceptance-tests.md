@@ -1,0 +1,119 @@
+# Acceptance tests: start from Home
+
+Each scenario shall fail for the expected reason before the code of
+[start from Home](README.md) is written. None has been written or run yet. [Test strategy](../../test-strategy.md) defines the page objects,
+fixtures, mocks and rules they share.
+
+**Expected first failure:** the spec opens `/` and finds no "Start" button or no countdown.
+
+## Test data and page objects
+
+`HomePage`, `RaceSetupPage`, `RunPage`, `ResultsPage`, `BandPage`, `ProfileForm`, `MusicPanel` and
+`SpeedControl`. Data: empty storage, `aProfile()` and `aRun()`. Mocks: test course and `YouTubeStub`.
+
+## [L2-001](../../../specs/L2.md#l2-001-first-run-to-results-to-ghost): First run to results to ghost
+
+### L2-001 AC1
+
+> Given a new runner with no stored data, when the app opens, then one screen shows the course, the safety notice (L2-015), the console speed and start, with a 5 km race against 7 steady runners already chosen. It offers height and weight (L2-074), the band, music and other races without requiring any of them.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "a new runner sees everything needed to start"
+- **Arrange:** Empty storage, test course mock.
+- **Act:** `home.open()`.
+- **Assert:** The course name, safety notice, "Speed on your console" and "Start" are visible in one viewport. The race reads "5 km" and "7 steady runners". "Add height and weight", "Connect band", "Music" and "Other races" are links or buttons, and none is marked required.
+
+### L2-001 AC2
+
+> Given that screen, when the runner sets the console speed and presses start, then the countdown begins with no other screen, choice or field.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "speed and Start are enough"
+- **Arrange:** Empty storage.
+- **Act:** `home.speed.preset('Jog')`, then `home.start()`.
+- **Assert:** `run.countdown.digits` shows "5". The address is `/run`. No dialog or form came between.
+- **Failure and recovery:** Pressing Start with no speed keeps Home open and focuses the speed control with "Set the speed on your console first". Setting a speed and pressing Start again works.
+
+### L2-001 AC3
+
+> Given the simulated band, when the runner chooses to enter height and weight, connects it, sets the console speed, chooses a race, starts a YouTube entry, runs the whole distance and finishes, then each step leads to the next without a dead end and the results open.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "the whole path works with the simulated band"
+- **Arrange:** Empty storage, `YouTubeStub`, race seed 42.
+- **Act:** Fill `ProfileForm`, connect the simulated band on `BandPage`, choose 1 mile on `RaceSetupPage`, start, accept the YouTube notice, play "Default video", and run the clock past the mile.
+- **Assert:** Each step shows its next action. `ResultsPage` shows the heading "Results", a place and a finish time.
+- **Failure and recovery:** Dropping the band half way shows "Reconnecting" and the same results still open.
+
+### L2-001 AC4
+
+> Given those results, when the runner chooses to race that run as a ghost, then race setup opens with the run chosen as a ghost and the same distance set, and the race can be started from there.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "results lead to a ghost race"
+- **Arrange:** `aRun()` of 5 km finished in the test.
+- **Act:** `results.raceThisRun()`.
+- **Assert:** Race setup shows 5 km and the run ticked as a ghost. `setup.start()` shows the countdown.
+
+### L2-001 AC5
+
+> Given both runs are finished, when the runner opens progress, then both runs appear in the charts and history.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "both runs reach progress"
+- **Arrange:** Two finished runs from the previous steps.
+- **Act:** `home.goTo('Progress')`, then open history.
+- **Assert:** The chart table lists both runs in its week, and history lists two rows with their dates.
+
+## [L2-002](../../../specs/L2.md#l2-002-home-and-repeat-runs): Home and repeat runs
+
+### L2-002 AC1
+
+> Given stored profile data, when the app opens, then Home shows start, race, progress, music, band and settings, each reachable in one action.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "Home reaches every place in one action"
+- **Arrange:** `aProfile()` and no run.
+- **Act:** Open Home, then follow each link and return.
+- **Assert:** Start, Race, Progress, Music, Band and Settings each open their page heading after one press.
+
+### L2-002 AC2
+
+> Given a finished run exists, when Home opens, then one press begins the countdown with the last race and speed, one press opens race setup to change them, and at most two presses race the last run as a ghost.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "one press repeats, two race the last run"
+- **Arrange:** `aRun()` and a stored last race at 9.0 km/h.
+- **Act:** Press Start in one test, "Change race" in a second, and "Race your last run" then Start in a third.
+- **Assert:** The countdown opens at 9.0 km/h, race setup opens with the last choices, and the countdown opens with one ghost.
+- **Failure and recovery:** A last run with damaged points leaves "Race your last run" out, and Start still opens the countdown.
+
+### L2-002 AC3
+
+> Given Home, when it shows, then it states the band's connection state in words.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "the band's state is in words"
+- **Arrange:** `aProfile()`, then the simulated band connected.
+- **Act:** Open Home before and after connecting, then `band.dropOut()`.
+- **Assert:** The text reads "Band not connected", "Simulated band connected", then "Band reconnecting".
+
+### L2-002 AC4
+
+> Given a runner who skipped the profile, when Home opens, then it offers to add height and weight and nothing else is blocked.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "a skipped profile blocks nothing"
+- **Arrange:** `aRun()` and no profile.
+- **Act:** Open Home.
+- **Assert:** "Add height and weight" is offered once. Start, Race, Progress, Music, Band and Settings are enabled.
+
+### L2-002 AC5
+
+> Given an address inside the app that does not exist, when it opens, then the page says so and offers a link to Home.
+
+- **Proof:** Playwright — `frontend/e2e/specs/journey/not-found.spec.ts`
+- **Test:** "an unknown address explains itself"
+- **Arrange:** Any storage.
+- **Act:** Open `/no-such-page`, then press the link.
+- **Assert:** The heading reads "Page not found". "Go to Home" opens `/`.

@@ -1,0 +1,34 @@
+@startuml
+title UML sequence behaviour — A signal goes quiet and returns
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Outside the app" #FEF3F2
+  participant "Heart rate monitor" as dev
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "HeartRateMonitorDriver" as drv
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "HeartRateGate" as gate
+end box
+actor Runner as r
+dev -> drv : 00 8E
+drv -> session : Reading(142 bpm)
+session -> gate : accept(142)
+gate --> session : live 142, measured
+session --> r : 142
+dev -> drv : 01 2C 01
+drv -> session : Reading(300 bpm)
+session -> gate : accept(300): ignored (L2-022 AC1)
+session -> gate : view(now) after 10 s
+gate --> session : none, signalLost (L2-022 AC2)
+session --> r : "—", "Signal lost"
+dev -> drv : 00 8C
+session --> r : 140 within 1 s (L2-022 AC3)
+@enduml

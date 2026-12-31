@@ -1,0 +1,28 @@
+@startuml
+title UML sequence behaviour — The console line follows the run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "HomePage" as home
+  participant "RunSession" as session
+end box
+box "Frontend — components library" #EFF8FF
+  participant "ConsoleLine" as line
+end box
+r -> home : Open, no finished run
+home --> r : Safety notice beside Start (L2-015 AC1)
+r -> home : Start
+session -> line : countdown
+line --> r : "Bring the belt up to speed at the console"
+session -> line : running
+r -> session : Pause run
+session -> line : paused
+line --> r : "Stop the belt at the console"
+r -> session : Resume, then End run
+session -> line : ended
+line --> r : "Slow the belt at the console"
+@enduml

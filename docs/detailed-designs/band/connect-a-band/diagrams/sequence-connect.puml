@@ -1,0 +1,44 @@
+@startuml
+title UML sequence behaviour — The runner connects a band
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "BandPage" as page
+  participant "BandStore" as store
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "WebBluetoothConnector" as conn
+  participant "DeviceRepository" as repo
+end box
+box "Outside the app" #FEF3F2
+  participant "Fitness band" as dev
+end box
+r -> page : Press Connect
+page -> store : connect('supported')
+store -> conn : open(services)
+conn -> r : Browser's device chooser (L2-006 AC2)
+alt runner closes the chooser
+  conn --> store : cancelled
+  store --> page : Neutral message (L2-006 AC4)
+else device chosen
+  conn -> dev : Connect and find services
+  alt ready within 15 s
+    dev --> conn : Services and notifications
+    conn --> store : connected
+    store -> repo : save(name, identifier) (L2-007 AC1)
+    store --> page : Connected
+  else no answer or failure
+    conn -> dev : Disconnect
+    conn --> store : noAnswer (L2-006 AC5)
+    store --> page : Out of reach, Try again
+  else no supported service
+    conn -> dev : Disconnect
+    conn --> store : notSupportedDevice (L2-006 AC6)
+    store --> page : Not a supported band
+  end
+end
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title UML sequence behaviour — The owner records frames and saves them
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Owner as o
+box "Frontend — components library" #EFF8FF
+  participant "DiagnosticsPanel" as panel
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "DiagnosticRecorder" as rec
+  participant "FitProBand" as driver
+  participant "FileSaver" as saver
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "RecordingLimit" as limit
+end box
+o -> panel : Turn recording on
+panel -> rec : start()
+driver -> rec : frame(in, CD 00 11 …)
+rec -> limit : add(entry)
+limit --> rec : Oldest dropped if over the limit (AC3)
+o -> panel : Add note "band shows 71"
+panel -> rec : note(text) (AC4)
+o -> panel : Save recording
+panel --> o : Warning: names and heart rate inside (AC5)
+o -> panel : Save
+panel -> rec : save()
+rec -> saver : save("telo-run-band-….txt")
+alt saved
+  saver --> o : File downloaded
+else failed
+  saver --> panel : Try again
+end
+@enduml

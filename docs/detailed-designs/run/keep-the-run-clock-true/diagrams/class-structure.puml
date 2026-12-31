@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Keep the run clock true
+interface MonotonicClock {
+  +now(): number
+  +every(ms, tick): Release
+}
+class BrowserClock
+class ManualClock <<test>>
+interface Heartbeat {
+  +ticks: Observable<Tick>
+}
+class HeartbeatWorker
+class SleepDetector {
+  +tick(tick: Tick): Sleep | null
+}
+interface ScreenAwake {
+  +state: Signal<AwakeState>
+  +hold(): Promise<void>
+  +release(): Promise<void>
+}
+class WakeLockScreen
+class WakePolicy
+class RunSession
+MonotonicClock <|.. BrowserClock
+MonotonicClock <|.. ManualClock
+Heartbeat <|.. HeartbeatWorker
+ScreenAwake <|.. WakeLockScreen
+RunSession --> MonotonicClock
+RunSession --> Heartbeat
+RunSession *-- SleepDetector
+WakePolicy --> ScreenAwake
+WakePolicy --> RunSession
+@enduml

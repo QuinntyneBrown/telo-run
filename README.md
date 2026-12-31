@@ -42,7 +42,7 @@ It is the running member of the Telo family. Its closest relative and main refer
 | [Design file](docs/designs.md) | Created; it has no screen designs yet |
 | [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
 | Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written; none is implemented yet |
-| Technical designs | Planned |
+| [Technical designs](docs/detailed-designs/README.md) | In progress; the index shows which requirements are covered |
 | Web app, band simulator and course | Planned |
 | Issues viewer tests | Available |
 | App tests, continuous integration and deployment | Planned |

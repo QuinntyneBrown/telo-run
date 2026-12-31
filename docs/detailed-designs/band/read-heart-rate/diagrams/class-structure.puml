@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Read heart rate
+class HeartRateGate {
+  -band: Reading<number> | null
+  -monitor: Reading<number> | null
+  +accept(reading, from): void
+  +view(now: number): HeartRateView
+}
+class HeartRateView {
+  +kind: 'live' | 'none'
+  +bpm: number
+  +source: MetricSource
+  +device: string
+  +reason: Reason
+}
+interface HeartRateMonitor {
+  +state: Signal<ConnectionState>
+  +battery: Signal<Battery>
+  +heartRate: Observable<Reading<number>>
+  +contact: Signal<'yes' | 'no' | 'unknown'>
+}
+class HeartRateMonitorDriver
+class RunSession
+class DecodeHeartRate <<function>> {
+  +decodeHeartRate(bytes): HeartRateFrame | null
+}
+HeartRateMonitor <|.. HeartRateMonitorDriver
+HeartRateMonitorDriver ..> DecodeHeartRate
+RunSession --> HeartRateGate
+RunSession --> HeartRateMonitor
+HeartRateGate --> HeartRateView
+@enduml

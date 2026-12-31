@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Start, pause and end a run
+Container_Boundary(b_run, "run application") {
+  Component(page, "RunPage", "Angular component", "Metrics, Pause and panels")
+  Component(session, "RunSession", "Service", "Clock, engine and storage")
+}
+Container_Boundary(b_components, "components library") {
+  Component(count, "Countdown", "Angular component", "Digits, Cancel, speed")
+  Component(endd, "EndRunDialog", "Angular component", "End or go on")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(engine, "RunEngine", "State machine", "States, time and distance")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(clock, "MonotonicClock", "Service", "Time that never goes back")
+  Component(repo, "RunRepository", "LocalStore client", "Stored runs")
+}
+Rel(page, count, "Shows in countdown and resuming")
+Rel(page, endd, "Opens")
+Rel(page, session, "Sends intents to")
+Rel(session, engine, "Stamped commands")
+Rel(session, clock, "Reads time from")
+Rel(session, repo, "Saves with")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Keep the run clock true
+Person(runner, "Runner", "Runs without touching the screen")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Clock, sleep detector and wake policy")
+  Container(worker, "Heartbeat worker", "Web Worker", "One tick a second")
+}
+System_Ext(device, "Tablet system", "Screen and sleep")
+Rel(runner, app, "Runs with")
+Rel(worker, app, "Sends ticks to")
+Rel(app, device, "Holds the wake lock of")
+@enduml

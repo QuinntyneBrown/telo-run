@@ -1,0 +1,30 @@
+@startuml
+title UML sequence behaviour — The band screen explains an unsupported browser
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "BandPage" as page
+  participant "BandStore" as store
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "WebBluetoothSupport" as facts
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "bluetoothSupport" as rule
+end box
+r -> page : Open /band
+page -> store : load()
+store -> facts : read()
+facts -> rule : secure, API, availability, platform
+rule --> store : ready, or one named reason
+alt cannot connect
+  store --> page : Reason, what works, simulated band
+  page --> r : "This browser cannot connect to Bluetooth devices"
+else can connect
+  store --> page : Connect, and the remembered device
+end
+@enduml

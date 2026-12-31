@@ -1,0 +1,39 @@
+@startuml
+title UML sequence behaviour — The band starts streaming
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "FitProBand" as driver
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "FitProCommandGate" as gate
+  participant "FitProAssembler" as asm
+  participant "fitProFrames" as frames
+end box
+box "Outside the app" #FEF3F2
+  participant "Fitness band" as dev
+end box
+session -> driver : Heart rate wanted
+driver -> dev : Subscribe to 6e400003 (L2-020 AC1)
+driver -> gate : check(6e400002, CD 00 06 12 01 18 00 01 01)
+gate --> driver : allowed (L2-017 AC1)
+driver -> dev : Write in pieces of 20 bytes or fewer
+dev -> driver : Notification
+driver -> asm : push(bytes)
+alt whole, valid frame
+  asm -> frames : decode(frame)
+  frames --> driver : 71 bpm (L2-020 AC4)
+  driver --> session : Reading(71, measured)
+else malformed
+  asm --> driver : Counted and ignored (L2-020 AC6)
+end
+opt 30 s without a value
+  driver -> dev : Heart rate on again (L2-020 AC7)
+end
+@enduml

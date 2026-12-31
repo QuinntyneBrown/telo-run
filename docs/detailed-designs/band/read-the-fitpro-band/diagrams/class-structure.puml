@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Read the FitPro band
+interface Band {
+  +state: Signal<ConnectionState>
+  +battery: Signal<Battery>
+  +heartRate: Observable<Reading<number>>
+  +totals: Observable<Reading<BandTotals>>
+  +connect(search): Promise<ConnectResult>
+  +disconnect(): Promise<void>
+}
+class FitProBand
+class SimulatedBand
+class Reading<T> {
+  +value: T
+  +at: number
+  +device: string
+  +simulated: boolean
+}
+class FitProAssembler {
+  +push(bytes: DataView): Uint8Array[]
+  +rejected: number
+}
+class FitProFrames <<functions>> {
+  +command(group, command, payload): Uint8Array
+  +decode(frame): FitProMessage | null
+  +pieces(frame): Uint8Array[]
+}
+class FitProCommandGate <<function>> {
+  +check(characteristic, bytes): 'allowed' | 'refused'
+}
+Band <|.. FitProBand
+Band <|.. SimulatedBand
+Band ..> Reading
+FitProBand --> FitProAssembler
+FitProBand ..> FitProFrames
+FitProBand ..> FitProCommandGate
+@enduml

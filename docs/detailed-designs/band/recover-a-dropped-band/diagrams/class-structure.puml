@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Recover a dropped band
+class BandReconnector {
+  +state: Signal<ConnectionState>
+  +watch(link: Link): Release
+  +stopTrying(): void
+}
+interface Link {
+  +dropped: Observable<void>
+  +reopen(): Promise<boolean>
+  +close(): void
+}
+class FitProBand
+class GattSubscriptions {
+  -listeners: Map<string, Listener>
+  +open(key, listener): Promise<void>
+  +closeAll(): void
+  +count(key): number
+}
+class ReconnectPolicy {
+  +limitMs: number | null
+}
+interface MonotonicClock
+Link <|.. FitProBand
+BandReconnector --> Link
+BandReconnector --> ReconnectPolicy
+BandReconnector --> MonotonicClock
+FitProBand *-- GattSubscriptions
+@enduml

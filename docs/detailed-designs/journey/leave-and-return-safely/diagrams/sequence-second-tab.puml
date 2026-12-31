@@ -1,0 +1,25 @@
+@startuml
+title UML sequence behaviour — A second tab opens during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunSession (tab 1)" as one
+  participant "HomePage (tab 2)" as home
+end box
+box "Browser" #F2F4F7
+  participant "Web Locks" as lock
+end box
+one -> lock : request("telo-run-active")
+lock --> one : Granted
+r -> home : Open the app in tab 2
+home -> lock : query()
+lock --> home : Held elsewhere
+home --> r : "A run is in progress in another tab"
+one -> lock : release() when the run ends
+lock --> home : Free
+home --> r : Start returns
+@enduml

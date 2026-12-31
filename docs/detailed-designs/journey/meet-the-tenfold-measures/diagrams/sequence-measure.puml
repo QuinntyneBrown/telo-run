@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — The check takes the measures
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Builder as b
+box "Build tools" #F2F4F7
+  participant "tenfold.check.mjs" as check
+  participant "tenfoldIndex" as index
+end box
+box "Test support" #F2F4F7
+  participant "HomePage" as home
+  participant "RunPage" as run
+end box
+b -> check : npm run check -- tenfold
+loop 10 tries at 50 Mbps with an empty cache
+  check -> home : Open, set speed, Start
+  home -> run : Countdown
+  run --> check : First movement: bytes and seconds
+end
+check -> run : Digit heights and number counts
+check -> home : Open with one stored run, press Start
+home --> check : Countdown after 1 press
+check -> index : Seven values
+index --> check : Ratios and index
+alt index at least 10 and no ratio below 4
+  check --> b : Pass, with every value
+else
+  check --> b : Fail, naming the measure (L2-004 AC7)
+end
+@enduml

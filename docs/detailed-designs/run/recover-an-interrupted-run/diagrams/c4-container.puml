@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Recover an interrupted run
+Person(runner, "Runner", "Reopens the app after a crash")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Draft writer, recovery gate and engine")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Draft header and chunks")
+}
+Rel(runner, app, "Continues, keeps or discards in")
+Rel(app, idb, "Appends 5 seconds at a time to")
+@enduml

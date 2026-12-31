@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Set speed and incline
+Person(runner, "Runner", "Copies the console's speed")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Speed, incline, pace and distance")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Presets and recorded points")
+}
+System_Ext(console, "Treadmill console", "Shows the true belt speed")
+Rel(runner, console, "Reads and controls")
+Rel(runner, app, "Sets the same speed in")
+Rel(app, idb, "Saves presets and points in")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Read the FitPro band
+Person(runner, "Runner", "Wears the band")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "FitPro driver and decoder")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Heart rate kept with a run")
+}
+System_Ext(band, "Fitness band", "FitPro service")
+Rel(runner, app, "Runs with")
+Rel(app, band, "Subscribes, and writes listed frames to", "Web Bluetooth")
+Rel(app, idb, "Stores accepted readings in")
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Match the console's distance
+Container_Boundary(b_components, "components library") {
+  Component(match, "MatchConsole", "Angular component", "Field, Use it, Not now")
+}
+Container_Boundary(b_run, "run application") {
+  Component(page, "ResultsPage", "Angular component", "Offers it once")
+  Component(store, "ResultsStore", "Signal store", "Applies, asks and undoes")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(rule, "distanceCorrection", "Function", "Factor and 25 % question")
+  Component(view, "correctedRun", "Function", "Scaled view of a run")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "RunRepository", "LocalStore client", "Stores the correction")
+}
+Rel(page, match, "Shows")
+Rel(match, store, "Sends the distance to")
+Rel(store, rule, "Checks with")
+Rel(store, repo, "correct(id, correction)")
+Rel(store, view, "Reads the run through")
+@enduml

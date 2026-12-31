@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Keep the run clock true
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(clock, "BrowserClock", "Service", "performance.now()")
+  Component(beat, "HeartbeatWorker", "Web Worker", "Numbered ticks")
+  Component(wake, "WakeLockScreen", "Service", "Screen Wake Lock API")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(sleep, "SleepDetector", "Class", "Finds gaps over 5 seconds")
+}
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Pauses at the last heartbeat")
+  Component(policy, "WakePolicy", "Service", "When to hold the lock")
+}
+Container_Boundary(b_components, "components library") {
+  Component(msg, "MessageArea", "Angular component", "Sleep and wake messages")
+}
+Rel(session, clock, "Reads")
+Rel(beat, session, "Sends ticks to")
+Rel(session, sleep, "Feeds ticks to")
+Rel(policy, session, "Follows")
+Rel(policy, wake, "Holds and releases")
+Rel(session, msg, "Reports a sleep in")
+Rel(policy, msg, "Suggests a setting in")
+@enduml

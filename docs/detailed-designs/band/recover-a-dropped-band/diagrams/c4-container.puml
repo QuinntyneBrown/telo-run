@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Recover a dropped band
+Person(runner, "Runner", "Keeps running, or stops the retries")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Reconnector, run session and band screen")
+}
+System_Ext(band, "Fitness band", "Drops out and returns")
+Rel(runner, app, "Sees the state in")
+Rel(app, band, "Retries after 1, 2, 4, 8, then 15 s", "Web Bluetooth")
+@enduml

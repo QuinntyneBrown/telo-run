@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Start from Home
+Container_Boundary(b_run, "run application") {
+  Component(page, "HomePage", "Angular component", "Shows the first-run or ready layout")
+  Component(store, "HomeStore", "Signal store", "Loads facts and holds the view")
+  Component(starter, "RunStarter", "Service", "Checks the plan and opens the run")
+}
+Container_Boundary(b_components, "components library") {
+  Component(first, "FirstRun", "Angular component", "Course, notice, speed, Start and offers")
+  Component(ready, "ReadyToRun", "Angular component", "Start, race, last-run ghost and links")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(view, "homeView", "Function", "Decides layout, ready race and offers")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "Repositories", "LocalStore clients", "Profile, runs and settings")
+}
+Rel(page, first, "Shows for a new runner")
+Rel(page, ready, "Shows for a returning runner")
+Rel(page, store, "Reads")
+Rel(store, view, "Works out the view with")
+Rel(store, repo, "Loads facts from")
+Rel(page, starter, "Starts a run through")
+@enduml

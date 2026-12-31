@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Recover a dropped band
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(recon, "BandReconnector", "Service", "Retry plan and connection state")
+  Component(subs, "GattSubscriptions", "Class", "One listener for each characteristic")
+  Component(driver, "FitProBand", "Web Bluetooth driver", "Starts the band up again")
+  Component(clock, "MonotonicClock", "Service", "Timers that tests can drive")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(delay, "retryDelay", "Function", "Wait for each attempt")
+}
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Says whether a run is in progress")
+}
+Container_Boundary(b_components, "components library") {
+  Component(state, "BandStatus", "Angular component", "Reconnecting, and Stop trying")
+}
+Rel(recon, delay, "Asks for the wait")
+Rel(recon, driver, "Reopens")
+Rel(driver, subs, "Subscribes through")
+Rel(recon, clock, "Waits with")
+Rel(recon, session, "Reads the limit from")
+Rel(state, recon, "Shows the state of")
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — The device sleeps, and a tab is hidden
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — infrastructure library" #FFF4E5
+  participant "HeartbeatWorker" as beat
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "SleepDetector" as sleep
+  participant "RunEngine" as engine
+end box
+actor Runner as r
+alt tab hidden for 10 minutes
+  beat -> session : Ticks 1 s apart, delivered late
+  session -> sleep : tick(n)
+  sleep --> session : No gap
+  session -> engine : advance(now)
+  engine --> r : Exact time and distance
+else device sleeps
+  beat -> session : Next tick 40 minutes after the last
+  session -> sleep : tick(n)
+  sleep --> session : Slept from last heartbeat
+  session -> engine : pause(last heartbeat) (L2-094 AC3)
+  session --> r : "Paused when the device slept"
+end
+@enduml

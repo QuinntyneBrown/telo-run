@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Connect a band
+class BandStore {
+  +view: Signal<BandView>
+  +connect(search: Search): Promise<void>
+  +reconnect(): Promise<void>
+  +disconnect(): Promise<void>
+  +forget(): Promise<void>
+}
+class BandView {
+  +support: BluetoothSupport
+  +state: ConnectionState
+  +message: Message | null
+  +remembered: RememberedDevice | null
+}
+class WebBluetoothConnector {
+  +open(search: Search, services: Uuid[]): Promise<ConnectResult>
+  +permitted(): Promise<RememberedDevice[] | null>
+}
+class RememberedDevice {
+  +id: string
+  +name: string
+}
+interface Band
+interface DeviceRepository {
+  +all(): Promise<RememberedDevice[]>
+  +save(device): Promise<void>
+  +forget(id): Promise<void>
+}
+BandStore --> BandView : publishes
+BandStore --> Band : selected
+BandStore --> DeviceRepository
+Band ..> WebBluetoothConnector : FitProBand uses
+DeviceRepository ..> RememberedDevice
+@enduml

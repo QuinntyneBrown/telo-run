@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Set speed and incline
+Container_Boundary(b_components, "components library") {
+  Component(speed, "SpeedControl", "Angular component", "Value, steps and presets")
+  Component(grid, "SpeedGrid", "Angular component", "Whole speeds")
+  Component(inc, "InclineControl", "Angular component", "Half-percent steps")
+}
+Container_Boundary(b_run, "run application") {
+  Component(keys, "RunShortcuts", "Service", "Arrow keys")
+  Component(session, "RunSession", "Service", "Stamps each change with the clock")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(rules, "speedRules", "Functions", "Limits, steps and presets")
+  Component(engine, "RunEngine", "State machine", "Segments, distance and pace")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "SettingsRepository", "LocalStore client", "Preset speeds")
+}
+Rel(speed, session, "setSpeed")
+Rel(speed, grid, "Opens")
+Rel(grid, session, "setSpeed")
+Rel(inc, session, "setIncline")
+Rel(keys, session, "Steps by 0.1")
+Rel(session, rules, "Limits with")
+Rel(session, engine, "speed(time, value)")
+Rel(session, repo, "Saves presets in")
+@enduml

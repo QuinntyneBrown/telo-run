@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Leave and return safely
+class LeaveRunGuard {
+  +canDeactivate(): Promise<boolean>
+}
+class LeaveWarning {
+  +arm(): Release
+}
+interface RunLock {
+  +heldElsewhere: Signal<boolean>
+  +acquire(): Promise<LockResult>
+  +release(): void
+}
+class WebRunLock
+class RunSession {
+  +state: Signal<RunState>
+  +end(): Promise<StoredRun>
+}
+class LeaveRunDialog {
+  +answer: Promise<'keep' | 'end'>
+}
+RunLock <|.. WebRunLock
+LeaveRunGuard --> RunSession
+LeaveRunGuard ..> LeaveRunDialog : opens
+LeaveWarning --> RunSession
+RunSession --> RunLock
+@enduml

@@ -69,8 +69,8 @@ earlier copy: use it as background only and never write to it.
 
 ## Repository structure
 
-The repository holds the brief, research, the requirements, these instructions, the skills and the
-issues with their viewer. There is no application code or CI yet.
+The repository holds the brief, research, the requirements, the detailed designs, these instructions,
+the skills and the issues with their viewer. There is no application code or CI yet.
 
 | Path | Contents |
 | --- | --- |
@@ -80,6 +80,7 @@ issues with their viewer. There is no application code or CI yet.
 | [docs/project-brief.md](docs/project-brief.md) | Product brief |
 | [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Design benchmark of similar apps, scoring rubric and tenfold measures |
 | [docs/specs/](docs/specs/) | [L1](docs/specs/L1.md) and [L2](docs/specs/L2.md) requirements, their [coverage of the brief](docs/specs/brief-coverage.md) and [uncertain requirements](docs/specs/uncertain-requirements.md) |
+| [docs/detailed-designs/](docs/detailed-designs/) | Designs by subsystem and feature, with their coverage of the requirements, an [architecture](docs/detailed-designs/architecture.md) and a [test strategy](docs/detailed-designs/test-strategy.md) |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
 | [docs/design-rounds/](docs/design-rounds/) | Each design round's art, brand files and pictures of its screens |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
@@ -99,7 +100,6 @@ Planned locations. The skills expect most of these paths, so use them as written
 | `docs/journeys.md` | Runner journeys with effort and completion |
 | `docs/mocks/` | HTML mocks of every screen and state |
 | `docs/design-system/` | Tokens and components taken from the mocks |
-| `docs/detailed-designs/` | Designs by subsystem and feature |
 | `docs/adr/` | Architecture decision records |
 | `docs/hardware-checks.md` | Checks only the owner can do with the real band |
 

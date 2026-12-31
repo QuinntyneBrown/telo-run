@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Leave and return safely
+Person(runner, "Runner", "Uses back, closes the tab or opens another")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Guards the run page and holds the run lock")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Receives the run when it is ended")
+}
+Rel(runner, app, "Leaves or returns to")
+Rel(app, idb, "Saves an ended run in")
+@enduml

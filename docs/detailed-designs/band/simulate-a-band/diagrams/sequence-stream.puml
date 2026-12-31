@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — The simulated band follows the runner's effort
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "BandPage" as page
+  participant "RunSession" as session
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "SimulatedBand" as sim
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "HeartRateModel" as hr
+  participant "StepModel" as st
+end box
+r -> page : Press "Use the simulated band"
+page -> sim : connect()
+sim --> page : connecting, then connected (L2-024 AC1)
+loop once a second
+  sim -> session : effort.current()
+  session --> sim : 10.0 km/h, 0 %
+  sim -> hr : advance(effort, 1)
+  hr --> sim : 118 bpm
+  sim -> st : advance(effort, 1)
+  sim -> session : Reading(118, simulated: true)
+  session --> r : 118, "Simulated" (L2-025 AC1)
+end
+opt test control: drop out
+  sim -> session : state = reconnecting (L2-024 AC5)
+end
+@enduml

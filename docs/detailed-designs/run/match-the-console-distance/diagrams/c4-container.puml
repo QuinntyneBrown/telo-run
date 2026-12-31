@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Match the console's distance
+Person(runner, "Runner", "Types the console's distance")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Correction rule and corrected views")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Raw points and the correction")
+}
+Rel(runner, app, "Corrects or undoes in")
+Rel(app, idb, "Saves the correction beside the run in")
+@enduml

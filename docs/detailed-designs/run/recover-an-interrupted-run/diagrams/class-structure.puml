@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Recover an interrupted run
+class RunDraft {
+  +id: RunId
+  +plan: RunPlan
+  +seed: number
+  +segments: SpeedSegment[]
+  +runningMs: number
+  +chunks: number
+}
+class DraftChunk {
+  +number: number
+  +points: ArrayBuffer
+}
+interface RunDraftRepository {
+  +begin(draft): Promise<void>
+  +append(draft, chunk): Promise<SaveResult>
+  +load(): Promise<RecoveredDraft | null>
+  +clear(): Promise<void>
+}
+class RunDraftWriter {
+  +lastSavedMs: number
+}
+class RestoreRun <<function>> {
+  +restoreRun(draft, chunks): RunEngine
+}
+class RunEngine
+RunDraft "1" *-- "*" DraftChunk
+RunDraftWriter --> RunDraftRepository
+RunDraftRepository ..> RunDraft
+RestoreRun ..> RunDraft
+RestoreRun --> RunEngine : paused
+@enduml

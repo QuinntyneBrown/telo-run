@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — The runner corrects a run and undoes it
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "MatchConsole" as match
+end box
+box "Frontend — run application" #E0F2FE
+  participant "ResultsStore" as store
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "distanceCorrection" as rule
+  participant "correctedRun" as view
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+end box
+r -> match : 5.20 km, Use it
+match -> store : correct(5200)
+store -> rule : distanceCorrection(run, 5200)
+alt within 25 %
+  rule --> store : ok, factor 1.04
+else more than 25 % away
+  rule --> store : askFirst (AC3)
+  store --> r : "Is this right?"
+  r -> store : Yes, use it
+end
+store -> repo : correct(id, 1.04)
+repo --> store : Saved
+store -> view : correctedRun(run, points)
+view --> store : 5.20 km, new pace and splits (AC2)
+store --> r : "Corrected by you", place unchanged (AC4)
+r -> store : Undo
+store -> repo : correct(id, null)
+store --> r : Original values (AC5)
+@enduml

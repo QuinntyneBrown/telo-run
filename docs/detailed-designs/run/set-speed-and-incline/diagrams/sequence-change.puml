@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — The runner matches a faster belt
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "SpeedControl" as speed
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "speedRules" as rules
+  participant "RunEngine" as engine
+end box
+r -> speed : Press +0.5
+speed -> session : setSpeed(10.5)
+session -> rules : limitSpeed(10.5) (L2-010 AC5)
+rules --> session : 10.5
+session -> engine : speed(now, 10.5)
+engine -> engine : Close segment at 10.0, open at 10.5 (L2-011 AC2)
+engine --> session : RunSnapshot
+session --> r : 10.5, pace 5:43, "entered" (within 200 ms)
+opt speed set to 0
+  r -> speed : Step down to 0
+  speed -> session : setSpeed(0)
+  session --> r : Pace "—", distance holds, clock goes on (L2-011 AC3)
+end
+@enduml

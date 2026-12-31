@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Read heart rate
+Person(runner, "Runner", "Reads heart rate during a run")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Decoder, gate and battery notice")
+}
+System_Ext(band, "Fitness band", "FitPro heart rate")
+System_Ext(monitor, "Heart rate monitor", "Heart Rate Service 0x180D")
+Rel(runner, app, "Reads heart rate in")
+Rel(app, band, "Subscribes to", "Web Bluetooth")
+Rel(app, monitor, "Subscribes to", "Web Bluetooth")
+@enduml

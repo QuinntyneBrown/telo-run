@@ -1,0 +1,38 @@
+@startuml
+title UML sequence behaviour — The band drops and returns during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Outside the app" #FEF3F2
+  participant "Fitness band" as dev
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "FitProBand" as driver
+  participant "BandReconnector" as recon
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+dev -> driver : Link lost
+driver -> recon : dropped
+recon -> session : state = reconnecting (within 1 s, AC1)
+session --> r : Heart rate "—", run goes on
+loop waits of 1, 2, 4, 8, then 15 s (AC2)
+  recon -> driver : reopen()
+  driver -> dev : Connect and start up
+  alt band answers
+    dev --> driver : Heart rate
+    driver -> session : Reading, state = connected (AC3)
+    session --> r : Heart rate and source return
+  else no answer
+    driver --> recon : false
+  end
+end
+opt runner presses Stop trying
+  r -> recon : stopTrying() (AC4)
+  recon -> session : state = notConnected
+end
+@enduml

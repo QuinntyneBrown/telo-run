@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Start from Home
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(band, "Fitness band", "Brookstone band that speaks FitPro over Bluetooth")
+System_Ext(console, "Treadmill console", "Controls the belt; has no link to Telo Run")
+Rel(runner, telo, "Opens, starts and reviews runs in")
+Rel(telo, band, "Shows the connection state of")
+Rel(runner, console, "Reads the speed from")
+@enduml

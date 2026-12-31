@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Library dependencies — frontend/projects
+Container_Boundary(ws, "frontend workspace") {
+  Component(run, "run", "Angular application", "Routes, pages, RunSession, providers")
+  Component(components, "components", "Angular library", "Presentational components, tokens")
+  Component(infra, "infrastructure", "Angular library", "Bluetooth, storage, clock, downloads")
+  Component(music, "music", "Angular library", "YouTube player adapter")
+  Component(world, "world", "Three.js library", "Scene, camera, figures")
+  Component(api, "api", "TypeScript library", "Interfaces and tokens")
+  Component(domain, "domain", "TypeScript library", "Pure rules and calculations")
+}
+Rel(run, components, "Imports")
+Rel(run, infra, "Binds")
+Rel(run, music, "Binds")
+Rel(run, world, "Imports on demand")
+Rel(components, api, "Imports")
+Rel(infra, api, "Implements")
+Rel(music, api, "Implements")
+Rel(world, api, "Implements")
+Rel(api, domain, "Uses types of")
+@enduml

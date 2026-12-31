@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Set speed and incline
+class SpeedControl {
+  +value: Speed
+  +stepped: Output<number>
+  +chosen: Output<Speed>
+}
+class SpeedRules <<functions>> {
+  +stepSpeed(speed, step): number
+  +limitSpeed(kmh): number
+  +presetAfter(speed, presets): Presets
+}
+class Presets {
+  +walk: 5.0
+  +jog: 8.0
+  +run: 10.0
+}
+class RunEngine {
+  +speed(at: number, kmh: number): void
+  +incline(at: number, percent: number): void
+  +snapshot(at: number): RunSnapshot
+}
+class SpeedSegment {
+  +fromMs: number
+  +speedKmh: number
+  +inclinePercent: number
+}
+class RunSnapshot {
+  +runningMs: number
+  +distanceM: number
+  +paceSecPerKm: number | null
+}
+SpeedControl ..> SpeedRules
+SpeedRules ..> Presets
+RunEngine "1" *-- "1..*" SpeedSegment
+RunEngine --> RunSnapshot
+@enduml

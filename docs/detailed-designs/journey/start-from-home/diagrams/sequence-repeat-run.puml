@@ -1,0 +1,34 @@
+@startuml
+title UML sequence behaviour — A returning runner starts again
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "HomePage" as page
+  participant "HomeStore" as store
+  participant "RunStarter" as starter
+  participant "RaceSetupPage" as setup
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "Repositories" as repo
+end box
+r -> page : Open the app
+page -> store : load()
+store -> repo : Read profile, newest run, settings
+repo --> store : Last race and speed
+page --> r : Start, race, progress, music, band and settings
+alt run the last race again
+  r -> page : Press Start
+  page -> starter : start(last plan)
+  starter --> r : Countdown (L2-002 AC2)
+else race the last run
+  r -> page : Press "Race your last run"
+  page -> setup : Open with the run as a ghost
+  r -> setup : Press Start
+  setup -> starter : start(plan with ghost)
+  starter --> r : Countdown
+end
+@enduml

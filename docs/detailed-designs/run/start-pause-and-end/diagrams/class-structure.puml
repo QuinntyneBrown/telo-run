@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Start, pause and end a run
+enum RunState {
+  ready
+  countdown
+  running
+  paused
+  resuming
+  finished
+  ended
+}
+class RunEngine {
+  -state: RunState
+  -segments: SpeedSegment[]
+  +start(at): void
+  +pause(at): void
+  +resume(at): void
+  +end(at): void
+  +advance(at): RunEvent[]
+  +snapshot(at): RunSnapshot
+}
+class RunSession {
+  +snapshot: Signal<RunSnapshot>
+  +end(): Promise<StoredRun>
+}
+class RunSnapshot {
+  +state: RunState
+  +runningMs: number
+  +pausedMs: number
+  +countdown: number | null
+  +distanceM: number
+}
+class RunEvent {
+  +kind: EventKind
+  +at: number
+}
+interface MonotonicClock
+interface RunRepository
+RunSession *-- RunEngine
+RunEngine --> RunState
+RunEngine --> RunSnapshot
+RunEngine ..> RunEvent
+RunSession --> MonotonicClock
+RunSession --> RunRepository
+@enduml

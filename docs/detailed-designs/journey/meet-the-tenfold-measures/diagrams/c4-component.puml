@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Meet the tenfold measures
+Container_Boundary(b_tools, "tools") {
+  Component(check, "tenfold.check.mjs", "Node.js, Playwright", "Takes the measures and fails on a miss")
+  Component(index, "tenfoldIndex", "Function", "Ratios, cap and geometric mean")
+  Component(base, "baselines.json", "JSON", "Zwift values from the benchmark")
+}
+Container_Boundary(b_e2e, "e2e tests") {
+  Component(pages, "HomePage and RunPage", "Page objects", "Start a run and read its figures")
+  Component(nums, "RunNumbers", "Component object", "Counts visible numbers")
+}
+Container_Boundary(b_world, "world library") {
+  Component(move, "FirstMovement", "Marker", "Tells when the figure first moves")
+}
+Container_Boundary(b_docs, "docs") {
+  Component(review, "tenfold-review.md", "Markdown", "Results and rubric scores")
+}
+Rel(check, pages, "Drives the app with")
+Rel(check, nums, "Counts with")
+Rel(check, move, "Waits for")
+Rel(check, index, "Passes seven values to")
+Rel(index, base, "Divides by")
+Rel(check, review, "Prints results for")
+@enduml

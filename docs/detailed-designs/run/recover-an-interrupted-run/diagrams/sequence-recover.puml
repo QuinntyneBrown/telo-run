@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — A crash is followed by recovery
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunDraftWriter" as writer
+  participant "RecoveryGate" as gate
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "restoreRun" as restore
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunDraftRepository" as repo
+end box
+loop every 5 s of running time
+  writer -> repo : append(header, chunk) (AC1)
+end
+r -> r : Browser crashes
+r -> gate : Open the app
+gate -> repo : load()
+repo --> gate : Header and chunks
+gate --> r : Continue, Keep, Discard (AC2)
+alt continue
+  gate -> restore : restoreRun(draft)
+  restore --> gate : Engine, paused
+  gate -> session : adopt(engine)
+  session --> r : Paused run, band not connected (AC3)
+else keep
+  gate -> repo : Store as a finished record and clear
+  gate --> r : Results
+else discard
+  gate -> repo : clear()
+  gate --> r : Home
+end
+@enduml

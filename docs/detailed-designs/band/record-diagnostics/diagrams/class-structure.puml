@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Record diagnostics
+interface FrameTap {
+  +frame(entry: FrameEntry): void
+}
+class NoTap
+class DiagnosticRecorder {
+  +recording: Signal<boolean>
+  +count: Signal<number>
+  +start(): Promise<void>
+  +note(text: string): void
+  +save(): Promise<SaveResult>
+  +stop(): Promise<void>
+}
+class RecordingLimit {
+  +maxEntries: 20000
+  +maxBytes: 3145728
+  +dropped: number
+}
+class FrameEntry {
+  +at: number
+  +direction: 'in' | 'out' | 'note'
+  +hex: string
+  +meaning: string
+}
+interface FileSaver {
+  +save(name, text): Promise<SaveResult>
+}
+FrameTap <|.. NoTap
+FrameTap <|.. DiagnosticRecorder
+DiagnosticRecorder *-- RecordingLimit
+DiagnosticRecorder "1" --> "*" FrameEntry
+DiagnosticRecorder --> FileSaver
+@enduml

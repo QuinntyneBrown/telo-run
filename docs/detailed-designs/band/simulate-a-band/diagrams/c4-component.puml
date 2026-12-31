@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Simulate a band
+Container_Boundary(b_api, "api library") {
+  Component(band, "Band", "Interface", "Same contract as the real driver")
+  Component(effort, "EffortSource", "Interface", "Current speed and incline")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(sim, "SimulatedBand", "Class", "Streams once a second")
+  Component(ctl, "SimulatedBandControls", "Class", "Drop out, contact and battery")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(hr, "HeartRateModel", "Class", "Rise and recovery")
+  Component(steps, "StepModel", "Class", "Steps and band calories")
+}
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Provides the effort and marks readings")
+}
+Container_Boundary(b_components, "components library") {
+  Component(label, "SourceLabel", "Angular component", "The word Simulated")
+}
+Rel(sim, band, "Implements")
+Rel(sim, effort, "Reads")
+Rel(session, effort, "Provides")
+Rel(sim, hr, "Steps once a second")
+Rel(sim, steps, "Steps once a second")
+Rel(ctl, sim, "Drives")
+Rel(session, band, "Subscribes to")
+Rel(label, session, "Shows the source from")
+@enduml

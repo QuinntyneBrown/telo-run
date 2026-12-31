@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — The runner uses back during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "confirmLeaveRun" as guard
+  participant "RunSession" as session
+end box
+box "Frontend — components library" #EFF8FF
+  participant "LeaveRunDialog" as dialog
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  database "RunRepository" as db
+end box
+r -> guard : Browser back
+guard -> session : state?
+session --> guard : running
+guard -> dialog : Open
+session -> session : Clock and distance go on
+alt keep running
+  r -> dialog : Keep running
+  dialog --> guard : keep
+  guard --> r : Stay on the run (L2-003 AC1)
+else end run
+  r -> dialog : End run
+  dialog --> guard : end
+  guard -> session : end()
+  session -> db : save(run, points)
+  db --> session : Saved
+  guard --> r : Navigation goes ahead
+end
+@enduml

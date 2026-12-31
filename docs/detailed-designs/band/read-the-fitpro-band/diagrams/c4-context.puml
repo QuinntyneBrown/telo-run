@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Read the FitPro band
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(band, "Fitness band", "Brookstone band that speaks FitPro over Bluetooth")
+Rel(runner, telo, "Wears the band while using")
+Rel(telo, band, "Reads frames from, and writes listed commands to")
+@enduml

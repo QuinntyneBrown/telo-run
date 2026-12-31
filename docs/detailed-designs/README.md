@@ -1,0 +1,209 @@
+# Detailed designs
+
+These designs say how Telo Run meets each requirement in [`docs/specs/`](../specs/L2.md). They are
+written before the code. No application code exists yet, so nothing here is implemented or tested.
+
+Start with the shared pages:
+
+- [Architecture](architecture.md) — parts, libraries, interfaces, stored data, failures and security.
+- [Test strategy](test-strategy.md) — order of work, page objects, fixtures and mocked requests.
+
+Then open a feature. Its `README.md` gives the overview, building blocks, requirements and diagrams. Its
+`acceptance-tests.md` quotes every acceptance criterion and gives one scenario for each.
+
+## Features
+
+### Journey
+
+Opening the app, starting at once, and coming back.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Start from Home](journey/start-from-home/README.md) | `L2-001` `L2-002` | [10 scenarios](journey/start-from-home/acceptance-tests.md) |
+| [Leave and return safely](journey/leave-and-return-safely/README.md) | `L2-003` | [3 scenarios](journey/leave-and-return-safely/acceptance-tests.md) |
+| [Meet the tenfold measures](journey/meet-the-tenfold-measures/README.md) | `L2-004` | [8 scenarios](journey/meet-the-tenfold-measures/acceptance-tests.md) |
+
+### Band
+
+Heart rate, steps and calories over Bluetooth, real or simulated.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Connect a band](band/connect-a-band/README.md) | `L2-005` `L2-006` `L2-007` `L2-021` | [18 scenarios](band/connect-a-band/acceptance-tests.md) |
+| [Recover a dropped band](band/recover-a-dropped-band/README.md) | `L2-008` | [5 scenarios](band/recover-a-dropped-band/acceptance-tests.md) |
+| [Record diagnostics](band/record-diagnostics/README.md) | `L2-009` | [5 scenarios](band/record-diagnostics/acceptance-tests.md) |
+| [Read the FitPro band](band/read-the-fitpro-band/README.md) | `L2-017` `L2-019` `L2-020` | [14 scenarios](band/read-the-fitpro-band/acceptance-tests.md) |
+| [Read heart rate](band/read-heart-rate/README.md) | `L2-018` `L2-022` `L2-023` | [11 scenarios](band/read-heart-rate/acceptance-tests.md) |
+| [Simulate a band](band/simulate-a-band/README.md) | `L2-024` `L2-025` | [10 scenarios](band/simulate-a-band/acceptance-tests.md) |
+
+### Run
+
+Speed, safety, the clock, and the life of a run.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Set speed and incline](run/set-speed-and-incline/README.md) | `L2-010` `L2-011` `L2-013` `L2-014` | [19 scenarios](run/set-speed-and-incline/acceptance-tests.md) |
+| [Match the console's distance](run/match-the-console-distance/README.md) | `L2-012` | [5 scenarios](run/match-the-console-distance/acceptance-tests.md) |
+| [Keep the runner safe](run/keep-the-runner-safe/README.md) | `L2-015` `L2-016` | [7 scenarios](run/keep-the-runner-safe/acceptance-tests.md) |
+| [Start, pause and end a run](run/start-pause-and-end/README.md) | `L2-032` `L2-033` `L2-034` | [13 scenarios](run/start-pause-and-end/acceptance-tests.md) |
+| [Recover an interrupted run](run/recover-an-interrupted-run/README.md) | `L2-035` | [5 scenarios](run/recover-an-interrupted-run/acceptance-tests.md) |
+| [Keep the run clock true](run/keep-the-run-clock-true/README.md) | `L2-094` `L2-095` | [7 scenarios](run/keep-the-run-clock-true/acceptance-tests.md) |
+
+## Coverage of L2 requirements
+
+Each L2 requirement belongs to one design. "Proof" lists the kinds of test its scenarios use.
+
+| L2 | Requirement | L1 | Design | Scenarios | Proof |
+| --- | --- | --- | --- | --- | --- |
+| [L2-001](../specs/L2.md#l2-001-first-run-to-results-to-ghost) | First run to results to ghost | L1-001 | [Start from Home](journey/start-from-home/README.md) | [5](journey/start-from-home/acceptance-tests.md#l2-001-first-run-to-results-to-ghost) | Playwright |
+| [L2-002](../specs/L2.md#l2-002-home-and-repeat-runs) | Home and repeat runs | L1-001 | [Start from Home](journey/start-from-home/README.md) | [5](journey/start-from-home/acceptance-tests.md#l2-002-home-and-repeat-runs) | Playwright |
+| [L2-003](../specs/L2.md#l2-003-leaving-and-returning-during-a-run) | Leaving and returning during a run | L1-001 | [Leave and return safely](journey/leave-and-return-safely/README.md) | [3](journey/leave-and-return-safely/acceptance-tests.md#l2-003-leaving-and-returning-during-a-run) | Playwright |
+| [L2-004](../specs/L2.md#l2-004-quicker-and-clearer-than-the-nearest-app) | Quicker and clearer than the nearest app | L1-001 | [Meet the tenfold measures](journey/meet-the-tenfold-measures/README.md) | [8](journey/meet-the-tenfold-measures/acceptance-tests.md#l2-004-quicker-and-clearer-than-the-nearest-app) | Playwright, Build check, Review |
+| [L2-005](../specs/L2.md#l2-005-browser-support-explained) | Browser support explained | L1-002 | [Connect a band](band/connect-a-band/README.md) | [5](band/connect-a-band/acceptance-tests.md#l2-005-browser-support-explained) | Playwright |
+| [L2-006](../specs/L2.md#l2-006-finding-and-connecting-a-device) | Finding and connecting a device | L1-002 | [Connect a band](band/connect-a-band/README.md) | [7](band/connect-a-band/acceptance-tests.md#l2-006-finding-and-connecting-a-device) | Playwright, Unit, Hardware |
+| [L2-007](../specs/L2.md#l2-007-remembered-devices) | Remembered devices | L1-002 | [Connect a band](band/connect-a-band/README.md) | [3](band/connect-a-band/acceptance-tests.md#l2-007-remembered-devices) | Playwright, Unit |
+| [L2-008](../specs/L2.md#l2-008-dropped-connections) | Dropped connections | L1-002 | [Recover a dropped band](band/recover-a-dropped-band/README.md) | [5](band/recover-a-dropped-band/acceptance-tests.md#l2-008-dropped-connections) | Playwright, Unit, Hardware |
+| [L2-009](../specs/L2.md#l2-009-diagnostic-recording) | Diagnostic recording | L1-002 | [Record diagnostics](band/record-diagnostics/README.md) | [5](band/record-diagnostics/acceptance-tests.md#l2-009-diagnostic-recording) | Playwright, Unit, Hardware |
+| [L2-010](../specs/L2.md#l2-010-setting-the-console-speed-by-hand) | Setting the console speed by hand | L1-003 | [Set speed and incline](run/set-speed-and-incline/README.md) | [8](run/set-speed-and-incline/acceptance-tests.md#l2-010-setting-the-console-speed-by-hand) | Playwright, Unit |
+| [L2-011](../specs/L2.md#l2-011-pace-and-distance-from-the-set-speed) | Pace and distance from the set speed | L1-003 | [Set speed and incline](run/set-speed-and-incline/README.md) | [5](run/set-speed-and-incline/acceptance-tests.md#l2-011-pace-and-distance-from-the-set-speed) | Playwright, Unit |
+| [L2-012](../specs/L2.md#l2-012-matching-the-consoles-distance) | Matching the console's distance | L1-003 | [Match the console's distance](run/match-the-console-distance/README.md) | [5](run/match-the-console-distance/acceptance-tests.md#l2-012-matching-the-consoles-distance) | Playwright, Unit |
+| [L2-013](../specs/L2.md#l2-013-setting-the-incline-by-hand) | Setting the incline by hand | L1-003 | [Set speed and incline](run/set-speed-and-incline/README.md) | [3](run/set-speed-and-incline/acceptance-tests.md#l2-013-setting-the-incline-by-hand) | Playwright, Unit |
+| [L2-014](../specs/L2.md#l2-014-running-without-a-band) | Running without a band | L1-003 | [Set speed and incline](run/set-speed-and-incline/README.md) | [3](run/set-speed-and-incline/acceptance-tests.md#l2-014-running-without-a-band) | Playwright |
+| [L2-015](../specs/L2.md#l2-015-the-console-and-safety-key-always-win) | The console and safety key always win | L1-004 | [Keep the runner safe](run/keep-the-runner-safe/README.md) | [3](run/keep-the-runner-safe/acceptance-tests.md#l2-015-the-console-and-safety-key-always-win) | Playwright, Review |
+| [L2-016](../specs/L2.md#l2-016-no-treadmill-connection-or-control) | No treadmill connection or control | L1-004 | [Keep the runner safe](run/keep-the-runner-safe/README.md) | [4](run/keep-the-runner-safe/acceptance-tests.md#l2-016-no-treadmill-connection-or-control) | Playwright, Unit, Build check |
+| [L2-017](../specs/L2.md#l2-017-only-known-commands-reach-the-band) | Only known commands reach the band | L1-004 | [Read the FitPro band](band/read-the-fitpro-band/README.md) | [3](band/read-the-fitpro-band/acceptance-tests.md#l2-017-only-known-commands-reach-the-band) | Unit, Build check |
+| [L2-018](../specs/L2.md#l2-018-standard-heart-rate-monitors) | Standard heart rate monitors | L1-005 | [Read heart rate](band/read-heart-rate/README.md) | [4](band/read-heart-rate/acceptance-tests.md#l2-018-standard-heart-rate-monitors) | Unit, Hardware |
+| [L2-019](../specs/L2.md#l2-019-one-band-interface-two-implementations) | One band interface, two implementations | L1-005 | [Read the FitPro band](band/read-the-fitpro-band/README.md) | [3](band/read-the-fitpro-band/acceptance-tests.md#l2-019-one-band-interface-two-implementations) | Unit, Build check |
+| [L2-020](../specs/L2.md#l2-020-fitpro-band-driver) | FitPro band driver | L1-005 | [Read the FitPro band](band/read-the-fitpro-band/README.md) | [8](band/read-the-fitpro-band/acceptance-tests.md#l2-020-fitpro-band-driver) | Playwright, Unit, Hardware |
+| [L2-021](../specs/L2.md#l2-021-help-connecting-the-band) | Help connecting the band | L1-005 | [Connect a band](band/connect-a-band/README.md) | [3](band/connect-a-band/acceptance-tests.md#l2-021-help-connecting-the-band) | Playwright, Hardware |
+| [L2-022](../specs/L2.md#l2-022-valid-and-stale-heart-rate) | Valid and stale heart rate | L1-005 | [Read heart rate](band/read-heart-rate/README.md) | [4](band/read-heart-rate/acceptance-tests.md#l2-022-valid-and-stale-heart-rate) | Playwright, Unit |
+| [L2-023](../specs/L2.md#l2-023-band-battery) | Band battery | L1-005 | [Read heart rate](band/read-heart-rate/README.md) | [3](band/read-heart-rate/acceptance-tests.md#l2-023-band-battery) | Playwright, Unit |
+| [L2-024](../specs/L2.md#l2-024-simulated-band) | Simulated band | L1-006 | [Simulate a band](band/simulate-a-band/README.md) | [6](band/simulate-a-band/acceptance-tests.md#l2-024-simulated-band) | Playwright, Unit |
+| [L2-025](../specs/L2.md#l2-025-simulated-data-is-labelled) | Simulated data is labelled | L1-006 | [Simulate a band](band/simulate-a-band/README.md) | [4](band/simulate-a-band/acceptance-tests.md#l2-025-simulated-data-is-labelled) | Playwright |
+| [L2-026](../specs/L2.md#l2-026-live-metrics) | Live metrics | L1-007 | Not written yet | 0 | |
+| [L2-027](../specs/L2.md#l2-027-the-source-of-every-metric) | The source of every metric | L1-007 | Not written yet | 0 | |
+| [L2-028](../specs/L2.md#l2-028-units) | Units | L1-007 | Not written yet | 0 | |
+| [L2-029](../specs/L2.md#l2-029-calories-from-speed-incline-and-weight) | Calories from speed, incline and weight | L1-008 | Not written yet | 0 | |
+| [L2-030](../specs/L2.md#l2-030-calories-from-a-real-heart-rate) | Calories from a real heart rate | L1-008 | Not written yet | 0 | |
+| [L2-031](../specs/L2.md#l2-031-calories-shown-as-an-estimate) | Calories shown as an estimate | L1-008 | Not written yet | 0 | |
+| [L2-032](../specs/L2.md#l2-032-starting-a-run) | Starting a run | L1-009 | [Start, pause and end a run](run/start-pause-and-end/README.md) | [4](run/start-pause-and-end/acceptance-tests.md#l2-032-starting-a-run) | Playwright, Unit |
+| [L2-033](../specs/L2.md#l2-033-pausing-and-resuming) | Pausing and resuming | L1-009 | [Start, pause and end a run](run/start-pause-and-end/README.md) | [5](run/start-pause-and-end/acceptance-tests.md#l2-033-pausing-and-resuming) | Playwright, Unit |
+| [L2-034](../specs/L2.md#l2-034-ending-a-run) | Ending a run | L1-009 | [Start, pause and end a run](run/start-pause-and-end/README.md) | [4](run/start-pause-and-end/acceptance-tests.md#l2-034-ending-a-run) | Playwright, Unit |
+| [L2-035](../specs/L2.md#l2-035-recovering-an-interrupted-run) | Recovering an interrupted run | L1-009 | [Recover an interrupted run](run/recover-an-interrupted-run/README.md) | [5](run/recover-an-interrupted-run/acceptance-tests.md#l2-035-recovering-an-interrupted-run) | Playwright, Unit |
+| [L2-036](../specs/L2.md#l2-036-choosing-a-run) | Choosing a run | L1-010 | Not written yet | 0 | |
+| [L2-037](../specs/L2.md#l2-037-levels-of-the-field) | Levels of the field | L1-010 | Not written yet | 0 | |
+| [L2-038](../specs/L2.md#l2-038-believable-pacing) | Believable pacing | L1-010 | Not written yet | 0 | |
+| [L2-039](../specs/L2.md#l2-039-telling-the-field-apart) | Telling the field apart | L1-010 | Not written yet | 0 | |
+| [L2-040](../specs/L2.md#l2-040-recording-a-run-to-race-later) | Recording a run to race later | L1-011 | Not written yet | 0 | |
+| [L2-041](../specs/L2.md#l2-041-choosing-ghosts) | Choosing ghosts | L1-011 | Not written yet | 0 | |
+| [L2-042](../specs/L2.md#l2-042-replaying-the-recorded-pace) | Replaying the recorded pace | L1-011 | Not written yet | 0 | |
+| [L2-043](../specs/L2.md#l2-043-position-and-gaps) | Position and gaps | L1-012 | Not written yet | 0 | |
+| [L2-044](../specs/L2.md#l2-044-where-everyone-is) | Where everyone is | L1-012 | Not written yet | 0 | |
+| [L2-045](../specs/L2.md#l2-045-moments-of-tension) | Moments of tension | L1-012 | Not written yet | 0 | |
+| [L2-046](../specs/L2.md#l2-046-race-start) | Race start | L1-012 | Not written yet | 0 | |
+| [L2-047](../specs/L2.md#l2-047-race-finish) | Race finish | L1-012 | Not written yet | 0 | |
+| [L2-048](../specs/L2.md#l2-048-results) | Results | L1-012 | Not written yet | 0 | |
+| [L2-049](../specs/L2.md#l2-049-choosing-the-course-by-research) | Choosing the course by research | L1-013 | Not written yet | 0 | |
+| [L2-050](../specs/L2.md#l2-050-the-reference-set) | The reference set | L1-013 | Not written yet | 0 | |
+| [L2-051](../specs/L2.md#l2-051-sources-and-licences) | Sources and licences | L1-013 | Not written yet | 0 | |
+| [L2-052](../specs/L2.md#l2-052-real-route-and-elevation) | Real route and elevation | L1-013 | Not written yet | 0 | |
+| [L2-053](../specs/L2.md#l2-053-course-data-and-laps) | Course data and laps | L1-013 | Not written yet | 0 | |
+| [L2-054](../specs/L2.md#l2-054-better-than-the-reference-course) | Better than the reference course | L1-014 | Not written yet | 0 | |
+| [L2-055](../specs/L2.md#l2-055-light-and-atmosphere) | Light and atmosphere | L1-014 | Not written yet | 0 | |
+| [L2-056](../specs/L2.md#l2-056-water) | Water | L1-014 | Not written yet | 0 | |
+| [L2-057](../specs/L2.md#l2-057-vegetation-and-ground) | Vegetation and ground | L1-014 | Not written yet | 0 | |
+| [L2-058](../specs/L2.md#l2-058-landmarks-distance-and-life) | Landmarks, distance and life | L1-014 | Not written yet | 0 | |
+| [L2-059](../specs/L2.md#l2-059-cinematic-camera) | Cinematic camera | L1-014 | Not written yet | 0 | |
+| [L2-060](../specs/L2.md#l2-060-runner-figures) | Runner figures | L1-015 | Not written yet | 0 | |
+| [L2-061](../specs/L2.md#l2-061-walking-jogging-running-and-sprinting) | Walking, jogging, running and sprinting | L1-015 | Not written yet | 0 | |
+| [L2-062](../specs/L2.md#l2-062-a-varied-field) | A varied field | L1-015 | Not written yet | 0 | |
+| [L2-063](../specs/L2.md#l2-063-repeatable-asset-builds) | Repeatable asset builds | L1-016 | Not written yet | 0 | |
+| [L2-064](../specs/L2.md#l2-064-compact-lazy-files) | Compact, lazy files | L1-016 | Not written yet | 0 | |
+| [L2-065](../specs/L2.md#l2-065-webgpu-with-webgl2-fallback) | WebGPU with WebGL2 fallback | L1-016 | Not written yet | 0 | |
+| [L2-066](../specs/L2.md#l2-066-simple-view-without-3d) | Simple view without 3D | L1-016 | Not written yet | 0 | |
+| [L2-067](../specs/L2.md#l2-067-60-fps-with-quality-tiers) | 60 fps with quality tiers | L1-016 | Not written yet | 0 | |
+| [L2-068](../specs/L2.md#l2-068-video-audio-or-none) | Video, audio or none | L1-017 | Not written yet | 0 | |
+| [L2-069](../specs/L2.md#l2-069-managing-the-playlist) | Managing the playlist | L1-017 | Not written yet | 0 | |
+| [L2-070](../specs/L2.md#l2-070-accepting-youtube-links) | Accepting YouTube links | L1-017 | Not written yet | 0 | |
+| [L2-071](../specs/L2.md#l2-071-music-within-one-or-two-taps) | Music within one or two taps | L1-017 | Not written yet | 0 | |
+| [L2-072](../specs/L2.md#l2-072-when-youtube-cannot-play) | When YouTube cannot play | L1-017 | Not written yet | 0 | |
+| [L2-073](../specs/L2.md#l2-073-youtubes-terms) | YouTube's terms | L1-017 | Not written yet | 0 | |
+| [L2-074](../specs/L2.md#l2-074-height-and-weight-on-first-use) | Height and weight on first use | L1-018 | Not written yet | 0 | |
+| [L2-075](../specs/L2.md#l2-075-weight-over-time) | Weight over time | L1-018 | Not written yet | 0 | |
+| [L2-076](../specs/L2.md#l2-076-goal-trend-and-total-change) | Goal, trend and total change | L1-018 | Not written yet | 0 | |
+| [L2-077](../specs/L2.md#l2-077-kind-words-no-medical-claims) | Kind words, no medical claims | L1-018 | Not written yet | 0 | |
+| [L2-078](../specs/L2.md#l2-078-run-history) | Run history | L1-019 | Not written yet | 0 | |
+| [L2-079](../specs/L2.md#l2-079-performance-over-time) | Performance over time | L1-019 | Not written yet | 0 | |
+| [L2-080](../specs/L2.md#l2-080-best-efforts-and-race-results) | Best efforts and race results | L1-019 | Not written yet | 0 | |
+| [L2-081](../specs/L2.md#l2-081-charts-everyone-can-read) | Charts everyone can read | L1-019 | Not written yet | 0 | |
+| [L2-082](../specs/L2.md#l2-082-stored-on-the-device) | Stored on the device | L1-020 | Not written yet | 0 | |
+| [L2-083](../specs/L2.md#l2-083-export) | Export | L1-020 | Not written yet | 0 | |
+| [L2-084](../specs/L2.md#l2-084-import) | Import | L1-020 | Not written yet | 0 | |
+| [L2-085](../specs/L2.md#l2-085-delete) | Delete | L1-020 | Not written yet | 0 | |
+| [L2-086](../specs/L2.md#l2-086-when-storage-is-full) | When storage is full | L1-020 | Not written yet | 0 | |
+| [L2-087](../specs/L2.md#l2-087-no-account-and-no-backend) | No account and no backend | L1-021 | Not written yet | 0 | |
+| [L2-088](../specs/L2.md#l2-088-no-analytics-no-other-parties) | No analytics, no other parties | L1-021 | Not written yet | 0 | |
+| [L2-089](../specs/L2.md#l2-089-browser-protections) | Browser protections | L1-021 | Not written yet | 0 | |
+| [L2-090](../specs/L2.md#l2-090-untrusted-input) | Untrusted input | L1-021 | Not written yet | 0 | |
+| [L2-091](../specs/L2.md#l2-091-privacy-page-and-logs) | Privacy page and logs | L1-021 | Not written yet | 0 | |
+| [L2-092](../specs/L2.md#l2-092-loading-and-response) | Loading and response | L1-022 | Not written yet | 0 | |
+| [L2-093](../specs/L2.md#l2-093-a-two-hour-run) | A two-hour run | L1-022 | Not written yet | 0 | |
+| [L2-094](../specs/L2.md#l2-094-accurate-time) | Accurate time | L1-022 | [Keep the run clock true](run/keep-the-run-clock-true/README.md) | [4](run/keep-the-run-clock-true/acceptance-tests.md#l2-094-accurate-time) | Playwright, Unit |
+| [L2-095](../specs/L2.md#l2-095-screen-stays-on) | Screen stays on | L1-022 | [Keep the run clock true](run/keep-the-run-clock-true/README.md) | [3](run/keep-the-run-clock-true/acceptance-tests.md#l2-095-screen-stays-on) | Playwright, Unit, Hardware |
+| [L2-096](../specs/L2.md#l2-096-offline-after-the-first-load) | Offline after the first load | L1-023 | Not written yet | 0 | |
+| [L2-097](../specs/L2.md#l2-097-app-updates) | App updates | L1-023 | Not written yet | 0 | |
+| [L2-098](../specs/L2.md#l2-098-layout-at-every-width) | Layout at every width | L1-024 | Not written yet | 0 | |
+| [L2-099](../specs/L2.md#l2-099-readable-and-usable-at-running-pace) | Readable and usable at running pace | L1-024 | Not written yet | 0 | |
+| [L2-100](../specs/L2.md#l2-100-touch-and-keyboard) | Touch and keyboard | L1-024 | Not written yet | 0 | |
+| [L2-101](../specs/L2.md#l2-101-wcag-22-aa) | WCAG 2.2 AA | L1-025 | Not written yet | 0 | |
+| [L2-102](../specs/L2.md#l2-102-contrast-and-colour) | Contrast and colour | L1-025 | Not written yet | 0 | |
+| [L2-103](../specs/L2.md#l2-103-focus-and-screen-readers) | Focus and screen readers | L1-025 | Not written yet | 0 | |
+| [L2-104](../specs/L2.md#l2-104-reduced-motion) | Reduced motion | L1-025 | Not written yet | 0 | |
+| [L2-105](../specs/L2.md#l2-105-clear-messages) | Clear messages | L1-026 | Not written yet | 0 | |
+| [L2-106](../specs/L2.md#l2-106-one-failure-never-ends-a-run) | One failure never ends a run | L1-026 | Not written yet | 0 | |
+| [L2-107](../specs/L2.md#l2-107-angular-workspace-and-code-style) | Angular workspace and code style | L1-027 | Not written yet | 0 | |
+| [L2-108](../specs/L2.md#l2-108-from-a-clean-checkout) | From a clean checkout | L1-027 | Not written yet | 0 | |
+| [L2-109](../specs/L2.md#l2-109-automated-tests) | Automated tests | L1-027 | Not written yet | 0 | |
+| [L2-110](../specs/L2.md#l2-110-the-hardware-checklist) | The hardware checklist | L1-028 | Not written yet | 0 | |
+| [L2-111](../specs/L2.md#l2-111-never-wait-for-hardware) | Never wait for hardware | L1-028 | Not written yet | 0 | |
+
+## Coverage of L1 requirements
+
+| L1 | Requirement | Designs |
+| --- | --- | --- |
+| [L1-001](../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | A complete run from start to finish | [Start from Home](journey/start-from-home/README.md), [Leave and return safely](journey/leave-and-return-safely/README.md), [Meet the tenfold measures](journey/meet-the-tenfold-measures/README.md) |
+| [L1-002](../specs/L1.md#l1-002-band-connection) | Band connection | [Connect a band](band/connect-a-band/README.md), [Recover a dropped band](band/recover-a-dropped-band/README.md), [Record diagnostics](band/record-diagnostics/README.md) |
+| [L1-003](../specs/L1.md#l1-003-speed-set-from-the-treadmills-console) | Speed set from the treadmill's console | [Set speed and incline](run/set-speed-and-incline/README.md), [Match the console's distance](run/match-the-console-distance/README.md) |
+| [L1-004](../specs/L1.md#l1-004-treadmill-safety-and-honesty) | Treadmill safety and honesty | [Keep the runner safe](run/keep-the-runner-safe/README.md), [Read the FitPro band](band/read-the-fitpro-band/README.md) |
+| [L1-005](../specs/L1.md#l1-005-heart-rate-and-band) | Heart rate and band | [Read heart rate](band/read-heart-rate/README.md), [Read the FitPro band](band/read-the-fitpro-band/README.md), [Connect a band](band/connect-a-band/README.md) |
+| [L1-006](../specs/L1.md#l1-006-simulated-band) | Simulated band | [Simulate a band](band/simulate-a-band/README.md) |
+| [L1-007](../specs/L1.md#l1-007-live-metrics-with-honest-sources) | Live metrics with honest sources | Not written yet |
+| [L1-008](../specs/L1.md#l1-008-calorie-estimate) | Calorie estimate | Not written yet |
+| [L1-009](../specs/L1.md#l1-009-run-control) | Run control | [Start, pause and end a run](run/start-pause-and-end/README.md), [Recover an interrupted run](run/recover-an-interrupted-run/README.md) |
+| [L1-010](../specs/L1.md#l1-010-racing-simulated-runners) | Racing simulated runners | Not written yet |
+| [L1-011](../specs/L1.md#l1-011-racing-previous-runs) | Racing previous runs | Not written yet |
+| [L1-012](../specs/L1.md#l1-012-race-experience-and-results) | Race experience and results | Not written yet |
+| [L1-013](../specs/L1.md#l1-013-the-course-and-its-evidence) | The course and its evidence | Not written yet |
+| [L1-014](../specs/L1.md#l1-014-the-courses-look) | The course's look | Not written yet |
+| [L1-015](../specs/L1.md#l1-015-runners-on-the-course) | Runners on the course | Not written yet |
+| [L1-016](../specs/L1.md#l1-016-course-production-loading-and-drawing) | Course production, loading and drawing | Not written yet |
+| [L1-017](../specs/L1.md#l1-017-music) | Music | Not written yet |
+| [L1-018](../specs/L1.md#l1-018-height-weight-and-weight-loss) | Height, weight and weight loss | Not written yet |
+| [L1-019](../specs/L1.md#l1-019-running-performance-over-time) | Running performance over time | Not written yet |
+| [L1-020](../specs/L1.md#l1-020-the-runners-data) | The runner's data | Not written yet |
+| [L1-021](../specs/L1.md#l1-021-security-and-privacy) | Security and privacy | Not written yet |
+| [L1-022](../specs/L1.md#l1-022-speed-and-long-run-stability) | Speed and long-run stability | [Keep the run clock true](run/keep-the-run-clock-true/README.md) |
+| [L1-023](../specs/L1.md#l1-023-offline-use) | Offline use | Not written yet |
+| [L1-024](../specs/L1.md#l1-024-any-screen-at-running-pace) | Any screen, at running pace | Not written yet |
+| [L1-025](../specs/L1.md#l1-025-accessibility) | Accessibility | Not written yet |
+| [L1-026](../specs/L1.md#l1-026-error-handling) | Error handling | Not written yet |
+| [L1-027](../specs/L1.md#l1-027-platform-tests-and-delivery) | Platform, tests and delivery | Not written yet |
+| [L1-028](../specs/L1.md#l1-028-hardware-checks) | Hardware checks | Not written yet |
+
+## Rendering the diagrams
+
+After a `.puml` file changes, render the tree. The script needs Java, PlantUML and Graphviz.
+
+```sh
+python3 .claude/skills/writing-software-design-documents/scripts/render_puml.py docs/detailed-designs
+```

@@ -1,0 +1,31 @@
+@startuml
+title UML sequence behaviour — The countdown leads into the run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunPage" as page
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "RunEngine" as engine
+end box
+r -> page : Start
+page -> session : start(plan)
+session -> engine : start(now)
+loop each second from 5
+  session -> engine : advance(now)
+  engine --> page : countdown 5, 4, 3, 2, 1
+  page --> r : Large digit, announced, "Bring the belt up to speed at the console"
+end
+alt cancel
+  r -> page : Cancel
+  page --> r : Home (L2-032 AC1)
+else zero
+  engine --> session : running (L2-032 AC3)
+  session --> r : Clock, distance and field begin
+end
+@enduml

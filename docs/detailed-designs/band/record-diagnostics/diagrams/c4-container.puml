@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Record diagnostics
+Person(runner, "Runner", "Turns recording on and adds notes")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Tap, recorder and panel")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Recorded entries")
+}
+System_Ext(files, "Runner's files", "Saved text file")
+Rel(runner, app, "Records and notes in")
+Rel(app, idb, "Writes entries in batches to")
+Rel(app, files, "Downloads the recording to")
+@enduml

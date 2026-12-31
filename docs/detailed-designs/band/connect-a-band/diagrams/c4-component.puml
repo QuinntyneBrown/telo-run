@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Connect a band
+Container_Boundary(b_run, "run application") {
+  Component(page, "BandPage", "Angular component", "Connect action, state and help")
+  Component(store, "BandStore", "Signal store", "Holds BandView and the selected band")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(support, "bluetoothSupport", "Function", "Names why a browser can or cannot connect")
+  Component(clean, "cleanDeviceName", "Function", "Shortens and cleans a name")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(facts, "WebBluetoothSupport", "Service", "Collects browser facts")
+  Component(conn, "WebBluetoothConnector", "Web Bluetooth", "Chooser, limit and service check")
+  Component(repo, "DeviceRepository", "LocalStore client", "Remembered devices")
+}
+Container_Boundary(b_components, "components library") {
+  Component(help, "ConnectHelp", "Angular component", "One device at a time advice")
+}
+Rel(page, store, "Reads and sends presses to")
+Rel(page, help, "Shows")
+Rel(store, facts, "Asks")
+Rel(facts, support, "Passes facts to")
+Rel(store, conn, "Connects through")
+Rel(conn, clean, "Cleans names with")
+Rel(store, repo, "Remembers and forgets in")
+@enduml

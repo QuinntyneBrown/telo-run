@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Read the FitPro band
+Container_Boundary(b_api, "api library") {
+  Component(band, "Band", "Interface", "Contract of both implementations")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(driver, "FitProBand", "Web Bluetooth", "Opens, subscribes and writes")
+  Component(sim, "SimulatedBand", "Class", "Second implementation")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(asm, "FitProAssembler", "Class", "Joins notifications into frames")
+  Component(frames, "fitProFrames", "Functions", "Builds and decodes frames")
+  Component(gate, "FitProCommandGate", "Function", "Allows only listed writes")
+  Component(facts, "FITPRO_FACTS", "Constants", "Every byte and its source")
+}
+System_Ext(dev, "Fitness band", "FitPro service")
+Rel(driver, band, "Implements")
+Rel(sim, band, "Implements")
+Rel(driver, asm, "Feeds notifications to")
+Rel(asm, frames, "Hands whole frames to")
+Rel(frames, facts, "Reads offsets from")
+Rel(driver, gate, "Asks before each write")
+Rel(gate, facts, "Reads the list from")
+Rel(driver, dev, "Listens and writes to")
+@enduml

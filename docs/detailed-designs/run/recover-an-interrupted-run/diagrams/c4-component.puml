@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Recover an interrupted run
+Container_Boundary(b_run, "run application") {
+  Component(writer, "RunDraftWriter", "Service", "Saves a chunk each 5 seconds")
+  Component(gate, "RecoveryGate", "Route guard", "Looks for a draft")
+  Component(session, "RunSession", "Service", "The run in progress")
+}
+Container_Boundary(b_components, "components library") {
+  Component(dialog, "RecoverRunDialog", "Angular component", "Three choices")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(restore, "restoreRun", "Function", "Engine from a draft")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "RunDraftRepository", "LocalStore client", "Header and chunks")
+  Component(lock, "WebRunLock", "Web Locks API", "Tells an open run from a lost one")
+}
+Rel(writer, session, "Follows")
+Rel(writer, repo, "append(chunk, header)")
+Rel(gate, repo, "load()")
+Rel(gate, lock, "Checks no tab holds the run")
+Rel(gate, dialog, "Opens")
+Rel(gate, restore, "Rebuilds with")
+Rel(gate, session, "Hands the paused engine to")
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Keep the runner safe
+class SafetyText <<constants>> {
+  +beforeStart: string
+  +speedPanel: string
+  +countdown: string
+  +paused: string
+  +ended: string
+}
+class SafetyNotice {
+  +hasFinishedRun: Input<boolean>
+}
+class ConsoleLine {
+  +state: Input<RunState>
+}
+class RunSession {
+  +setSpeed(kmh: number): void
+  +state: Signal<RunState>
+}
+class SpeedControl
+class RunShortcuts
+SafetyNotice ..> SafetyText
+ConsoleLine ..> SafetyText
+ConsoleLine --> RunSession
+SpeedControl --> RunSession : setSpeed
+RunShortcuts --> RunSession : setSpeed
+@enduml

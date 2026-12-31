@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Simulate a band
+interface Band
+interface EffortSource {
+  +current(): Effort
+}
+class Effort {
+  +speedKmh: number
+  +inclinePercent: number
+}
+class SimulatedBand {
+  +heartRate: Observable<Reading<number>>
+  +totals: Observable<Reading<BandTotals>>
+}
+class SimulatedBandControls {
+  +dropOut(): void
+  +reconnect(): void
+  +loseContact(): void
+  +battery(percent: number): void
+}
+class HeartRateModel {
+  +bpm: number
+  +advance(effort, seconds): number
+}
+class StepModel {
+  +totals: BandTotals
+  +advance(effort, seconds): BandTotals
+}
+Band <|.. SimulatedBand
+SimulatedBand --> EffortSource
+EffortSource --> Effort
+SimulatedBand *-- HeartRateModel
+SimulatedBand *-- StepModel
+SimulatedBandControls --> SimulatedBand
+@enduml

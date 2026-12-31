@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Read heart rate
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(fit, "FitProBand", "Driver", "Readings from the band")
+  Component(mon, "HeartRateMonitorDriver", "Driver", "Readings from 0x2A37")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(dec, "decodeHeartRate", "Function", "Flags, value and contact")
+  Component(gate, "HeartRateGate", "Class", "Range, staleness and source")
+  Component(bat, "batteryNotice", "Function", "One low-battery message")
+}
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Feeds the gate and the engine")
+}
+Container_Boundary(b_components, "components library") {
+  Component(tile, "MetricTile", "Angular component", "Value or a dash with a reason")
+  Component(batv, "BandBattery", "Angular component", "Percentage or not reported")
+}
+Rel(mon, dec, "Decodes with")
+Rel(fit, session, "Sends readings to")
+Rel(mon, session, "Sends readings to")
+Rel(session, gate, "Asks for the live value")
+Rel(session, bat, "Passes levels to")
+Rel(tile, session, "Shows the view of")
+Rel(batv, session, "Shows the level of")
+@enduml

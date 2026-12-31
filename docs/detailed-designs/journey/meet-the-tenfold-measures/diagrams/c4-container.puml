@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Meet the tenfold measures
+Person(builder, "Builder", "Runs the check before a release")
+System_Boundary(telo, "Telo Run") {
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Takes the seven measures")
+  Container(dist, "Static build", "HTML, CSS, JavaScript, GLB", "Published build under test")
+  Container(docs, "Evidence documents", "Markdown and JSON", "Benchmark and dated results")
+}
+Rel(builder, checks, "Runs")
+Rel(checks, dist, "Drives in Chromium")
+Rel(checks, docs, "Reads baselines from")
+Rel(builder, docs, "Records review scores in")
+@enduml

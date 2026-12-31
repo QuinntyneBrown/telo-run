@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Meet the tenfold measures
+class TenfoldResult {
+  +megabytes: number
+  +inputs: number
+  +secondsToMove: number
+  +screens: number
+  +actionsToRepeat: number
+  +figureHeightShare: number
+  +numbersShown: number
+}
+class TenfoldVerdict {
+  +ratios: number[7]
+  +index: number
+  +passes: boolean
+}
+class TenfoldIndex <<function>> {
+  +tenfoldIndex(result, baseline): TenfoldVerdict
+}
+class Baseline {
+  +values: number[7]
+  +cap: 20
+}
+TenfoldIndex ..> TenfoldResult
+TenfoldIndex ..> Baseline
+TenfoldIndex --> TenfoldVerdict
+@enduml

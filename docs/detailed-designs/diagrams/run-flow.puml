@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — One tick of a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — infrastructure library" #FFF4E5
+  participant "MonotonicClock" as clock
+  participant "Band" as band
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "RunEngine" as engine
+end box
+box "Frontend — readers" #EFF8FF
+  participant "RunPage" as page
+  participant "CourseScene" as scene
+  participant "RunDraftWriter" as draft
+end box
+band -> session : Reading(heart rate, time, simulated)
+session -> engine : heartRate(reading)
+clock -> session : tick every 250 ms
+session -> engine : advance(now)
+engine -> engine : Add speed × time for each held speed (L2-011)
+engine --> session : RunSnapshot and RunEvents
+session -> page : guard(publish snapshot)
+session -> scene : guard(show frame)
+session -> draft : guard(save when 5 s old) (L2-035)
+@enduml

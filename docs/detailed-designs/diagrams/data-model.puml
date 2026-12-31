@@ -1,0 +1,63 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Stored data
+class Profile {
+  +heightCm: number | null
+  +birthYear: number | null
+  +sex: 'female' | 'male' | null
+  +goalKg: number | null
+}
+class WeightEntry {
+  +date: LocalDate
+  +kg: number
+}
+class StoredRun {
+  +id: RunId
+  +startedAt: ISO date and offset
+  +plan: RunPlan
+  +outcome: 'finished' | 'notFinished' | 'free'
+  +runningMs: number
+  +pausedMs: number
+  +distanceM: number
+  +estimatedKcal: number | null
+  +sources: MetricSources
+  +bandTotals: BandTotals | null
+  +seed: number
+}
+class DistanceCorrection {
+  +factor: number
+  +enteredM: number
+}
+class RunPoints {
+  +count: number
+  +buffer: ArrayBuffer
+}
+class RaceResult {
+  +place: number | null
+  +field: FieldResult[]
+}
+class Playlist {
+  +entries: PlaylistEntry[]
+}
+class Settings {
+  +units: 'metric' | 'imperial'
+  +motion: 'device' | 'reduced' | 'full'
+  +music: 'none' | 'video' | 'audio'
+  +lastRace: RunPlan
+}
+StoredRun "1" *-- "1" RunPoints
+StoredRun "1" *-- "0..1" RaceResult
+StoredRun "1" *-- "0..1" DistanceCorrection
+StoredRun ..> WeightEntry : weight used is copied in
+StoredRun ..> Profile : values used are copied in
+@enduml
