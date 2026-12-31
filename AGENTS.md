@@ -69,8 +69,8 @@ earlier copy: use it as background only and never write to it.
 
 ## Repository structure
 
-The repository holds the brief, these instructions, the skills and the issues with their viewer.
-There is no application code or CI yet.
+The repository holds the brief, research, these instructions, the skills and the issues with their
+viewer. There is no application code or CI yet.
 
 | Path | Contents |
 | --- | --- |
@@ -78,6 +78,7 @@ There is no application code or CI yet.
 | [README.md](README.md) | Introduction for people: status, setup, testing and contribution workflow |
 | [LICENSE](LICENSE) | MIT licence |
 | [docs/project-brief.md](docs/project-brief.md) | Product brief |
+| [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Design benchmark of similar apps, scoring rubric and tenfold measures |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
