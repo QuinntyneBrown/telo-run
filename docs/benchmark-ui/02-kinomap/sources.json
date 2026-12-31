@@ -301,6 +301,70 @@
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/39/b3/ee39b34a-228b-a246-b51b-5c835203b725/kinomapAppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg",
       "collected": "2026-12-31",
       "bytes": 27614
+    },
+    {
+      "file": "site-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 968,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 217629,
+      "image": "https://www.kinomap.com/assets/images/mockup_phone&tab.webp",
+      "alt": "Phone & Tablette"
+    },
+    {
+      "file": "site-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1063,
+      "height": 1610,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 210258,
+      "image": "https://www.kinomap.com/assets/images/mockup_phone.webp",
+      "alt": "Kinomap Mockup Phone"
+    },
+    {
+      "file": "site-home-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 175712
+    },
+    {
+      "file": "site-remote-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://remote.kinomap.com/association",
+      "collected": "2026-12-31",
+      "bytes": 225809
+    },
+    {
+      "file": "site-home-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 124456
+    },
+    {
+      "file": "site-remote-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://remote.kinomap.com/association",
+      "collected": "2026-12-31",
+      "bytes": 150808
     }
   ]
 }
