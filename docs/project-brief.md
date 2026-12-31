@@ -12,19 +12,18 @@ One runner at home, indoors, on a treadmill, looking at a tablet, laptop or TV f
 
 ## Goals
 1. A high-quality running app that feels finished: fast, stable for a two-hour run, polished on phone, tablet and desktop.
-2. Live speed, pace, distance, calories and heart rate, from devices where possible and by documented calculation otherwise.
+2. Live speed, pace, distance, calories and heart rate, with heart rate from the band, speed from the console value the runner sets, and the rest by documented calculation.
 3. Races against simulated runners and against the runner's own previous runs, replayed as ghost runners.
 4. One gorgeous course. This is the heart of the product.
 5. Effortless music from YouTube.
 6. Height, weight, weight loss over time and running performance over time.
 
 ## Devices
-Use Web Bluetooth in Chrome or Edge, behind interfaces, with a simulator for each device for development and tests. Explain clearly when a browser cannot connect. Never present simulated or estimated values as measured. Label the source of every metric.
-- Treadmill: support the Bluetooth Fitness Machine Service (FTMS 0x1826, Treadmill Data 0x2ACD) and the Echelon Stride, which the owner has. Its decoded frames are at https://github.com/QuinntyneBrown/ride-one/blob/bf1f51d1/docs/protocol/echelon-treadmill-frames.md and the safety decisions in docs/adr/0009-treadmill-as-a-second-machine.md of ride-one. Read speed, incline and distance. Reading comes first. The app must never start or speed up the belt without an explicit action by the runner and a visible countdown, never restart it by itself, and must always offer stop. Say that the safety key and the console always win. Never write to a firmware-update service.
-- Without a treadmill connection, the runner sets the speed shown on the console with large, quick controls, and everything else still works.
+Use Web Bluetooth in Chrome or Edge for the band, behind an interface, with a simulator for development and tests. Explain clearly when a browser cannot connect. Never present simulated or estimated values as measured. Label the source of every metric.
+- Treadmill: the app does not connect to a treadmill. The owner's Echelon Stride enforces security that prevents it, and the owner decided to leave every treadmill connection out. Do not build a treadmill driver, a mock treadmill, belt controls or FTMS support. The runner sets the speed and incline shown on the console with large, quick controls that work at running pace. The app works out pace and distance from them. The app cannot control or stop the belt and must never imply that it can. Say that the safety key and the console always win.
 - Band: Brookstone Smart Health & Fitness Band, model unknown, firmware V35960, used with the FitPro2 phone app. The owner confirms that it sends live heart rate, so live heart rate from the band is a required feature. The real band is not available during the build. Build a mock band and use it for all development, tests, demos and the visual checks. It connects like a real one, streams live heart rate, steps and calories that follow the runner's effort, and can drop out, reconnect and run low on battery.
   Put the band behind one interface with two implementations: the mock and a Web Bluetooth FitPro driver. Base the driver's service, frames and decoder on published facts (https://gadgetbridge.org/internals/specifics/fitpro-protocol/ and the Gadgetbridge FitPro source; restate facts, copy no GPL code). Where a byte is uncertain, choose the best documented interpretation, note it in docs/hardware-checks.md and carry on. Include a small diagnostic recording mode so the owner can check raw frames later. Tell the owner to disconnect the band from the phone app first. Also support the standard Heart Rate Service (0x180D). Label mock data as simulated in the interface.
-- Never wait for hardware. No missing device, capture or confirmation blocks any issue, test or step of this build. Use the mock treadmill and mock band, record what remains to be checked on real devices, and continue.
+- Never wait for hardware. No missing device, capture or confirmation blocks any issue, test or step of this build. Use the mock band, record what remains to be checked on the real band, and continue.
 - Calories: use published equations (ACSM running and walking equations with speed, incline and weight; heart rate based when a real heart rate is available). Document the formula and its sources and show the value as an estimate.
 
 ## Racing
@@ -45,4 +44,4 @@ Collect height and weight in metric or imperial units, on first use and any time
 A static web app in the style of ride-one: Angular, TypeScript, component folders with separate ts, html and scss files, BEM class names and design tokens. No account and no backend are needed for the MVP. If any backend is added, its tests never use a database. Meet WCAG 2.2 AA, honour reduced motion, and work offline after the first load except for YouTube. No analytics.
 
 ## Success
-From a clean checkout, a documented command starts the app locally. With the simulators a runner can enter height and weight, connect, choose a race, run the whole course among other runners, hear music, finish, see results, then race that run as a ghost and see progress. All tests pass. A checklist in docs/hardware-checks.md lists what only the owner can confirm with the real treadmill and band. Never mark those as verified.
+From a clean checkout, a documented command starts the app locally. With the band simulator a runner can enter height and weight, connect the band, set the console speed, choose a race, run the whole course among other runners, hear music, finish, see results, then race that run as a ghost and see progress. All tests pass. A checklist in docs/hardware-checks.md lists what only the owner can confirm with the real band. Never mark those as verified.

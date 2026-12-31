@@ -28,7 +28,7 @@ course, music, progress, constraints and success. Read it before any product wor
 
 ### Devices
 
-These decisions override the brief wherever it describes a treadmill connection:
+These decisions match the brief:
 
 - **The app does not connect to a treadmill.** The owner's Echelon Stride enforces security that
   prevents connectivity. Do not build a treadmill driver, a mock treadmill, belt controls or

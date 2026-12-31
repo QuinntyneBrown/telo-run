@@ -50,7 +50,7 @@ It is the running member of the Telo family. Its closest relative and main refer
 ## Planned features
 
 None of these work yet. The [product brief](docs/project-brief.md) has the full details,
-but its treadmill connection has been dropped, as explained below.
+including why the app does not connect to a treadmill.
 
 - **Live metrics:** speed, pace, distance, calories, heart rate and steps, each labelled with
   its source. Calories are always shown as an estimate.
