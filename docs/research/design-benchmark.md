@@ -31,7 +31,7 @@ treadmill. The runner enters the speed shown on the console, and only the heart 
 | Live sign-up | Walked Runna's web onboarding twice, up to the account form. Opened the Zwift, Kinomap, iFIT and Peloton sign-up pages. Submitted Zwift's form empty to see its errors |
 | Journeys | Counted from official help pages where an account was needed |
 | Accessibility | Ran axe-core 4.10.2 (WCAG 2.0 to 2.2, A and AA) on each home page. Read each App Store accessibility section |
-| Complaints | Read the App Store's public review feeds: 1,558 US reviews, of which 750 gave three stars or fewer |
+| Complaints | Collected every review in the App Store's public US feeds, which stop at 500 per app: 3,379 reviews. Searched the 1,646 with three stars or fewer for common words, and read a selection for the lists below |
 | Awards | Checked Apple's own award pages |
 
 ### Limits
@@ -76,8 +76,8 @@ The [rubric](#rubric) explains each score.
 | Runna | 22 | 23 | 8 | 7 | 4 | 2 | **66** |
 | Zwift | 17 | 21 | 9 | 8 | 3 | 4 | **62** |
 | ROUVY | 17 | 23 | 7 | 8 | 2 | 3 | **60** |
+| Kinomap | 17 | 20 | 6 | 5 | 3 | 3 | **54** |
 | iFIT | 14 | 20 | 5 | 6 | 6 | 3 | **54** |
-| Kinomap | 17 | 20 | 6 | 4 | 3 | 3 | **53** |
 
 ---
 
@@ -155,7 +155,7 @@ store page claims over 280 brands and 5,000 models. It holds 4.6 stars from abou
 | Accessibility | Declares only Dark Interface on the App Store. axe found 10 contrast failures |
 | Empty and error states | The site's old sign-up and login addresses lead to a friendly 404 with a Home link. The app was not observed |
 | Logo | A jagged black K on yellow. Distinctive, but harsh and hard to read as a K |
-| Wordmark | The site header and store icon show the symbol alone, so the name has little presence |
+| Wordmark | "kinomap" in bold, lowercase, rounded geometric letters, evenly spaced and easy to read. Neat but ordinary: no letter is distinctive, and the soft curves do not echo the jagged symbol beside it. Used unevenly: the full name is on the [sign-up page](https://login.kinomap.com/), the site footer and the [remote display](https://remote.kinomap.com), where a yellow "screen" is added. The site header and store icon show only the symbol |
 
 **What users complain about** ([reviews](https://apps.apple.com/us/app/id611177969?see-all=reviews))
 - "Very difficult to setup, requires login and subscription", and metric units only (25 May 2026).
@@ -460,24 +460,27 @@ Zwift asks again about pairing in every session on a treadmill whose incline it 
 
 ## What users complain about most
 
-We searched the 750 reviews of three stars or fewer for common words. One review can count in
-several columns. This is a rough guide, because a word match is not the same as a careful reading.
+We searched the 1,646 reviews of three stars or fewer for common words, such as "subscription",
+"price" and "refund" for cost, or "crash", "freeze" and "buffering" for crashes. One review can count
+in several columns. This is a rough guide, because a word match is not the same as a careful reading.
 
-| App | Low reviews read | Cost | Crashes | Connection | Sign-in | Usability |
-| --- | --: | --: | --: | --: | --: | --: |
-| Zwift | 115 | 43% | 17% | 17% | 6% | 11% |
-| Kinomap | 82 | 23% | 17% | 17% | 11% | 10% |
-| iFIT | 124 | 26% | 17% | 27% | 13% | 12% |
-| Peloton | 115 | 22% | 24% | 10% | 10% | 15% |
-| ROUVY | 126 | 43% | 20% | 7% | 24% | 18% |
-| Runna | 81 | 48% | 15% | 6% | 17% | 19% |
-| Gentler Streak | 59 | 32% | 8% | 7% | 5% | 14% |
-| Flighty | 48 | 44% | 6% | 2% | 2% | 8% |
+| App | All reviews | Three stars or fewer | Oldest review | Cost | Crashes | Connection | Sign-in | Usability |
+| --- | --: | --: | --- | --: | --: | --: | --: | --: |
+| Zwift | 500 | 302 | October 2021 | 28% | 18% | 14% | 9% | 14% |
+| Kinomap | 158 | 82 | October 2015 | 23% | 17% | 17% | 11% | 10% |
+| iFIT | 500 | 324 | October 2025 | 22% | 16% | 23% | 13% | 12% |
+| Peloton | 500 | 271 | August 2025 | 22% | 17% | 10% | 6% | 17% |
+| ROUVY | 221 | 145 | April 2020 | 39% | 21% | 8% | 24% | 17% |
+| Runna | 500 | 203 | February 2026 | 47% | 13% | 11% | 11% | 12% |
+| Gentler Streak | 500 | 197 | August 2022 | 35% | 7% | 5% | 7% | 18% |
+| Flighty | 500 | 122 | August 2026 | 34% | 6% | 3% | 7% | 14% |
 
-Each feed holds at most 200 recent reviews. Dates range from October 2015 for Kinomap to December
-2026. Use the feeds to check this, for example
-[Zwift's](https://itunes.apple.com/us/rss/customerreviews/page=1/id=1134655040/sortBy=mostRecent/json);
-other apps differ only by the ID in the address.
+The newest review for every app is from December 2026. Each feed serves up to 10 pages of 50 reviews.
+Kinomap and ROUVY end sooner. The other six reach the 500 limit, so their older reviews are not
+included. The periods differ, from four months for Flighty to eleven years for Kinomap, so compare the
+apps with care. Use the feeds to check this, for example
+[Zwift's first page](https://itunes.apple.com/us/rss/customerreviews/page=1/id=1134655040/sortBy=mostRecent/json).
+Change the page number and the app ID for the rest. A page sometimes comes back empty: try it again.
 
 **The pattern:** people love the content and leave because of cost, crashes, lost runs, dropped
 connections and sign-in. Telo Run removes cost and sign-in by design. It must earn the rest.
@@ -571,10 +574,10 @@ could not be seen, use documentation and mark the score as low confidence.
 | Layout and navigation /5 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 |
 | Motion and imagery /5 | 5 | 3 | 4 | 4 | 5 | 3 | 5 | 5 |
 | Logo /10 | 9 | 6 | 5 | 9 | 7 | 8 | 9 | 7 |
-| Wordmark /10 | 8 | 4 | 6 | 8 | 8 | 7 | 7 | 6 |
+| Wordmark /10 | 8 | 5 | 6 | 8 | 8 | 7 | 7 | 6 |
 | Accessibility /10 | 3 | 3 | 6 | 7 | 2 | 4 | 8 | 5 |
 | Originality /5 | 4 | 3 | 3 | 3 | 3 | 2 | 5 | 5 |
-| **Total /100** | **62** | **53** | **54** | **70** | **60** | **66** | **79** | **79** |
+| **Total /100** | **62** | **54** | **54** | **70** | **60** | **66** | **79** | **79** |
 
 **How sure are we?** One reviewer scored these from the evidence above. Allow about five points
 either way. Runna, Gentler Streak and Flighty are judged mainly on their phone screens. "Coming back" for Kinomap, iFIT, Peloton and ROUVY, "Use while live" for iFIT, Peloton
