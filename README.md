@@ -1,87 +1,185 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img alt="Bozza" src="docs/assets/logo-light.svg" width="290">
-  </picture>
-</p>
+# Telo Run
 
-<p align="center">
-  <strong>A starting point for projects built with coding agents.</strong>
-</p>
+**Turn a treadmill run at home into a race through one beautiful real place.**
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href=".agents/skills/"><img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-187759"></a>
-  <a href="AGENTS.md"><img alt="Shared instructions" src="https://img.shields.io/badge/instructions-AGENTS.md-37496b"></a>
-</p>
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<!-- Replace the logo pair, alt text, tagline and badges above with your project branding. -->
+> [!IMPORTANT]
+> **There is no app to run yet.** This repository holds the product brief, shared instructions for
+> coding agents and their skills. Everything under [Planned features](#planned-features) is still
+> to be built.
 
-## Overview
+## Contents
 
-Bozza gives a new project a shared instruction file and the coding skills from
-[Tutti](https://github.com/QuinntyneBrown/tutti). Replace this paragraph with
-your project name, who it helps and what they can accomplish with it.
-
-## Table of contents
-
-- [Features](#features)
+- [About](#about)
+- [Project status](#project-status)
+- [Planned features](#planned-features)
+- [Prerequisites](#prerequisites)
 - [Getting started](#getting-started)
-- [Usage](#usage)
+- [Local development](#local-development)
+- [Testing](#testing)
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
 
-## Features
+## About
 
-- **[Primary feature]** — Describe the main task a user can complete.
-- **[Second feature]** — Explain what makes that task easier.
+Telo Run will be a responsive web app for one runner on a treadmill at home. The runner looks at a
+tablet, laptop or TV from about a metre away, so text and controls must be easy to read and use
+while moving. It will also work on phones, and by touch or keyboard.
+
+It is the running member of the Telo family. Its closest relative and main reference is
+[ride-one](https://github.com/QuinntyneBrown/ride-one), an indoor cycling app by the same owner.
+
+## Project status
+
+| Part | Status |
+| --- | --- |
+| [Product brief](docs/project-brief.md) | Available |
+| [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
+| [Design file](docs/designs.md) | Created; it has no screen designs yet |
+| Requirements, issues and technical designs | Planned |
+| Web app, simulators and course | Planned |
+| Automated tests, continuous integration and deployment | Planned |
+
+## Planned features
+
+None of these work yet. The [product brief](docs/project-brief.md) has the full details.
+
+- **Live metrics:** speed, pace, distance, calories and heart rate, each labelled with its source.
+  Calories are always shown as an estimate.
+- **Devices:** treadmills that support the Bluetooth Fitness Machine Service, the Echelon Stride,
+  a Brookstone fitness band and standard heart rate monitors. Without a connected treadmill, the
+  runner enters the speed shown on its console.
+- **Simulators:** a mock treadmill and band for development, tests and demos, labelled as simulated.
+- **Racing:** a free run or a chosen distance, against simulated runners, ghosts of previous runs
+  or both.
+- **One course:** a single real place, modelled in detail from real map data. The place has not
+  been chosen yet.
+- **Music:** a playlist of YouTube links, played with or without the picture.
+- **Progress:** weight and running performance over time, with export, import and delete.
+- **Private and offline:** no account and no analytics. Data stays on the device, and everything
+  except YouTube works offline after the first load.
+
+**Treadmill safety:** the app must never start or speed up the belt without an explicit action by
+the runner and a visible countdown. It must never restart the belt by itself, and must always offer
+stop. The treadmill's safety key and console always win.
+
+## Prerequisites
+
+**Now:** [Git](https://git-scm.com/downloads) and a macOS or Linux terminal. On Windows, use
+Git Bash. You need no other tools, accounts or devices.
+
+**Once the app exists:**
+
+- Node.js and npm, to build and run it. The version will be set when the app is created.
+- Chrome or Edge, to connect devices through Web Bluetooth. The simulators will need no hardware.
+- Blender 5.x, only to rebuild the course and runner models.
 
 ## Getting started
 
-### Prerequisites
-
-[List the tools, versions and accounts needed to run the project.]
-
-### Install and test
+Clone the repository:
 
 ```sh
-git clone <repository-url>
-cd <project-directory>
-# Add the installation and test commands here.
+git clone -c core.autocrlf=false https://github.com/QuinntyneBrown/telo-run.git
+cd telo-run
 ```
 
-## Usage
+The `-c core.autocrlf=false` option keeps line endings unchanged on Windows, which the check under
+[Testing](#testing) needs. It makes no difference on a default macOS or Linux setup.
 
-[Show one complete example, including the result a new user should expect.]
+There is nothing to install, build or start. Next:
+
+1. Read the [product brief](docs/project-brief.md) to learn what is being built.
+2. Read [AGENTS.md](AGENTS.md) for the conventions, test rules and definition of done.
+3. Run the check under [Testing](#testing) to confirm that your copy is intact.
+
+## Local development
+
+You can edit the documents, agent instructions and skills today in any text editor.
+
+The app will be an Angular and TypeScript workspace in `frontend/`, with Three.js for the course.
+It will be a static site with no backend. **These commands do not work yet**, and their names may
+change when the workspace is added:
+
+| Planned command, run from `frontend/` | Purpose |
+| --- | --- |
+| `npm ci` | Install the dependencies |
+| `npm start` | Run the app locally |
+| `npm run build` | Create the production build |
+
+## Testing
+
+There are no automated tests yet. The one check available today confirms that each agent
+instruction file still points to `AGENTS.md`. Run it from the repository root:
+
+```sh
+for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md .cursorrules .windsurfrules; do
+  printf '@AGENTS.md\n' | cmp - "$f"
+done
+```
+
+It prints nothing when every file is correct and names any file that differs.
+
+These commands are planned and **do not work yet**:
+
+| Planned command, run from `frontend/` | Purpose |
+| --- | --- |
+| `npm test` | Run the unit tests |
+| `npm run e2e` | Run the Playwright browser tests |
+| `npm run lint` | Check lint rules and types |
+| `npm run format:check` | Check formatting |
+
+Browser tests will use simulated devices, so no hardware is needed. The
+[test rules](AGENTS.md#test-rules) apply to every change.
 
 ## Repository layout
 
-| Path | Purpose |
+| Path | Contents |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Add project instructions here. |
-| [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) | Import the shared instructions. |
-| [.agents/skills/](.agents/skills/) | Agent skills and supporting files |
-| [.claude/skills/](.claude/skills/) | Claude Code skills and supporting files |
-| [docs/assets/](docs/assets/) | Light and dark README logos |
+| [AGENTS.md](AGENTS.md) | Shared instructions for all coding agents |
+| [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursorrules](.cursorrules), [.windsurfrules](.windsurfrules) | One-line pointers to `AGENTS.md`; do not edit |
+| [docs/](docs/) | Product brief, design link and other documents |
+| [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
+| [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
+
+[AGENTS.md](AGENTS.md#repository-structure) also lists the planned folders.
 
 ## Documentation
 
-[Link to the project guides, requirements and design decisions.]
+- [Product brief](docs/project-brief.md): goals, devices, racing, course, music, constraints and
+  what counts as success
+- [Agent instructions](AGENTS.md): conventions, issue tracking, definition of done and delivery
+- [Designs](docs/designs.md): link to the Magic Patterns file, which needs an account with access
 
 ## Contributing
 
-[Describe how to propose a change and which checks to run before submitting it.]
+[AGENTS.md](AGENTS.md) sets the rules for people and coding agents alike. In short:
+
+1. Fetch the latest `main`.
+2. For a software change, start from a numbered issue in `docs/issues/`, not GitHub Issues. That
+   folder is planned, so the first software change must set it up. Documentation changes do not
+   need an issue.
+3. Write the acceptance test first and see it fail for the expected reason. Then write the code.
+4. Keep each commit small, and complete the steps in the
+   [definition of done](AGENTS.md#definition-of-done) that apply.
+5. Run the available checks. For documents, also check every path, link and command.
+6. Push to `main`, then confirm that GitHub has your commit. Never force-push.
+
+This workflow is for contributors with write access. There is no process for outside contributions
+yet.
 
 ## Security
 
-[Provide a private channel for reporting vulnerabilities.]
+There is no private channel for reporting vulnerabilities yet. Please do not post the details of a
+vulnerability in public.
 
 ## License
 
-The included skills come from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529)
-under the [MIT License](LICENSE).
+Telo Run is available under the [MIT License](LICENSE).
 
-[Specify the license for your project.]
+The skills come from
+[Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529),
+also under the MIT License. Some skills name other copyright holders in their own files.

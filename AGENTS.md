@@ -65,11 +65,11 @@ package manifest, test suite or CI yet.
 | Path | Contents |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Shared instructions for all agents |
-| [README.md](README.md) | Introduction for people; still template text |
+| [README.md](README.md) | Introduction for people: status, setup, testing and contribution workflow |
 | [LICENSE](LICENSE) | MIT licence |
 | [docs/project-brief.md](docs/project-brief.md) | Product brief |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
-| [docs/assets/](docs/assets/) | README logos; still template artwork |
+| [docs/assets/](docs/assets/) | Template logos, not used by the README |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
 
