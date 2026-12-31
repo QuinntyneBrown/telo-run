@@ -5,8 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > [!IMPORTANT]
-> **There is no app to run yet.** This repository holds the product brief, shared instructions for
-> coding agents and their skills. Everything under [Planned features](#planned-features) is still
+> **There is no app to run yet.** This repository holds the product brief, the issues with a local
+> viewer, shared instructions for coding agents and their skills. Everything under [Planned features](#planned-features) is still
 > to be built.
 
 ## Contents
@@ -40,9 +40,11 @@ It is the running member of the Telo family. Its closest relative and main refer
 | [Product brief](docs/project-brief.md) | Available |
 | [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
 | [Design file](docs/designs.md) | Created; it has no screen designs yet |
-| Requirements, issues and technical designs | Planned |
+| [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
+| Requirements and technical designs | Planned |
 | Web app, band simulator and course | Planned |
-| Automated tests, continuous integration and deployment | Planned |
+| Issues viewer tests | Available |
+| App tests, continuous integration and deployment | Planned |
 
 ## Planned features
 
@@ -72,11 +74,12 @@ the treadmill's console and safety key, which always win.
 ## Prerequisites
 
 **Now:** [Git](https://git-scm.com/downloads) and a macOS or Linux terminal. On Windows, use
-Git Bash. You need no other tools, accounts or devices.
+Git Bash. To browse the issues or run the tests, you also need
+[Node.js](https://nodejs.org/) 22 or later. You need no accounts or devices.
 
 **Once the app exists:**
 
-- Node.js and npm, to build and run it. The version will be set when the app is created.
+- Node.js and npm, to build and run it. The exact version will be set when the app is created.
 - Chrome or Edge, to connect the band through Web Bluetooth. The simulator will need no hardware.
 - Blender 5.x, only to rebuild the course and runner models.
 
@@ -92,7 +95,7 @@ cd telo-run
 The `-c core.autocrlf=false` option keeps line endings unchanged on Windows, which the check under
 [Testing](#testing) needs. It makes no difference on a default macOS or Linux setup.
 
-There is nothing to install, build or start. Next:
+There is no app to build or start. Next:
 
 1. Read the [product brief](docs/project-brief.md) to learn what is being built.
 2. Read [AGENTS.md](AGENTS.md) for the conventions, test rules and definition of done.
@@ -101,6 +104,15 @@ There is nothing to install, build or start. Next:
 ## Local development
 
 You can edit the documents, agent instructions and skills today in any text editor.
+
+To browse the epics and issues, run this from the repository root and open
+<http://127.0.0.1:4321>. It needs no install, and Ctrl+C stops it:
+
+```sh
+npm run issues
+```
+
+The [issues guide](docs/issues/README.md) explains the viewer and how to add an issue.
 
 The app will be an Angular and TypeScript workspace in `frontend/`, with Three.js for the course.
 It will be a static site with no backend. **These commands do not work yet**, and their names may
@@ -114,8 +126,15 @@ change when the workspace is added:
 
 ## Testing
 
-There are no automated tests yet. The one check available today confirms that each agent
-instruction file still points to `AGENTS.md`. Run it from the repository root:
+The issues viewer has server tests and Playwright browser tests. Run them from the repository root:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+A second check confirms that each agent instruction file still points to `AGENTS.md`:
 
 ```sh
 for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md .cursorrules .windsurfrules; do
@@ -143,7 +162,8 @@ Browser tests will use the simulated band, so no hardware is needed. The
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Shared instructions for all coding agents |
 | [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursorrules](.cursorrules), [.windsurfrules](.windsurfrules) | One-line pointers to `AGENTS.md`; do not edit |
-| [docs/](docs/) | Product brief, design link and other documents |
+| [docs/](docs/) | Product brief, issues, design link and other documents |
+| [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
 
@@ -153,6 +173,8 @@ Browser tests will use the simulated band, so no hardware is needed. The
 
 - [Product brief](docs/project-brief.md): goals, devices, racing, course, music, constraints and
   what counts as success
+- [Issues](docs/issues/README.md): how work is tracked, with the issue index
+- [Definition of done](docs/definition-of-done.md): the steps that complete an issue
 - [Agent instructions](AGENTS.md): conventions, issue tracking, definition of done and delivery
 - [Designs](docs/designs.md): link to the Magic Patterns file, which needs an account with access
 
@@ -161,12 +183,11 @@ Browser tests will use the simulated band, so no hardware is needed. The
 [AGENTS.md](AGENTS.md) sets the rules for people and coding agents alike. In short:
 
 1. Fetch the latest `main`.
-2. For a software change, start from a numbered issue in `docs/issues/`, not GitHub Issues. That
-   folder is planned, so the first software change must set it up. Documentation changes do not
-   need an issue.
+2. For a software change, start from a numbered issue in [docs/issues/](docs/issues/README.md), not
+   GitHub Issues. Documentation changes do not need an issue.
 3. Write the acceptance test first and see it fail for the expected reason. Then write the code.
 4. Keep each commit small, and complete the steps in the
-   [definition of done](AGENTS.md#definition-of-done) that apply.
+   [definition of done](docs/definition-of-done.md) that apply.
 5. Run the available checks. For documents, also check every path, link and command.
 6. Push to `main`, then confirm that GitHub has your commit. Never force-push.
 

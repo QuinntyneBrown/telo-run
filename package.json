@@ -1,0 +1,16 @@
+{
+  "name": "telo-run-tools",
+  "private": true,
+  "scripts": {
+    "issues": "node tools/issues-viewer/server.mjs",
+    "test": "npm run test:server && npm run test:e2e",
+    "test:server": "node --test \"tools/issues-viewer/tests/*.test.mjs\"",
+    "test:e2e": "playwright test -c tools/issues-viewer/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

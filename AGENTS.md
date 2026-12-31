@@ -69,8 +69,8 @@ earlier copy: use it as background only and never write to it.
 
 ## Repository structure
 
-The repository holds the brief, these instructions and the skills. There is no application code,
-package manifest, test suite or CI yet.
+The repository holds the brief, these instructions, the skills and the issues with their viewer.
+There is no application code or CI yet.
 
 | Path | Contents |
 | --- | --- |
@@ -81,6 +81,8 @@ package manifest, test suite or CI yet.
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
+| [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
+| [package.json](package.json) | Commands for the repository's tools. The app will have its own in `frontend/` |
 | [docs/assets/](docs/assets/) | Template logos, not used by the README |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
@@ -91,7 +93,6 @@ Planned locations. The skills expect most of these paths, so use them as written
 | --- | --- |
 | `frontend/` | Angular workspace with the app and its libraries under `frontend/projects/` |
 | `tools/blender/` | Repeatable Blender scripts for the course and runners |
-| `tools/issues-viewer/` | Local viewer for the issues |
 | `docs/specs/` | L1 and L2 requirements |
 | `docs/journeys.md` | Runner journeys with effort and completion |
 | `docs/mocks/` | HTML mocks of every screen and state |
@@ -109,8 +110,17 @@ git clone https://github.com/QuinntyneBrown/telo-run.git
 cd telo-run
 ```
 
-Nothing needs installing, building or running yet. After changing an instruction file, run this
-from the repository root. It prints nothing when every pointer is correct:
+The issues viewer and its tests need Node.js 22 or later. Run these from the repository root:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run issues` | Browse the issues at `http://127.0.0.1:4321`. Needs no install; `PORT` changes the port |
+| `npm ci && npx playwright install chromium` | Install what the tests need |
+| `npm test` | Run every issues viewer test |
+| `npm run test:server` | Run only its server tests, over a temporary folder |
+| `npm run test:e2e` | Run only its Playwright tests, with every API call mocked |
+
+After changing an instruction file, run this from the repository root. It prints nothing when every pointer is correct:
 
 ```sh
 for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md .cursorrules .windsurfrules; do
@@ -133,7 +143,6 @@ command confirms its name here.
 | `npm run e2e` | Run the Playwright acceptance tests |
 | `npm run lint` | Check lint rules and types |
 | `npm run format:check` | Check formatting |
-| `npm run issues` | Browse the issues at `http://127.0.0.1:4321` |
 
 Course and runner models will be built with Blender 5.x scripts. Document each script's exact
 command here when it is added.
@@ -161,8 +170,8 @@ These apply to the planned application code.
   link against the checkout.
 
 When generating the workspace, pass `--ai-config=none` to `ng new`, whatever the
-`angular-new-app` skill suggests. Other values write agent instruction files. The first change that
-adds tooling also adds a `.gitignore` for dependencies, build output and test reports.
+`angular-new-app` skill suggests. Other values write agent instruction files. Keep the
+root `.gitignore` covering dependencies, build output and test reports.
 
 ## Issue tracking
 
@@ -301,7 +310,8 @@ Follow this order for every slice:
   cannot be pushed, record why and check again. Never publish an empty or broken commit.
 - **Before every push:** review the outgoing commits, fetch, and rebase your own commits onto the
   latest `main`. Run all required checks on that exact revision, and fix failures first. Until the
-  application exists, the checks are the pointer check above and a review of paths and links.
+  application exists, the checks are `npm test`, the pointer check above and a review of paths and
+  links.
 - **Safety:** use a normal push. Never force-push, bypass protections, discard someone else's work
   or weaken tests.
 - **After every push:** fetch, then confirm that `origin/main` is your commit or contains it.

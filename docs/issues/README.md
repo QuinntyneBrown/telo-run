@@ -2,6 +2,24 @@
 
 Work is tracked as numbered Markdown files in this folder, not as GitHub Issues.
 
+## Browse the issues
+
+You need Node.js 22 or later. From the repository root, run:
+
+```sh
+npm run issues
+```
+
+Open <http://127.0.0.1:4321>. There is nothing to install first. Saved changes appear by themselves,
+and Ctrl+C stops the viewer. To use another port, run `PORT=5000 npm run issues`.
+
+Without a server, open `tools/issues-viewer/index.html` in Chrome or Edge and choose the repository
+folder.
+
+The viewer lists every issue with its status, effort and checklist progress. This page appears as an
+overview, and the template is left out. The totals count slices, not epics. Links to Markdown files
+in `docs/` open in place.
+
 ## Create an issue
 
 Copy [TEMPLATE.md](TEMPLATE.md) to `NNN-short-slug.md`. Start at `001`, use the next number in
