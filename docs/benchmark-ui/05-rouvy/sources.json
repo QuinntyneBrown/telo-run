@@ -301,6 +301,160 @@
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/2f/4a/e32f4ad2-07bc-369d-2841-d9c21ba28128/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "collected": "2026-12-31",
       "bytes": 19034
+    },
+    {
+      "file": "blog-ride-screen-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1944,
+      "height": 972,
+      "page": "https://rouvy.com/blog/old-vs-new-ride-screen",
+      "collected": "2026-12-31",
+      "bytes": 203627,
+      "image": "https://images.rouvy.com/1bCpylrQjWCr_B-RM-jpZFVRqDw=/1944x972/center/middle/filters:format(avif):quality(65)/%2Fcms%2Fnew_ride_screen_cover_photo_10bbf4f882%2Fnew_ride_screen_cover_photo_10bbf4f882.png",
+      "alt": "Old vs. New Ride Screen"
+    },
+    {
+      "file": "blog-ride-screen-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1620,
+      "height": 1620,
+      "page": "https://rouvy.com/blog/old-vs-new-ride-screen",
+      "collected": "2026-12-31",
+      "bytes": 221975,
+      "image": "https://images.rouvy.com/6IjYrjR0qo9y4HBkDG8cdrRHEnI=/center/middle/filters:format(avif):quality(65)/%2Fcms%2Fride_screen_473e38050c%2Fride_screen_473e38050c.jpg",
+      "alt": "ride screen.jpg"
+    },
+    {
+      "file": "how-it-works-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 752,
+      "height": 423,
+      "page": "https://rouvy.com/how-rouvy-works",
+      "collected": "2026-12-31",
+      "bytes": 63110,
+      "image": "https://images.rouvy.com/3jLVTRYwYtxXOn00Q_aykkZlB2M=/752x423/center/middle/filters:format(avif):quality(65)/%2Fcms%2Fnew_screen_ride_1b12321319%2Fnew_screen_ride_1b12321319.jpg"
+    },
+    {
+      "file": "how-it-works-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 752,
+      "height": 560,
+      "page": "https://rouvy.com/how-rouvy-works",
+      "collected": "2026-12-31",
+      "bytes": 63034,
+      "image": "https://images.rouvy.com/pe_nZeBp8qOtjvF6jaxj9q99kOY=/752x560/center/middle/filters:format(avif):quality(65)/%2Fcms%2Frouvy_segments_general_9239a85f69%2Frouvy_segments_general_9239a85f69.png"
+    },
+    {
+      "file": "how-it-works-07.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 752,
+      "height": 524,
+      "page": "https://rouvy.com/how-rouvy-works",
+      "collected": "2026-12-31",
+      "bytes": 62900,
+      "image": "https://images.rouvy.com/8FZHZvP3eu4zyCtB6odRfmonvKs=/752x524/center/middle/filters:format(avif):quality(65)/%2Fcms%2Frouvy_workouts_85d9e78e61%2Frouvy_workouts_85d9e78e61.png"
+    },
+    {
+      "file": "blog-upgrades-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1600,
+      "height": 1039,
+      "page": "https://rouvy.com/blog/top-10-new-app-upgrades",
+      "collected": "2026-12-31",
+      "bytes": 160886,
+      "image": "https://images.rouvy.com/8xs8qNMUtLAl4lbcXrSSrJSiO4E=/center/middle/filters:format(avif):quality(65)/%2Fcms%2Funnamed_8_1c8fee3695%2Funnamed_8_1c8fee3695.png",
+      "alt": "unnamed 8.png"
+    },
+    {
+      "file": "blog-upgrades-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 748,
+      "height": 518,
+      "page": "https://rouvy.com/blog/top-10-new-app-upgrades",
+      "collected": "2026-12-31",
+      "bytes": 73282,
+      "image": "https://images.rouvy.com/ozI2uRur4ih433d5T0J1veuuVsE=/center/middle/filters:format(avif):quality(65)/%2Fcms%2Funnamed_5_0f72e61c9d%2Funnamed_5_0f72e61c9d.png",
+      "alt": "unnamed (5).png"
+    },
+    {
+      "file": "blog-upgrades-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 752,
+      "height": 560,
+      "page": "https://rouvy.com/blog/top-10-new-app-upgrades",
+      "collected": "2026-12-31",
+      "bytes": 59410,
+      "image": "https://images.rouvy.com/6342naP55n6NIIsGca5Fiyjy9XQ=/752x560/center/middle/filters:format(avif):quality(65)/%2Fcms%2Fhighlight_component_new_screen_cfee634577%2Fhighlight_component_new_screen_cfee634577.png"
+    },
+    {
+      "file": "release-3-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 960,
+      "height": 778,
+      "page": "https://rouvy.com/whats-new/october-23",
+      "collected": "2026-12-31",
+      "bytes": 55746,
+      "image": "https://images.rouvy.com/1vR6L9aOgSPca6_Bf8f0eihDd6U=/960x778/center/middle/filters:format(avif):quality(65)/%2Fcms%2FNew_dashboard_32fddee3ca%2FNew_dashboard_32fddee3ca.png"
+    },
+    {
+      "file": "release-3-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1600,
+      "height": 852,
+      "page": "https://rouvy.com/whats-new/october-23",
+      "collected": "2026-12-31",
+      "bytes": 85017,
+      "image": "https://images.rouvy.com/aNP_fUj7aCnkcgggR1sxqTfCpKo=/1600x852/center/middle/filters:format(avif):quality(65)/%2Fcms%2FRiders_portal_0656e8aed0%2FRiders_portal_0656e8aed0.png"
+    },
+    {
+      "file": "site-home-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 214380
+    },
+    {
+      "file": "site-404-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://rouvy.com/telo-missing-page",
+      "collected": "2026-12-31",
+      "bytes": 164973
+    },
+    {
+      "file": "site-home-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 135442
+    },
+    {
+      "file": "site-404-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://rouvy.com/telo-missing-page",
+      "collected": "2026-12-31",
+      "bytes": 125103
     }
   ]
 }
