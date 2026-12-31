@@ -3,7 +3,7 @@
 These points are open because the brief conflicts with other evidence, leaves something out, or
 depends on hardware or work that does not exist yet. None of them blocks the build. Each gives the
 choice made for now, so that work can go on, and what would settle it. When one is settled, update the
-requirements it names and delete its entry.
+requirements it names and delete its entry. A deleted number is never used again.
 
 Checked on 2026-12-31.
 
@@ -67,9 +67,9 @@ and [device support](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/branch
 ## U-05: Standard heart rate monitors
 **Affects:** [L2-018](L2.md#l2-018-standard-heart-rate-monitors), [L2-006](L2.md#l2-006-finding-and-connecting-a-device)
 
-- **Conflict:** the brief says "also support the standard Heart Rate Service (0x180D)". The owner's later
-  device decisions and the README's feature list name only the Brookstone band. The decisions replace the
-  brief only where it describes a treadmill connection, so this request still stands.
+- **Conflict:** the brief says "also support the standard Heart Rate Service (0x180D)". The device
+  decisions in [AGENTS.md](../../AGENTS.md#devices) and the README's feature list name only the
+  Brookstone band. Neither rules out other monitors, so the brief's request stands.
 - **For now:** standard monitors stay in scope as a second source, after the band. No simulated monitor is
   needed, because the simulated band covers every feature.
 - **To settle:** the owner keeps or drops them. Dropping them removes [L2-018](L2.md#l2-018-standard-heart-rate-monitors) and the
@@ -97,16 +97,6 @@ and [device support](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/branch
   paper itself.
 - **To settle:** check the paper when `docs/calories.md` is written. The owner is able to drop this
   equation if they prefer not to ask.
-
-## U-08: The brief still describes a treadmill connection
-**Affects:** [L2-016](L2.md#l2-016-no-treadmill-connection-or-control), [L2-010](L2.md#l2-010-setting-the-console-speed-by-hand)
-
-- **Conflict:** the brief asks for FTMS and Echelon Stride support, a simulated treadmill and belt safety
-  rules. The owner has since decided, in [AGENTS.md](../../AGENTS.md#devices), that the app does not connect to
-  a treadmill, because the Echelon Stride enforces security that prevents it.
-- **For now:** the later decision wins. [brief-coverage.md](brief-coverage.md) marks each statement it
-  replaces. The brief itself is unchanged, since it is the owner's document.
-- **To settle:** the owner updates the brief, and these files follow in the same change.
 
 ## U-09: Frame rate on a real tablet
 **Affects:** [L2-067](L2.md#l2-067-60-fps-with-quality-tiers)

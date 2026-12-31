@@ -2,8 +2,7 @@
 
 This maps every statement in the [project brief](../project-brief.md) to the requirements in
 [L2.md](L2.md) that meet it. Statements are quoted from the brief, shortened where the rest is an address
-or an example. "Context" marks a statement that asks for no behaviour. "Replaced" marks a statement
-that the owner's later [device decisions](../../AGENTS.md#devices) override, and what applies instead.
+or an example. "Context" marks a statement that asks for no behaviour.
 
 When the brief changes, update this file in the same change.
 
@@ -26,7 +25,7 @@ When the brief changes, update this file in the same change.
 | Brief | Requirements |
 | --- | --- |
 | "A high-quality running app that feels finished: fast, stable for a two-hour run, polished on phone, tablet and desktop" | [L2-092](L2.md#l2-092-loading-and-response), [L2-093](L2.md#l2-093-a-two-hour-run), [L2-098](L2.md#l2-098-layout-at-every-width), [L2-003](L2.md#l2-003-leaving-and-returning-during-a-run), [L2-002](L2.md#l2-002-home-and-repeat-runs), [L2-004](L2.md#l2-004-quicker-and-clearer-than-the-nearest-app) |
-| "Live speed, pace, distance, calories and heart rate, from devices where possible and by documented calculation otherwise" | [L2-026](L2.md#l2-026-live-metrics), [L2-027](L2.md#l2-027-the-source-of-every-metric), [L2-011](L2.md#l2-011-pace-and-distance-from-the-set-speed), [L2-031](L2.md#l2-031-calories-shown-as-an-estimate) |
+| "Live speed, pace, distance, calories and heart rate, with heart rate from the band, speed from the console value the runner sets, and the rest by documented calculation" | [L2-026](L2.md#l2-026-live-metrics), [L2-027](L2.md#l2-027-the-source-of-every-metric), [L2-010](L2.md#l2-010-setting-the-console-speed-by-hand), [L2-011](L2.md#l2-011-pace-and-distance-from-the-set-speed), [L2-020](L2.md#l2-020-fitpro-band-driver), [L2-031](L2.md#l2-031-calories-shown-as-an-estimate) |
 | "Races against simulated runners and against the runner's own previous runs, replayed as ghost runners" | [L2-036](L2.md#l2-036-choosing-a-run), [L2-042](L2.md#l2-042-replaying-the-recorded-pace) |
 | "One gorgeous course" | [L2-054](L2.md#l2-054-better-than-the-reference-course), [L2-055](L2.md#l2-055-light-and-atmosphere) |
 | "This is the heart of the product" | [L2-054](L2.md#l2-054-better-than-the-reference-course) |
@@ -37,18 +36,17 @@ When the brief changes, update this file in the same change.
 
 | Brief | Requirements |
 | --- | --- |
-| "Use Web Bluetooth in Chrome or Edge, behind interfaces, with a simulator for each device for development and tests" | [L2-005](L2.md#l2-005-browser-support-explained), [L2-019](L2.md#l2-019-one-band-interface-two-implementations), [L2-107](L2.md#l2-107-angular-workspace-and-code-style), [L2-024](L2.md#l2-024-simulated-band) |
+| "Use Web Bluetooth in Chrome or Edge for the band, behind an interface, with a simulator for development and tests" | [L2-005](L2.md#l2-005-browser-support-explained), [L2-006](L2.md#l2-006-finding-and-connecting-a-device), [L2-019](L2.md#l2-019-one-band-interface-two-implementations), [L2-024](L2.md#l2-024-simulated-band), [L2-107](L2.md#l2-107-angular-workspace-and-code-style) |
 | "Explain clearly when a browser cannot connect" | [L2-005](L2.md#l2-005-browser-support-explained) |
 | "Never present simulated or estimated values as measured" | [L2-027](L2.md#l2-027-the-source-of-every-metric), [L2-025](L2.md#l2-025-simulated-data-is-labelled) |
 | "Label the source of every metric" | [L2-027](L2.md#l2-027-the-source-of-every-metric) |
-| "Treadmill: support the Bluetooth Fitness Machine Service (FTMS 0x1826, Treadmill Data 0x2ACD) and the Echelon Stride" | Replaced: no treadmill connection ([L2-016](L2.md#l2-016-no-treadmill-connection-or-control)) |
-| "Its decoded frames are at" | Replaced: no treadmill connection ([L2-016](L2.md#l2-016-no-treadmill-connection-or-control)) |
-| "Read speed, incline and distance" | Replaced: the runner sets speed and incline ([L2-010](L2.md#l2-010-setting-the-console-speed-by-hand), [L2-013](L2.md#l2-013-setting-the-incline-by-hand)), and distance is worked out ([L2-011](L2.md#l2-011-pace-and-distance-from-the-set-speed)) |
-| "Reading comes first" | Replaced: no treadmill connection ([L2-016](L2.md#l2-016-no-treadmill-connection-or-control)) |
-| "The app must never start or speed up the belt without an explicit action by the runner and a visible countdown, never restart it by itself, and must always offer stop" | Replaced: the app has no belt control ([L2-016](L2.md#l2-016-no-treadmill-connection-or-control)); pausing the run is always offered ([L2-033](L2.md#l2-033-pausing-and-resuming)) |
+| "Treadmill: the app does not connect to a treadmill" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control) |
+| "The owner's Echelon Stride enforces security that prevents it, and the owner decided to leave every treadmill connection out" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control) |
+| "Do not build a treadmill driver, a mock treadmill, belt controls or FTMS support" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control) |
+| "The runner sets the speed and incline shown on the console with large, quick controls that work at running pace" | [L2-010](L2.md#l2-010-setting-the-console-speed-by-hand), [L2-013](L2.md#l2-013-setting-the-incline-by-hand), [L2-099](L2.md#l2-099-readable-and-usable-at-running-pace) |
+| "The app works out pace and distance from them" | [L2-011](L2.md#l2-011-pace-and-distance-from-the-set-speed), [L2-012](L2.md#l2-012-matching-the-consoles-distance) |
+| "The app cannot control or stop the belt and must never imply that it can" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control), [L2-015](L2.md#l2-015-the-console-and-safety-key-always-win) |
 | "Say that the safety key and the console always win" | [L2-015](L2.md#l2-015-the-console-and-safety-key-always-win) |
-| "Never write to a firmware-update service" | [L2-017](L2.md#l2-017-only-known-commands-reach-the-band) |
-| "Without a treadmill connection, the runner sets the speed shown on the console with large, quick controls, and everything else still works" | [L2-010](L2.md#l2-010-setting-the-console-speed-by-hand), [L2-011](L2.md#l2-011-pace-and-distance-from-the-set-speed), [L2-014](L2.md#l2-014-running-without-a-band), [L2-012](L2.md#l2-012-matching-the-consoles-distance) |
 | "Band: Brookstone Smart Health & Fitness Band, model unknown, firmware V35960, used with the FitPro2 phone app" | [L2-020](L2.md#l2-020-fitpro-band-driver), [L2-021](L2.md#l2-021-help-connecting-the-band) |
 | "live heart rate from the band is a required feature" | [L2-020](L2.md#l2-020-fitpro-band-driver), [L2-022](L2.md#l2-022-valid-and-stale-heart-rate) |
 | "The real band is not available during the build" | [L2-110](L2.md#l2-110-the-hardware-checklist), [L2-111](L2.md#l2-111-never-wait-for-hardware) |
@@ -63,7 +61,7 @@ When the brief changes, update this file in the same change.
 | "Label mock data as simulated in the interface" | [L2-025](L2.md#l2-025-simulated-data-is-labelled) |
 | "Never wait for hardware" | [L2-111](L2.md#l2-111-never-wait-for-hardware) |
 | "No missing device, capture or confirmation blocks any issue, test or step of this build" | [L2-111](L2.md#l2-111-never-wait-for-hardware) |
-| "Use the mock treadmill and mock band, record what remains to be checked on real devices, and continue" | [L2-024](L2.md#l2-024-simulated-band), [L2-110](L2.md#l2-110-the-hardware-checklist). Replaced for the treadmill ([L2-016](L2.md#l2-016-no-treadmill-connection-or-control)) |
+| "Use the mock band, record what remains to be checked on the real band, and continue" | [L2-024](L2.md#l2-024-simulated-band), [L2-110](L2.md#l2-110-the-hardware-checklist) |
 | "Calories: use published equations (ACSM running and walking equations with speed, incline and weight; heart rate based when a real heart rate is available)" | [L2-029](L2.md#l2-029-calories-from-speed-incline-and-weight), [L2-030](L2.md#l2-030-calories-from-a-real-heart-rate) |
 | "Document the formula and its sources and show the value as an estimate" | [L2-031](L2.md#l2-031-calories-shown-as-an-estimate) |
 
@@ -132,10 +130,18 @@ When the brief changes, update this file in the same change.
 | Brief | Requirements |
 | --- | --- |
 | "From a clean checkout, a documented command starts the app locally" | [L2-108](L2.md#l2-108-from-a-clean-checkout) |
-| "With the simulators a runner can enter height and weight, connect, choose a race, run the whole course among other runners, hear music, finish, see results, then race that run as a ghost and see progress" | [L2-001](L2.md#l2-001-first-run-to-results-to-ghost) |
+| "With the band simulator a runner can enter height and weight, connect the band, set the console speed, choose a race, run the whole course among other runners, hear music, finish, see results, then race that run as a ghost and see progress" | [L2-001](L2.md#l2-001-first-run-to-results-to-ghost) |
 | "All tests pass" | [L2-109](L2.md#l2-109-automated-tests) |
-| "A checklist in docs/hardware-checks.md lists what only the owner can confirm with the real treadmill and band" | [L2-110](L2.md#l2-110-the-hardware-checklist). Replaced for the treadmill ([L2-016](L2.md#l2-016-no-treadmill-connection-or-control)) |
+| "A checklist in docs/hardware-checks.md lists what only the owner can confirm with the real band" | [L2-110](L2.md#l2-110-the-hardware-checklist) |
 | "Never mark those as verified" | [L2-110](L2.md#l2-110-the-hardware-checklist) |
+
+## Requirements from the agent instructions
+
+The brief does not state this one. The owner's [device decisions](../../AGENTS.md#devices) do.
+
+| Instruction | Requirements |
+| --- | --- |
+| Never write to the band's firmware-update service | [L2-017](L2.md#l2-017-only-known-commands-reach-the-band) |
 
 ## Requirements the brief implies
 
@@ -144,8 +150,9 @@ practice for security, reliability and errors.
 
 | Requirement | Subject |
 | --- | --- |
-| [L2-006](L2.md#l2-006-finding-and-connecting-a-device) | Finding and connecting a device |
 | [L2-007](L2.md#l2-007-remembered-devices) | Remembered devices |
+| [L2-014](L2.md#l2-014-running-without-a-band) | Running without a band |
+| [L2-033](L2.md#l2-033-pausing-and-resuming) | Pausing and resuming |
 | [L2-034](L2.md#l2-034-ending-a-run) | Ending a run |
 | [L2-035](L2.md#l2-035-recovering-an-interrupted-run) | Recovering an interrupted run |
 | [L2-089](L2.md#l2-089-browser-protections) | Browser protections |
