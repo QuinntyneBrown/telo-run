@@ -301,6 +301,92 @@
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b5/31/c3/b531c37d-65c2-8057-7dd6-53e3fbf00dbb/peloton-white-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
       "collected": "2026-12-31",
       "bytes": 15108
+    },
+    {
+      "file": "app-page-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 1200,
+      "page": "https://www.onepeloton.com/app",
+      "collected": "2026-12-31",
+      "bytes": 135730,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_2.0,f_auto,q_auto:good,w_600/https://images.ctfassets.net/7vk8puwnesgc/6IOKFgf9hjEVuUPyC0K2Ul/40142047771a5bd684b000927ef52ad3/iphone_mock_app.png",
+      "alt": "Peloton App screen displayed on iPhone"
+    },
+    {
+      "file": "app-page-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 600,
+      "height": 600,
+      "page": "https://www.onepeloton.com/app",
+      "collected": "2026-12-31",
+      "bytes": 26304,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,q_auto:good,w_600/https://images.ctfassets.net/7vk8puwnesgc/6mNZYBQJu6hmPE3rHRcNsd/8288c12e86698b6d88d01deb23cfa0b4/NextgenFeature_01_IMAGE.png"
+    },
+    {
+      "file": "blog-pace-targets-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 800,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 298496,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/6IuTdWecUP9shtSifpWz5a/87044a121b1703bb24012a03d90a94e0/peloton-pace-target-classes.jpg",
+      "alt": "Peloton Pace Target Classes"
+    },
+    {
+      "file": "blog-pace-targets-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 2048,
+      "height": 1104,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 70971,
+      "image": "https://images.ctfassets.net/6ilvqec50fal/hanQEupaj1n7qd12Y3sCP/0e5929a0b7ef64c00354ab610e781679/intro-to-pace-targets.png"
+    },
+    {
+      "file": "site-app-page-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://www.onepeloton.com/app",
+      "collected": "2026-12-31",
+      "bytes": 136127
+    },
+    {
+      "file": "site-checkout-tablet.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1791,
+      "height": 1251,
+      "page": "https://www.onepeloton.com/app-membership/app-one/monthly",
+      "collected": "2026-12-31",
+      "bytes": 147639
+    },
+    {
+      "file": "site-app-page-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://www.onepeloton.com/app",
+      "collected": "2026-12-31",
+      "bytes": 131321
+    },
+    {
+      "file": "site-checkout-phone.jpg",
+      "kind": "Live site capture",
+      "device": "phone",
+      "width": 780,
+      "height": 1688,
+      "page": "https://www.onepeloton.com/app-membership/app-one/monthly",
+      "collected": "2026-12-31",
+      "bytes": 102133
     }
   ]
 }
