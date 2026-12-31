@@ -186,7 +186,8 @@ Track work as numbered Markdown files in [docs/issues/](docs/issues/README.md). 
   in that format, because the viewer reads it. Status is `Open` or `Completed`.
 - Link the issues that must be completed first under `## Dependencies`, or write `- None`.
 - Split any slice larger than three days, or make it an epic.
-- If the viewer is missing, set it up with the `creating-issues-viewer` skill.
+- The viewer has changes that the bundled copy in the `creating-issues-viewer` skill lacks. Do not
+  copy the bundled files over it.
 
 ## Definition of done
 

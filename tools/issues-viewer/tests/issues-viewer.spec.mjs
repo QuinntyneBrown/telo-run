@@ -3,9 +3,21 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { IssuesViewerPage } from './pages/issues-viewer.page.mjs';
 import { VIEWER_FILE, expect, test } from './support/mock-viewer.mjs';
-import { completed, countdown, epic, ghost, results, sampleIssues } from './support/sample-issues.mjs';
+import { completed, countdown, epic, ghost, readme, results, sampleIssues } from './support/sample-issues.mjs';
 
 test.describe('AC2 Empty state', () => {
+  test('explains how to add the first issue when only the README exists', async ({ api, viewer }) => {
+    api.issues = [readme];
+    await viewer.goto();
+    await expect(viewer.list).toContainText('No issues yet');
+    await expect(viewer.list).toContainText('TEMPLATE.md');
+    await expect(viewer.heading('Sample issues')).toBeVisible();
+    await expect(viewer.totals).toContainText('0 / 0 (0%)');
+
+    await viewer.filterBy('Open');
+    await expect(viewer.list).toContainText('No issues yet');
+  });
+
   test('says so when the folder has no files, then lists the first issue once it is saved', async ({ api, viewer }) => {
     api.issues = [];
     await viewer.goto();
@@ -53,9 +65,43 @@ test.describe('AC3 Detail', () => {
     await expect(viewer.link('bad')).toHaveCount(0);
     expect(dialogs).toBe(0);
   });
+
+  test('still shows an issue that has a heading with no text yet', async ({ api, viewer }) => {
+    api.issues = [{ ...countdown, content: '# 002 — Countdown\n\n## \n\nStill readable.\n' }];
+    await viewer.goto();
+    await expect(viewer.document).toContainText('Still readable.');
+  });
 });
 
 test.describe('AC4 Dependencies', () => {
+  test('shows the status of each linked issue', async ({ viewer }) => {
+    await viewer.goto('#/issue/004-results.md');
+    await expect(viewer.linkedIssue('002 — Countdown')).toContainText('Completed');
+    await expect(viewer.linkedIssue('003 — Ghost runner')).toContainText('Open');
+    await expect(viewer.linkedIssue('009 — Never written')).toContainText('Missing');
+
+    await viewer.row('Racing').open();
+    await expect(viewer.linkedIssue('002 — Countdown')).toContainText('Completed');
+  });
+
+  test('shows what blocks an open issue until the dependency is completed', async ({ api, viewer }) => {
+    api.issues = [epic, countdown, ghost, { ...results, content: results.content.replace(/- \[009.*\n/, '') }];
+    await viewer.goto();
+    await expect(viewer.row('Results').blocked).toHaveText('Blocked by #003');
+    await expect(viewer.row('Ghost runner').blocked).toHaveCount(0);
+    await expect(viewer.row('Countdown').blocked).toHaveCount(0);
+    await expect(viewer.row('Racing').blocked).toHaveCount(0);
+
+    api.publish(api.issues.map((x) => (x === ghost ? completed(ghost) : x)));
+    await expect(viewer.row('Ghost runner').status).toHaveText('Completed');
+    await expect(viewer.row('Results').blocked).toHaveCount(0);
+  });
+
+  test('treats a dependency that does not exist as blocking', async ({ viewer }) => {
+    await viewer.goto();
+    await expect(viewer.row('Results').blocked).toHaveText('Blocked by #003, #009');
+  });
+
   test('opens a dependency and goes back', async ({ viewer }) => {
     await viewer.goto('#/issue/003-ghost-runner.md');
     await viewer.link('002 — Countdown').click();
@@ -137,6 +183,7 @@ test.describe('AC7 Live and resilient', () => {
     await viewer.goto();
     await viewer.chooseFolder(testInfo.outputPath('repo'));
     await expect(viewer.rows).toHaveCount(5);
+    await expect(viewer.row('Results').blocked).toHaveText('Blocked by #003, #009');
     await expect(viewer.totals).toContainText('1 / 3 (33%)');
   });
 

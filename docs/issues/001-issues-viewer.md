@@ -1,6 +1,6 @@
 # 001 — Browse issues in a local viewer
 
-**Status:** Open · **Type:** Slice · **Journey:** n/a · **Effort:** 1 day
+**Status:** Completed · **Type:** Slice · **Journey:** n/a · **Effort:** 1 day
 
 ## Goal
 
@@ -39,13 +39,31 @@ requirements.
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. N/A — a development tool, not product behaviour; criteria are above
-- [ ] 2. N/A — it is not part of a runner journey
-- [ ] 3. N/A — it reuses the bundled interface and is never seen by runners
-- [ ] 4. N/A — same reason as step 3
-- [ ] 5. N/A — the viewer carries its own tokens, separate from the product's
-- [ ] 6. N/A — the skill defines the design and no new structure is added
-- [ ] 7. Acceptance tests written and failing, then passing; all required checks green
-- [ ] 8. This issue's status updated; pushed to `main`
+- [x] 1. N/A — a development tool, not product behaviour; criteria are above
+- [x] 2. N/A — it is not part of a runner journey
+- [x] 3. N/A — it reuses the bundled interface and is never seen by runners
+- [x] 4. N/A — same reason as step 3
+- [x] 5. N/A — the viewer carries its own tokens, separate from the product's
+- [x] 6. N/A — the skill defines the design and no new structure is added
+- [x] 7. Acceptance tests written and failing, then passing; all required checks green
+- [x] 8. This issue's status updated; pushed to `main`
 
 ## Notes
+
+Tests, run with `npm test`:
+
+| Criterion | Test file in `tools/issues-viewer/tests/` |
+| --- | --- |
+| AC1 | `server.test.mjs` |
+| AC2 | `issues-viewer.spec.mjs`, `server.test.mjs` |
+| AC3 | `issues-viewer.spec.mjs` |
+| AC4, AC5, AC6 | `issues-viewer.spec.mjs`, with the API's details checked in `server.test.mjs` |
+| AC7 | `issues-viewer.spec.mjs` |
+| AC8 | `server.test.mjs` |
+
+- AC1 and AC8 are about the server, so they are not browser tests.
+- The browser tests start no server and mock every API call. Sample issues are kept in the test
+  code, and the server tests write them only to a temporary folder.
+- Changes from the bundled viewer: Telo Run name and own styles, linked issue statuses, blocked
+  issues, a clearer empty state, no hang on a heading with no text, and a clean stop while a tab is
+  open. The skill's bundled copy does not have them, so do not copy it over this one.

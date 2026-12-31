@@ -267,12 +267,16 @@
     .status--overview { color: var(--color-fg-subtle); }
     .status--overview .status__dot { background: var(--color-fg-subtle); }
 
+    .status--missing { color: var(--color-danger-fg); }
+    .status--missing .status__dot { background: var(--color-danger-fg); }
+
     /* Tag: small mono label for epic, journey and effort. */
     .tag {
       display: inline-flex; align-items: center; height: 1.125rem; padding: 0 var(--space-1);
       font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1;
       color: var(--color-fg-muted); background: var(--color-bg-subtle); border-radius: var(--radius-sm);
     }
+    .tag--blocked { color: var(--color-danger-fg); background: var(--color-danger-bg); }
     .tag--epic { color: var(--color-warning-fg); background: var(--color-warning-bg); }
 
     /* ---------------------------------------------------------------------
@@ -519,9 +523,33 @@
     if (doc) {
       const anchor = href.includes('#') ? href.slice(href.indexOf('#') + 1) : '';
       return '<a href="#/doc/' + escapeHtml(encodeURI(doc)) + '" data-doc-link="' + escapeHtml(doc) + '"' +
-        (anchor ? ' data-anchor="' + escapeHtml(anchor) + '"' : '') + '>' + labelHtml + '</a>';
+        (anchor ? ' data-anchor="' + escapeHtml(anchor) + '"' : '') + '>' + labelHtml + '</a>' + linkedIssueStatus(doc);
     }
     return '<span title="' + escapeHtml(href) + '">' + labelHtml + '</span>';
+  }
+
+  /** Status label to show after a link to a numbered issue; empty for any other document. */
+  function linkedIssueStatus(doc) {
+    const file = issueFileOf(doc);
+    if (!file) return '';
+    const issue = state.issues.find((x) => x.filename === file);
+    return ' ' + (issue ? statusLabel(issue) : '<span class="status status--missing"><span class="status__dot" aria-hidden="true"></span>Missing</span>');
+  }
+
+  /** "docs/issues/003-ghost.md" -> "003-ghost.md"; null when the path is not a numbered issue. */
+  function issueFileOf(doc) {
+    const m = /^docs\/issues\/(\d+[-_ ][^/]*\.md)$/i.exec(doc || '');
+    return m && m[1];
+  }
+
+  /** Numbers of the issues linked under "## Dependencies" that are missing or not completed. */
+  function unfinishedDependencies(issue) {
+    const section = /^##\s+Dependencies\s*$([\s\S]*?)(?=^#{1,2}\s|(?![\s\S]))/im.exec(issue.content);
+    if (!section) return [];
+    const files = [...section[1].matchAll(/\]\(([^)\s]+)/g)].map((m) => issueFileOf(resolveDocLink(m[1], 'docs/issues'))).filter(Boolean);
+    return [...new Set(files)]
+      .filter((file) => state.issues.find((x) => x.filename === file)?.status !== 'completed')
+      .map((file) => /^\d+/.exec(file)[0]);
   }
 
   function splitRow(line) {
@@ -581,6 +609,8 @@
         html.push('<pre><code' + lang + '>' + escapeHtml(body.join('\n')) + '</code></pre>');
         continue;
       }
+
+      if (/^#{1,6}\s+$/.test(line)) { i++; continue; } // a heading with no text yet
 
       const heading = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
       if (heading) {
@@ -880,13 +910,14 @@
 
   function renderRail() {
     const list = getFilteredIssues();
-    if (!list.length) {
-      $('issue-list').innerHTML = '<li class="issue-list__empty">' + (state.issues.length ? 'No issues match the filters.' : 'No issues yet.') + '</li>';
-      return;
-    }
+    const empty = !state.issues.some((x) => x.number)
+      ? 'No issues yet. Copy <code>TEMPLATE.md</code> in <code>docs/issues/</code> to <code>001-short-slug.md</code> to add the first.'
+      : list.length ? '' : 'No issues match the filters.';
     $('issue-list').innerHTML = list.map((issue) => {
       const current = !state.externalDoc && issue.filename === state.selectedFile;
       const meta = [statusLabel(issue)];
+      const blockers = issue.status === 'open' ? unfinishedDependencies(issue) : [];
+      if (blockers.length) meta.push('<span class="tag tag--blocked">Blocked by ' + blockers.map((n) => '#' + n).join(', ') + '</span>');
       if (issue.isTracking) meta.push('<span class="tag tag--epic">Epic</span>');
       if (issue.journey) meta.push('<span class="tag">' + escapeHtml(issue.journey) + '</span>');
       if (issue.effortDays != null) meta.push('<span class="tag">' + escapeHtml(issue.effortDays) + 'd</span>');
@@ -894,7 +925,7 @@
       return '<li class="issue-list__item"><button type="button" class="issue-row' + (issue.status === 'completed' ? ' issue-row--completed' : '') + '" data-file="' + escapeHtml(issue.filename) + '" aria-current="' + current + '">' +
         '<span class="issue-row__title">' + (issue.number ? '<span class="issue-row__number">#' + escapeHtml(issue.number) + '</span>' : '') + '<span class="issue-row__name">' + escapeHtml(issue.title) + '</span></span>' +
         '<span class="issue-row__meta">' + meta.join('') + '</span></button></li>';
-    }).join('');
+    }).join('') + (empty ? '<li class="issue-list__empty">' + empty + '</li>' : '');
   }
 
   function renderFooter() {

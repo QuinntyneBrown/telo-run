@@ -18,7 +18,8 @@ folder.
 
 The viewer lists every issue with its status, effort and checklist progress. This page appears as an
 overview, and the template is left out. The totals count slices, not epics. Links to Markdown files
-in `docs/` open in place.
+in `docs/` open in place, and links to issues show their status. An open issue is marked
+**Blocked by** each dependency that is missing or not completed.
 
 ## Create an issue
 
