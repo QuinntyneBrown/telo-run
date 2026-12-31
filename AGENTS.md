@@ -69,8 +69,8 @@ earlier copy: use it as background only and never write to it.
 
 ## Repository structure
 
-The repository holds the brief, research, these instructions, the skills and the issues with their
-viewer. There is no application code or CI yet.
+The repository holds the brief, research, the requirements, these instructions, the skills and the
+issues with their viewer. There is no application code or CI yet.
 
 | Path | Contents |
 | --- | --- |
@@ -79,6 +79,7 @@ viewer. There is no application code or CI yet.
 | [LICENSE](LICENSE) | MIT licence |
 | [docs/project-brief.md](docs/project-brief.md) | Product brief |
 | [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Design benchmark of similar apps, scoring rubric and tenfold measures |
+| [docs/specs/](docs/specs/) | [L1](docs/specs/L1.md) and [L2](docs/specs/L2.md) requirements, their [coverage of the brief](docs/specs/brief-coverage.md) and [uncertain requirements](docs/specs/uncertain-requirements.md) |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
@@ -94,7 +95,6 @@ Planned locations. The skills expect most of these paths, so use them as written
 | --- | --- |
 | `frontend/` | Angular workspace with the app and its libraries under `frontend/projects/` |
 | `tools/blender/` | Repeatable Blender scripts for the course and runners |
-| `docs/specs/` | L1 and L2 requirements |
 | `docs/journeys.md` | Runner journeys with effort and completion |
 | `docs/mocks/` | HTML mocks of every screen and state |
 | `docs/design-system/` | Tokens and components taken from the mocks |

@@ -5,9 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > [!IMPORTANT]
-> **There is no app to run yet.** This repository holds the product brief, the issues with a local
-> viewer, shared instructions for coding agents and their skills. Everything under [Planned features](#planned-features) is still
-> to be built.
+> **There is no app to run yet.** This repository holds the product brief, the
+> requirements, the issues with a local viewer, shared instructions for coding agents and their
+> skills. Everything under [Planned features](#planned-features) is still to be built.
 
 ## Contents
 
@@ -41,7 +41,8 @@ It is the running member of the Telo family. Its closest relative and main refer
 | [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
 | [Design file](docs/designs.md) | Created; it has no screen designs yet |
 | [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
-| Requirements and technical designs | Planned |
+| Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written; none is implemented yet |
+| Technical designs | Planned |
 | Web app, band simulator and course | Planned |
 | Issues viewer tests | Available |
 | App tests, continuous integration and deployment | Planned |
@@ -162,7 +163,7 @@ Browser tests will use the simulated band, so no hardware is needed. The
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Shared instructions for all coding agents |
 | [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursorrules](.cursorrules), [.windsurfrules](.windsurfrules) | One-line pointers to `AGENTS.md`; do not edit |
-| [docs/](docs/) | Product brief, issues, design link and other documents |
+| [docs/](docs/) | Product brief, requirements, issues, design link and other documents |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
@@ -173,6 +174,8 @@ Browser tests will use the simulated band, so no hardware is needed. The
 
 - [Product brief](docs/project-brief.md): goals, devices, racing, course, music, constraints and
   what counts as success
+- Requirements: [high-level](docs/specs/L1.md), [detailed](docs/specs/L2.md), their
+  [coverage of the brief](docs/specs/brief-coverage.md) and what is [uncertain](docs/specs/uncertain-requirements.md)
 - [Issues](docs/issues/README.md): how work is tracked, with the issue index
 - [Definition of done](docs/definition-of-done.md): the steps that complete an issue
 - [Agent instructions](AGENTS.md): conventions, issue tracking, definition of done and delivery
