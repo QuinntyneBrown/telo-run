@@ -41,19 +41,21 @@ It is the running member of the Telo family. Its closest relative and main refer
 | [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
 | [Design file](docs/designs.md) | Created; it has no screen designs yet |
 | Requirements, issues and technical designs | Planned |
-| Web app, simulators and course | Planned |
+| Web app, band simulator and course | Planned |
 | Automated tests, continuous integration and deployment | Planned |
 
 ## Planned features
 
-None of these work yet. The [product brief](docs/project-brief.md) has the full details.
+None of these work yet. The [product brief](docs/project-brief.md) has the full details,
+but its treadmill connection has been dropped, as explained below.
 
-- **Live metrics:** speed, pace, distance, calories and heart rate, each labelled with its source.
-  Calories are always shown as an estimate.
-- **Devices:** treadmills that support the Bluetooth Fitness Machine Service, the Echelon Stride,
-  a Brookstone fitness band and standard heart rate monitors. Without a connected treadmill, the
-  runner enters the speed shown on its console.
-- **Simulators:** a mock treadmill and band for development, tests and demos, labelled as simulated.
+- **Live metrics:** speed, pace, distance, calories, heart rate and steps, each labelled with
+  its source. Calories are always shown as an estimate.
+- **Fitness band:** connects to a Brookstone Smart Health & Fitness Band over Bluetooth for live
+  heart rate, steps and other activity data.
+- **Speed entry:** the runner sets the speed shown on the treadmill's console with large, quick
+  controls. The app works out pace and distance from it.
+- **Simulator:** a mock band for development, tests and demos, labelled as simulated.
 - **Racing:** a free run or a chosen distance, against simulated runners, ghosts of previous runs
   or both.
 - **One course:** a single real place, modelled in detail from real map data. The place has not
@@ -63,9 +65,9 @@ None of these work yet. The [product brief](docs/project-brief.md) has the full 
 - **Private and offline:** no account and no analytics. Data stays on the device, and everything
   except YouTube works offline after the first load.
 
-**Treadmill safety:** the app must never start or speed up the belt without an explicit action by
-the runner and a visible countdown. It must never restart the belt by itself, and must always offer
-stop. The treadmill's safety key and console always win.
+**No treadmill connection:** the app does not connect to a treadmill. The owner's Echelon Stride
+enforces security that prevents connectivity. The app cannot read, control or stop the belt: use
+the treadmill's console and safety key, which always win.
 
 ## Prerequisites
 
@@ -75,7 +77,7 @@ Git Bash. You need no other tools, accounts or devices.
 **Once the app exists:**
 
 - Node.js and npm, to build and run it. The version will be set when the app is created.
-- Chrome or Edge, to connect devices through Web Bluetooth. The simulators will need no hardware.
+- Chrome or Edge, to connect the band through Web Bluetooth. The simulator will need no hardware.
 - Blender 5.x, only to rebuild the course and runner models.
 
 ## Getting started
@@ -132,7 +134,7 @@ These commands are planned and **do not work yet**:
 | `npm run lint` | Check lint rules and types |
 | `npm run format:check` | Check formatting |
 
-Browser tests will use simulated devices, so no hardware is needed. The
+Browser tests will use the simulated band, so no hardware is needed. The
 [test rules](AGENTS.md#test-rules) apply to every change.
 
 ## Repository layout

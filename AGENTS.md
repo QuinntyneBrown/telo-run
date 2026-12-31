@@ -26,16 +26,29 @@ metre away while moving. Phones work too, and everything works by touch and keyb
 The [project brief](docs/project-brief.md) defines the product: goals, devices, racing, the
 course, music, progress, constraints and success. Read it before any product work.
 
-Rules from the brief that apply to every change:
+### Devices
 
-- **The runner's safety comes first.** Never start or speed up the belt without an explicit action
-  by the runner and a visible countdown. Never restart it automatically. Always offer stop. Say
-  that the safety key and the console always win. Never write to a firmware-update service.
-- **Be honest about data.** Label the source of every metric. Never present a simulated or
-  estimated value as measured. Show calories as an estimate and document the formula and sources.
-- **Never wait for hardware.** Build and test with the mock treadmill and mock band. Record what
-  only the owner can check on real devices in `docs/hardware-checks.md` (planned), and never mark
-  those checks as verified.
+These decisions override the brief wherever it describes a treadmill connection:
+
+- **The app does not connect to a treadmill.** The owner's Echelon Stride enforces security that
+  prevents connectivity. Do not build a treadmill driver, a mock treadmill, belt controls or
+  Fitness Machine Service (FTMS) support. The runner sets the speed shown on the treadmill's console
+  with large, quick controls, and the app works out pace and distance from it.
+- **The app connects to a Brookstone Smart Health & Fitness Band** over Web Bluetooth. The band
+  emits live heart rate, steps and other activity data such as calories. The brief describes its
+  protocol and the mock band. Never write to its firmware-update service.
+
+### Rules for every change
+
+- **The runner's safety comes first.** The app cannot control or stop the belt, so never imply that
+  it can. Say that the runner controls the treadmill from its console and that the safety key and
+  the console always win.
+- **Be honest about data.** Label the source of every metric, including speed entered by the runner and
+  values worked out from it. Never present a simulated or estimated value as measured. Show calories
+  as an estimate and document the formula and sources.
+- **Never wait for hardware.** Build and test with the mock band. Record what only the owner can
+  check on the real band in `docs/hardware-checks.md` (planned), and never mark those checks as
+  verified.
 - **Keep data on the device.** No account, analytics or medical claims. Offer export, import and
   delete.
 - **Stay in scope.** The MVP has one course and needs no backend.
@@ -47,9 +60,6 @@ Rules from the brief that apply to every change:
 [ride-one](https://github.com/QuinntyneBrown/ride-one) (MIT, same owner) is the main reference.
 A checkout may exist at `~/projects/ride-one`: treat it as read only. Useful parts:
 
-- [Echelon treadmill frames](https://github.com/QuinntyneBrown/ride-one/blob/bf1f51d1/docs/protocol/echelon-treadmill-frames.md)
-  and [treadmill safety decisions](https://github.com/QuinntyneBrown/ride-one/blob/bf1f51d1/docs/adr/0009-treadmill-as-a-second-machine.md),
-  pinned to a commit because later versions drop the treadmill
 - [Course realism](https://github.com/QuinntyneBrown/ride-one/blob/main/docs/course-realism.md)
 - [ADR 0045](https://github.com/QuinntyneBrown/ride-one/blob/main/docs/adr/0045-the-courses-rider-built-in-blender.md),
   the approach for skinned, animated characters
@@ -88,7 +98,7 @@ Planned locations. The skills expect most of these paths, so use them as written
 | `docs/design-system/` | Tokens and components taken from the mocks |
 | `docs/detailed-designs/` | Designs by subsystem and feature |
 | `docs/adr/` | Architecture decision records |
-| `docs/hardware-checks.md` | Checks only the owner can do with the real devices |
+| `docs/hardware-checks.md` | Checks only the owner can do with the real band |
 
 ## Commands
 
@@ -136,7 +146,7 @@ These apply to the planned application code.
   WebGL2 fallback. Prefer current Angular practice: standalone components, signals and lazy routes.
 - **Components:** one folder per component, with separate `.ts`, `.html` and `.scss` files.
 - **Styles:** BEM class names and design tokens. No Tailwind or other utility framework.
-- **Devices:** put each device behind an interface with a real and a simulated implementation.
+- **Devices:** put the band behind an interface with a real and a simulated implementation.
   Keep Web Bluetooth calls inside the real one. Explain clearly when a browser cannot connect.
 - **Course assets:** keep the Blender script beside the workflow that produces each compact GLB
   file. Load models lazily. Hold 60 fps on a mid-range tablet by using quality tiers.
@@ -260,7 +270,7 @@ Follow this order for every slice:
 - Write all of them with Playwright and the Page Object Model.
 - They NEVER start or call the backend. Run only the frontend.
 - Mock every API call with the Playwright Mock API (`page.route`).
-- Use the simulated devices, never real Bluetooth hardware.
+- Use the simulated band, never real Bluetooth hardware.
 - Reuse page and component objects for locators and actions. Keep assertions about visible outcomes
   in the specs.
 
