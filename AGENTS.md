@@ -1,0 +1,296 @@
+# Telo Run: agent instructions
+
+This file is the single source of truth for every coding agent. It is the only instruction file
+anyone updates: put every shared instruction here.
+
+These files each hold the one line `@AGENTS.md`. They are pointers and must not be edited:
+
+- `CLAUDE.md` (Claude Code)
+- `GEMINI.md` (Gemini CLI)
+- `.github/copilot-instructions.md` (GitHub Copilot)
+- `.cursorrules` (Cursor)
+- `.windsurfrules` (Windsurf)
+
+Codex reads `AGENTS.md` directly. If a tool generates or changes an instruction file, move
+anything still valid into this file and restore the pointer.
+
+**Planned** marks something that does not exist in the repository yet. The change that adds it
+also updates this file and removes the mark. Do not report a planned command as run.
+
+## Purpose
+
+Telo Run is a responsive web app that turns a treadmill run at home into a race through one
+beautiful real place. One runner uses it indoors, looking at a tablet, laptop or TV from about a
+metre away while moving. Phones work too, and everything works by touch and keyboard.
+
+The [project brief](docs/project-brief.md) defines the product: goals, devices, racing, the
+course, music, progress, constraints and success. Read it before any product work.
+
+Rules from the brief that apply to every change:
+
+- **The runner's safety comes first.** Never start or speed up the belt without an explicit action
+  by the runner and a visible countdown. Never restart it automatically. Always offer stop. Say
+  that the safety key and the console always win. Never write to a firmware-update service.
+- **Be honest about data.** Label the source of every metric. Never present a simulated or
+  estimated value as measured. Show calories as an estimate and document the formula and sources.
+- **Never wait for hardware.** Build and test with the mock treadmill and mock band. Record what
+  only the owner can check on real devices in `docs/hardware-checks.md` (planned), and never mark
+  those checks as verified.
+- **Keep data on the device.** No account, analytics or medical claims. Offer export, import and
+  delete.
+- **Stay in scope.** The MVP has one course and needs no backend.
+- **Respect licences.** Commit only freely licensed images, with source, author and licence. Link
+  to the rest. Restate facts from Gadgetbridge and copy no GPL code.
+
+### Reference project
+
+[ride-one](https://github.com/QuinntyneBrown/ride-one) (MIT, same owner) is the main reference.
+A checkout may exist at `~/projects/ride-one`: treat it as read only. Useful parts:
+
+- [Echelon treadmill frames](https://github.com/QuinntyneBrown/ride-one/blob/bf1f51d1/docs/protocol/echelon-treadmill-frames.md)
+  and [treadmill safety decisions](https://github.com/QuinntyneBrown/ride-one/blob/bf1f51d1/docs/adr/0009-treadmill-as-a-second-machine.md),
+  pinned to a commit because later versions drop the treadmill
+- [Course realism](https://github.com/QuinntyneBrown/ride-one/blob/main/docs/course-realism.md)
+- [ADR 0045](https://github.com/QuinntyneBrown/ride-one/blob/main/docs/adr/0045-the-courses-rider-built-in-blender.md),
+  the approach for skinned, animated characters
+
+Its rules do not apply here. [run-one](https://github.com/QuinntyneBrown/run-one) is an unfinished
+earlier copy: use it as background only and never write to it.
+
+## Repository structure
+
+The repository holds the brief, these instructions and the skills. There is no application code,
+package manifest, test suite or CI yet.
+
+| Path | Contents |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Shared instructions for all agents |
+| [README.md](README.md) | Introduction for people; still template text |
+| [LICENSE](LICENSE) | MIT licence |
+| [docs/project-brief.md](docs/project-brief.md) | Product brief |
+| [docs/assets/](docs/assets/) | README logos; still template artwork |
+| [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
+| [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
+
+Planned locations. The skills expect most of these paths, so use them as written:
+
+| Planned path | Contents |
+| --- | --- |
+| `frontend/` | Angular workspace with the app and its libraries under `frontend/projects/` |
+| `tools/blender/` | Repeatable Blender scripts for the course and runners |
+| `tools/issues-viewer/` | Local viewer for the issues |
+| `docs/issues/` | Numbered issues, `TEMPLATE.md` and `README.md` |
+| `docs/definition-of-done.md` | Detailed completion steps |
+| `docs/specs/` | L1 and L2 requirements |
+| `docs/journeys.md` | Runner journeys with effort and completion |
+| `docs/mocks/` | HTML mocks of every screen and state |
+| `docs/design-system/` | Tokens and components taken from the mocks |
+| `docs/detailed-designs/` | Designs by subsystem and feature |
+| `docs/adr/` | Architecture decision records |
+| `docs/hardware-checks.md` | Checks only the owner can do with the real devices |
+
+## Commands
+
+### Available now
+
+```sh
+git clone https://github.com/QuinntyneBrown/telo-run.git
+cd telo-run
+```
+
+Nothing needs installing, building or running yet. After changing an instruction file, run this
+from the repository root. It prints nothing when every pointer is correct:
+
+```sh
+for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md .cursorrules .windsurfrules; do
+  printf '@AGENTS.md\n' | cmp - "$f"
+done
+```
+
+### Planned
+
+None of these commands work yet. Run them from `frontend/` once the Angular workspace exists.
+They need Node.js and npm. The names follow ride-one and the skills; the change that adds a
+command confirms its name here.
+
+| Planned command | Purpose |
+| --- | --- |
+| `npm ci` | Install the locked dependencies |
+| `npm start` | Run the app locally |
+| `npm run build` | Create the production build |
+| `npm test` | Run the unit tests once, without watching |
+| `npm run e2e` | Run the Playwright acceptance tests |
+| `npm run lint` | Check lint rules and types |
+| `npm run format:check` | Check formatting |
+| `npm run issues` | Browse the issues at `http://127.0.0.1:4321` |
+
+Course and runner models will be built with Blender 5.x scripts. Document each script's exact
+command here when it is added.
+
+## Conventions
+
+These apply to the planned application code.
+
+- **Stack:** a static Angular and TypeScript app, with Three.js rendering through WebGPU and a
+  WebGL2 fallback. Prefer current Angular practice: standalone components, signals and lazy routes.
+- **Components:** one folder per component, with separate `.ts`, `.html` and `.scss` files.
+- **Styles:** BEM class names and design tokens. No Tailwind or other utility framework.
+- **Devices:** put each device behind an interface with a real and a simulated implementation.
+  Keep Web Bluetooth calls inside the real one. Explain clearly when a browser cannot connect.
+- **Course assets:** keep the Blender script beside the workflow that produces each compact GLB
+  file. Load models lazily. Hold 60 fps on a mid-range tablet by using quality tiers.
+- **Long runs:** the app must stay stable for two hours. Bound live data, and release timers,
+  listeners, subscriptions and Three.js resources when their owner is destroyed.
+- **Accessibility:** meet WCAG 2.2 AA, honour reduced motion, and keep text and controls usable at
+  running pace.
+- **Offline:** everything except YouTube works offline after the first load.
+- **YouTube:** follow the player's terms and say when a video is unavailable.
+- **Decisions:** record a significant technical choice in `docs/adr/` (planned).
+- **Writing:** use plain language in documents and the interface. Check every path, command and
+  link against the checkout.
+
+When generating the workspace, pass `--ai-config=none` to `ng new`, whatever the
+`angular-new-app` skill suggests. Other values write agent instruction files. The first change that
+adds tooling also adds a `.gitignore` for dependencies, build output and test reports.
+
+## Issue tracking
+
+Track work as numbered Markdown files in `docs/issues/` (planned). Do not use GitHub Issues.
+
+- Every software change needs an issue. Changes to documentation or instructions alone do not.
+- Create issues with the `creating-issues` skill, from `docs/issues/TEMPLATE.md` (planned). Its
+  source is the [bundled template](.agents/skills/creating-issues-viewer/assets/TEMPLATE.md).
+- Name files `NNN-short-slug.md`, numbered from `001`. Never reuse a number.
+- Keep the line `**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day`
+  in that format, because the viewer reads it. Status is `Open` or `Completed`.
+- Split any slice larger than three days, or make it an epic.
+- If `docs/issues/` or the viewer is missing, set it up with the `creating-issues-viewer` skill.
+
+## Definition of done
+
+An issue is done when every step that applies is complete, in this order. Mark a step that does not
+apply `N/A — <reason>` in the issue. `docs/definition-of-done.md` (planned) will hold the details
+and must agree with this list.
+
+1. L1 and L2 requirements are written or updated, with acceptance criteria and a status.
+2. The affected journeys are updated.
+3. For UI work, the design exists in Magic Patterns for every affected screen and state.
+4. For UI work, HTML mocks cover every state and match the design.
+5. For UI work, the design system covers every new or changed component and token.
+6. The detailed design is written before the code.
+7. Acceptance tests failed for the expected reason, then passed. All required checks pass.
+8. Requirement, journey and issue statuses are current, and the pushed commit is verified on GitHub.
+
+Real-device checks do not block an issue. List them in `docs/hardware-checks.md` (planned) as
+unverified.
+
+## Skills
+
+Look for a matching skill before starting work and again when the scope changes. Read its
+`SKILL.md` from this repository and follow the references, scripts and checklists it calls for.
+
+Claude Code uses `.claude/skills/`; Codex and other agents use `.agents/skills/`. Both contain the
+same 18 skills. Only `angular-developer` differs: the `.agents` copy is newer and covers
+Angular 22.2. When you change a project skill, change both copies.
+
+### Mandatory skills
+
+A skill named as MUST use is mandatory. Read the repository's own copy before starting and follow
+all of it, except where this file overrides it.
+
+- Implementation work MUST use `/implementing-issues` and `/implementing-incrementally`.
+- It MUST also use each skill that fits the stack. Angular work MUST use `angular-developer`.
+
+### Available skills
+
+| Skill | Use it to |
+| --- | --- |
+| [implementing-issues](.agents/skills/implementing-issues/SKILL.md) | Implement a numbered issue from start to finish |
+| [implementing-incrementally](.agents/skills/implementing-incrementally/SKILL.md) | Deliver a change in small, tested slices |
+| [creating-issues](.agents/skills/creating-issues/SKILL.md) | Write a numbered issue |
+| [creating-and-implementing-issues](.agents/skills/creating-and-implementing-issues/SKILL.md) | Create an issue and then implement it |
+| [creating-issues-viewer](.agents/skills/creating-issues-viewer/SKILL.md) | Set up issue tracking and its viewer |
+| [engineering-requirements](.agents/skills/engineering-requirements/SKILL.md) | Write L1 and L2 requirements |
+| [writing-html-mocks](.agents/skills/writing-html-mocks/SKILL.md) | Mock every screen in every state |
+| [extracting-design-systems](.agents/skills/extracting-design-systems/SKILL.md) | Build the design system from the mocks |
+| [writing-software-design-documents](.agents/skills/writing-software-design-documents/SKILL.md) | Write detailed designs from the requirements |
+| [estimating-designs](.agents/skills/estimating-designs/SKILL.md) | Estimate effort and progress |
+| [angular-new-app](.agents/skills/angular-new-app/SKILL.md) | Create the Angular workspace |
+| [angular-developer](.agents/skills/angular-developer/SKILL.md) | Write and test Angular code |
+| [creating-videos](.agents/skills/creating-videos/SKILL.md) | Make narrated videos |
+| [writing-feature-prompts](.agents/skills/writing-feature-prompts/SKILL.md) | Write a prompt for a feature or bug fix |
+| [grilling](.agents/skills/grilling/SKILL.md) | Question a plan in depth |
+| [grill-me](.agents/skills/grill-me/SKILL.md) | The same, started only by the user |
+| [time-bound-answers](.agents/skills/time-bound-answers/SKILL.md) | Answer within a word or time limit |
+| [time-bound-requests](.agents/skills/time-bound-requests/SKILL.md) | Finish a task within a time limit |
+
+### Where this file overrides the skills
+
+The skills came from another project, Tutti. Here:
+
+- Use a Telo Run design in Magic Patterns, not the "Tutti Peer Network Branding" file.
+- There is no `VERSION` file, commit hook or automatic local deployment.
+- `implementing-incrementally` mentions the skills `git-workflow-and-versioning` and
+  `test-driven-development`, and a shared definition-of-done reference. None is in this
+  repository. Use the definition of done, test rules and delivery rules in this file.
+- Its examples that build a database, API and UI together do not change the test rules below.
+- Set up Playwright for browser tests, not the other tools `angular-developer` lists.
+- A time limit never removes a required check.
+
+## Test rules
+
+These rules are mandatory. They override conflicting text in any skill or other document.
+
+### Acceptance tests first (ATDD)
+
+Follow this order for every slice:
+
+1. Map each acceptance criterion to an executable acceptance test.
+2. Run the test before writing production code. Confirm that it fails because the behaviour is
+   missing, not because of setup. Resolve an unexpected pass or error first.
+3. Make the smallest change that passes, then rerun the test.
+4. Refactor and run the regression checks.
+
+### Web end-to-end tests
+
+- Write all of them with Playwright and the Page Object Model.
+- They NEVER start or call the backend. Run only the frontend.
+- Mock every API call with the Playwright Mock API (`page.route`).
+- Use the simulated devices, never real Bluetooth hardware.
+- Reuse page and component objects for locators and actions. Keep assertions about visible outcomes
+  in the specs.
+
+### Backend tests
+
+- They NEVER use a database of any kind. Mock data access.
+- No backend is planned for the MVP. This rule applies if one is added.
+
+### All tests
+
+- Cover success, failure and recovery.
+- Do not use fixed sleeps, skip tests or weaken assertions.
+- Report each criterion with its test path, commands, failing and passing results, and regression
+  evidence. Explain why any criterion is not tested in a browser.
+
+## Delivery
+
+- **Target:** push to `main` at <https://github.com/QuinntyneBrown/telo-run>. Do not use feature
+  branches or pull requests unless the task asks for them.
+- **Before starting:** verify the repository, branch and access. Fetch `origin`. If the checkout is
+  clean and behind, fast-forward it.
+- **Commits:** make each commit small, coherent and tested. Start the message with the issue number
+  when there is one: `NNN: <issue title>`. Otherwise use a short imperative summary.
+- **Staging:** stage only the task's own changes. Leave out secrets, temporary files and unrelated
+  work. Preserve other contributors' changes.
+- **When to push:** push each completed change before starting the next independent one and before
+  handing off. During implementation, check for unpushed work at least every 15 minutes. If it
+  cannot be pushed, record why and check again. Never publish an empty or broken commit.
+- **Before every push:** review the outgoing commits, fetch, and rebase your own commits onto the
+  latest `main`. Run all required checks on that exact revision, and fix failures first. Until the
+  application exists, the checks are the pointer check above and a review of paths and links.
+- **Safety:** use a normal push. Never force-push, bypass protections, discard someone else's work
+  or weaken tests.
+- **After every push:** fetch, then confirm that `origin/main` is your commit or contains it.
+- **Report:** give the branch, full commit ID, checks and results, skills used, and anything still
+  outstanding. Never claim work that has not been verified.
+- **Deployment:** none is set up. Do not deploy unless the task asks for it.
