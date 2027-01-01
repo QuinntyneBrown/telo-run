@@ -1,3 +1,4 @@
+import { FirstCalories } from '../session/first-calories';
 import { ProgressNav } from '../progress-nav/progress-nav';
 import type { OnDestroy, OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -44,6 +45,7 @@ const longDate = (date: string, withYear: boolean): string =>
 export class WeightPage implements OnInit, OnDestroy {
   private readonly clock = inject(MONOTONIC_CLOCK);
   private readonly store = inject(LOCAL_STORE);
+  private readonly firstCalories = inject(FirstCalories);
   private readonly weights = new WeightRepository(this.store);
   private readonly profiles = new ProfileRepository(this.store);
   private release: Release = () => undefined;
@@ -127,6 +129,7 @@ export class WeightPage implements OnInit, OnDestroy {
     const added = addWeight(this.log(), { date, kg }, today());
     if (added.kind === 'inTheFuture') return this.problem.set('That date is in the future.');
     if (!this.saved(await this.weights.save({ date, kg }))) return;
+    await this.firstCalories.fill(kg).catch(() => undefined);
     this.log.set(added.log);
     this.say(added.replaced ? 'Replaced the weight for that date.' : 'Added.');
   }

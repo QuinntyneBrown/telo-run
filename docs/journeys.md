@@ -15,7 +15,7 @@
 | J13: Run freely without a race | Run any distance, alone or with company, and end when ready. | 2 | 50% |
 | J14: Recover an interrupted run | After a crash or reload, continue, keep or discard the run. | 4 | 50% |
 | J15: See performance over time | Compare distance, time, pace, calories and heart rate across periods. | 5 | 55% |
-| J16: Add height and weight | Enter or skip body details, in either unit, now or later. | 2 | 50% |
+| J16: Add height and weight | Enter or skip body details, in either unit, now or later. | 2 | 70% |
 | J17: Follow weight toward a goal | Log weights and see the trend, goal and change beside running. | 5 | 60% |
 | J18: Build a playlist | Paste YouTube links, then rename, reorder, remove or restore entries. | 4 | 55% |
 | J19: Review past runs and bests | Browse, open, race or delete runs; see bests and race results. | 5 | 60% |

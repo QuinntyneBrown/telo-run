@@ -16,6 +16,7 @@ import {
   type Units,
 } from '@telo-run/domain';
 import { ProfileRepository, SettingsRepository, WeightRepository } from '@telo-run/infrastructure';
+import { FirstCalories } from '../session/first-calories';
 import { OfflineCourse } from '../session/offline-course';
 import { Theme } from '../session/theme';
 
@@ -37,6 +38,7 @@ export class SettingsPage implements OnInit {
   private readonly store = inject(LOCAL_STORE);
   protected readonly theme = inject(Theme);
   protected readonly offline = inject(OfflineCourse);
+  private readonly firstCalories = inject(FirstCalories);
   protected readonly themes = [
     { value: 'device', name: 'As the device' },
     { value: 'light', name: 'Day' },
@@ -167,8 +169,10 @@ export class SettingsPage implements OnInit {
     };
     if (!this.saved(await this.profiles.save(profile))) return;
     this.profile = profile;
-    if (kg !== null && typed('weight') !== this.shown().weight)
+    if (kg !== null && typed('weight') !== this.shown().weight) {
       if (!this.saved(await this.weights.save({ date: today(), kg }))) return;
+      await this.firstCalories.fill(kg).catch(() => undefined);
+    }
     await this.show();
     this.say('Saved.');
   }

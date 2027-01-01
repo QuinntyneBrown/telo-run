@@ -22,6 +22,9 @@
   </button>
   <a trButton routerLink="/progress">Progress</a>
   <a trButton routerLink="/">Done</a>
+  @if (run().kcal === null) {
+    <a trButton routerLink="/settings">Add height and weight</a>
+  }
 </div>
 @if (keptId()) {
   <tr-console-distance [runId]="keptId()" />

@@ -8,6 +8,7 @@ export * from './calories/body';
 export * from './calories/calorie-counter';
 export * from './calories/calorie-method';
 export * from './calories/heart-rate-rate';
+export * from './calories/run-calories';
 export * from './data/export-file';
 export * from './data/record-checks';
 export * from './data/records';
