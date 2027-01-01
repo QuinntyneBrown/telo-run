@@ -36,7 +36,9 @@ def load_targets(human, ancestry, detail, effort):
             TargetService.load_target(human, path, weight=weight, name=target)
     for name, weight in EFFORT.items():
         path = f"{TARGETS}/expression/units/{ancestry}/{name}.target.gz"
-        TargetService.load_target(human, path, weight=weight * effort, name=name)
+        # Some breathe through the mouth, others keep it shut.
+        share = effort[1] if name.startswith("mouth-") else effort[0]
+        TargetService.load_target(human, path, weight=weight * share, name=name)
 
 
 def _lay_thumb(rig, side, across):
@@ -235,7 +237,7 @@ def build(look):
         height=look["height"], cupsize=look.get("cupsize", 0.35), firmness=0.8,
         race=dict(asian=race[0], caucasian=race[1], african=race[2])))
     ancestry = ("asian", "caucasian", "african")[int(np.argmax(race))]
-    load_targets(human, ancestry, look.get("face", {}), look.get("effort", 1.0))
+    load_targets(human, ancestry, look.get("face", {}), look.get("effort", (1.0, 1.0)))
     curl_fingers(human)
     calm_chest(human)
     rig = HumanService.add_builtin_rig(human, "cmu_mb")

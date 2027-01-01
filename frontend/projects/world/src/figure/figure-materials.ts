@@ -130,7 +130,8 @@ export function kitMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
   const at = uv().mul(vec2(430, 300));
   const blur = saturate(fwidth(at.x).add(fwidth(at.y)).mul(0.6).oneMinus());
   const knit = at.x.mul(6.2832).sin().mul(at.y.mul(6.2832).sin());
-  m.colorNode = colour.mul(knit.mul(0.07).mul(blur).add(1));
+  // Bright cloth in full sun would wash out to pastel.
+  m.colorNode = colour.mul(colour.mul(0.16).add(0.72)).mul(knit.mul(0.07).mul(blur).add(1));
   const bump = vec3(at.x.mul(6.2832).cos().mul(0.16), at.y.mul(6.2832).cos().mul(0.16), 0).mul(
     blur,
   );
@@ -244,7 +245,7 @@ export function hairMaterial(
     layer.sub(soft),
     layer.add(soft),
     reach.mul(inside.mul(0.55).add(0.5)),
-  ).mul(smoothstep(chance.a.mul(0.42), chance.a.mul(0.42).add(0.14), inside));
+  ).mul(smoothstep(chance.a.mul(0.46), chance.a.mul(0.46).add(0.2), inside));
   m.opacityNode = keep;
   m.alphaToCoverage = true;
   m.alphaTestNode = float(0.34);
@@ -303,7 +304,7 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
 export function teethMaterial(source: MeshStandardMaterial): MeshStandardNodeMaterial {
   const m = new MeshStandardNodeMaterial();
   m.name = 'teeth';
-  m.colorNode = texture(source.map!).rgb.mul(0.13);
+  m.colorNode = texture(source.map!).rgb.mul(vec3(0.2, 0.15, 0.12));
   m.roughnessNode = float(0.6);
   m.aoNode = float(0.3);
   return m;

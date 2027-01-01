@@ -183,6 +183,24 @@ def _design(kind, x, y, z, h, main, trim, second):
     return out
 
 
+def _creases(name, x, y, z, marks, seed):
+    """Soft folds as a run pulls them: slanting from the armpits and hips, and hanging towards the hem."""
+    turn = np.arctan2(x, -(y - 0.01))
+    wave = lambda k, sharp: (1 - np.abs(np.sin(k))) ** sharp
+    drift = 0.9 * np.sin(z * 23 + seed) + 0.7 * np.sin(x * 31 + z * 11 + seed * 2.1) + 0.5 * np.sin(y * 37 - z * 17 + seed)
+    some = lambda a: np.clip(0.5 + 0.9 * np.sin(x * 19 + a) * np.sin(z * 15 + a * 1.7) * np.sin(y * 21 + a * 0.6) + 0.3 * np.sin(z * 29 + a), 0, 1)
+    if name == "top":
+        h = (z - marks["waist"]) / (marks["shoulder"][2] - marks["waist"])
+        hang = wave(turn * 5.5 + drift * 0.8, 2.2) * np.clip(0.55 - h, 0, 0.6) * 1.5
+        pull = wave(z * 58 + np.abs(x) * 74 + drift, 2.6) * np.exp(-((h - 0.45) / 0.28) ** 2) * some(seed) * np.clip(np.abs(x) / 0.09, 0.25, 1)
+        return hang + pull - 0.25
+    down = np.clip((marks["waist"] - z) / 0.2, 0, 1)
+    side = np.abs(x) - marks["hip"][0]
+    hang = wave(np.arctan2(side, -(y - 0.01)) * 4.5 + drift * 0.7, 2.2) * down
+    pull = wave(z * 66 - side * 60 + drift, 2.6) * (1 - down) * some(seed + 1)
+    return hang * 0.9 + pull * 0.9 - 0.25
+
+
 def kit(look, garments, marks, shades, bib, size=1024):
     """Top and bottoms in one picture: the design, seams, stitches, weave openings, sweat and the race bib."""
     colour = np.ones((size, size, 3), np.float32) * 0.5
@@ -209,8 +227,10 @@ def kit(look, garments, marks, shades, bib, size=1024):
         else:
             side = np.abs(x) - 0.100
             panel = (side > 0.066 - 0.03 * np.clip((marks["waist"] - z) / 0.25, 0, 1)) if spec.get("panel", True) else np.zeros_like(x, bool)
-            paint = np.ones(x.shape + (3,), np.float32) * main
-            paint[panel] = trim
+            # A seam between two colours is a clean line, not a row of dots.
+            line = 0.066 - 0.03 * np.clip((marks["waist"] - z) / 0.25, 0, 1)
+            beyond = np.clip((side - line) / 0.0016 + 0.5, 0, 1)[..., None] * panel.any()
+            paint = main * (1 - beyond) + trim * beyond
             band = z > marks["waist"] - 0.036
             paint[band] = hexed(spec.get("band", spec["main"]))
             damp = np.zeros_like(x)
@@ -225,6 +245,9 @@ def kit(look, garments, marks, shades, bib, size=1024):
         paint = paint * (1 - piping) + paint * 0.7 * piping  # a bound edge, in the cloth's own colour
         rough = 0.74 - 0.20 * damp
         lift = fold * 0.9 - seam * 1.1 - stitch * 0.5
+        crease = _creases(g.name, x, y, z, marks, look["seed"]) * np.clip((np.abs(rim) - 0.012) / 0.03, 0, 1) * (1 if g.tight is False else 0.3)
+        lift = lift + crease * 7.0
+        paint = paint * (1 + 0.10 * np.clip(crease, -1, 1))[..., None]
         if g.name == "top" and bib is not None:
             wide, tall = 0.196, 0.150
             middle = g.low + (marks["shoulder"][2] - g.low) * spec.get("bib_at", 0.46)

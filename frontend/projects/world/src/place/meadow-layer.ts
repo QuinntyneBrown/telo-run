@@ -287,14 +287,17 @@ export class MeadowLayer {
     const corners = positionGeometry.xy as unknown as Vec2;
     m.positionNode = Fn(() => {
       const off = smoothstep(1.45, 1.8, marks.z);
-      const near = ring.from > 0 ? smoothstep(ring.from - 4, ring.from + 3, dist(at)) : float(1);
+      const near =
+        ring.from > 0
+          ? smoothstep(ring.from - 4, ring.from + 3, dist(at))
+          : smoothstep(1.6, 3.4, dist(at));
       const far = smoothstep(ring.to + 2, ring.to - ring.to * 0.16, dist(at));
       const shown = pink
         .add(wild.mul([0.62, 0.55, 0.26][n]!))
         .mul(off)
         .mul(near)
         .mul(far);
-      const lift = mix(float(0.2), float(0.44), pink.mul(hash(head.w.mul(91)))).mul(
+      const lift = mix(float(0.13), float(0.3), pink.mul(hash(head.w.mul(91)))).mul(
         smoothstep(0, 0.2, shown),
       );
       const blown = this.wind(at).mul(lift).mul(0.3);

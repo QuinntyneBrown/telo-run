@@ -40,11 +40,13 @@ export class StonesLayer {
 
   constructor(files: PlaceFiles, path: CoursePath, scans: GLTF, share = 1) {
     this.object.name = 'stones';
-    const shapes: Mesh[] = [];
+    const scanned: Mesh[] = [];
     scans.scene.updateMatrixWorld(true);
     scans.scene.traverse((o) => {
-      if (o instanceof Mesh && shapes.length < (share < 0.3 ? 2 : 4)) shapes.push(o);
+      if (o instanceof Mesh) scanned.push(o);
     });
+    // The ones that lie well on a meadow, neither balanced on a point nor flat as a plate.
+    const shapes = (share < 0.3 ? [3, 8] : [3, 6, 8, 12]).map((i) => scanned[i]!);
     const pebbles = (share < 0.3 ? [3] : [3, 4, 5]).map(pebble);
     const next = seeded(41);
     const size = new Vector3();
@@ -78,7 +80,7 @@ export class StonesLayer {
       const source = (big ? shape : shapes[0]!).material as MeshStandardMaterial;
       let material = dressed.get(source);
       if (!material) dressed.set(source, (material = stone(source)));
-      const plain = big ? shape.geometry.clone().applyMatrix4(shape.matrixWorld) : shape.clone();
+      const plain = big ? loosened(shape).applyMatrix4(shape.matrixWorld) : shape.clone();
       plain.computeBoundingBox();
       plain.boundingBox!.getSize(size);
       const middle = plain.boundingBox!.getCenter(new Vector3());
@@ -115,6 +117,19 @@ export class StonesLayer {
     for (const p of this.parts)
       p.mesh.visible = Math.hypot(p.x - camera.x, p.z - camera.z) < to + p.reach;
   }
+}
+
+/** A copy with points as plain numbers. The file packs them into 16 bits between -1 and 1, and moving those clips them. */
+function loosened({ geometry }: Mesh): BufferGeometry {
+  const copy = geometry.clone();
+  for (const name of ['position', 'normal']) {
+    const packed = geometry.getAttribute(name);
+    const free = new Float32Array(packed.count * 3);
+    for (let i = 0; i < packed.count; i++)
+      for (let c = 0; c < 3; c++) free[i * 3 + c] = packed.getComponent(i, c);
+    copy.setAttribute(name, new BufferAttribute(free, 3));
+  }
+  return copy;
 }
 
 /** A loose stone of few triangles, for the hundreds that lie along the path. */

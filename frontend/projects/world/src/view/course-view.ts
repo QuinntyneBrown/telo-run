@@ -232,7 +232,8 @@ export class CourseView {
       if (o instanceof Mesh)
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
-          envMapIntensity: { skin: 2, shoe: 2.2 }[(o.material as Material).name] ?? 1.3,
+          envMapIntensity:
+            { skin: 2, shoe: 2.2, hair: 2.4, beard: 2.4 }[(o.material as Material).name] ?? 1.3,
         });
     });
     this.plainEdges(figure.object);

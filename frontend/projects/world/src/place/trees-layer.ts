@@ -150,7 +150,7 @@ export class TreesLayer {
       ? mix(vec3(0.085, 0.18, 0.038), vec3(0.135, 0.235, 0.05), tone)
       : mix(vec3(0.034, 0.105, 0.046), vec3(0.056, 0.145, 0.056), tone);
     const colour = mix(
-      needles.mul(picture.r.mul(1.5).add(0.42)),
+      needles.mul(picture.r.mul(1.5).add(near ? 0.75 : 0.42)),
       far ? vec3(0.04, 0.085, 0.034) : vec3(0.13, 0.085, 0.06),
       bark,
     )
@@ -158,14 +158,14 @@ export class TreesLayer {
       // Shadow maps end close by. Further off a wood lies in the mountain's own shade.
       .mul(
         varying(this.shape.marks(place.xz as unknown as Node<'vec2'>).w)
-          .mul(0.72)
-          .add(0.28),
+          .mul(0.5)
+          .add(0.5),
       ) as unknown as Vec3;
     // Against the sun a whole crown shows its shaded side, which two crossed pictures cannot know.
     const from = cameraPosition.xz.sub(place.xz).normalize();
     const shaded = varying(
       mix(
-        float(0.42),
+        float(0.62),
         float(1),
         smoothstep(-0.9, 0.35, from.dot(vec2(this.sunward.x, this.sunward.z))),
       ),

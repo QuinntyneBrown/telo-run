@@ -168,7 +168,7 @@ def _relax(part, fade, rounds=40):
     np.put_along_axis(part.weights, bones, values, 1)
 
 
-def _drape(part, top, share=0.65):
+def _drape(part, top, share=0.5):
     """Let a loose shirt fall from the chest and shoulder blades to the hips, and not follow the waist between them."""
     p = part.points
     trunk = np.flatnonzero((np.abs(p[:, 0]) < 0.25) & (p[:, 2] < top))
@@ -333,7 +333,7 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
         held = np.clip(pins[g.name](part.points), 0, 1)[:, None]
         free = 1 - held
         slack = np.clip(g.ease - 0.0035, 0.0, 0.012)[:, None]  # how far cloth may sink towards the skin
-        most = (0.010 + (0.044 if g.name == "top" else 0.040) * free * np.clip(g.hang, 0, 1)[:, None])  # and how far it may leave its anchor
+        most = (0.010 + (0.034 if g.name == "top" else 0.040) * free * np.clip(g.hang, 0, 1)[:, None])  # and how far it may leave its anchor
         now, last = anchors[0].copy(), anchors[-1].copy()
         phase = np.random.default_rng(seed).random(3) * 6.28
         kept = []

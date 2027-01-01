@@ -35,7 +35,7 @@ def _beard(p, s, joints):
     eye, mouth = s["eye"], joints["lips"]
     side = np.abs(p[:, 0])
     depth = (p[:, 1] - s["front"]) / (s["back"] - s["front"])
-    top = np.interp(side, [0, 0.018, 0.03, 0.05, 0.07], [mouth[2] + 0.013, mouth[2] + 0.011, mouth[2] - 0.002, mouth[2] + 0.002, eye[2] - 0.012])
+    top = np.interp(side, [0, 0.018, 0.03, 0.05, 0.07], [mouth[2] + 0.021, mouth[2] + 0.018, mouth[2] + 0.004, mouth[2] + 0.002, eye[2] - 0.012])
     under = np.interp(depth, [0, 0.3, 0.5], [mouth[2] - 0.066, mouth[2] - 0.060, mouth[2] - 0.030])
     lips = np.sqrt((side / 0.026) ** 2 + ((p[:, 2] - mouth[2] + 0.002) / 0.0095) ** 2) - 1
     return np.minimum.reduce([top - p[:, 2], p[:, 2] - under, (0.50 - depth) * 0.15, np.where(depth < 0.25, lips * 0.012, 1.0)])
@@ -119,6 +119,9 @@ def tail(asset, spec, skeleton, joints, body):
     behind = (p[:, 1] > s["back"] + spec.get("from_back", -0.006)) & (p[:, 2] < s["eye"][2] + spec.get("from_up", 0.05))
     part = asset.keep(np.flatnonzero(behind[asset.tris].all(1)))
     p = part.points
+    # Its root sits where the hair is gathered, a little inside the head, so that no bare neck shows above it.
+    lift = np.array(spec.get("lift", (0, 0, 0)))
+    p += lift
     top, bottom = p[:, 2].max(), p[:, 2].min()
     # The middle line of the tail, in even lengths.
     levels = np.linspace(top - 0.005, bottom + 0.005, 24)
@@ -172,12 +175,12 @@ def swing(poses, skeleton, seconds, speed, heavy):
             mix = j / sub
             root = carry(k, at[0]) * (1 - mix) + carry(k + 1, at[0]) * mix
             stiff = np.array([carry(k, p) for p in at]) * (1 - mix) + np.array([carry(k + 1, p) for p in at]) * mix
-            move = (now - last) * math.exp(-dt * 6)
+            move = (now - last) * math.exp(-dt * 13)
             air = np.array([0.0, -speed, 0.0]) - move / dt  # the runner runs toward +y, so air streams to -y
             push = np.array([0.0, 0.0, -9.81]) + air * np.linalg.norm(air) * 0.05 / heavy
             last = now
             now = now + move + push * dt * dt
-            hold = np.array([1.0, 0.16, 0.06, 0.02, 0.008, 0])[:chain, None] * (1 - 0.0)
+            hold = np.array([1.0, 0.45, 0.30, 0.20, 0.14, 0.10])[:chain, None] * (1 - 0.0)
             now = now + (stiff - now) * hold * 0.25
             now[0] = root
             back = poses[k % steps][spine]
@@ -190,7 +193,7 @@ def swing(poses, skeleton, seconds, speed, heavy):
                     rel = now[i] - back[:3, 3]
                     flat = np.array([rel[0], rel[1]])
                     reach = np.linalg.norm(flat * [0.8, 1])
-                    clear = 0.128
+                    clear = 0.150
                     if reach < clear and rel[1] < 0.05 and rel[2] < 0.16:
                         now[i][1] -= (clear - reach) * 0.6
         if k >= steps * 7:

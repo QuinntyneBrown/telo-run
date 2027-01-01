@@ -41,9 +41,20 @@ export class HousesLayer {
         spots.push(...(walls[i] ?? [0, -9]));
       }
     };
-    for (const [east, north, up, long, wide, tall, turn] of files.facts.houses) {
+    for (const [east, north, low, long, wide, tall, turn] of files.facts.houses) {
       const c = Math.cos(turn);
       const s = Math.sin(turn);
+      // On a slope the floor lies near the upper side and the stone foot reaches down to the lower one.
+      const ground = [-1, 0, 1].flatMap((a) =>
+        [-1, 0, 1].map((b) => {
+          const x = east + (a * long * c - b * wide * s) / 2 - files.origin.east;
+          const z = -(north + (a * long * s + b * wide * c) / 2 - files.origin.north);
+          return files.heightAt(x, z) + files.origin.up;
+        }),
+      );
+      const top = Math.max(...ground);
+      if (top - Math.min(...ground) > 7) continue;
+      const up = Math.max(low, top - 0.9);
       const at = (a: number, h: number, b: number): readonly [number, number, number] => [
         east + a * c - b * s - files.origin.east,
         up + h - files.origin.up,
@@ -53,7 +64,7 @@ export class HousesLayer {
       const w = wide / 2;
       const ridge = Math.max(tall, 4.2);
       const eave = ridge - Math.min(wide * 0.3, 2.2);
-      const foot = -1.5;
+      const foot = Math.min(-1.5, Math.min(...ground) - up - 0.5);
       const side = (half: number): readonly (readonly [number, number])[] => [
         [-half, foot],
         [half, foot],
