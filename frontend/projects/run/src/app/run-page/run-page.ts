@@ -182,8 +182,7 @@ export class RunPage {
     if (ctrlKey || metaKey || altKey || typing || !this.choice.shortcuts()) return;
     if (this.asking() || this.over()) return;
     event.preventDefault();
-    if (key === 'm')
-      document.querySelector<HTMLButtonElement>('.music-bar__controls button')?.focus();
+    if (key === 'm') this.toggle('music');
     else if (this.run().state === 'paused') this.session.resume();
     else this.session.pause();
   }

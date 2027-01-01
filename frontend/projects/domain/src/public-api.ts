@@ -25,6 +25,7 @@ export * from './history/correct-run';
 export * from './history/progress-series';
 export * from './history/recorded-run';
 export * from './history/run-recorder';
+export * from './history/heart-note';
 export * from './history/splits';
 export * from './run/announcer';
 export * from './metrics/text';

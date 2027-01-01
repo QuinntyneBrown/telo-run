@@ -34,6 +34,9 @@
       <p>{{ record }}</p>
     }
     <p>{{ heart() }}</p>
+    @if (note(); as note) {
+      <p>{{ note }}</p>
+    }
     <p>Speed: entered by you. Distance and pace: worked out from it.</p>
     @if (splits().length) {
       <h2>Splits</h2>

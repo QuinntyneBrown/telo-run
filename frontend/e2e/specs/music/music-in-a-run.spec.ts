@@ -25,3 +25,15 @@ test('an entry is two presses from the run screen, and the run is not paused', a
   await panel.getByRole('button', { name: 'Close music' }).click();
   await expect(panel).toBeHidden();
 });
+
+// Traces to: L2-100
+test('M opens the music controls during a run', async ({ app, clock, page }) => {
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ seconds: 10 });
+  await page.keyboard.press('m');
+  await expect(page.getByRole('region', { name: 'Music', exact: true })).toBeVisible();
+  await page.keyboard.press('m');
+  await expect(page.getByRole('region', { name: 'Music', exact: true })).toBeHidden();
+});

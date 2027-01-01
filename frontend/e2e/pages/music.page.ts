@@ -68,7 +68,7 @@ export class MusicPage {
     await this.consent.getByRole('button', { name: 'Not now' }).click();
   }
 
-  async control(name: 'Pause' | 'Resume' | 'Next' | 'Stop' | 'Try again'): Promise<void> {
+  async control(name: 'Pause' | 'Resume' | 'Next' | 'Stop music' | 'Try again'): Promise<void> {
     await this.bar.getByRole('button', { name, exact: true }).click();
   }
 

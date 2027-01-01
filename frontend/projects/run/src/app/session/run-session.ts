@@ -2,6 +2,7 @@ import type { OnDestroy } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { MONOTONIC_CLOCK, SCREEN_AWAKE, type Release } from '@telo-run/api';
 import {
+  heartNote,
   raceResult,
   replayRun,
   RunEngine,
@@ -104,6 +105,8 @@ export class RunSession implements OnDestroy {
   readonly points = signal<readonly RunPoint[]>([]);
   readonly bests = signal<Awaited<ReturnType<RunHistory['bests']>>>([]);
   /** Every heart rate of the run, with where it came from. */
+  /** Set when the run lost the band, or used more than one source. */
+  readonly heartNote = signal<string | null>(null);
   readonly beats = signal<readonly { bpm: number; source: string }[]>([]);
 
   /** The run is over and could not be stored. It is still here, and can be tried again (L2-086). */
@@ -132,6 +135,7 @@ export class RunSession implements OnDestroy {
     this.points.set([]);
     this.bests.set([]);
     this.beats.set([]);
+    this.heartNote.set(null);
     this.changes = [];
     this.begin();
   }
@@ -198,6 +202,7 @@ export class RunSession implements OnDestroy {
         this.beats.set(
           rows.flatMap((row) => (row[4] === null ? [] : [{ bpm: row[4], source: row[5] }])),
         );
+        this.heartNote.set(heartNote(rows.map((row) => ({ bpm: row[4], source: row[5] }))));
         void this.keep();
       }
       this.kept = true;

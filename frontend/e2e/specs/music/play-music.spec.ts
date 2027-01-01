@@ -30,7 +30,7 @@ test('after accepting, one player from the privacy host plays, pauses and skips'
   await app.music.control('Next');
   await expect(app.music.bar).toContainText('Playing Video 2');
   await expect(app.music.player).toHaveCount(1);
-  await app.music.control('Stop');
+  await app.music.control('Stop music');
   await expect(app.music.player).toHaveCount(0);
   // The choice is remembered.
   await app.music.reload();

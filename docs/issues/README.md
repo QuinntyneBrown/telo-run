@@ -109,3 +109,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [053 — Open a past run's results](053-open-a-past-run.md)
 - [054 — Scan every screen by day and night](054-scan-every-screen-by-day-and-night.md)
 - [055 — Title each screen, move focus with panels and speak the race](055-titles-focus-and-announcements.md)
+- [056 — Say when the band was lost, and open music with M](056-lost-band-note-and-music-shortcut.md)

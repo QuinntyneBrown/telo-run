@@ -30,6 +30,7 @@ export class FinishPanel {
   readonly points = input<readonly RunPoint[]>([]);
   readonly bests = input<readonly { name: string; ms: number; beforeMs: number }[]>([]);
   readonly beats = input<readonly { bpm: number; source: string }[]>([]);
+  readonly note = input<string | null>(null);
   /** Empty until the run is stored. */
   readonly keptId = input('');
   readonly raced = output<string>();
