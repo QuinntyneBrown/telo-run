@@ -43,6 +43,7 @@ It is the running member of the Telo family. Its closest relative and main refer
 | [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
 | Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written; none is implemented yet |
 | [Technical designs](docs/detailed-designs/README.md) | Written for every requirement; nothing is built yet |
+| [User journeys](docs/journeys.md) and [estimates](docs/estimates/README.md) | Written; every journey is at 0% |
 | Web app, band simulator and course | Planned |
 | Issues viewer tests | Available |
 | App tests, continuous integration and deployment | Planned |
@@ -179,6 +180,8 @@ Browser tests will use the simulated band, so no hardware is needed. The
 - [Technical designs](docs/detailed-designs/README.md): one for each feature, with an
   [architecture](docs/detailed-designs/architecture.md), a [test strategy](docs/detailed-designs/test-strategy.md)
   and [dependencies](docs/detailed-designs/dependencies.md)
+- [User journeys](docs/journeys.md): what people do with the app, highest value first, with the
+  [estimates](docs/estimates/README.md) behind them
 - [Issues](docs/issues/README.md): how work is tracked, with the issue index
 - [Definition of done](docs/definition-of-done.md): the steps that complete an issue
 - [Agent instructions](AGENTS.md): conventions, issue tracking, definition of done and delivery

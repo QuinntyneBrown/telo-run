@@ -69,8 +69,8 @@ earlier copy: use it as background only and never write to it.
 
 ## Repository structure
 
-The repository holds the brief, research, the requirements, the detailed designs, these instructions,
-the skills and the issues with their viewer. There is no application code or CI yet.
+The repository holds the brief, research, the requirements, the detailed designs, the journeys with
+their estimates, these instructions, the skills and the issues with their viewer. There is no application code or CI yet.
 
 | Path | Contents |
 | --- | --- |
@@ -82,6 +82,8 @@ the skills and the issues with their viewer. There is no application code or CI 
 | [docs/benchmark-ui/](docs/benchmark-ui/README.md) | Screens of the eight benchmarked apps and what to beat. Owned by their makers and kept at the owner's request: never use them in the product |
 | [docs/specs/](docs/specs/) | [L1](docs/specs/L1.md) and [L2](docs/specs/L2.md) requirements, their [coverage of the brief](docs/specs/brief-coverage.md) and [uncertain requirements](docs/specs/uncertain-requirements.md) |
 | [docs/detailed-designs/](docs/detailed-designs/) | Designs by subsystem and feature, with their coverage of the requirements, an [architecture](docs/detailed-designs/architecture.md), a [test strategy](docs/detailed-designs/test-strategy.md) and [dependencies](docs/detailed-designs/dependencies.md) |
+| [docs/journeys.md](docs/journeys.md) | Every user journey, highest value first, with its fixed estimate and completion |
+| [docs/estimates/](docs/estimates/README.md) | Effort and completion of each detailed design. The journey estimates are derived from them |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
 | [docs/design-rounds/](docs/design-rounds/) | Each design round's art, brand files and pictures of its screens |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
@@ -98,7 +100,6 @@ Planned locations. The skills expect most of these paths, so use them as written
 | --- | --- |
 | `frontend/` | Angular workspace with the app and its libraries under `frontend/projects/` |
 | `tools/blender/` | Repeatable Blender scripts for the course and runners |
-| `docs/journeys.md` | Runner journeys with effort and completion |
 | `docs/mocks/` | HTML mocks of every screen and state |
 | `docs/design-system/` | Tokens and components taken from the mocks |
 | `docs/adr/` | Architecture decision records |

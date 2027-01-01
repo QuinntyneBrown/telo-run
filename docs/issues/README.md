@@ -38,7 +38,7 @@ Use the same number in the first heading, and keep the details on one line, sepa
 | --- | --- |
 | Status | `Open` or `Completed` |
 | Type | `Slice`, or `Epic` for an issue that tracks others |
-| Journey | A code such as `J01` from `docs/journeys.md` (planned), or `n/a` |
+| Journey | A code such as `J01` from [journeys.md](../journeys.md), or `n/a` |
 | Effort | Working days. Split a slice larger than three days |
 
 - **Dependencies:** under `## Dependencies`, link each issue that must be completed first, for
