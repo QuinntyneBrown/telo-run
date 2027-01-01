@@ -9,6 +9,7 @@ import {
   mx_noise_float,
   normalize,
   positionWorld,
+  select,
   smoothstep,
   texture,
   transformNormalToView,
@@ -123,9 +124,13 @@ export class GroundLayer {
       const slide = smoothstep(0.62, 0.86, out);
       const odd = vec2(at.x.abs().mod(2), at.z.abs().mod(2));
       const kept = vec2(at.x, at.z).sub(odd.mul(vec2(at.x.sign(), at.z.sign())).mul(slide));
-      return corner.xz.add(kept.mul(cell));
+      const own = corner.xz.add(vec2(at.x, at.z).mul(cell)).toVar();
+      const rim = shape.within(own as unknown as Vec2);
+      // Beyond the land points wait on its rim. If they slid there too, they would stand up as a wall.
+      const beyond = own.sub(rim).abs().dot(vec2(1, 1)).greaterThan(0.01);
+      return select(beyond, rim, shape.within(corner.xz.add(kept.mul(cell)) as unknown as Vec2));
     })() as unknown as Vec2;
-    const xz = shape.within(flat).toVar();
+    const xz = flat.toVar();
     m.positionNode = vec3(xz.x, shape.height(xz), xz.y);
     const here = positionWorld.xz as unknown as Vec2;
     const marks = shape.marks(here).toVar();
@@ -178,8 +183,8 @@ export class GroundLayer {
     const crag = mx_noise_float(here.mul(0.055))
       .add(mx_noise_float(here.mul(0.23)).mul(0.6))
       .add(small.mul(0.3))
-      .add(steep.mul(0.28));
-    const rock = mix(vec3(0.15, 0.155, 0.15), vec3(0.27, 0.27, 0.262), tiny.mul(0.5).add(0.5));
+      .add(steep.mul(0.5).sub(0.24));
+    const rock = mix(vec3(0.15, 0.155, 0.15), vec3(0.23, 0.235, 0.225), tiny.mul(0.5).add(0.5));
     const grown = mix(turf.mul(0.72), rock, smoothstep(0.3, 0.62, crag));
     const open = mix(
       earth,
@@ -260,7 +265,7 @@ function woodland({ land, trees }: PlaceFiles): Wood {
   for (let i = 0; i < trees.length; i += 4) {
     const u = ((trees[i]! - land.west) / wide) * size;
     const v = ((trees[i + 2]! + north) / deep) * size;
-    const reach = ((trees[i + 3]! * 0.34 + 1.2) / wide) * size + 0.6;
+    const reach = ((trees[i + 3]! * 0.46 + 1.6) / wide) * size + 0.6;
     for (let y = Math.max(0, Math.ceil(v - reach)); y < Math.min(size, v + reach); y++)
       for (let x = Math.max(0, Math.ceil(u - reach)); x < Math.min(size, u + reach); x++) {
         const near = 1 - Math.hypot(x - u, y - v) / reach;

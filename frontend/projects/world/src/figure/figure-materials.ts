@@ -93,14 +93,14 @@ export function skinMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial
   m.colorNode = colour;
   // The sunlit path throws warm light up under chins, brows and arms.
   m.emissiveNode = colour
-    .mul(vec3(1, 0.7, 0.48))
+    .mul(vec3(1, 0.78, 0.6))
     .mul(normalWorld.y.mul(-0.5).add(0.5).mul(0.13).add(0.02))
     .mul(orm.r);
   m.normalNode = normalMap(texture(source.normalMap!), vec2(0.7, 0.7));
   m.aoNode = orm.r;
   const edge = float(1).sub(saturate(dot(normalView, positionViewDirection)));
   m.roughnessNode = orm.g.add(0.05).add(mx_noise_float(uv().mul(60)).mul(0.05));
-  m.specularIntensityNode = float(0.55).mul(float(1).sub(orm.b.mul(0.9)));
+  m.specularIntensityNode = float(0.36).mul(float(1).sub(orm.b.mul(0.9)));
   // Sweat shines in patches, never as one coat of varnish, and not between the hair.
   const sweat = smoothstep(0.1, 0.6, mx_noise_float(uv().mul(26)))
     .mul(0.16)
@@ -183,7 +183,7 @@ function strandShine(
     const across = dot(along, half);
     const line = saturate(float(1).sub(across.mul(across))).sqrt();
     const wrap = saturate(dot(normalView, lightDirection).add(0.35).div(1.35));
-    const first = line.pow(90).mul(0.34);
+    const first = line.pow(90).mul(0.16);
     const second = line.pow(22).mul(0.5);
     return lightColor
       .mul(wrap)
@@ -253,19 +253,18 @@ export function hairMaterial(
     layer.sub(soft),
     layer.add(soft),
     reach.mul(inside.mul(0.55).add(0.5)),
-  ).mul(
-    smoothstep(chance.a.mul(beard ? 0.8 : 0.55), chance.a.mul(beard ? 0.8 : 0.55).add(0.2), inside),
-  );
+  ).mul(smoothstep(chance.a.mul(0.5), chance.a.mul(0.5).add(beard ? 0.62 : 0.5), inside));
   softEdge(m, keep, 0.12, 0.92);
   const vary = mix(chance.b.mul(0.5).add(clump.a.mul(0.5)), clump.a.mul(0.5).add(0.25), crowd);
   const deep = layer.pow(0.8).mul(0.78).add(0.22);
   const tint = colour
     .mul(vary.mul(0.7).add(beard ? 1.15 : 0.65))
-    .add(beard ? 0.006 : 0)
+    .add(beard ? vec3(0.045, 0.029, 0.02).mul(vary.add(0.3)) : vec3(0.02, 0.014, 0.011).mul(vary))
     .mul(deep);
   m.colorNode = tint;
   m.roughnessNode = float(0.72);
-  m.specularIntensity = 0.25;
+  // Little of it: a full one turns dark hair pale wherever the sun grazes it.
+  m.specularIntensity = 0.06;
   m.aoNode = deep;
   const along = varying(transformNormalToView(tangentLocal)).normalize();
   strandShine(
@@ -329,7 +328,7 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
 export function teethMaterial(source: MeshStandardMaterial): MeshStandardNodeMaterial {
   const m = new MeshStandardNodeMaterial();
   m.name = 'teeth';
-  m.colorNode = texture(source.map!).rgb.mul(vec3(0.2, 0.15, 0.12));
+  m.colorNode = texture(source.map!).rgb.mul(vec3(0.5, 0.34, 0.27));
   m.roughnessNode = float(0.6);
   m.aoNode = float(0.3);
   return m;

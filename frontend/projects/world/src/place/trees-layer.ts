@@ -157,6 +157,8 @@ export class TreesLayer {
       bark,
     )
       .mul(deep.mul(0.75).add(0.25))
+      // No two trees of a wood are equally old, dense or dry.
+      .mul(varying(mix(float(0.58), float(1.28), hash(chance.mul(173)))))
       // Shadow maps end close by. Further off a wood lies in the mountain's own shade.
       .mul(
         varying(this.shape.marks(place.xz as unknown as Node<'vec2'>).w)
