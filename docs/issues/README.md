@@ -81,3 +81,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [025 — Build the playlist](025-playlist-page.md)
 - [026 — Play the playlist from YouTube](026-play-music.md)
 - [027 — Keep a problem log the runner can read and clear](027-problem-log.md)
+- [028 — Fit every width and pass an accessibility scan](028-fit-and-scan.md)
