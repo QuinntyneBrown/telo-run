@@ -42,7 +42,7 @@ test('any whole speed takes two presses', async ({ app, clock }) => {
   for (let kmh = 4; kmh <= 16; kmh++) {
     await app.run.speed.openAll();
     await expect(app.run.speed.allSpeeds).toContainText(
-      'The safety key and the console always win',
+      'Control the treadmill from its console. The safety key and the console always win.',
     );
     await app.run.speed.choose(kmh);
     await expect(app.run.speed.value).toContainText(`${kmh}.0`);

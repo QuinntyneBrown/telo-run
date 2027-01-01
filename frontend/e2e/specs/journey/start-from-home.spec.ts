@@ -12,6 +12,7 @@ test('Home is the race, the safety notice and three starts', async ({ app }) => 
   await expect(app.home.safety).toBeInViewport();
   await expect(app.home.safety).toContainText('cannot start, slow or stop');
   await expect(app.home.safety).toContainText('Clip on the safety key');
+  await expect(app.home.safety).toContainText('The safety key and the console always win');
   await expect(app.home.fields).toHaveCount(0);
 });
 

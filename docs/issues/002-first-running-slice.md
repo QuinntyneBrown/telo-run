@@ -44,15 +44,82 @@ Only the criteria listed here belong to this issue. Later issues take the rest.
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; all required checks green
-- [ ] 8. Design, mock and app have zero differing pixels; totals written here (UI)
-- [ ] 9. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — statuses only. No criterion changed
+- [x] 2. Journeys updated at start — no journey changed. Only their completion did
+- [ ] 3. Magic Patterns design confirmed (UI) — N/A here: the owner asked for the plain layout of round 1 while the design is locked
+- [ ] 4. HTML mocks match the design (UI) — N/A here: the mocks are being written in another step
+- [ ] 5. Design system updated (UI) — N/A here: `tokens.scss` holds first values until the design system replaces them
+- [x] 6. Detailed design written — engine, race frame, band and course scene interfaces updated before their code
+- [x] 7. Acceptance tests written and failing, then passing; all required checks green — see [Evidence](#evidence)
+- [ ] 8. Design, mock and app have zero differing pixels (UI) — N/A here: there is no mock to compare. The issues that follow match it
+- [ ] 9. Statuses, journeys and this issue's status updated; pushed to `main` — pushed, but criteria under
+  [What is left](#what-is-left) are not met, so the issue stays open
+
+## For the planning step
+
+### Treat as done
+
+- The workspace, its rules as checks, `npm start` and `npm test` ([L2-107](../specs/L2.md#l2-107-angular-workspace-and-code-style)).
+- `RunEngine`: countdown, speed by hand, distance, running and paused time, pace, pause, resume, end, and a finish to 0.1 second.
+- Calories from speed, incline, weight and heart rate, as calculation only. No screen asks for a weight.
+- The field: levels, seeded pacing, places, gaps, the moving start and projected times
+  ([L2-038](../specs/L2.md#l2-038-believable-pacing)).
+- The band interface and the simulated band, always labelled ([L2-024](../specs/L2.md#l2-024-simulated-band)).
+- A plain path in the browser: Home, countdown, race, pause, end, finish, details, run again, and the band screen.
+- What the course needs from a run: `RaceFrame` and `FigureState` in `domain`, and `CourseScene` in `api`
+  ([architecture](../detailed-designs/architecture.md)). No code draws them yet but the plain line.
+
+### What is left
+
+These belong to requirements listed above, and are not met:
+
+- Presets that remember their speed, miles, asking for a speed of 0, and the note that the speed must match the console
+  ([L2-010](../specs/L2.md#l2-010-setting-the-console-speed-by-hand) AC3, AC7, AC8).
+- The source of pace and distance on request ([L2-011](../specs/L2.md#l2-011-pace-and-distance-from-the-set-speed) AC5).
+- The action to add a weight ([L2-029](../specs/L2.md#l2-029-calories-from-speed-incline-and-weight) AC5).
+- Storing runs, the question about a short run, and ending without pausing first
+  ([L2-034](../specs/L2.md#l2-034-ending-a-run) AC1 to AC4).
+- Race setup with levels ([L2-037](../specs/L2.md#l2-037-levels-of-the-field) AC1, AC2).
+- "Race this run" with a ghost. The finish offers "Run again" instead
+  ([L2-047](../specs/L2.md#l2-047-race-finish) AC2).
+- The course picture on Home and the live course behind a run.
+- Serving the build over HTTPS ([L2-108](../specs/L2.md#l2-108-from-a-clean-checkout) AC3), and tests in WebKit and Firefox.
+- The look: every screen here is plain and has to be matched to the locked design.
+
+The engine accepts an incline and a free run, but no screen offers them. The completion in
+[docs/journeys.md](../journeys.md) is judged from what is proved here. [docs/estimates/](../estimates/README.md) was left alone and still
+says 0%.
+
+## Evidence
+
+Each row failed first because the behaviour did not exist. The commands are `npm test` and `npm run e2e` in `frontend/`.
+Paths are under `frontend/`.
+
+| Criteria | Test | First | Then |
+| --- | --- | --- | --- |
+| L2-107, L2-108 AC1 and AC2 | `tools/checks/*.check.mjs`, `tools/checks/long/clean-checkout.check.mjs` | 8 failed: no workspace, records or guide | 15 and 3 passed |
+| L2-002 AC5 | `e2e/specs/journey/not-found.spec.ts` | no heading | passed |
+| L2-001 AC1, AC2; L2-015 AC1 | `e2e/specs/journey/start-from-home.spec.ts` | no start buttons; later, the notice left out the safety key's last word | passed |
+| L2-010, L2-011, L2-015 AC2, L2-026 AC4 | `e2e/specs/run/set-speed-and-incline.spec.ts`, `projects/domain/src/run/` and `metrics/` | 9 of 10 unit tests, all browser tests | passed |
+| L2-032, L2-033, L2-034 | `e2e/specs/run/start-pause-and-end.spec.ts`, `projects/domain/src/run/`, `projects/run/src/app/session/` | engine and browser tests failed | passed |
+| L2-029 | `projects/domain/src/calories/`, `racing/build-the-race-moments.spec.ts` for the dash | 16 of 26 | passed |
+| L2-037 AC3 and AC4, L2-038 | `projects/domain/src/racing/` | 17 | passed |
+| L2-043, L2-044, L2-098 | `e2e/specs/racing/show-position-and-gaps.spec.ts`, `projects/domain/src/racing/` | no place; later, the layout did not fit 320 and 667 pixels | passed |
+| L2-046 AC1, L2-047 | `e2e/specs/racing/build-the-race-moments.spec.ts` | no start | passed |
+| L2-014, L2-022, L2-024, L2-025 | `e2e/specs/band/simulate-a-band.spec.ts`, `projects/domain/src/simulated-band/`, `projects/infrastructure/src/bluetooth/` | no band screen; 15 unit tests | passed |
+| L2-101 AC1 | `e2e/specs/quality/include-every-runner.spec.ts` | no band screen | passed |
+
+- **Not in a browser:** formulas, pacing and the order of places are exact numbers, where a browser adds nothing. Workspace rules are
+  checks on files.
+- **Written with its code:** `HoldRepeat`, `RunSession` and `nextRival` have unit tests that were not seen failing by themselves. The browser
+  tests of the same behaviour were.
+- **Failure and recovery:** the run screen does not load and then does; the band drops out and returns; a start is cancelled; a question is
+  dismissed; an unknown address leads Home.
+- **Regression:** 35 browser tests, 115 unit tests and 15 rule checks pass, with the 22 tests of the issues viewer. Two runs in a row
+  of the browser tests passed.
+- **Measured once, not enforced:** more than 90 % of branches in `domain` are covered, and all JavaScript together is about 89 kB compressed.
+- **In the history:** commit `68238e2` has one failing browser test, about a missing space in the gap. The next commit, `65a63c7`, repairs
+  it, and both were pushed together.
 
 ## Notes
 

@@ -5,8 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > [!IMPORTANT]
-> **The app is at its start.** It opens and shows the first screen. Most of what is under
-> [Planned features](#planned-features) is still to be built. The [journeys](docs/journeys.md) show how much is done.
+> **The app is at its start.** You can race seven simulated runners over 5 km on a plain screen. There is no 3D course,
+> no real band and no stored run yet. Most of what is under [Planned features](#planned-features) is still to be built. The [journeys](docs/journeys.md) show how much is done.
 
 ## Contents
 
@@ -40,16 +40,16 @@ It is the running member of the Telo family. Its closest relative and main refer
 | [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
 | [Designs](docs/designs.md) | Round 1 is the best so far and covers every screen and state. See its [record](docs/design-rounds/round-01.md) and the [scores](docs/design-rounds/scoreboard.md) |
 | [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
-| Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written; none is implemented yet |
-| [Technical designs](docs/detailed-designs/README.md) | Written for every requirement; nothing is built yet |
-| [User journeys](docs/journeys.md) and [estimates](docs/estimates/README.md) | Written; every journey is at 0% |
-| Web app | Started: [issue 002](docs/issues/002-first-running-slice.md). The course and most screens are planned |
+| Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written. Each says whether it is implemented |
+| [Technical designs](docs/detailed-designs/README.md) | Written for every requirement; the first parts are built |
+| [User journeys](docs/journeys.md) and [estimates](docs/estimates/README.md) | Written. The journeys show what is done |
+| Web app | Started: [issue 002](docs/issues/002-first-running-slice.md). A race from Home to the finish works. The course and most screens are planned |
 | Issues viewer tests and app tests | Available |
 | Continuous integration and deployment | Planned. [What a host needs](docs/deployment.md) |
 
 ## Planned features
 
-None of these work yet. The [product brief](docs/project-brief.md) has the full details,
+Only parts of speed entry, racing, live metrics and the simulator work yet. The [product brief](docs/project-brief.md) has the full details,
 including why the app does not connect to a treadmill.
 
 - **Live metrics:** speed, pace, distance, calories, heart rate and steps, each labelled with
@@ -118,7 +118,8 @@ The app is an Angular and TypeScript workspace in `frontend/`. It is a static si
 | `npm run build` | Write the production build to `dist/run/browser/` |
 | `npm run format` | Format the files |
 
-**Band:** the app will use a simulated band, labelled as simulated, for demos and tests. No hardware is needed.
+**Band:** open **Band** and press **Use the simulated band** to see a made-up heart rate during a run, labelled as simulated.
+No hardware is needed. The app cannot connect to a real band yet.
 
 To browse the epics and issues, run this from the repository root and open
 <http://127.0.0.1:4321>. It needs no install, and Ctrl+C stops it:

@@ -1,7 +1,8 @@
 # Detailed designs
 
 These designs say how Telo Run meets each requirement in [`docs/specs/`](../specs/L2.md). They are
-written before the code. No application code exists yet, so nothing here is implemented or tested.
+written before the code. [Issue 002](../issues/002-first-running-slice.md) built the first parts. The
+status of each requirement in [`docs/specs/L2.md`](../specs/L2.md) says what works.
 
 Start with the shared pages:
 

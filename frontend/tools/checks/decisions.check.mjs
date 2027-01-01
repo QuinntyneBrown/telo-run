@@ -12,6 +12,7 @@ const built = [
   'one-engine-fed-by-commands',
   'calorie-equations-and-their-order',
   'how-simulated-runners-pace',
+  'no-treadmill-interface',
 ];
 
 test('choices are recorded', () => {

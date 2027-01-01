@@ -2,8 +2,8 @@
 
 Every feature has an `acceptance-tests.md` with one scenario for each acceptance criterion in
 [`docs/specs/L2.md`](../specs/L2.md). This page holds what those scenarios share. The
-[test rules](../../AGENTS.md#test-rules) are mandatory and override any other text. The commands and
-paths below are planned: no test in this tree has been written or run.
+[test rules](../../AGENTS.md#test-rules) are mandatory and override any other text. [Issue 002](../issues/002-first-running-slice.md)
+lists the tests that exist. The other paths below are planned.
 
 ## Order of work (ATDD)
 
