@@ -44,6 +44,8 @@ async function open(): Promise<CourseView> {
 const began = performance.now();
 const view = await open();
 const race = demoRace(seed, start, view.path.length);
+/** Where the race ends, in metres along the path. "none" is a run without an end. */
+const finish = ask.get('finish') === 'none' ? null : number('finish', view.path.length - 40);
 const director = new Director(seed, { still });
 
 let drawn: Shot = 'chase';
@@ -59,7 +61,7 @@ function draw(seconds: number, passed: number, shot?: Shot): void {
     gapBehind: behind,
     gradient: view.path.at(you.metres).gradient,
     longView: false,
-    remaining: view.path.length - you.metres,
+    remaining: finish === null ? Infinity : finish - you.metres,
     surging: false,
   });
   drawn = shot ?? held ?? choice.shot;
@@ -68,6 +70,7 @@ function draw(seconds: number, passed: number, shot?: Shot): void {
     passed,
     runners,
     you: you.id,
+    finish,
     shot: drawn,
     glide: choice.move === 'glide',
     still,
@@ -78,6 +81,7 @@ let seconds = number('time', 10);
 const world = {
   seconds: () => seconds,
   shot: () => drawn,
+  finish: () => view.finishAt,
   /** Draws one moment and keeps it. A second picture just before it gives the blur of a moving camera. */
   freeze(at: number, shot?: Shot, step = 1 / 60): void {
     seconds = at;

@@ -13,7 +13,6 @@ import {
   transformNormalToView,
   uniform,
   vec2,
-  smoothstep,
   uv,
   varying,
   vec3,
@@ -22,22 +21,19 @@ import {
 } from 'three/tsl';
 import type { Node } from 'three/webgpu';
 import {
-  BufferAttribute,
-  CanvasTexture,
+  type CanvasTexture,
   DoubleSide,
   DynamicDrawUsage,
   Group,
   InstancedBufferAttribute,
-  InstancedBufferGeometry,
-  LinearMipmapLinearFilter,
+  type InstancedBufferGeometry,
   Mesh,
   Sphere,
-  SRGBColorSpace,
   Vector3,
 } from 'three/webgpu';
 import { SoftPhysicalMaterial } from '../figure/soft-light';
 import type { PlaceFiles } from './place-files';
-import { seeded } from './seeded';
+import { boughPicture, DRAWN_TREES, treeCards, treePicture, treeShape } from './grown-tree';
 
 type Vec3 = Node<'vec3'>;
 type Num = Node<'float'>;
@@ -61,6 +57,7 @@ export class TreesLayer {
   ) {
     this.object.name = 'trees';
     const whole = [treePicture(false), treePicture(true)];
+    const bough = [boughPicture(false), boughPicture(true)];
     const total = files.trees.length / 4;
     this.larch = Uint8Array.from({ length: total }, (_, i) => {
       // Larches stand more in the open, pines more in the wood: the photo's seasons cannot tell, so chance does.
@@ -70,22 +67,27 @@ export class TreesLayer {
     });
     this.kinds = [0, 1].map((kind) => {
       const level = (detail: 0 | 1 | 2, to: number, most: number): Level => {
-        const g = treeCards(kind === 1, [7, 4, 2][detail]!);
+        const g = detail ? treeCards([0, 4, 2][detail]!) : treeShape(kind === 1);
         const places = new InstancedBufferAttribute(new Float32Array(most * 4), 4);
         places.setUsage(DynamicDrawUsage);
         g.setAttribute('place', places);
-        const mesh = new Mesh(g, this.material(whole[kind]!, kind === 1));
+        const mesh = new Mesh(
+          g,
+          detail
+            ? this.material(whole[kind]!, kind === 1, false)
+            : this.material(bough[kind]!, kind === 1, true),
+        );
         mesh.frustumCulled = false;
         mesh.castShadow = detail < 2;
         mesh.receiveShadow = detail < 2;
         this.object.add(mesh);
         return { mesh, places, to, count: 0 };
       };
-      return [level(0, 46 * share, 160), level(1, 190 * share, 1400), level(2, 1700, 12000)];
+      return [level(0, 40 * share, 160), level(1, 190 * share, 1400), level(2, 1700, 12000)];
     });
   }
 
-  private material(drawn: CanvasTexture, larch: boolean): SoftPhysicalMaterial {
+  private material(drawn: CanvasTexture, larch: boolean, near: boolean): SoftPhysicalMaterial {
     const m = new SoftPhysicalMaterial();
     m.name = larch ? 'larch' : 'pine';
     m.side = DoubleSide;
@@ -96,7 +98,7 @@ export class TreesLayer {
       const c = turn.cos();
       const s = turn.sin();
       const g = positionGeometry;
-      const wide = place.w.mul(mix(float(1.15), float(1.75), hash(chance.mul(91))));
+      const wide = place.w.mul(mix(float(0.95), float(1.5), hash(chance.mul(91))));
       const sway = sin(this.time.mul(1.1).add(place.x)).mul(g.y.mul(g.y)).mul(0.012).mul(place.w);
       const x = g.x.mul(c).sub(g.z.mul(s)).mul(wide).add(sway);
       const z = g.x.mul(s).add(g.z.mul(c)).mul(wide);
@@ -113,12 +115,19 @@ export class TreesLayer {
       );
     })();
     m.normalNode = transformNormalToView(varying(turned)).normalize() as unknown as Vec3;
-    // A whole tree is one of two that were drawn side by side.
-    const other = varying(smoothstep(0.5, 0.501, hash(chance.mul(57)))).mul(0.5);
-    const picture = texture(drawn, uv().mul(vec2(0.5, 1)).add(vec2(other, 0)));
+    // A far tree is one of a few that were drawn side by side.
+    const which = varying(hash(chance.mul(57)).mul(DRAWN_TREES).floor().div(DRAWN_TREES));
+    const picture = texture(
+      drawn,
+      near
+        ? uv()
+        : uv()
+            .mul(vec2(1 / DRAWN_TREES, 1))
+            .add(vec2(which, 0)),
+    );
     const bark = picture.b.sub(picture.r).mul(4).clamp(0, 1);
     const deep = vertexColor().g;
-    const tone = varying(chance);
+    const tone = varying(chance).mul(0.6).add(vertexColor().r.mul(0.4));
     const needles = larch
       ? mix(vec3(0.13, 0.2, 0.045), vec3(0.2, 0.25, 0.07), tone)
       : mix(vec3(0.06, 0.105, 0.045), vec3(0.095, 0.15, 0.058), tone);
@@ -129,7 +138,8 @@ export class TreesLayer {
     ).mul(deep.mul(0.75).add(0.25)) as unknown as Vec3;
     m.colorNode = colour;
     m.opacityNode = picture.a;
-    m.alphaTestNode = float(0.28);
+    m.alphaTestNode = float(near ? 0.4 : 0.3);
+    m.alphaToCoverage = true;
     m.roughnessNode = float(0.85);
     m.specularIntensity = 0.2;
     m.aoNode = deep as unknown as Num;
@@ -180,102 +190,3 @@ export class TreesLayer {
 }
 const sphere = new Sphere();
 const centre = new Vector3();
-
-const crown = (larch: boolean, up: number): number => {
-  const t = Math.max((up - 0.06) / 0.94, 0);
-  return larch
-    ? 0.17 * (1 - t) ** 0.8 * Math.min(1, t * 7 + 0.35)
-    : 0.2 * (1 - t ** 1.7) ** 0.8 * Math.min(1, t * 5 + 0.45);
-};
-
-/** Upright pictures of a whole tree, crossed. */
-function treeCards(larch: boolean, cards: number): InstancedBufferGeometry {
-  const points: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const colours: number[] = [];
-  const index: number[] = [];
-  const half = larch ? 0.21 : 0.25;
-  for (let c = 0; c < cards; c++) {
-    const a = (c / cards) * Math.PI;
-    const start = points.length / 3;
-    for (const [w, up] of [
-      [-1, 0],
-      [1, 0],
-      [1, 1],
-      [-1, 1],
-    ] as const) {
-      points.push(Math.cos(a) * half * w, up, Math.sin(a) * half * w);
-      // Lit as the round crown it stands for.
-      const n = new Vector3(Math.cos(a) * w, 0.45 + up * 0.4, Math.sin(a) * w).normalize();
-      normals.push(n.x, n.y, n.z);
-      uvs.push((w + 1) / 2, up);
-      colours.push(0, 0.55 + up * 0.45, 0);
-    }
-    index.push(start, start + 1, start + 2, start, start + 2, start + 3);
-  }
-  const g = new InstancedBufferGeometry();
-  g.setAttribute('position', new BufferAttribute(new Float32Array(points), 3));
-  g.setAttribute('normal', new BufferAttribute(new Float32Array(normals), 3));
-  g.setAttribute('uv', new BufferAttribute(new Float32Array(uvs), 2));
-  g.setAttribute('color', new BufferAttribute(new Float32Array(colours), 3));
-  g.setIndex(index);
-  return g;
-}
-
-/** Two whole trees, drawn once: boughs in rounds from the back to the front, darker where they hang under others. */
-function treePicture(larch: boolean): CanvasTexture {
-  const wide = 512;
-  const tall = 1024;
-  const canvas = document.createElement('canvas');
-  canvas.width = wide * 2;
-  canvas.height = tall;
-  const c = canvas.getContext('2d')!;
-  c.lineCap = 'round';
-  for (const which of [0, 1]) {
-    const next = seeded((larch ? 60 : 40) + which);
-    const middle = wide * (which + 0.5);
-    const scale = wide / 2 / (larch ? 0.21 : 0.25);
-    c.strokeStyle = 'rgb(40 40 150)';
-    c.lineWidth = 12;
-    c.beginPath();
-    c.moveTo(middle, tall);
-    c.lineTo(middle, tall * 0.08);
-    c.stroke();
-    for (const depth of [0, 0.5, 1])
-      for (let round = 0; round < 25; round++) {
-        const up = 0.07 + ((round + depth * 0.4) / 25) * 0.92;
-        const reach = crown(larch, up) * scale * (0.8 + next() * 0.45);
-        for (let b = 0; b < 6; b++) {
-          const out = (b / 5) * 2 - 1 + (next() - 0.5) * 0.35;
-          const long = reach * out * (1 - depth * 0.28);
-          const y = tall * (1 - up) + (next() - 0.5) * 16;
-          const drop = (larch ? 0.3 : 0.16) * Math.abs(long) + 10 + depth * 12;
-          const steps = Math.max(Math.round(Math.abs(long) / 5), 5);
-          for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            const x = middle + long * t;
-            const at = y - Math.sin(t * 2.2) * 9 + drop * t * t;
-            for (let n = 0; n < 3; n++) {
-              const shade = Math.round(
-                (48 + depth * 62 + next() * 62) * (0.6 + 0.4 * t) * (larch ? 1.1 : 1),
-              );
-              c.strokeStyle = `rgb(${shade} ${shade} ${shade})`;
-              c.lineWidth = 2.4;
-              const a = 0.5 + next() * 2.1;
-              const l = (larch ? 11 : 15) * (0.6 + next() * 0.8);
-              c.beginPath();
-              c.moveTo(x, at);
-              c.lineTo(x + Math.cos(a) * l, at + Math.sin(a) * l);
-              c.stroke();
-            }
-          }
-        }
-      }
-  }
-  const t = new CanvasTexture(canvas);
-  t.colorSpace = SRGBColorSpace;
-  t.minFilter = LinearMipmapLinearFilter;
-  t.anisotropy = 4;
-  return t;
-}

@@ -8,7 +8,7 @@ export interface Spot {
 
 /** Metres kept free beside the lens, and beside the line to you further on. */
 const AT_LENS = 1.25;
-const ON_LINE = 0.5;
+const ON_LINE = 0.72;
 const MOST = 1.7;
 
 const ramp = (from: number, to: number, v: number): number => {

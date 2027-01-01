@@ -48,7 +48,7 @@ export class Picture {
     // Figures are marked in the second picture, so that they neither blur nor smear.
     if (choices.blur) seen.setMRT(mrt({ output, mark: float(0) as unknown as Node }));
     const colour = seen.getTextureNode('output');
-    let made: Node<'vec4'> = colour.min(vec4(6)) as unknown as Node<'vec4'>;
+    let made: Node<'vec4'> = colour.max(vec4(0)).min(vec4(6)) as unknown as Node<'vec4'>;
     if (choices.blur) {
       const mark = seen.getTextureNode('mark');
       const depth = seen.getTextureNode('depth');
@@ -69,16 +69,21 @@ export class Picture {
           const long = step.length();
           step.mulAssign(long.min(0.11).div(long.max(1e-5)));
           const start = interleavedGradientNoise(screenCoordinate.xy).sub(0.5);
-          const sum = vec4(colour.sample(at).rgb, 1).toVar();
+          const sum = vec4(colour.sample(at).rgb.max(vec3(0)).min(vec3(8)), 1).toVar();
           const taps = 13;
           Loop(taps, ({ i }) => {
             const t = float(i).add(start).add(0.5).div(taps).sub(0.5);
             const there = at.add(step.mul(t));
             const own2 = mark.sample(there).r;
             const share = own2.oneMinus();
-            sum.addAssign(vec4(colour.sample(there).rgb.min(vec3(12)).mul(share), share));
+            sum.addAssign(
+              vec4(colour.sample(there).rgb.max(vec3(0)).min(vec3(8)).mul(share), share),
+            );
           });
-          return vec4(mix(sum.rgb.div(sum.w), colour.sample(at).rgb, own), 1);
+          return vec4(
+            mix(sum.rgb.div(sum.w), colour.sample(at).rgb.max(vec3(0)).min(vec3(8)), own),
+            1,
+          );
         })(),
       ) as unknown as Node<'vec4'>;
     }

@@ -94,10 +94,13 @@ export class CourseWorld implements CourseScene {
       remaining: frame.raceMetres === null ? Infinity : frame.raceMetres - frame.you.metres,
       surging: false,
     });
+    const end =
+      frame.raceMetres === null ? null : placeOnStretch(frame.you.metres, frame.raceMetres, length);
     view.draw({
       seconds,
       passed,
       runners,
+      finish: end?.shown ? end.metres : null,
       you: you.id,
       shot: choice.shot,
       glide: choice.move === 'glide',

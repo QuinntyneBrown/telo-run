@@ -77,11 +77,9 @@ export class WaterLayer {
     for (const lake of files.facts.lakes) {
       const surface = lake.level - files.origin.up;
       const deep = float(surface).sub(bed).max(0);
-      const milk = mix(
-        vec3(0.36, 0.52, 0.46),
-        vec3(0.085, 0.36, 0.4),
-        smoothstep(0.05, 1.6, deep),
-      ).mul(sun.strength * 0.2);
+      const milk = mix(vec3(0.2, 0.42, 0.4), vec3(0.05, 0.3, 0.36), smoothstep(0, 0.45, deep)).mul(
+        sun.strength * 0.2,
+      );
       const foam = smoothstep(
         0.1,
         0,
@@ -95,8 +93,19 @@ export class WaterLayer {
       ) as unknown as Vec3;
       m.opacityNode = smoothstep(0, 0.1, deep);
       m.transparent = true;
+      // A little wider than the lake: the ground decides where the shore is.
+      const middle = lake.outline.reduce(
+        ([a, b], [x, y]) => [a + x / lake.outline.length, b + y / lake.outline.length] as const,
+        [0, 0] as readonly [number, number],
+      );
       const outline = new Shape(
-        lake.outline.map(([x, y]) => new Vector2(x - files.origin.east, y - files.origin.north)),
+        lake.outline.map(([x, y]) => {
+          const out = 1 + 7 / Math.hypot(x - middle[0], y - middle[1]);
+          return new Vector2(
+            middle[0] + (x - middle[0]) * out - files.origin.east,
+            middle[1] + (y - middle[1]) * out - files.origin.north,
+          );
+        }),
       );
       const g = new ShapeGeometry(outline);
       g.rotateX(-Math.PI / 2);

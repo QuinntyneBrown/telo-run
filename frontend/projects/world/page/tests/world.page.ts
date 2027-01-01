@@ -12,6 +12,7 @@ interface WorldHooks {
   shot(): Shot;
   seconds(): number;
   facts(): Facts;
+  finish(): number | null;
 }
 declare const world: WorldHooks;
 
@@ -66,6 +67,11 @@ export class WorldPage {
 
   seconds(): Promise<number> {
     return this.page.evaluate(() => world.seconds());
+  }
+
+  /** Metres along the path of the finish that is drawn, or null. */
+  finish(): Promise<number | null> {
+    return this.page.evaluate(() => world.finish());
   }
 
   facts(): Promise<Facts> {

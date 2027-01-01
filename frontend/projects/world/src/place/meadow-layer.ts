@@ -173,7 +173,11 @@ export class MeadowLayer {
     const clump = mx_noise_float(at.mul(1.3)).mul(0.5).add(0.5);
     const made = Fn(() => {
       const grows = plants.r.mul(smoothstep(1.28, 1.75, marks.z.add(tuft.w.mul(0.35))));
-      const near = ring.from > 0 ? smoothstep(ring.from - 4, ring.from + 3, dist(at)) : float(1);
+      // A blade right at the lens would be a post across the picture.
+      const near =
+        ring.from > 0
+          ? smoothstep(ring.from - 4, ring.from + 3, dist(at))
+          : smoothstep(0.7, 1.4, dist(at));
       const far = smoothstep(ring.to + 2, ring.to - ring.to * 0.16, dist(at));
       const stands = smoothstep(0.02, 0.2, grows.mul(1.15).sub(tuft.w.mul(0.75)))
         .mul(near)
@@ -198,8 +202,15 @@ export class MeadowLayer {
       const flat = at
         .add(side.mul(smoothstep(0, 0.1, stands)))
         .add(lean)
-        .add(blown);
-      return vec3(flat.x, this.shape.height(at).add(up.mul(tall).mul(0.94)).sub(0.01), flat.y);
+        .add(blown)
+        // On a bank grass leans out from it, and both ends of a card follow the ground.
+        .sub(vec2(marks.x, marks.y.negate()).clamp(-1, 1).mul(up).mul(tall).mul(0.4));
+      const falls = side.x.mul(marks.x).sub(side.y.mul(marks.y));
+      return vec3(
+        flat.x,
+        this.shape.height(at).add(falls).add(up.mul(tall).mul(0.94)).sub(0.01),
+        flat.y,
+      );
     })();
     m.positionNode = made as unknown as Vec3;
     const up = varying(blade.z);
@@ -219,6 +230,7 @@ export class MeadowLayer {
     if (picture) {
       m.opacityNode = picture.a;
       m.alphaTestNode = float(0.3);
+      m.alphaToCoverage = true;
     }
     m.colorNode = colour;
     m.roughnessNode = float(0.62);
@@ -271,7 +283,11 @@ export class MeadowLayer {
       const off = smoothstep(1.45, 1.8, marks.z);
       const near = ring.from > 0 ? smoothstep(ring.from - 4, ring.from + 3, dist(at)) : float(1);
       const far = smoothstep(ring.to + 2, ring.to - ring.to * 0.16, dist(at));
-      const shown = pink.add(wild.mul(0.62)).mul(off).mul(near).mul(far);
+      const shown = pink
+        .add(wild.mul([0.62, 0.55, 0.26][n]!))
+        .mul(off)
+        .mul(near)
+        .mul(far);
       const lift = mix(float(0.2), float(0.44), pink.mul(hash(head.w.mul(91)))).mul(
         smoothstep(0, 0.2, shown),
       );

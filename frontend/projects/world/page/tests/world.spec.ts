@@ -41,6 +41,22 @@ test.describe('the world on its own page', () => {
     expect((await world.capture()).equals(first)).toBe(true);
   });
 
+  test('draws the finish where the race ends, and none in a run without an end', async ({
+    page,
+  }) => {
+    const world = new WorldPage(page);
+    await world.open('frozen&at=375&tier=low&shot=finish&finish=402');
+    await world.ready();
+    await world.freeze(10, 'finish');
+    expect(await world.finish()).toBe(402);
+    const raced = await world.capture();
+    await world.open('frozen&at=375&tier=low&shot=finish&finish=none');
+    await world.ready();
+    await world.freeze(10, 'finish');
+    expect(await world.finish()).toBeNull();
+    expect((await world.capture()).equals(raced)).toBe(false);
+  });
+
   test('moves by itself when it is not frozen', async ({ page }) => {
     const world = new WorldPage(page);
     await world.open('at=375&tier=low');

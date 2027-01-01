@@ -34,6 +34,7 @@ import type { RunnerFacts } from '../figure/runner-figure';
 import { RunnerFigure } from '../figure/runner-figure';
 import { Air } from '../place/air';
 import { CoursePath } from '../place/course-path';
+import { FinishLayer } from '../place/finish-layer';
 import { FarLayer } from '../place/far-layer';
 import { GroundLayer } from '../place/ground-layer';
 import { GroundShape } from '../place/ground-shape';
@@ -69,6 +70,8 @@ export interface Moment {
   readonly runners: readonly RunnerNow[];
   readonly you: string;
   readonly shot: Shot;
+  /** Metres along the path where the race ends, when it ends on this stretch. */
+  readonly finish?: number | null;
   /** Fly from the last shot instead of cutting. */
   readonly glide?: boolean;
   /** Nothing but the one steady camera, for a runner who asked for less motion. */
@@ -142,6 +145,7 @@ export class CourseView {
   private readonly trees: TreesLayer;
   private readonly stones: StonesLayer;
   private readonly water: WaterLayer;
+  private readonly finish: FinishLayer;
   private readonly watcher: ResizeObserver;
 
   private constructor(
@@ -167,6 +171,7 @@ export class CourseView {
     this.trees = new TreesLayer(files, tier.trees);
     this.stones = new StonesLayer(files, this.path, rocks, tier.stones);
     this.water = new WaterLayer(files, shape, air, { strength: SUN_STRENGTH });
+    this.finish = new FinishLayer(files, this.path);
     const far = new FarLayer(files);
     far.sun.value.copy(this.sun.light.color).multiplyScalar(SUN_STRENGTH / Math.PI);
     scene.add(
@@ -177,6 +182,7 @@ export class CourseView {
       this.trees.object,
       this.stones.object,
       this.water.object,
+      this.finish.object,
       new HousesLayer(files).object,
     );
     scene.add(this.sun.light, this.sun.light.target);
@@ -210,7 +216,7 @@ export class CourseView {
       if (o instanceof Mesh)
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
-          envMapIntensity: 1.25,
+          envMapIntensity: (o.material as Material).name === 'skin' ? 2 : 1.3,
         });
     });
     figure.object.visible = false;
@@ -227,6 +233,11 @@ export class CourseView {
     const person = { figure, feet };
     this.people.set(runner.id, person);
     return person;
+  }
+
+  /** Metres along the path of the finish that is drawn, or null. */
+  get finishAt(): number | null {
+    return this.finish.at;
   }
 
   private share = 1;
@@ -270,11 +281,18 @@ export class CourseView {
       this.camera.coordinateSystem,
     );
     this.place(moment, you);
+    const end = moment.finish ?? null;
+    // Too far off to read, it is left out.
+    this.finish.stand(end !== null && Math.abs(end - you.metres) < 160 ? end : null);
     this.ground.update(position, this.sees);
     this.meadow.update(position, this.files, this.sees);
     this.trees.update(position, this.sees);
     this.stones.update(position, this.tier.stones < 0.3 ? 30 : 120);
-    this.meadow.time.value = this.trees.time.value = this.water.time.value = moment.seconds;
+    this.meadow.time.value =
+      this.trees.time.value =
+      this.water.time.value =
+      this.finish.time.value =
+        moment.seconds;
     this.picture.draw(moment.passed);
   }
 
