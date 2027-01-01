@@ -31,6 +31,14 @@ sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferenc
 sc.cycles.samples=S; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=10
 sc.render.use_persistent_data=True; sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.34
 sc.render.resolution_x,sc.render.resolution_y=W,H; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - High Contrast'; sc.view_settings.exposure=.25; sc.render.image_settings.file_format='PNG'
+if os.environ.get('ENGINE')=='eevee':
+    sc.render.engine='BLENDER_EEVEE'; sc.eevee.taa_render_samples=S; sc.render.use_persistent_data=False
+    for k,v in dict(use_raytracing=True,use_shadows=True,shadow_resolution_scale=1.,motion_blur_steps=2).items():
+        if hasattr(sc.eevee,k): setattr(sc.eevee,k,v)
+    for ch in RUN.values():
+        for q in ch['parts']:
+            for m in q.modifiers:
+                if m.type=='SUBSURF': m.render_levels=1
 # VIEW: "shot@frame,shot@frame" for stills, or "film:shot:first:last"
 if VIEW.startswith('film:'):
     _,ns,a,b=VIEW.split(':'); a,b=int(a),int(b)

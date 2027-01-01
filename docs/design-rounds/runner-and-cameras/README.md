@@ -4,6 +4,12 @@ The look every runner and every shot has to reach or beat. Made with Blender 5.3
 runners are realistic and the race is fast and fun to watch. The place is the invented coast of
 [round 0](../round-0/README.md), not the course.
 
+## In motion
+
+![Side, Chase, Front and Ground in motion](runners.gif)
+
+[Full quality film](runners.mp4): 5 seconds, drawn with Blender's real-time renderer, EEVEE.
+
 ## Shots
 
 | Shot | When | Picture |
@@ -56,4 +62,5 @@ BLENDER_USER_RESOURCES=$TELO_LOOK/blender-user blender -b --factory-startup \
   -P docs/design-rounds/runner-and-cameras/build/film.py -- chase@44,track@44,hero@44,duel@44,shoes@44,drone@44 /tmp 1600 900 90
 ```
 
-`track`, `hero`, `shoes` and `drone` are Side, Front, Ground and Sky. `film:track+chase:30:77` draws moving frames.
+`track`, `hero`, `shoes` and `drone` are Side, Front, Ground and Sky. `film:track+chase:30:69` draws moving
+frames. `ENGINE=eevee` uses the real-time renderer. Do not run two renders at once: the GPU can run out of memory.
