@@ -32,6 +32,7 @@ import {
   Vector3,
 } from 'three/webgpu';
 import { SoftPhysicalMaterial } from '../figure/soft-light';
+import type { GroundShape } from './ground-shape';
 import type { PlaceFiles } from './place-files';
 import { boughPicture, DRAWN_TREES, treeCards, treePicture, treeShape } from './grown-tree';
 
@@ -41,6 +42,8 @@ type Num = Node<'float'>;
 interface Level {
   readonly mesh: Mesh;
   readonly places: InstancedBufferAttribute;
+  /** How much of each tree is left out because it stands before the lens, from 0 to 1. */
+  readonly gone: InstancedBufferAttribute;
   readonly to: number;
   count: number;
 }
@@ -53,6 +56,7 @@ export class TreesLayer {
 
   constructor(
     private readonly files: PlaceFiles,
+    private readonly shape: GroundShape,
     private readonly share = 1,
   ) {
     this.object.name = 'trees';
@@ -71,6 +75,9 @@ export class TreesLayer {
         const places = new InstancedBufferAttribute(new Float32Array(most * 4), 4);
         places.setUsage(DynamicDrawUsage);
         g.setAttribute('place', places);
+        const gone = new InstancedBufferAttribute(new Float32Array(most), 1);
+        gone.setUsage(DynamicDrawUsage);
+        g.setAttribute('gone', gone);
         const mesh = new Mesh(
           g,
           detail
@@ -81,7 +88,7 @@ export class TreesLayer {
         mesh.castShadow = detail < 2;
         mesh.receiveShadow = detail < 2;
         this.object.add(mesh);
-        return { mesh, places, to, count: 0 };
+        return { mesh, places, gone, to, count: 0 };
       };
       return [level(0, 40 * share, 160), level(1, 190 * share, 1400), level(2, 1700, 12000)];
     });
@@ -131,14 +138,17 @@ export class TreesLayer {
     const needles = larch
       ? mix(vec3(0.13, 0.2, 0.045), vec3(0.2, 0.25, 0.07), tone)
       : mix(vec3(0.06, 0.105, 0.045), vec3(0.095, 0.15, 0.058), tone);
-    const colour = mix(
-      needles.mul(picture.r.mul(1.5).add(0.42)),
-      vec3(0.13, 0.085, 0.06),
-      bark,
-    ).mul(deep.mul(0.75).add(0.25)) as unknown as Vec3;
+    const colour = mix(needles.mul(picture.r.mul(1.5).add(0.42)), vec3(0.13, 0.085, 0.06), bark)
+      .mul(deep.mul(0.75).add(0.25))
+      // Shadow maps end close by. Further off a wood lies in the mountain's own shade.
+      .mul(
+        varying(this.shape.marks(place.xz as unknown as Node<'vec2'>).w)
+          .mul(0.72)
+          .add(0.28),
+      ) as unknown as Vec3;
     m.colorNode = colour;
     m.opacityNode = picture.a;
-    m.alphaTestNode = float(near ? 0.4 : 0.3);
+    m.alphaTestNode = float(near ? 0.4 : 0.3).add(varying(attribute('gone', 'float')).mul(0.8));
     m.alphaToCoverage = true;
     m.roughnessNode = float(0.85);
     m.specularIntensity = 0.2;
@@ -155,7 +165,8 @@ export class TreesLayer {
     return m;
   }
 
-  update(camera: Vector3, sees: (sphere: Sphere) => boolean): void {
+  /** `you` is the one the camera looks at: no tree may stand between. */
+  update(camera: Vector3, you: Vector3, sees: (sphere: Sphere) => boolean): void {
     const { trees } = this.files;
     for (const kind of this.kinds) for (const level of kind) level.count = 0;
     for (let i = 0; i < trees.length; i += 4) {
@@ -175,6 +186,7 @@ export class TreesLayer {
         continue;
       const level = levels[n]!;
       if ((level.count + 1) * 4 > level.places.array.length) continue;
+      level.gone.array[level.count] = away < 40 ? inTheWay(camera, you, trees, i) : 0;
       level.places.array.set([trees[i]!, trees[i + 1]!, trees[i + 2]!, tall], level.count * 4);
       level.count++;
     }
@@ -185,8 +197,30 @@ export class TreesLayer {
         level.places.clearUpdateRanges();
         level.places.addUpdateRange(0, level.count * 4);
         level.places.needsUpdate = true;
+        level.gone.clearUpdateRanges();
+        level.gone.addUpdateRange(0, level.count);
+        level.gone.needsUpdate = true;
       }
   }
 }
 const sphere = new Sphere();
 const centre = new Vector3();
+
+/** How much a tree hides of the line from the camera to you, from 0 to 1. */
+export function inTheWay(
+  camera: { x: number; y: number; z: number },
+  you: { x: number; y: number; z: number },
+  trees: ArrayLike<number>,
+  i: number,
+): number {
+  const dx = you.x - camera.x;
+  const dz = you.z - camera.z;
+  const x = trees[i]! - camera.x;
+  const z = trees[i + 2]! - camera.z;
+  const t = Math.min(Math.max((x * dx + z * dz) / (dx * dx + dz * dz || 1), 0), 1);
+  const tall = trees[i + 3]!;
+  // The line passes over a tree that is lower than it.
+  if (camera.y + (you.y - camera.y) * t > trees[i + 1]! + tall) return 0;
+  const free = Math.hypot(x - dx * t, z - dz * t) - tall * 0.24;
+  return Math.min(Math.max((1.6 - free) / 1.2, 0), 1);
+}

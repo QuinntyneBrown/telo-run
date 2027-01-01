@@ -52,6 +52,16 @@ export class GroundShape {
     ) as unknown as Vec2;
   }
 
+  /** The nearest place that the land covers. Beyond its edge the mountains take over. */
+  within(xz: Vec2): Vec2 {
+    const { west, south, wide, deep, cell } = this.files.land;
+    const rim = 14;
+    return xz.clamp(
+      vec2(west + rim, -(south + (deep - 1) * cell) + rim),
+      vec2(west + (wide - 1) * cell - rim, -south - rim),
+    ) as unknown as Vec2;
+  }
+
   /** 1 on the fine ground, 0 beyond it. */
   fine(xz: Vec2): Num {
     return smoothstep(2, 30, insideBy(this.files.ground, xz)) as unknown as Num;

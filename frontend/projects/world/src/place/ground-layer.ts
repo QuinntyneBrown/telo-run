@@ -120,7 +120,7 @@ export class GroundLayer {
       const kept = vec2(at.x, at.z).sub(odd.mul(vec2(at.x.sign(), at.z.sign())).mul(slide));
       return corner.xz.add(kept.mul(cell));
     })() as unknown as Vec2;
-    const xz = flat.toVar();
+    const xz = shape.within(flat).toVar();
     m.positionNode = vec3(xz.x, shape.height(xz), xz.y);
     const here = positionWorld.xz as unknown as Vec2;
     const marks = shape.marks(here).toVar();

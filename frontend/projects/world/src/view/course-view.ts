@@ -168,7 +168,7 @@ export class CourseView {
     this.sun = new Sun(air.sunward, tier.shadows);
     this.ground = new GroundLayer(files, shape, { cells: tier.ground });
     this.meadow = new MeadowLayer(shape, tier.meadow);
-    this.trees = new TreesLayer(files, tier.trees);
+    this.trees = new TreesLayer(files, shape, tier.trees);
     this.stones = new StonesLayer(files, this.path, rocks, tier.stones);
     this.water = new WaterLayer(files, shape, air, { strength: SUN_STRENGTH });
     this.finish = new FinishLayer(files, this.path);
@@ -286,7 +286,8 @@ export class CourseView {
     this.finish.stand(end !== null && Math.abs(end - you.metres) < 160 ? end : null);
     this.ground.update(position, this.sees);
     this.meadow.update(position, this.files, this.sees);
-    this.trees.update(position, this.sees);
+    const at = this.path.beside(you.metres, you.lateral);
+    this.trees.update(position, spot.set(at.x, at.y + 1, at.z), this.sees);
     this.stones.update(position, this.tier.stones < 0.3 ? 30 : 120);
     this.meadow.time.value =
       this.trees.time.value =

@@ -254,7 +254,10 @@ export function hairMaterial(
     m,
     along,
     colour,
-    deep.mul(look.rows > 0 ? 0.3 : look.pulled ? 0.7 : look.curl > 0.8 ? 0.12 : 0.3),
+    // Round the whorl strands run every way at once: no line of light there.
+    smoothstep(0.08, 0.3, at.y)
+      .mul(deep)
+      .mul(look.rows > 0 ? 0.3 : look.pulled ? 0.7 : look.curl > 0.8 ? 0.12 : 0.3),
   );
   return m;
 }

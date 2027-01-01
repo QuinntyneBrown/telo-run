@@ -80,7 +80,7 @@ export class HousesLayer {
     const kind = attribute('kind', 'float');
     const plank = smoothstep(0.02, 0.05, positionLocal.y.mul(3.2).fract()).mul(0.3).add(0.7);
     const stain = mx_noise_float(positionWorld.mul(0.9)).mul(0.25).add(0.9);
-    const wood = vec3(0.105, 0.058, 0.032).mul(plank);
+    const wood = vec3(0.05, 0.034, 0.025).mul(plank);
     const slate = vec3(0.3, 0.29, 0.28).mul(
       mx_noise_float(positionWorld.mul(4)).mul(0.3).add(0.85),
     );

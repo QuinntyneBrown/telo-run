@@ -1,5 +1,15 @@
 // The mountains: real shapes, with the colour and morning light that tools/scenery/build_place.py worked out for this view.
-import { positionWorld, sqrt, texture, uniform, vec2, vec3 } from 'three/tsl';
+import {
+  mix,
+  mx_noise_float,
+  positionWorld,
+  smoothstep,
+  sqrt,
+  texture,
+  uniform,
+  vec2,
+  vec3,
+} from 'three/tsl';
 import type { Node } from 'three/webgpu';
 import {
   BufferAttribute,
@@ -37,8 +47,19 @@ export class FarLayer {
         .div(high - low)
         .clamp(0.002, 0.998),
     );
-    const root = texture(files.horizon, at).rgb;
-    const light = texture(files.horizonLight, at);
+    // Seen from elsewhere on the path, the nearest slopes would stretch that picture into stripes. They take it softly.
+    const close = smoothstep(5200, 1800, level);
+    const soft = <T>(sharp: T, blurred: T): T =>
+      mix(sharp as never, blurred as never, close as never) as unknown as T;
+    const patches = mx_noise_float(positionWorld.mul(0.011))
+      .mul(0.16)
+      .add(mx_noise_float(positionWorld.mul(0.05)).mul(0.1))
+      .mul(close)
+      .add(1);
+    const root = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 5).rgb).mul(
+      patches,
+    );
+    const light = soft(texture(files.horizonLight, at), texture(files.horizonLight, at, 3));
     const sun = light.r.mul(light.r);
     m.colorNode = root
       .mul(root)
