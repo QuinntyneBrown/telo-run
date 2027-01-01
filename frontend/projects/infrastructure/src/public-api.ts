@@ -5,3 +5,5 @@ export * from './bluetooth/simulated-band';
 export * from './bluetooth/web-bluetooth-link';
 export * from './clock/browser-clock';
 export * from './clock/manual-clock';
+export * from './storage/indexed-db-store';
+export * from './storage/memory-store';

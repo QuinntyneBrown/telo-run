@@ -1,7 +1,7 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
 import { inject, provideEnvironmentInitializer } from '@angular/core';
 import { MONOTONIC_CLOCK, SIMULATED_BAND } from '@telo-run/api';
-import { BrowserClock, ManualClock, SimulatedBand } from '@telo-run/infrastructure';
+import { BrowserClock, ManualClock, openStore, SimulatedBand } from '@telo-run/infrastructure';
 import { RACE_SEED } from '../session/run-starter';
 
 /** What a test may choose before the app starts. */
@@ -22,6 +22,7 @@ export function provideTestHooks(): (Provider | EnvironmentProviders)[] {
     provideEnvironmentInitializer(() => {
       const band = inject(SIMULATED_BAND);
       Object.assign((page.teloRunTest ??= {}), {
+        openStore,
         pass: (ms: number) => clock instanceof ManualClock && clock.pass(ms),
         band: band instanceof SimulatedBand ? band.controls : undefined,
       });

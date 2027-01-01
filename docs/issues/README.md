@@ -66,3 +66,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [010 — Drive the FitPro band over Web Bluetooth](010-fitpro-band-driver.md)
 - [011 — Drive a standard heart rate monitor](011-standard-heart-rate-monitor-driver.md)
 - [012 — Play one YouTube entry and report what goes wrong](012-youtube-player-adapter.md)
+- [013 — Keep data in the browser, and cope when it cannot](013-store-on-the-device.md)
