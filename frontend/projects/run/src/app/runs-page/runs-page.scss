@@ -1,9 +1,9 @@
 .runs-page {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-3);
   max-width: var(--page);
   margin: auto;
-  padding: var(--space-3);
+  padding: var(--gap-3);
 }
 
 .runs-page__links {
@@ -19,7 +19,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--gap-2);
 }
 
 .runs-page__list {
@@ -33,8 +33,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) 0;
+  gap: var(--gap-2);
+  padding: var(--gap-2) 0;
   border-bottom: var(--stroke) solid var(--line);
 }
 
@@ -42,12 +42,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: var(--space-2);
+  gap: var(--gap-2);
 }
 
 .runs-page__input {
   min-height: var(--control);
-  padding: 0 var(--space-2);
+  padding: 0 var(--gap-2);
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius);
   background: var(--ground);

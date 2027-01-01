@@ -1,9 +1,9 @@
 .race-setup-page {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-3);
   max-width: var(--page);
   margin: auto;
-  padding: var(--space-3);
+  padding: var(--gap-3);
 }
 
 .race-setup-page__links {
@@ -18,25 +18,25 @@
 .race-setup-page__choices {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--gap-3);
 }
 
 .race-setup-page__choice {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-1);
   min-height: var(--control);
 }
 
 .race-setup-page__field {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--gap-1);
   justify-items: start;
 }
 
 .race-setup-page__input {
   min-height: var(--control);
-  padding: 0 var(--space-2);
+  padding: 0 var(--gap-2);
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius);
   background: var(--ground);

@@ -18,7 +18,7 @@ export function stepIncline(percent: number, step: number): number {
   return Math.min(Math.max(Math.round((percent + step) * 2) / 2, 0), HIGHEST_INCLINE);
 }
 
-/** Seconds for a kilometre, or none when the belt stands still. */
+/** Seconds for a kilometre, or none when you stand still. */
 export function paceSeconds(speedKmh: number): number | null {
   return speedKmh > 0 ? 3600 / speedKmh : null;
 }

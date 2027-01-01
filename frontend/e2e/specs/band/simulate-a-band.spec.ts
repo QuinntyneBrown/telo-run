@@ -8,7 +8,7 @@ test('a run without a band has no heart rate', async ({ app, clock }) => {
   await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1 });
-  await expect(app.run.heartRate).toHaveText(/^—\s*Not connected$/);
+  await expect(app.run.heartRate).toHaveText(/^—\s*no band$/);
 });
 
 test('the runner chooses the simulated band, and every value says so', async ({ app, clock }) => {
@@ -27,7 +27,7 @@ test('the runner chooses the simulated band, and every value says so', async ({ 
   await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 3, seconds: 5 });
-  await expect(app.run.heartRate).toHaveText(/^1[2-6]\d\s*Simulated$/);
+  await expect(app.run.heartRate).toHaveText(/^1[2-6]\d\s*simulated$/);
 });
 
 test('a dropped band leaves the run alone, and comes back', async ({ app, clock, band }) => {
@@ -40,11 +40,11 @@ test('a dropped band leaves the run alone, and comes back', async ({ app, clock,
   await clock.run({ minutes: 1, seconds: 5 });
   await band.dropOut();
   await clock.run({ minutes: 1 });
-  await expect(app.run.heartRate).toHaveText(/^—\s*Signal lost$/);
+  await expect(app.run.heartRate).toHaveText(/^—\s*signal lost$/);
   await expect(app.run.distanceLeft).toHaveText('4.67');
   await band.reconnect();
   await clock.run({ seconds: 1 });
-  await expect(app.run.heartRate).toHaveText(/^\d+\s*Simulated$/);
+  await expect(app.run.heartRate).toHaveText(/^\d+\s*simulated$/);
 });
 
 test('disconnecting ends the values', async ({ app, clock }) => {

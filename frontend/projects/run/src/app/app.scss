@@ -6,8 +6,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
+  gap: var(--gap-3);
+  padding: var(--gap-3);
 }
 
 .app__link {
@@ -20,8 +20,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  gap: var(--gap-3);
+  padding: var(--gap-2) var(--gap-3);
   border-bottom: var(--stroke) solid var(--line);
 }
 
@@ -46,7 +46,7 @@
 
 .app__nav {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--gap-1);
   margin-inline-start: auto;
 }
 
@@ -55,7 +55,7 @@
   align-items: center;
   justify-content: center;
   min-height: var(--control);
-  padding: 0 var(--space-3);
+  padding: 0 var(--gap-3);
   font-weight: var(--weight-strong);
   text-decoration: none;
 

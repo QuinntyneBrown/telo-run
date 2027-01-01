@@ -1,10 +1,10 @@
 .progress-page {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-3);
   grid-template-columns: minmax(0, 1fr);
   max-width: var(--page);
   margin: auto;
-  padding: var(--space-3);
+  padding: var(--gap-3);
 }
 
 .progress-page__links {
@@ -19,20 +19,20 @@
 .progress-page__ranges {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-2);
 }
 
 .progress-page__range,
 .progress-page__summary {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-1);
   min-height: var(--control);
   cursor: pointer;
 }
 
 .progress-page__chart {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-2);
   grid-template-columns: minmax(0, 1fr);
 }

@@ -22,7 +22,7 @@ const wakeLock = (page: Page, works: boolean) =>
 
 const held = (page: Page) => () =>
   page.evaluate(() => (window as unknown as { held: number }).held);
-const advice = 'This device may turn the screen off';
+const advice = 'Your screen may sleep';
 
 test('a long pause lets the screen sleep, and running again keeps it lit', async ({
   app,

@@ -12,8 +12,8 @@ test('each number says its source and formula, during a run and after it', async
   await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1 });
-  await page.getByRole('button', { name: 'Where the numbers come from' }).click();
-  const panel = page.getByRole('region', { name: 'Where the numbers come from' });
+  await page.getByRole('button', { name: 'Where the numbers come from', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Where the numbers come from', exact: true });
   await expect(panel).toContainText('Steps: counted');
   await expect(panel).toContainText('Pace: estimated');
   await expect(panel).toContainText('Distance: estimated');
@@ -24,6 +24,7 @@ test('each number says its source and formula, during a run and after it', async
   await expect(panel).toBeHidden();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await app.run.openDetails();
   await page.getByText('Where the numbers come from').click();
   await expect(page.getByText('Calories: estimated')).toBeVisible();
 });

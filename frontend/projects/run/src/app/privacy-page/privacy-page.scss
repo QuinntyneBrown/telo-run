@@ -1,9 +1,9 @@
 .privacy-page {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-3);
   max-width: var(--page);
   margin: auto;
-  padding: var(--space-3);
+  padding: var(--gap-3);
 }
 
 .privacy-page__links {

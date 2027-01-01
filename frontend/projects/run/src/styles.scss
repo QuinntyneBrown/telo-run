@@ -9,7 +9,7 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font);
-  font-size: var(--text-body);
+  font-size: var(--size-body);
 }
 
 h1,
@@ -26,6 +26,17 @@ button {
 
 a {
   color: inherit;
+}
+
+input {
+  max-width: 100%;
+}
+
+// Screens that are not yet drawn with the design system's own blocks keep plain headings.
+h2,
+legend {
+  font-size: var(--size-label);
+  font-weight: var(--weight-strong);
 }
 
 :focus-visible {

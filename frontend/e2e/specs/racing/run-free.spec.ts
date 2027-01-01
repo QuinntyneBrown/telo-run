@@ -14,8 +14,8 @@ test('a free run counts up and ends by choice, with no race place', async ({
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 6 });
   await expect(page.getByRole('heading', { name: 'Free run' })).toBeVisible();
-  await expect(page.getByText('Km run')).toBeVisible();
-  await expect(page.getByTestId('distance-left')).toHaveText(/^1\.\d\d$/);
+  await expect(page.getByText('km run')).toBeVisible();
+  await expect(page.getByTestId('distance-run')).toHaveText(/^1\.\d\d$/);
   await app.run.pause();
   await app.run.endButton.click();
   await app.run.question.getByRole('button', { name: 'Yes, end run' }).click();

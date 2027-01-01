@@ -1,90 +1,73 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button, RunnerTable } from '@telo-run/components';
 import {
   clockText,
-  finishText,
   distanceText,
-  splits,
-  type RunPoint,
-  paceInUnits,
+  finishText,
   placeSuffix,
   type ResultRow,
   type RunSnapshot,
 } from '@telo-run/domain';
 import { UnitsChoice } from '../session/units-choice';
 
-/** The end of a run on the run screen: a place and a time, or the distance of a race that was not finished. */
+/** The end of a run, below the line: a place and a time, or the distance of a race that was not finished. */
 @Component({
-  selector: 'tr-finish-panel',
-  imports: [Button, RouterLink, RunnerTable],
+  // The band is the design's own element, and its rules reach only its direct children.
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'section[trFinishPanel]',
+  imports: [RouterLink],
   templateUrl: './finish-panel.html',
   styleUrl: './finish-panel.scss',
+  host: { class: 'band band--race band--done', 'aria-label': 'Your result' },
 })
 export class FinishPanel {
   readonly run = input.required<RunSnapshot>();
   /** Empty when the race was not finished. */
   readonly result = input.required<readonly ResultRow[]>();
   readonly distanceM = input.required<number | null>();
-  readonly again = output();
-  readonly points = input<readonly RunPoint[]>([]);
   readonly bests = input<readonly { name: string; ms: number; beforeMs: number }[]>([]);
-  readonly beats = input<readonly { bpm: number; source: string }[]>([]);
-  readonly note = input<string | null>(null);
+  readonly showsDetails = input(false);
+  readonly details = output();
   /** Empty until the run is stored. */
   readonly keptId = input('');
   readonly raced = output<string>();
 
   private readonly units = inject(UnitsChoice).units;
-  protected readonly showsDetails = signal(false);
   protected readonly you = computed(() => {
     const row = this.result().find(({ kind }) => kind === 'you');
     return (
       row && { place: row.place, suffix: placeSuffix(row.place), time: finishText(row.seconds) }
     );
   });
-  protected readonly records = computed(() =>
-    this.bests().map(({ name, ms, beforeMs }) => {
-      // To a tenth first, so that a whole second is not cut to the one before.
-      const whole = (value: number) => Math.round(value / 100) * 100;
-      return `New best ${name}: ${clockText(whole(ms))}, ${clockText(whole(beforeMs - ms))} faster`;
-    }),
-  );
-  protected readonly heart = computed(() => {
-    const beats = this.beats();
-    if (!beats.length) return 'Heart rate: none';
-    const average = Math.round(beats.reduce((sum, beat) => sum + beat.bpm, 0) / beats.length);
-    const highest = Math.max(...beats.map((beat) => beat.bpm));
-    const sources = [...new Set(beats.map((beat) => beat.source))].join(' and ');
-    return `Heart rate: average ${average} bpm, highest ${highest} bpm, ${sources}`;
+
+  /** The result in words. It says only what the result itself says. */
+  protected readonly words = computed(() => {
+    const rows = this.result();
+    const at = rows.findIndex(({ kind }) => kind === 'you');
+    const [ahead, you, behind] = [rows[at - 1], rows[at], rows[at + 1]];
+    if (!you) return { title: `You ran ${this.ran()}`, more: '' };
+    const apart = (one: ResultRow, two: ResultRow) =>
+      `${Math.abs(two.seconds - one.seconds).toFixed(1)} seconds`;
+    const [best] = this.bests();
+    const faster = best && Math.round((best.beforeMs - best.ms) / 1000) * 1000;
+    const record = best && faster && `Your fastest ${best.name}, by ${clockText(faster)}`;
+    if (behind)
+      return { title: `You beat ${behind.name}`, more: record || `By ${apart(you, behind)}` };
+    if (ahead)
+      return {
+        title: 'You made it',
+        more: record || `${ahead.name} was ${apart(ahead, you)} ahead`,
+      };
+    return { title: `${this.goal()} on your own`, more: record || '' };
   });
-  protected readonly splits = computed(() => {
-    const units = this.units();
-    return splits(this.points(), units === 'metric' ? 1000 : 1609.344).map(({ metres, ms }) => ({
-      distance: distanceText(metres, units),
-      time: clockText(ms),
-    }));
-  });
-  protected readonly ran = computed(() => {
-    const units = this.units();
-    const [value, unit] = distanceText(this.run().distanceM, units).split(' ');
-    const goal = this.distanceM();
-    if (goal === null) return `${value} ${unit}`;
-    return `${value} ${unit} of ${Number(distanceText(goal, units).split(' ')[0])} ${unit}`;
-  });
-  protected readonly facts = computed(() => {
-    const { runningMs, pausedMs, averagePaceSeconds, kcal } = this.run();
-    return [
-      { name: 'Running time', value: clockText(runningMs) },
-      { name: 'Paused', value: clockText(pausedMs) },
-      { name: 'Average pace', value: paceInUnits(averagePaceSeconds, this.units()) },
-      { name: 'Calories', value: kcal === null ? '—' : `${Math.round(kcal)} kcal, estimated` },
-    ];
-  });
-  protected readonly rows = computed(() =>
-    this.result().map(({ seconds, projected, ...row }) => ({
-      ...row,
-      value: finishText(seconds) + (projected ? ', projected' : ''),
-    })),
-  );
+
+  private goal(): string {
+    const [value, unit] = distanceText(this.distanceM() ?? 0, this.units()).split(' ');
+    return `${Number(value)} ${unit}`;
+  }
+
+  private ran(): string {
+    const ran = distanceText(this.run().distanceM, this.units());
+    return this.distanceM() === null ? ran : `${ran} of ${this.goal()}`;
+  }
 }

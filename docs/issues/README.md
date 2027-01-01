@@ -194,3 +194,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [176 — Install the app on this computer at https://run.local](176-install-at-run-local.md)
 - [177 — Match the owner's Brookstone band](177-match-the-owners-band.md)
 - [178 — Race on your own steps](178-race-on-your-own-steps.md)
+- [179 — Draw the race as designed](179-draw-the-race-as-designed.md)

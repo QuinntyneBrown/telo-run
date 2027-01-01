@@ -1,0 +1,40 @@
+<div class="finish-details">
+  <div class="row">
+    <button class="btn" type="button" (click)="again.emit()">Run again</button>
+    <a class="btn" routerLink="/progress">Progress</a>
+    @if (run().kcal === null) {
+      <a class="btn" routerLink="/settings">Add height and weight</a>
+      <a class="btn" routerLink="/weight">Add your weight for calories</a>
+    }
+  </div>
+  @for (fact of facts(); track fact.name) {
+    <p>
+      {{ fact.name }} <strong>{{ fact.value }}</strong>
+    </p>
+  }
+  @for (record of records(); track record) {
+    <p>{{ record }}</p>
+  }
+  <p>{{ heart() }}</p>
+  @if (note(); as note) {
+    <p>{{ note }}</p>
+  }
+  <p>Distance and pace: estimated from your band's steps and your stride.</p>
+  @if (splits().length) {
+    <h2>Splits</h2>
+    <ol aria-label="Splits">
+      @for (split of splits(); track $index) {
+        <li>
+          {{ split.distance }} <strong>{{ split.time }}</strong>
+        </li>
+      }
+    </ol>
+  }
+  @if (rows().length > 0) {
+    <tr-runner-table [rows]="rows()" valueHeading="Time" />
+  }
+  <details class="finish-details__sources">
+    <summary>Where the numbers come from</summary>
+    <tr-metric-sources [heartRate]="device()" />
+  </details>
+</div>

@@ -9,6 +9,7 @@ test('a weight added after the first run works out its calories', async ({ app, 
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await app.run.openDetails();
   await page.getByRole('link', { name: 'Add height and weight' }).click();
   await page.getByRole('textbox', { name: /^Weight in/ }).fill('70');
   await page.getByRole('button', { name: 'Save', exact: true }).click();

@@ -1,6 +1,6 @@
 .progress-nav {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--gap-1);
   overflow-x: auto;
   border-bottom: var(--stroke) solid var(--line);
 }
@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--control);
-  padding: 0 var(--space-3);
+  padding: 0 var(--gap-3);
   font-weight: var(--weight-strong);
   text-decoration: none;
 

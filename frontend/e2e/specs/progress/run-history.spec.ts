@@ -47,5 +47,6 @@ test('a run in the history opens its results, with speed over the run', async ({
   await expect(page.getByRole('img', { name: /^Speed over the run/ })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Splits' }).getByRole('listitem')).toHaveCount(5);
   await expect(page.getByText('Heart rate: none')).toBeVisible();
-  await expect(page.getByText('Speed: entered by you.')).toBeVisible();
+  await expect(page.getByText("estimated from your band's steps and your stride")).toBeVisible();
+  await expect(page.getByText(/entered by you/)).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { LOCAL_STORE, MUSIC_PLAYER } from '@telo-run/api';
 import { Button } from '@telo-run/components';
 import type { PlaylistEntry, Repeat } from '@telo-run/domain';
@@ -18,7 +18,6 @@ export class RunMusic implements OnInit {
   private readonly settings = new SettingsRepository(this.store);
   private readonly player = inject(MUSIC_PLAYER);
   protected readonly music = inject(MusicSession);
-  readonly closed = output();
 
   protected readonly modes: readonly { value: Repeat; name: string }[] = [
     { value: 'off', name: 'Repeat off' },

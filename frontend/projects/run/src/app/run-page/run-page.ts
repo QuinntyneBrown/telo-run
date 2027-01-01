@@ -9,9 +9,10 @@ import {
   untracked,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Button, CourseLine, RunnerTable } from '@telo-run/components';
+import { CourseLine, Icon, RunnerTable } from '@telo-run/components';
 import {
   Announcer,
+  clockText,
   distanceText,
   nextRival,
   paceInUnits,
@@ -21,6 +22,7 @@ import {
 } from '@telo-run/domain';
 import { CourseView } from '../course-view/course-view';
 import { EndQuestion } from '../end-question/end-question';
+import { FinishDetails } from '../finish-details/finish-details';
 import { FinishPanel } from '../finish-panel/finish-panel';
 import { MetricSources } from '../metric-sources/metric-sources';
 import { RunMusic } from '../run-music/run-music';
@@ -30,20 +32,29 @@ import { RunSession } from '../session/run-session';
 import { UnitsChoice } from '../session/units-choice';
 
 const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> = {
-  notConnected: 'Not connected',
-  signalLost: 'Signal lost',
-  noSkinContact: 'No skin contact',
-  waiting: 'Waiting',
+  notConnected: 'no band',
+  signalLost: 'signal lost',
+  noSkinContact: 'no contact',
+  waiting: 'waiting',
 };
+
+const panels = {
+  music: 'Music',
+  field: 'Full field',
+  sources: 'Where the numbers come from',
+  details: 'Details',
+};
+type Panel = keyof typeof panels;
 
 @Component({
   selector: 'tr-run-page',
   imports: [
-    Button,
     CourseLine,
     CourseView,
     EndQuestion,
+    FinishDetails,
     FinishPanel,
+    Icon,
     MetricSources,
     RouterLink,
     RunMusic,
@@ -68,6 +79,8 @@ export class RunPage {
   private readonly choice = inject(UnitsChoice);
   private readonly units = this.choice.units;
   protected readonly free = this.session.distanceM === null;
+  /** Nobody to race: how far you ran stands where your place would. */
+  protected readonly alone = computed(() => this.free || this.run().standings.length < 2);
   protected readonly miles = computed(() => this.units() === 'imperial');
   protected readonly raceName = computed(() => {
     if (this.session.distanceM === null) return 'Free run';
@@ -75,10 +88,10 @@ export class RunPage {
     return `${Number(value)} ${unit} race`;
   });
   protected readonly asking = signal(false);
-  protected readonly showsField = signal(false);
-  protected readonly showsMusic = signal(false);
+  /** One panel at a time, over the left of the course. */
+  protected readonly panel = signal<Panel | null>(null);
+  protected readonly panels = panels;
   protected readonly toldOfSleep = signal(false);
-  protected readonly showsSources = signal(false);
   protected readonly noCourse = signal(false);
   /** Each try makes a new scene. */
   protected readonly tries = signal(0);
@@ -96,6 +109,10 @@ export class RunPage {
     () =>
       distanceText(this.run().distanceLeftM ?? this.run().distanceM, this.units()).split(' ')[0],
   );
+  protected readonly distance = computed(
+    () => distanceText(this.run().distanceM, this.units()).split(' ')[0],
+  );
+  protected readonly time = computed(() => clockText(this.run().runningMs));
   protected readonly place = computed(() => {
     const place = this.run().standings.find(({ kind }) => kind === 'you')?.place ?? 1;
     return { place, suffix: placeSuffix(place), size: this.run().standings.length };
@@ -107,7 +124,7 @@ export class RunPage {
   protected readonly heartRate = computed(() => {
     const heartRate = this.session.heartRate();
     if (heartRate.kind === 'none') return { value: '—', source: noHeartRate[heartRate.reason] };
-    const source = heartRate.source === 'simulated' ? 'Simulated' : heartRate.device;
+    const source = heartRate.source === 'simulated' ? 'simulated' : 'measured';
     return { value: `${heartRate.bpm}`, source };
   });
   protected readonly heartRateDevice = computed(() => {
@@ -139,15 +156,10 @@ export class RunPage {
     });
   }
 
-  protected toggle(panel: 'music' | 'field' | 'sources'): void {
-    const show = {
-      music: this.showsMusic,
-      field: this.showsField,
-      sources: this.showsSources,
-    }[panel];
-    if (show()) return this.closePanels();
+  protected toggle(panel: Panel): void {
+    if (this.panel() === panel) return this.closePanels();
     this.opener = document.activeElement as HTMLElement | null;
-    show.set(true);
+    this.panel.set(panel);
     afterNextRender(() => document.querySelector<HTMLElement>('[data-panel] button')?.focus(), {
       injector: this.injector,
     });
@@ -189,11 +201,14 @@ export class RunPage {
   }
 
   protected closePanels(): void {
-    if (!this.showsField() && !this.showsMusic() && !this.showsSources()) return;
-    this.showsField.set(false);
-    this.showsMusic.set(false);
-    this.showsSources.set(false);
+    if (!this.panel()) return;
+    this.panel.set(null);
     this.opener?.focus();
+  }
+
+  protected again(): void {
+    this.panel.set(null);
+    this.session.again();
   }
 
   protected answer(answer: 'end' | 'back'): void {

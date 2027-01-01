@@ -15,7 +15,7 @@ export function oxygenCost(speedKmh: number, inclinePercent: number): number {
 /** Oxygen used at rest, in ml/kg/min. */
 export const REST = 3.5;
 
-/** Estimated kcal a minute, including what the body uses at rest. A belt that stands still adds nothing. */
+/** Estimated kcal a minute, including what the body uses at rest. Standing still adds nothing. */
 export function acsmRate(speedKmh: number, inclinePercent: number, kg: number): number {
   return speedKmh > 0 ? (oxygenCost(speedKmh, inclinePercent) * kg * 5) / 1000 : 0;
 }

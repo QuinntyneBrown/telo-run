@@ -80,7 +80,19 @@ export function bluetoothBreaches(projects) {
 const bem =
   /^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$/;
 
-/** L2-107 AC2: a folder and three files for each component, BEM names of its own block, and tokens for values. */
+/** The classes of the design system, which the app uses as they are. */
+const shared = new Set(
+  [
+    ...readFileSync(
+      new URL('../../../docs/design-system/assets/components.css', import.meta.url),
+      'utf8',
+    )
+      .replace(/\/\*.*?\*\//gs, '')
+      .matchAll(/\.([a-z][\w-]*)/g),
+  ].map((match) => match[1]),
+);
+
+/** L2-107 AC2: a folder and three files for each component, BEM names of its own block or the design system, and tokens for values. */
 export function componentBreaches(projects) {
   const found = [];
   for (const file of sources(projects)) {
@@ -101,7 +113,7 @@ export function componentBreaches(projects) {
         ...[...html.matchAll(/\[class\.([\w-]+)\]/g)].map((match) => match[1]),
       ].filter(Boolean);
       for (const used of names)
-        if (bem.exec(used)?.[1] !== block)
+        if (bem.exec(used)?.[1] !== block && !shared.has(used))
           found.push(
             breach(
               name.replace(/\.ts$/, '.html'),

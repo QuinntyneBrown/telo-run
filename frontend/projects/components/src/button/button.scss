@@ -4,12 +4,12 @@
   justify-content: center;
   min-width: var(--control);
   min-height: var(--control);
-  padding: 0 var(--space-2);
+  padding: 0 var(--gap-2);
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius);
   background: var(--ground);
   color: var(--ink);
-  font-size: var(--text-label);
+  font-size: var(--size-label);
   font-weight: var(--weight-strong);
   text-decoration: none;
   cursor: pointer;

@@ -1,9 +1,9 @@
 .help-page {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-3);
   max-width: var(--page);
   margin: auto;
-  padding: var(--space-3);
+  padding: var(--gap-3);
 }
 
 .help-page__links {
@@ -17,6 +17,6 @@
 
 .help-page__log {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-2);
   justify-items: start;
 }

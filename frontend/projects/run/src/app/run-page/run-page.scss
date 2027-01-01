@@ -1,153 +1,31 @@
-.run-page {
+// The screen is the design system's `run`, `band` and `sheet`. Only what the app adds is here.
+
+// The approved still of the finish. The live course has gone by then.
+.run-page__finish {
+  --pic: url('/pictures/finish.jpg');
+  --pic-wide: url('/pictures/finish-wide.jpg');
+  --pic-tall: url('/pictures/finish-tall.jpg');
+  --pic-strip: url('/pictures/finish-strip.jpg');
+}
+
+// Two messages at once stand one below the other.
+.run-page__says {
+  position: absolute;
+  z-index: var(--z-bar);
+  inset: var(--space-3) 0 auto var(--space-3);
   display: grid;
-  grid-template-rows: 1fr auto auto;
-  height: 100dvh;
-}
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-2);
+  pointer-events: none;
 
-.run-page--over {
-  height: auto;
-  min-height: 100dvh;
-}
-
-// What is said over the picture keeps its own ground, so that it can be read over any view.
-.run-page__stage > h1,
-.run-page__countdown,
-.run-page__message:not(:empty),
-.run-page__sources {
-  padding: var(--space-3);
-
-  summary {
-    min-height: var(--control);
-    cursor: pointer;
+  .run__say {
+    position: static;
+    pointer-events: auto;
   }
 }
 
-.run-page__field {
-  position: relative;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius);
-  background: var(--ground);
-}
-
-tr-run-music {
-  position: relative;
-  padding: var(--space-2);
-  border-radius: var(--radius);
-  background: var(--ground);
-}
-
-.run-page__stage {
-  position: relative;
-  display: grid;
-  align-content: safe center;
-  justify-items: center;
-  gap: var(--space-2);
-  min-height: 0;
-  padding: var(--space-3);
-  overflow: auto;
-  text-align: center;
-}
-
-.run-page__message,
-.run-page__instruction {
-  font-size: var(--text-title);
-  font-weight: var(--weight-display);
-}
-
-.run-page__countdown {
-  font-size: var(--text-count);
-  font-weight: var(--weight-display);
-  line-height: 1;
-}
-
-.run-page__no-course {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2);
-}
-
-.run-page__warning {
-  position: relative;
-  padding: var(--space-2);
-  border-radius: var(--radius);
-  background: var(--ground);
-  font-weight: var(--weight-strong);
-}
-
-.run-page__field {
-  display: grid;
-  justify-items: end;
-  gap: var(--space-2);
-}
-
-.run-page__panel,
-.run-page__numbers {
-  display: flex;
+// A message with something to press wraps on a narrow phone.
+.run__say--act {
   flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.run-page__panel {
-  padding: 0 var(--space-3) var(--space-3);
-}
-
-.run-page__numbers {
-  flex: 1 1 100%;
-  column-gap: var(--space-4);
-}
-
-.run-page__race {
-  flex: 1 1 var(--column);
-}
-
-.run-page__metrics {
-  flex: 1 1 var(--column-wide);
-}
-
-.run-page__actions {
-  flex: 1 1 var(--column-narrow);
-}
-
-.run-page__race,
-.run-page__metrics {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.run-page__gap {
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: start;
-  cursor: pointer;
-}
-
-.run-page__value {
-  font-size: var(--text-metric);
-  font-weight: var(--weight-display);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.run-page__suffix {
-  font-size: var(--text-title);
-}
-
-.run-page__unit,
-.run-page__label {
-  font-size: var(--text-body);
-  font-weight: var(--weight-strong);
-}
-
-.run-page__value + .run-page__label {
-  font-size: var(--text-body);
-  display: block;
-}
-
-.run-page__actions {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  gap: var(--space-2);
 }

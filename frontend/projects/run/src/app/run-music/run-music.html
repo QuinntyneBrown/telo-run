@@ -1,5 +1,4 @@
-<section class="run-music" aria-label="Music">
-  <button trButton type="button" (click)="closed.emit()">Close music</button>
+<div class="run-music">
   <ul class="run-music__list">
     @for (entry of entries(); track entry.id) {
       <li>
@@ -25,4 +24,4 @@
     Volume
     <input #level type="range" min="0" max="100" value="100" (input)="volume(level.value)" />
   </label>
-</section>
+</div>

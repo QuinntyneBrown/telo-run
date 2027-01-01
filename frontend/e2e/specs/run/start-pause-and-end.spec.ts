@@ -48,7 +48,7 @@ test('resume counts down and goes on, and a pause in between holds again', async
   await expect(app.run.countdown).toHaveText('5');
   await clock.run({ seconds: 2 });
   await expect(app.run.countdown).toHaveText('3');
-  await app.run.pause();
+  await app.run.stayPaused();
   await clock.run({ minutes: 1 });
   await expect(app.run.distanceLeft).toHaveText('4.83');
   await app.run.resume();

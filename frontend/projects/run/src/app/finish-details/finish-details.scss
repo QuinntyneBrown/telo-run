@@ -1,0 +1,9 @@
+.finish-details {
+  display: grid;
+  gap: var(--gap-3);
+}
+
+.finish-details__sources summary {
+  min-height: var(--control);
+  cursor: pointer;
+}

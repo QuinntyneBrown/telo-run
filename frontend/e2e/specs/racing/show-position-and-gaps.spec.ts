@@ -4,7 +4,7 @@
 import { expect, test } from '../../support/test';
 
 /** Number, unit, runner and side are separate words, on the screen and for a screen reader. */
-const gapWords = /^\d+\.\d s \p{L}+ (ahead|behind)/u;
+const gapWords = /^\d+\.\d s\s+\p{L}+ (ahead|behind)/u;
 
 for (const size of [
   { width: 320, height: 640 },

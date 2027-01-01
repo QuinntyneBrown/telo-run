@@ -1,16 +1,35 @@
-<div class="course-line" aria-hidden="true">
-  <div class="course-line__done" [style.width.%]="figures().you.percent"></div>
-  @for (figure of figures().others; track figure.id) {
-    <span class="course-line__runner" [style.left.%]="figure.percent"></span>
+<div class="line" aria-hidden="true">
+  <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+    <path class="line__land" [attr.d]="land" />
+    <path class="line__ahead" [attr.d]="line" />
+  </svg>
+  <svg class="line__block" viewBox="0 0 1000 100" preserveAspectRatio="none">
+    <path [attr.d]="block" />
+  </svg>
+  @if (figures().done; as done) {
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" [style.clip-path]="done">
+      <path class="line__done" [attr.d]="line" />
+    </svg>
+  }
+  @if (figures().flag) {
+    <span class="line__flag" style="top: 92%"></span>
+  }
+  @for (other of figures().others; track other.id) {
+    <span
+      class="line__other"
+      [style.left]="other.left"
+      [style.top.%]="other.top"
+      [style.background]="other.colour"
+    ></span>
   }
   <span
-    class="course-line__runner course-line__runner--you"
-    [style.left.%]="figures().you.percent"
+    class="line__you"
+    [style.left]="figures().you.left"
+    [style.top.%]="figures().you.top"
   ></span>
 </div>
-<ul data-spoken aria-label="Everyone on the course">
-  <li>{{ figures().you.text }}</li>
-  @for (figure of figures().others; track figure.id) {
+<ul class="sr" aria-label="Everyone on the course">
+  @for (figure of figures().words; track figure.id) {
     <li>{{ figure.text }}</li>
   }
 </ul>

@@ -1,61 +1,36 @@
-<div class="finish-panel">
-  @if (you(); as you) {
-    <h1 class="finish-panel__result">
-      <span>{{ you.place }}</span><sup class="finish-panel__suffix">{{ you.suffix }}</sup
-      >&ngsp;<span class="finish-panel__size">of {{ result().length }}</span>
-    </h1>
-    <p class="finish-panel__time" data-testid="finish-time">{{ you.time }}</p>
-  } @else {
-    <h1 class="finish-panel__result finish-panel__result--unfinished">You ran {{ ran() }}</h1>
-  }
-  @if (keptId()) {
-    <button trButton="start" type="button" (click)="raced.emit(keptId())">Race this run</button>
-  }
-  <button trButton="main" type="button" (click)="again.emit()">Run again</button>
-  <button
-    trButton
-    type="button"
-    [attr.aria-expanded]="showsDetails()"
-    (click)="showsDetails.set(!showsDetails())"
-  >
-    Details
-  </button>
-  <a trButton routerLink="/progress">Progress</a>
-  <a trButton routerLink="/">Done</a>
-  @if (run().kcal === null) {
-    <a trButton routerLink="/settings">Add height and weight</a>
+<ng-content />
+@if (you(); as you) {
+  <div class="place" data-testid="result">
+    <span class="place__n"
+      >{{ you.place }}<sup>{{ you.suffix }}</sup></span
+    >&ngsp;<span class="place__of">of {{ result().length }}</span>
+  </div>
+  <div class="stat stat--gap">
+    <span class="digit" data-testid="finish-time">{{ you.time }}</span>
+    <span class="stat__name">Your time</span>
+  </div>
+}
+<div class="nums done__words">
+  <h1>{{ words().title }}</h1>
+  @if (words().more; as more) {
+    <p>{{ more }}</p>
   }
 </div>
-@if (showsDetails()) {
-  <section class="finish-panel__details" aria-label="Details">
-    @for (fact of facts(); track fact.name) {
-      <p>
-        {{ fact.name }} <strong>{{ fact.value }}</strong>
-      </p>
-    }
-    @for (record of records(); track record) {
-      <p>{{ record }}</p>
-    }
-    <p>{{ heart() }}</p>
-    @if (note(); as note) {
-      <p>{{ note }}</p>
-    }
-    <p>Distance and pace: estimated from your band's steps and your stride.</p>
-    @if (splits().length) {
-      <h2>Splits</h2>
-      <ol aria-label="Splits">
-        @for (split of splits(); track $index) {
-          <li>
-            {{ split.distance }} <strong>{{ split.time }}</strong>
-          </li>
-        }
-      </ol>
-    }
-    @if (run().kcal === null) {
-      <a trButton routerLink="/weight">Add your weight for calories</a>
-    }
-    @if (rows().length > 0) {
-      <tr-runner-table [rows]="rows()" valueHeading="Time" />
-    }
-  </section>
-}
+<div class="keys">
+  @if (keptId()) {
+    <button type="button" class="btn btn--go keys__pause" (click)="raced.emit(keptId())">
+      Race this run
+    </button>
+  }
+  <div class="keys__group">
+    <button
+      type="button"
+      class="btn"
+      [attr.aria-expanded]="showsDetails()"
+      (click)="details.emit()"
+    >
+      Details
+    </button>
+    <a class="btn" routerLink="/">Done</a>
+  </div>
+</div>

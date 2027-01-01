@@ -67,5 +67,6 @@ test('Change chooses the distance and who to race, and one Start uses them', asy
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ seconds: 10 });
   await expect(page.getByTestId('distance-left')).toHaveText(/^9\.9\d$/);
-  await expect(page.getByTestId('place')).toContainText('of 1');
+  await expect(app.run.place).toBeHidden();
+  await expect(page.getByTestId('distance-run')).toHaveText(/^0\.0\d$/);
 });

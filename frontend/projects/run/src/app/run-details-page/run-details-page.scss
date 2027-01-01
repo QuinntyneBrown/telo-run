@@ -1,18 +1,18 @@
 .run-details-page {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-3);
   max-width: var(--page);
   margin: auto;
-  padding: var(--space-3);
+  padding: var(--gap-3);
 }
 
 .run-details-page__links {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--gap-2);
 }
 
 .run-details-page__fact {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--gap-3);
 }

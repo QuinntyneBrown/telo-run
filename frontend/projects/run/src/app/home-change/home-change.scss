@@ -2,13 +2,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--gap-3) var(--gap-4);
 }
 
 .home-change__pick {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-2);
   margin: 0;
   padding: 0;
   border: 0;
@@ -17,9 +17,9 @@
 .home-change__option {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-1);
   min-height: var(--control);
-  padding: 0 var(--space-2);
+  padding: 0 var(--gap-2);
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius);
   font-weight: var(--weight-strong);

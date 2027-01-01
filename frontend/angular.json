@@ -40,6 +40,7 @@
             ],
             "styles": [
               "../docs/design-system/tokens/tokens.css",
+              "../docs/design-system/assets/components.css",
               "projects/components/src/styles/tokens.scss",
               "projects/run/src/styles.scss"
             ]

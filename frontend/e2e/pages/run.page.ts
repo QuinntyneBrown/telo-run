@@ -25,7 +25,7 @@ export class RunPage {
     this.countdown = page.getByTestId('countdown');
     this.instruction = page.getByRole('heading', { level: 1, name: /^Get ready/ });
     this.place = page.getByTestId('place');
-    this.gap = page.getByRole('button', { name: /full field$/ });
+    this.gap = page.getByRole('button', { name: /whole field$/ });
     this.pace = page.getByTestId('pace');
     this.distanceLeft = page.getByTestId('distance-left');
     this.heartRate = page.getByTestId('heart-rate');
@@ -34,10 +34,12 @@ export class RunPage {
     this.endButton = page.getByRole('button', { name: 'End run', exact: true });
     this.message = page.getByRole('status');
     this.question = page.getByRole('dialog', { name: 'End this run?' });
-    this.standings = page.getByRole('region', { name: 'Full field' }).getByRole('row');
-    this.result = page.getByRole('heading', { level: 1 });
+    this.standings = page.getByRole('region', { name: 'Full field', exact: true }).getByRole('row');
+    this.result = page
+      .getByTestId('result')
+      .or(page.getByRole('heading', { level: 1, name: /^You ran/ }));
     this.finishTime = page.getByTestId('finish-time');
-    this.details = page.getByRole('region', { name: 'Details' });
+    this.details = page.getByRole('region', { name: 'Details', exact: true });
   }
 
   async cancel(): Promise<void> {
@@ -46,6 +48,11 @@ export class RunPage {
 
   async pause(): Promise<void> {
     await this.pauseButton.click();
+  }
+
+  /** Takes back a resume while it still counts down. */
+  async stayPaused(): Promise<void> {
+    await this.page.getByRole('button', { name: 'Stay paused' }).click();
   }
 
   async resume(): Promise<void> {
@@ -71,6 +78,7 @@ export class RunPage {
   }
 
   async runAgain(): Promise<void> {
+    await this.openDetails();
     await this.page.getByRole('button', { name: 'Run again' }).click();
   }
 

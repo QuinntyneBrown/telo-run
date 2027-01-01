@@ -1,181 +1,274 @@
-<main class="run-page" [class.run-page--over]="over()">
-  <div class="run-page__stage">
-    @if (!over()) {
-      @for (attempt of [tries()]; track attempt) {
-        <tr-course-view [frame]="session.frameNow" (failed)="noCourse.set(true)" />
-      }
-    }
-    @if (session.notSaving() && !over()) {
-      <p class="run-page__warning" role="alert">
-        This run cannot be saved as you go. Storage may be full.
-      </p>
-    }
-    @if (session.maySleep() && !toldOfSleep() && !over()) {
-      <div class="run-page__no-course">
-        <p>
-          This device may turn the screen off. Turn off automatic screen lock in its settings for
-          your runs.
-        </p>
-        <button trButton type="button" (click)="toldOfSleep.set(true)">Dismiss</button>
-      </div>
-    }
-    @if (noCourse() && !over()) {
-      <div class="run-page__no-course">
-        <p>The course cannot be drawn on this device. Your run is not affected.</p>
-        <button trButton type="button" (click)="tryCourse()">Try the course again</button>
-      </div>
-    }
-    <p
-      class="run-page__message"
-      role="status"
-      [attr.aria-live]="run().countdown === null ? 'polite' : 'assertive'"
-      [attr.data-spoken]="run().countdown === null ? null : ''"
+<div class="telo run" [class.run--paused]="run().state === 'paused'">
+  <main class="run__main">
+    <div
+      class="run__scene"
+      [class.run-page__finish]="run().state === 'finished'"
+      [class.run__scene--finish]="run().state === 'finished'"
     >
-      {{ message() }}
-    </p>
-    <p aria-live="polite" data-spoken data-testid="announcement">{{ spoken() }}</p>
-    @if (run().countdown; as digit) {
-      <p class="run-page__countdown" data-testid="countdown" aria-hidden="true">{{ digit }}</p>
-    }
-    @if (run().state === 'countdown') {
-      <h1 class="run-page__instruction">Get ready. Your steps move you.</h1>
-    } @else if (!over()) {
-      <h1 data-spoken>{{ raceName() }}</h1>
-    }
-    @if (showsMusic() && !over()) {
-      <tr-run-music data-panel (closed)="closePanels()" />
-    }
-    @if (showsSources() && !over()) {
-      <section
-        id="sources"
-        class="run-page__field"
-        aria-label="Where the numbers come from"
-        data-panel
-      >
-        <button trButton type="button" (click)="closePanels()">Close</button>
-        <tr-metric-sources [heartRate]="heartRateDevice()" />
-      </section>
-    }
-    @if (showsField() && !over()) {
-      <section id="field" class="run-page__field" aria-label="Full field" data-panel>
-        <button trButton type="button" (click)="closePanels()">Close</button>
-        <tr-runner-table [rows]="rows()" valueHeading="Gap" />
-      </section>
-    }
-  </div>
-
-  <tr-course-line [frame]="session.frame()" />
-
-  @if (over()) {
-    @if (session.notStored()) {
-      <div role="alert">
-        <p>This run is not stored yet. Storage may be full. Free some space before you leave.</p>
-        <button trButton="main" type="button" (click)="session.keep()">Try storing again</button>
+      @if (!over()) {
+        @for (attempt of [tries()]; track attempt) {
+          <tr-course-view [frame]="session.frameNow" (failed)="noCourse.set(true)" />
+        }
+      }
+      <div class="run-page__says">
+        <div
+          role="status"
+          [class.run__say]="message() && run().countdown === null"
+          [class.run__say--done]="over()"
+          [class.sr]="run().countdown !== null"
+          [attr.aria-live]="run().countdown === null ? 'polite' : 'assertive'"
+        >
+          @if (message()) {
+            <span>{{ message() }}</span>
+          }
+        </div>
+        @if (session.notSaving() && !over()) {
+          <div class="run__say run__say--act" role="alert">
+            <span>This run cannot be saved as you go. Storage may be full.</span>
+          </div>
+        }
+        @if (session.maySleep() && !toldOfSleep() && !over()) {
+          <div class="run__say run__say--act">
+            <span>Your screen may sleep. Check the device’s sleep setting.</span>
+            <button class="btn" type="button" (click)="toldOfSleep.set(true)">Dismiss</button>
+          </div>
+        }
+        @if (noCourse() && !over()) {
+          <div class="run__say run__say--act">
+            <span>The course cannot be drawn on this device. Your run is not affected.</span>
+            <button class="btn" type="button" (click)="tryCourse()">Try the course again</button>
+          </div>
+        }
+        @if (over() && session.notStored()) {
+          <div class="run__say run__say--act" role="alert">
+            <span
+              >This run is not stored yet. Storage may be full. Free some space before you
+              leave.</span
+            >
+            <button class="btn" type="button" (click)="session.keep()">Try storing again</button>
+          </div>
+        }
+        @if (over() && session.short()) {
+          <section class="run__say run__say--act" aria-labelledby="short-run">
+            <h2 id="short-run">Keep this short run?</h2>
+            <button class="btn" type="button" (click)="session.answerShort(true)">Keep it</button>
+            <button class="btn" type="button" (click)="session.answerShort(false)">
+              Discard it
+            </button>
+          </section>
+        }
       </div>
-    }
-    @if (session.short()) {
-      <section aria-labelledby="short-run">
-        <h2 id="short-run">Keep this short run?</h2>
-        <button trButton="main" type="button" (click)="session.answerShort(true)">Keep it</button>
-        <button trButton type="button" (click)="session.answerShort(false)">Discard it</button>
+      <p class="sr" aria-live="polite" data-testid="announcement">{{ spoken() }}</p>
+    </div>
+
+    @if (panel(); as open) {
+      <section class="sheet" [attr.aria-label]="panels[open]" data-panel>
+        <div class="sheet__head">
+          <h2>{{ panels[open] }}</h2>
+          <button
+            class="btn"
+            type="button"
+            [attr.aria-label]="open === 'music' ? 'Close music' : 'Close'"
+            (click)="closePanels()"
+          >
+            <svg trIcon="x"></svg> <span>Close</span>
+          </button>
+        </div>
+        <div class="sheet__body" tabindex="0" role="group">
+          @if (open === 'details') {
+            <h1 class="sr">Your result</h1>
+          }
+          @switch (open) {
+            @case ('music') {
+              <tr-run-music />
+            }
+            @case ('sources') {
+              <tr-metric-sources [heartRate]="heartRateDevice()" />
+            }
+            @case ('field') {
+              <tr-runner-table [rows]="rows()" valueHeading="Gap" />
+            }
+            @case ('details') {
+              <tr-finish-details
+                [run]="run()"
+                [result]="session.result()"
+                [points]="session.points()"
+                [bests]="session.bests()"
+                [beats]="session.beats()"
+                [note]="session.heartNote()"
+                [device]="heartRateDevice()"
+                (again)="again()"
+              />
+            }
+          }
+        </div>
       </section>
     }
-    <tr-finish-panel
-      [run]="run()"
-      [result]="session.result()"
-      [distanceM]="session.distanceM"
-      [points]="session.points()"
-      [bests]="session.bests()"
-      [beats]="session.beats()"
-      [note]="session.heartNote()"
-      [keptId]="session.keptId()"
-      (raced)="raceThis($event)"
-      (again)="session.again()"
-    />
-    <details class="run-page__sources">
-      <summary>Where the numbers come from</summary>
-      <tr-metric-sources [heartRate]="heartRateDevice()" />
-    </details>
-  } @else {
-    <div class="run-page__panel">
-      @if (run().state !== 'countdown') {
-        <div class="run-page__numbers">
-          <div class="run-page__race">
-            <p class="run-page__value" data-testid="place">
-              <span>{{ place().place }}</span><sup class="run-page__suffix">{{
-                place().suffix
-              }}</sup
-              >&ngsp;<span class="run-page__label">of {{ place().size }}</span>
-            </p>
-            @if (gap(); as gap) {
-              <button
-                type="button"
-                class="run-page__gap"
-                [attr.aria-expanded]="showsField()"
-                (click)="toggle('field')"
-              >
-                <span class="run-page__value">{{ gap.seconds ?? '—' }}</span>
-                @if (gap.seconds) {
-                  &ngsp;<span class="run-page__unit">s</span>
-                }
-                <span class="run-page__label">&ngsp;{{ gap.text }}</span>
-                <span data-spoken>, full field</span>
-              </button>
+
+    @if (over()) {
+      <section
+        trFinishPanel
+        [run]="run()"
+        [result]="session.result()"
+        [distanceM]="session.distanceM"
+        [bests]="session.bests()"
+        [keptId]="session.keptId()"
+        [showsDetails]="panel() === 'details'"
+        (details)="toggle('details')"
+        (raced)="raceThis($event)"
+      >
+        <tr-course-line [frame]="session.frame()" />
+      </section>
+    } @else if (run().countdown !== null) {
+      <section class="band band--count" aria-label="Countdown">
+        <tr-course-line [frame]="session.frame()" />
+        <div class="count" aria-hidden="true">
+          <b data-testid="countdown">{{ run().countdown }}</b>
+        </div>
+        <div class="band__body">
+          <h1>Get ready. Your steps move you.</h1>
+          <div class="keys">
+            @if (run().state === 'resuming') {
+              <button type="button" class="btn" (click)="session.pause()">Stay paused</button>
+            } @else {
+              <button type="button" class="btn" routerLink="/">Cancel start</button>
             }
           </div>
-          <div class="run-page__metrics">
-            <p>
-              <span class="run-page__value" data-testid="pace">{{ pace() }}</span>
-              <span class="run-page__label">Est. pace /{{ miles() ? 'mi' : 'km' }}</span>
-            </p>
-            <p>
-              <span class="run-page__value" data-testid="distance-left">{{ left() }}</span>
-              <span class="run-page__label"
-                >{{ miles() ? 'Mi' : 'Km' }} {{ free ? 'run' : 'left' }}</span
-              >
-            </p>
-            <p data-testid="heart-rate">
-              <span class="run-page__value">{{ heartRate().value }}</span>
-              <span class="run-page__label">{{ heartRate().source }}</span>
-            </p>
-          </div>
         </div>
-      }
-      <div class="run-page__actions">
-        <button
-          trButton
-          type="button"
-          [attr.aria-expanded]="showsMusic()"
-          (click)="toggle('music')"
-        >
-          Music
-        </button>
-        @if (run().state !== 'countdown') {
+      </section>
+    } @else {
+      <section class="band band--race" aria-label="Your race">
+        <h1 class="sr">{{ raceName() }}</h1>
+        <tr-course-line [frame]="session.frame()" />
+        @if (alone()) {
           <button
-            trButton
             type="button"
-            [attr.aria-expanded]="showsSources()"
+            class="place"
+            [attr.aria-expanded]="panel() === 'sources'"
             (click)="toggle('sources')"
           >
-            Where the numbers come from
+            <span class="digit" data-testid="distance-run">{{ distance() }}</span>
+            <span class="place__of">{{ miles() ? 'mi' : 'km' }} run</span>
+            <span class="sr">. Where this comes from</span>
           </button>
+          <button
+            type="button"
+            class="stat"
+            [attr.aria-expanded]="panel() === 'sources'"
+            (click)="toggle('sources')"
+          >
+            <span class="digit" data-testid="time">{{ time() }}</span>
+            <span class="stat__name">Time</span>
+            <span class="sr">. Where this comes from</span>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="place"
+            data-testid="place"
+            [attr.aria-label]="
+              place().place + place().suffix + ' of ' + place().size + '. Where this comes from'
+            "
+            [attr.aria-expanded]="panel() === 'sources'"
+            (click)="toggle('sources')"
+          >
+            <span class="place__n"
+              >{{ place().place }}<sup>{{ place().suffix }}</sup></span
+            >&ngsp;<span class="place__of">of {{ place().size }}</span>
+          </button>
+          @if (gap(); as gap) {
+            <button
+              type="button"
+              class="stat stat--gap"
+              [attr.aria-expanded]="panel() === 'field'"
+              (click)="toggle('field')"
+            >
+              <span class="digit"
+                >{{ gap.seconds ?? '—' }}<small>{{ gap.seconds ? ' s' : '' }}</small></span
+              >&ngsp;<span class="stat__name"
+                >{{ gap.text }} <svg trIcon="chevron-up" class="stat__open"></svg
+              ></span>
+              <span class="sr">. Open the whole field</span>
+            </button>
+          }
         }
-        @switch (run().state) {
-          @case ('countdown') {
-            <button trButton type="button" routerLink="/">Cancel start</button>
+        <div class="nums">
+          <button
+            type="button"
+            class="stat"
+            [attr.aria-expanded]="panel() === 'sources'"
+            (click)="toggle('sources')"
+          >
+            <span class="digit" data-testid="pace">{{ pace() }}</span>
+            <span class="stat__name">Est. pace /{{ miles() ? 'mi' : 'km' }}</span>
+            <span class="sr">. Where this comes from</span>
+          </button>
+          @if (!free) {
+            <button
+              type="button"
+              class="stat"
+              [attr.aria-expanded]="panel() === 'sources'"
+              (click)="toggle('sources')"
+            >
+              <span class="digit" data-testid="distance-left">{{ left() }}</span>
+              <span class="stat__name">{{ miles() ? 'Mi' : 'Km' }} left</span>
+              <span class="sr">. Where this comes from</span>
+            </button>
           }
-          @case ('paused') {
-            <button trButton="main" type="button" (click)="session.resume()">Resume run</button>
-            <button trButton type="button" (click)="asking.set(true)">End run</button>
+          <button
+            type="button"
+            class="stat"
+            data-testid="heart-rate"
+            [attr.aria-label]="
+              heartRate().value + ' ' + heartRate().source + '. Heart rate. Where this comes from'
+            "
+            [attr.aria-expanded]="panel() === 'sources'"
+            (click)="toggle('sources')"
+          >
+            <span class="digit">{{ heartRate().value }}</span>&ngsp;<span class="stat__name"
+              ><span class="beat"><svg trIcon="heart" width="20" height="20"></svg></span>
+              <span class="src">{{ heartRate().source }}</span></span
+            >
+          </button>
+        </div>
+        <div class="keys">
+          @if (run().state === 'paused') {
+            <button type="button" class="btn btn--go keys__pause" (click)="session.resume()">
+              <svg trIcon="play"></svg><span>Resume run</span>
+            </button>
+            <button type="button" class="btn" (click)="asking.set(true)">
+              <svg trIcon="flag" class="run-page__flag"></svg> End run
+            </button>
+          } @else {
+            <button type="button" class="btn keys__pause" (click)="session.pause()">
+              <svg trIcon="pause"></svg><span>Pause run</span>
+            </button>
+            <div class="keys__group">
+              <button
+                type="button"
+                class="btn btn--icon"
+                aria-label="Music"
+                [attr.aria-expanded]="panel() === 'music'"
+                (click)="toggle('music')"
+              >
+                <svg trIcon="music"></svg>
+              </button>
+              <button
+                type="button"
+                class="btn btn--icon"
+                aria-label="Where the numbers come from"
+                [attr.aria-expanded]="panel() === 'sources'"
+                (click)="toggle('sources')"
+              >
+                <svg trIcon="ellipsis"></svg>
+              </button>
+            </div>
           }
-          @default {
-            <button trButton="main" type="button" (click)="session.pause()">Pause run</button>
-          }
-        }
-      </div>
-    </div>
-  }
-</main>
+        </div>
+      </section>
+    }
+  </main>
+</div>
 @if (asking()) {
   <tr-end-question (answered)="answer($event)" />
 }
