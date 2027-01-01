@@ -1,5 +1,5 @@
 // Serves a built app as a static host does: routes answer index.html, a missing file 404, hashed files live a year.
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
@@ -24,6 +24,9 @@ const isFile = (path) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? 
 
 export function serveStatic(folder, port) {
   const root = resolve(folder);
+  // The one source of the security headers, published beside the app (L2-089).
+  const list = join(root, 'headers.json');
+  const headers = isFile(list) ? JSON.parse(readFileSync(list, 'utf8')) : {};
   const server = createServer((request, response) => {
     let path;
     try {
@@ -40,9 +43,9 @@ export function serveStatic(folder, port) {
     }
     const hashed = /-[A-Z0-9]{8}\.\w+$/.test(file);
     response.writeHead(200, {
+      ...headers,
       'Content-Type': types[extname(file)] ?? 'application/octet-stream',
       'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
-      'X-Content-Type-Options': 'nosniff',
     });
     createReadStream(file).pipe(response);
   });
