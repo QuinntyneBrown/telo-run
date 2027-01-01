@@ -39,5 +39,5 @@ See [the definition of done](../definition-of-done.md).
 
 ## Notes
 
-- Imperial units apply on settings and weight only. The run, runs and progress screens still show kilometres.
+- Imperial units apply on settings, weight, runs and progress. The run screen still shows kilometres.
 - The browser tests were written with the code; a separate failing run was not made.

@@ -3,8 +3,15 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LOCAL_STORE, MONOTONIC_CLOCK, type Release, type RemovedRun } from '@telo-run/api';
 import { Button } from '@telo-run/components';
-import { bestStretch, clockText, kilometresText, paceText, type StoredRun } from '@telo-run/domain';
-import { RunRepositoryOnStore } from '@telo-run/infrastructure';
+import {
+  bestStretch,
+  clockText,
+  type StoredRun,
+  distanceText,
+  paceInUnits,
+  type Units,
+} from '@telo-run/domain';
+import { RunRepositoryOnStore, SettingsRepository } from '@telo-run/infrastructure';
 
 const UNDO_MS = 8000;
 const DISTANCES = [
@@ -22,12 +29,12 @@ const day = (instant: string): string =>
     year: 'numeric',
   });
 
-const listed = (run: StoredRun) => ({
+const listed = (run: StoredRun, units: Units) => ({
   id: run.id,
   date: day(run.startedAt),
-  distance: `${kilometresText(run.distanceM)} km`,
+  distance: distanceText(run.distanceM, units),
   time: clockText(run.runningMs),
-  pace: `${paceText(run.distanceM > 0 ? run.runningMs / run.distanceM : null)} /km`,
+  pace: paceInUnits(run.distanceM > 0 ? run.runningMs / run.distanceM : null, units),
 });
 
 /** Past runs and best efforts (L2-080). */
@@ -39,7 +46,9 @@ const listed = (run: StoredRun) => ({
 })
 export class RunsPage implements OnInit, OnDestroy {
   private readonly clock = inject(MONOTONIC_CLOCK);
-  private readonly repository = new RunRepositoryOnStore(inject(LOCAL_STORE));
+  private readonly store = inject(LOCAL_STORE);
+  private readonly repository = new RunRepositoryOnStore(this.store);
+  private units: Units = 'metric';
   private release: Release = () => undefined;
 
   protected readonly loaded = signal(false);
@@ -47,8 +56,9 @@ export class RunsPage implements OnInit, OnDestroy {
   protected readonly bests = signal<readonly { name: string; value: string }[]>([]);
   protected readonly removed = signal<RemovedRun | null>(null);
 
-  ngOnInit(): Promise<void> {
-    return this.read();
+  async ngOnInit(): Promise<void> {
+    this.units = (await new SettingsRepository(this.store).read()).units;
+    await this.read();
   }
 
   ngOnDestroy(): void {
@@ -79,7 +89,7 @@ export class RunsPage implements OnInit, OnDestroy {
 
   private async read(): Promise<void> {
     const runs = await this.repository.summaries();
-    this.runs.set(runs.map(listed));
+    this.runs.set(runs.map((run) => listed(run, this.units)));
     this.bests.set(await this.bestEfforts(runs));
     this.loaded.set(true);
   }
@@ -108,7 +118,7 @@ export class RunsPage implements OnInit, OnDestroy {
     if (longest)
       efforts.push({
         name: 'Longest run',
-        value: `${kilometresText(longest.distanceM)} km on ${day(longest.startedAt)}`,
+        value: `${distanceText(longest.distanceM, this.units)} on ${day(longest.startedAt)}`,
       });
     return efforts;
   }

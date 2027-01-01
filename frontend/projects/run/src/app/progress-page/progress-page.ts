@@ -6,20 +6,23 @@ import { Button, LineChart } from '@telo-run/components';
 import {
   chartSentence,
   clockText,
-  kilometresText,
-  paceText,
   progressSeries,
   type Metric,
   type Range,
   type RunTotals,
+  distanceText,
+  paceInUnits,
+  type Units,
 } from '@telo-run/domain';
-import { RunRepositoryOnStore } from '@telo-run/infrastructure';
+import { RunRepositoryOnStore, SettingsRepository } from '@telo-run/infrastructure';
 
-const metrics: readonly { metric: Metric; name: string; show: (value: number) => string }[] = [
-  { metric: 'distance', name: 'Distance', show: (value) => `${kilometresText(value)} km` },
+const metricsIn = (
+  units: Units,
+): readonly { metric: Metric; name: string; show: (value: number) => string }[] => [
+  { metric: 'distance', name: 'Distance', show: (value) => distanceText(value, units) },
   { metric: 'time', name: 'Time', show: (value) => clockText(value) },
   // The series gives seconds per kilometre.
-  { metric: 'pace', name: 'Average pace', show: (value) => `${paceText(value)} /km` },
+  { metric: 'pace', name: 'Average pace', show: (value) => paceInUnits(value, units) },
   { metric: 'calories', name: 'Calories', show: (value) => `${Math.round(value)} kcal, estimated` },
   { metric: 'heartRate', name: 'Average heart rate', show: (value) => `${Math.round(value)} bpm` },
 ];
@@ -44,7 +47,9 @@ const shortDate = (date: string): string =>
   styleUrl: './progress-page.scss',
 })
 export class ProgressPage implements OnInit {
-  private readonly repository = new RunRepositoryOnStore(inject(LOCAL_STORE));
+  private readonly store = inject(LOCAL_STORE);
+  private readonly repository = new RunRepositoryOnStore(this.store);
+  private readonly units = signal<Units>('metric');
 
   protected readonly ranges: readonly { range: Range; name: string }[] = [
     { range: '4weeks', name: '4 weeks' },
@@ -57,7 +62,7 @@ export class ProgressPage implements OnInit {
   protected readonly runs = signal<readonly RunTotals[]>([]);
 
   protected readonly charts = computed(() =>
-    metrics.map(({ metric, name, show }) => {
+    metricsIn(this.units()).map(({ metric, name, show }) => {
       const series = progressSeries(this.runs(), this.range(), metric, localDate(new Date()));
       const known = series.points.flatMap(({ bucket, value }) =>
         value === null ? [] : [{ bucket, value }],
@@ -84,6 +89,7 @@ export class ProgressPage implements OnInit {
   );
 
   async ngOnInit(): Promise<void> {
+    this.units.set((await new SettingsRepository(this.store).read()).units);
     const runs: RunTotals[] = [];
     for (const run of await this.repository.summaries()) {
       const beats = (await this.repository.points(run.id)).filter((row) => row[4] !== null);

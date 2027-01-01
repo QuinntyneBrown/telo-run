@@ -41,3 +41,19 @@ test('a run after a weight is saved shows estimated calories', async ({ app, clo
   await app.run.openDetails();
   await expect(app.run.details).toContainText(/\d+ kcal, estimated/);
 });
+
+test('runs and progress read in miles when imperial is chosen', async ({ app, clock }) => {
+  await app.settings.open();
+  await app.settings.choose('Imperial');
+  await expect(app.settings.status).toHaveText('Saved.');
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await expect(app.run.finishTime).toBeVisible();
+  await app.runs.open();
+  await expect(app.runs.runs).toContainText('3.11 mi');
+  await expect(app.runs.runs).toContainText('/mi');
+  await app.progress.open();
+  await expect(app.progress.section('Distance')).toContainText('3.11 mi');
+});

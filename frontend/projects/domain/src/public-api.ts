@@ -24,6 +24,7 @@ export * from './history/progress-series';
 export * from './history/recorded-run';
 export * from './history/run-recorder';
 export * from './metrics/text';
+export * from './metrics/unit-text';
 export * from './music/playback';
 export * from './music/playlist';
 export * from './music/youtube-link';
