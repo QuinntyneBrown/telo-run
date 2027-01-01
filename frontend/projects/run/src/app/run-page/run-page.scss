@@ -104,10 +104,6 @@ tr-run-music {
   flex: 1 1 var(--column-wide);
 }
 
-.run-page__speed {
-  flex: 2 1 var(--column-speed);
-}
-
 .run-page__actions {
   flex: 1 1 var(--column-narrow);
 }
@@ -154,15 +150,4 @@ tr-run-music {
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
   gap: var(--space-2);
-}
-
-.run-page__incline {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.run-page__incline-value {
-  font-size: var(--text-title);
-  font-weight: var(--weight-display);
 }

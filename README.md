@@ -56,8 +56,8 @@ including why the app does not connect to a treadmill.
   its source. Calories are always shown as an estimate.
 - **Fitness band:** connects to a Brookstone Smart Health & Fitness Band over Bluetooth for live
   heart rate, steps and other activity data.
-- **Speed entry:** the runner sets the speed shown on the treadmill's console with large, quick
-  controls. The app works out pace and distance from it.
+- **Your steps move you:** the band counts your steps, and your stride turns them into distance. Slow down and the
+  others pull away; speed up and you catch and pass them.
 - **Simulator:** a mock band for development, tests and demos, labelled as simulated.
 - **Racing:** a free run or a chosen distance, against simulated runners, ghosts of previous runs
   or both.
@@ -69,8 +69,8 @@ including why the app does not connect to a treadmill.
   except YouTube works offline after the first load.
 
 **No treadmill connection:** the app does not connect to a treadmill. The owner's Echelon Stride
-enforces security that prevents connectivity. The app cannot read, control or stop the belt: use
-the treadmill's console and safety key, which always win.
+enforces security that prevents connectivity. The app cannot read, control or stop the belt:
+clip on the treadmill's safety key.
 
 ## Prerequisites
 

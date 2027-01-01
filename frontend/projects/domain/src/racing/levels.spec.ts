@@ -4,8 +4,15 @@
 import { fieldTargets, levels, scaleTime } from './levels';
 
 describe('levels of the field', () => {
-  it('has five levels by their 5 km time (AC1)', () => {
-    expect(levels).toEqual({ easy: 2700, steady: 2100, brisk: 1680, fast: 1320, elite: 960 });
+  it('has six levels by their 5 km time (AC1)', () => {
+    expect(levels).toEqual({
+      walk: 3600,
+      easy: 2700,
+      steady: 2100,
+      brisk: 1680,
+      fast: 1320,
+      elite: 960,
+    });
   });
 
   it('scales a time to another distance (AC3)', () => {

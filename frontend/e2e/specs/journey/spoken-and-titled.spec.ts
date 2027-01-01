@@ -23,7 +23,7 @@ test('the start is spoken, and a panel takes focus and gives it back', async ({
   page,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ seconds: 6 });
   await expect(page.getByTestId('announcement')).toHaveText('Go.');

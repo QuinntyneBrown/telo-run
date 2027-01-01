@@ -27,7 +27,7 @@ test('on a phone the tabs fit along the bottom, and a run has none', async ({ ap
   const box = await main.boundingBox();
   expect(box?.width).toBeLessThanOrEqual(390);
   expect((box?.y ?? 0) + (box?.height ?? 0)).toBeCloseTo(844, 0);
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await expect(main).toHaveCount(0);
 });

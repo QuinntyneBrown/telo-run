@@ -17,6 +17,7 @@ export * from './fitpro/fitpro-command-gate';
 export * from './fitpro/fitpro-facts';
 export * from './fitpro/fitpro-frames';
 export * from './gait/cadence';
+export * from './gait/step-tracker';
 export * from './heart-rate/current-heart-rate';
 export * from './heart-rate/decode-heart-rate';
 export * from './heart-rate/heart-rate-view';

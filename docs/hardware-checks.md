@@ -18,6 +18,7 @@ device at a time.
 | Diagnostic recording | Turn recording on, connect, wait a minute, note the value the band shows, save the file | Frames with times and the note are in the file | L2-009 | not verified |
 | Standard monitor | Connect a chest strap or similar | Its name and heart rate show, and its battery if it reports one | L2-018 | not verified |
 | Live heart rate | Connect, sit, then run, beside a reference monitor | Values arrive and are close to the reference | L2-020, L2-022 | not verified |
+| Race on real steps | Start a race, stand still, walk, run, then stop | You stay on the line, move off, pass others, and stop again | L2-115 | not verified |
 | Help when silent | Connect with the phone app still holding the band | The app says to disconnect it from the FitPro2 app | L2-021 | not verified |
 
 ## FitPro band bytes
@@ -42,4 +43,4 @@ its FitPro source, restated in `frontend/projects/domain/src/fitpro/fitpro-facts
 | Screen stays on | Start a run, switch tab and back, and leave the tablet | The screen does not sleep during the run | L2-095 | not verified |
 | Frame rate | Race a field of 11 for 10 minutes on the tablet | 60 frames a second on average, 95 % within 20 ms | L2-067 | not verified |
 | Read at a glance | Ten people look at the run screen for 1 s from a metre | At least 9 name the place and the gap | L2-099 | not verified |
-| Real run | Run 20 minutes, changing speed, and compare the distance with the console | The difference is acceptable, or "Match console" fixes it | L2-110 | not verified |
+| Real run | Set your stride, run 20 minutes, changing pace, and compare the distance with a measured one | The difference is acceptable | L2-110 | not verified |

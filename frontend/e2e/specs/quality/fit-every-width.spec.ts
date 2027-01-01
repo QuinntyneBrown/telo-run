@@ -30,7 +30,7 @@ for (const width of widths)
   test(`the run and its finish fit ${width} pixels`, async ({ app, page, clock }) => {
     await page.setViewportSize({ width, height: 800 });
     await app.home.open();
-    await app.home.quickStart('Run 10').click();
+    await app.home.race('Run', 10);
     // The clock is moved only once the run screen listens to it.
     await expect(app.run.countdown).toBeVisible();
     await clock.run({ minutes: 1 });

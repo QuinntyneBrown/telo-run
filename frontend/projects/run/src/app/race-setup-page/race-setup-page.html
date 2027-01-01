@@ -100,23 +100,12 @@
       }
     </fieldset>
 
-    <label class="race-setup-page__field">
-      Your speed in km/h
-      <input
-        #kmh
-        class="race-setup-page__input"
-        inputmode="decimal"
-        [value]="speed()"
-        (input)="speed.set(kmh.value)"
-      />
-    </label>
-
     @if (problem()) {
       <p class="race-setup-page__problem" role="alert">{{ problem() }}</p>
     }
-    <button trButton="start" type="button" [disabled]="!!problem()" (click)="start()">
+    <button trButton="start" type="button" [disabled]="metres() === null" (click)="start()">
       Start race
     </button>
-    <p>You control the treadmill from its console. Clip on the safety key.</p>
+    <p>Your band's steps move you. Connect it first.</p>
   }
 </main>

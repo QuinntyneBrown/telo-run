@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 
 test('a large countdown can be cancelled', async ({ app, clock }) => {
   await app.home.open();
-  await app.home.quickStart('Jog 8').click();
+  await app.home.race('Jog', 8);
   for (const digit of ['5', '4', '3']) {
     await expect(app.run.countdown).toHaveText(digit);
     const size = await app.run.countdown.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
@@ -17,25 +17,16 @@ test('a large countdown can be cancelled', async ({ app, clock }) => {
   await expect(app.home.heading).toBeVisible();
 });
 
-test('the countdown leaves the speed open', async ({ app, clock }) => {
-  await app.home.open();
-  await app.home.quickStart('Jog 8').click();
-  await expect(app.run.instruction).toHaveText('Bring the belt up to 8.0 km/h at the console');
-  await clock.run({ seconds: 1 });
-  await app.run.speed.step('+0.5');
-  await expect(app.run.instruction).toHaveText('Bring the belt up to 8.5 km/h at the console');
-});
-
 test('pause holds everything, and waits for the runner', async ({ app, clock }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1, seconds: 5 });
   await expect(app.run.distanceLeft).toHaveText('4.83');
   const place = await app.run.place.innerText();
   const marks = await app.run.course.everyone.allInnerTexts();
   await app.run.pause();
-  await expect(app.run.message).toHaveText('Paused. Stop the belt at the console.');
+  await expect(app.run.message).toHaveText('Paused. Everyone waits for you.');
   await clock.run({ minutes: 120 });
   await expect(app.run.distanceLeft).toHaveText('4.83');
   await expect(app.run.place).toHaveText(place);
@@ -49,7 +40,7 @@ test('resume counts down and goes on, and a pause in between holds again', async
   clock,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1, seconds: 5 });
   await app.run.pause();
@@ -68,7 +59,7 @@ test('resume counts down and goes on, and a pause in between holds again', async
 
 test('an unfinished race has no place, and its times are apart', async ({ app, clock }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 12, seconds: 5 });
   await app.run.pause();
@@ -92,7 +83,7 @@ test.describe('with the browser’s own clock', () => {
 
   test('the run starts by itself after the countdown', async ({ app }) => {
     await app.home.open();
-    await app.home.quickStart('Run 10').click();
+    await app.home.race('Run', 10);
     await expect(app.run.countdown).toHaveText('5');
     await expect(app.run.pauseButton).toBeVisible({ timeout: 10_000 });
     await expect(app.run.distanceLeft).toHaveText('4.99');

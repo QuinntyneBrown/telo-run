@@ -32,15 +32,19 @@ These decisions match the brief:
 
 - **The app does not connect to a treadmill.** The owner's Echelon Stride enforces security that
   prevents connectivity. Do not build a treadmill driver, a mock treadmill, belt controls or
-  Fitness Machine Service (FTMS) support. The runner sets the speed shown on the treadmill's console
-  with large, quick controls, and the app works out pace and distance from it.
+  Fitness Machine Service (FTMS) support. No screen sets, reads or reports anything of the treadmill.
+- **The runner's own steps move them.** The band counts steps; steps × the runner's stride is distance, and the pace of
+  the steps is speed ([L2-115](docs/specs/L2.md#l2-115-the-runners-own-steps-move-them),
+  [ADR 0006](docs/adr/0006-steps-move-the-runner.md)). This is a real race with a start and a finish: a slow runner is
+  left behind, and a fast one catches and passes others. Where an older document speaks of a console speed or an
+  incline, L2-115 wins.
 - **The app connects to a Brookstone Smart Health & Fitness Band** over Web Bluetooth. The band
   emits live heart rate, steps and other activity data such as calories. The brief describes its
   protocol and the mock band. Never write to its firmware-update service.
 - **The app has connected to the real device.** On 1 January 2027 the app at `https://run.local` connected to the
   owner's Brookstone band over Web Bluetooth and showed live heart rate; the owner saw it on screen during a run.
-  It uses the service `7e400001-b5a4-…` and heart rate message `15/04`. Steps and calories from this band are not yet
-  read. Checks that only the owner can make stay unverified in [docs/hardware-checks.md](docs/hardware-checks.md)
+  It uses the service `7e400001-b5a4-…` and heart rate message `15/04`. A script also read the band's
+  step count (`15/0C`), which moves the runner; the app itself has not yet run a whole race on the real band. Checks that only the owner can make stay unverified in [docs/hardware-checks.md](docs/hardware-checks.md)
   until the owner records them.
 - **Simulator code is only for testing.** The simulated band exists for development, tests and demos. Never let it
   stand in for the real device in a real run, and never present its values as measured.
@@ -48,10 +52,10 @@ These decisions match the brief:
 ### Rules for every change
 
 - **The runner's safety comes first.** The app cannot control or stop the belt, so never imply that
-  it can. Say that the runner controls the treadmill from its console and that the safety key and
-  the console always win.
-- **Be honest about data.** Label the source of every metric, including speed entered by the runner and
-  values worked out from it. Never present a simulated or estimated value as measured. Show calories
+  it can. Home before the first run, and help, say that the app is not connected to the treadmill and
+  to clip on its safety key. No other screen speaks of the treadmill.
+- **Be honest about data.** Label the source of every metric, including distance and pace
+  estimated from steps. Never present a simulated or estimated value as measured. Show calories
   as an estimate and document the formula and sources.
 - **Never wait for hardware.** Build and test with the mock band. Record what only the owner can
   check on the real band in [docs/hardware-checks.md](docs/hardware-checks.md), and never mark those checks as

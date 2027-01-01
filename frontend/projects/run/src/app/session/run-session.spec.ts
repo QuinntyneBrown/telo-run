@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import { EFFORT_SOURCE, MONOTONIC_CLOCK, SIMULATED_BAND } from '@telo-run/api';
 import { ManualClock, SimulatedBand } from '@telo-run/infrastructure';
 import { BandMonitor } from './band-monitor';
+import { Motion } from './motion';
 import { RunEffort } from './run-effort';
 import { RunSession } from './run-session';
 import { RACE_SEED, RunStarter } from './run-starter';
@@ -24,10 +25,20 @@ describe('RunSession', () => {
           deps: [RunEffort],
         },
         { provide: RACE_SEED, useValue: () => 42 },
+        {
+          provide: Motion,
+          useValue: {
+            connected: () => true,
+            ready: async () => true,
+            speedKmh: () => speedKmh,
+            metres: () => null,
+            useStride: async () => undefined,
+          },
+        },
         RunSession,
       ],
     });
-    await TestBed.inject(RunStarter).start(speedKmh);
+    await TestBed.inject(RunStarter).start({ distanceM: 5000, size: 7, level: 'steady' });
     return { clock, effort: TestBed.inject(RunEffort), session: TestBed.inject(RunSession) };
   };
 
@@ -39,7 +50,7 @@ describe('RunSession', () => {
     expect(session.frame().you.metres).toBeCloseTo(100, 6);
   });
 
-  it('gives the simulated band the effort only while the belt moves the runner', async () => {
+  it('gives the simulated band the effort only while the runner moves', async () => {
     const { clock, effort, session } = await setUp(10);
     expect(effort.effort().speedKmh).toBe(0);
     clock.pass(6000);

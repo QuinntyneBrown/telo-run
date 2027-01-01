@@ -28,7 +28,9 @@
       />
     </svg>
     @if (failed()) {
-      <p class="home-page__problem" role="alert">The run did not open. Press start again.</p>
+      <p class="home-page__problem" role="alert">
+        {{ problem() }} <a routerLink="/band">Your band</a>
+      </p>
     }
     @if (elsewhere()) {
       <p class="home-page__problem">A run is in progress in another tab. Finish it there first.</p>
@@ -46,9 +48,9 @@
         <h1 class="home-page__race">{{ title() }}</h1>
         <p class="home-page__sub">
           @if (last(); as last) {
-            {{ last.speedKmh }} km/h, seven simulated runners
+            Against seven simulated runners.
           } @else {
-            Against seven simulated runners. How fast is your belt, in km/h?
+            Against seven simulated runners. How fast shall they go?
           }
           <a class="home-page__band-state" routerLink="/band">{{ bandState() }}</a>
         </p>
@@ -64,15 +66,15 @@
               Start
             </button>
           } @else {
-            <div class="home-page__starts" role="group" aria-label="Start at a speed, km/h">
+            <div class="home-page__starts" role="group" aria-label="Start a race at this pace">
               @for (quick of starts; track quick.name) {
                 <button
                   trButton="start"
                   type="button"
                   class="home-page__start"
-                  (click)="start(quick.speedKmh)"
+                  (click)="start(quick.level)"
                 >
-                  {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
+                  {{ quick.name }}
                 </button>
               }
             </div>
@@ -90,7 +92,7 @@
     </div>
     @if (changing() && !elsewhere()) {
       <tr-home-change
-        [firstSpeedKmh]="last()?.speedKmh ?? 8"
+        [firstLevel]="last()?.level ?? 'steady'"
         [firstDistanceM]="last()?.distanceM ?? 5000"
       />
     }
@@ -99,8 +101,8 @@
     }
     @if (!last()) {
       <p class="home-page__safety" role="note" aria-label="Safety">
-        You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on
-        the safety key. The safety key and the console always win.
+        Telo Run follows your steps and is not connected to your treadmill. Clip on its safety key
+        before you run.
       </p>
     }
   </section>

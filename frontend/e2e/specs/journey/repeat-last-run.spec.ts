@@ -13,15 +13,15 @@ test('Home repeats the last race in one press, or races it as a ghost', async ({
   await app.raceSetup.choose('3');
   await app.raceSetup.startAt('12');
   await expect(app.run.countdown).toBeVisible();
-  await clock.run({ minutes: 9 });
+  await clock.run({ minutes: 11 });
   await expect(app.run.finishTime).toBeVisible();
 
   await app.home.open();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('1.61 km race');
-  await expect(page.getByRole('main')).toContainText('12 km/h, seven simulated runners');
+  await expect(page.getByRole('main')).toContainText('Against seven simulated runners');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(app.run.countdown).toBeVisible();
-  await clock.run({ minutes: 9 });
+  await clock.run({ minutes: 11 });
   await expect(app.run.result).toContainText('of 4');
 
   await app.home.open();
@@ -29,7 +29,7 @@ test('Home repeats the last race in one press, or races it as a ghost', async ({
   await page.getByRole('radio', { name: 'My last run' }).check();
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(app.run.countdown).toBeVisible();
-  await clock.run({ minutes: 9 });
+  await clock.run({ minutes: 11 });
   await expect(app.run.result).toContainText('of 2');
 });
 
@@ -42,7 +42,7 @@ test('the run screen and result read in miles when imperial is chosen', async ({
   await app.settings.choose('Imperial');
   await expect(app.settings.status).toHaveText('Saved.');
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ seconds: 30 });
   await expect(page.getByTestId('pace')).toHaveText('9:39');
@@ -58,7 +58,7 @@ test('results show splits, and offer to race the run or see progress', async ({
   page,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await app.run.openDetails();
@@ -79,7 +79,7 @@ test('a faster run is named a new best, with sources and heart rate', async ({
   page,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
@@ -90,7 +90,7 @@ test('a faster run is named a new best, with sources and heart rate', async ({
   await app.run.openDetails();
   const details = page.getByRole('region', { name: 'Details' });
   await expect(details).toContainText('New best 5 km: 25:00, 5:00 faster');
-  await expect(details).toContainText('Speed: entered by you');
+  await expect(details).toContainText('Distance and pace: estimated');
   await expect(details).toContainText('Heart rate: none');
 });
 
@@ -103,7 +103,7 @@ test('the history names the race and place, and offers a start when empty', asyn
   await app.runs.open();
   await expect(page.getByRole('link', { name: 'Start a run' })).toBeVisible();
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();

@@ -9,7 +9,7 @@ for (const [answer, kept] of [
 ] as const)
   test(`a very short run asks first: ${answer}`, async ({ app, clock, page }) => {
     await app.home.open();
-    await app.home.quickStart('Run 10').click();
+    await app.home.race('Run', 10);
     await expect(app.run.countdown).toBeVisible();
     await clock.run({ seconds: 30 });
     await page.getByRole('button', { name: 'Pause run' }).click();

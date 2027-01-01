@@ -26,9 +26,6 @@
     <a trButton routerLink="/settings">Add height and weight</a>
   }
 </div>
-@if (keptId()) {
-  <tr-console-distance [runId]="keptId()" />
-}
 @if (showsDetails()) {
   <section class="finish-panel__details" aria-label="Details">
     @for (fact of facts(); track fact.name) {
@@ -43,7 +40,7 @@
     @if (note(); as note) {
       <p>{{ note }}</p>
     }
-    <p>Speed: entered by you. Distance and pace: worked out from it.</p>
+    <p>Distance and pace: estimated from your band's steps and your stride.</p>
     @if (splits().length) {
       <h2>Splits</h2>
       <ol aria-label="Splits">

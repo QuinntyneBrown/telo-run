@@ -7,6 +7,7 @@ import {
   type ConnectResult,
   type Release,
 } from '@telo-run/api';
+import { Subject } from 'rxjs';
 import { currentHeartRate, isHeartRate, type BandTotals, type Reading } from '@telo-run/domain';
 
 const SECOND = 1000;
@@ -28,6 +29,10 @@ export class BandMonitor {
   private readonly now = signal(0);
   /** Today's steps and calories as the band counts them, or null before it says. */
   readonly totals = signal<BandTotals | null>(null);
+  /** Each count of the chosen band, as it arrives. */
+  readonly counted = new Subject<Reading<BandTotals>>();
+  /** Moves on once a second while a band is in use. */
+  readonly tick = this.now.asReadonly();
   private release: Release = () => undefined;
   private connectedAt = 0;
 
@@ -52,8 +57,10 @@ export class BandMonitor {
         if (kind === this.kind() && isHeartRate(reading.value)) this.last.set(reading);
       });
     for (const kind of ['simulated', 'band'] as const)
-      this.sources[kind]?.totals.subscribe(({ value }) => {
-        if (kind === this.kind()) this.totals.set(value);
+      this.sources[kind]?.totals.subscribe((reading) => {
+        if (kind !== this.kind()) return;
+        this.totals.set(reading.value);
+        this.counted.next(reading);
       });
   }
 

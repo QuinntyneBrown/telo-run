@@ -3,6 +3,7 @@ import type { OnInit } from '@angular/core';
 import { Component, computed, inject, Injector, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@telo-run/components';
+import type { Level } from '@telo-run/domain';
 import { WeightRepository } from '@telo-run/infrastructure';
 import { HomeChange } from '../home-change/home-change';
 import { BandMonitor } from '../session/band-monitor';
@@ -45,14 +46,16 @@ export class HomePage implements OnInit {
     return last ? `${last.km} km race` : '5 km race';
   });
 
-  protected readonly starts = [
-    { name: 'Walk', speedKmh: 5 },
-    { name: 'Jog', speedKmh: 8 },
-    { name: 'Run', speedKmh: 10 },
+  /** How fast the seven others go. The runner's own pace is whatever their steps make it. */
+  protected readonly starts: readonly { name: string; level: Level }[] = [
+    { name: 'Walk', level: 'walk' },
+    { name: 'Jog', level: 'steady' },
+    { name: 'Run', level: 'brisk' },
   ];
   protected readonly changing = signal(false);
   private readonly change = viewChild(HomeChange);
   protected readonly failed = signal(false);
+  protected readonly problem = this.starter.problem;
 
   async ngOnInit(): Promise<void> {
     this.elsewhere.set(await this.lock.elsewhere());
@@ -100,8 +103,8 @@ export class HomePage implements OnInit {
     this.failed.set(!(await change.start()));
   }
 
-  protected async start(speedKmh: number): Promise<void> {
+  protected async start(level: Level): Promise<void> {
     this.failed.set(false);
-    this.failed.set(!(await this.starter.start(speedKmh)));
+    this.failed.set(!(await this.starter.start({ distanceM: 5000, size: 7, level })));
   }
 }

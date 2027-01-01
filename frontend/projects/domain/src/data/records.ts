@@ -1,3 +1,4 @@
+import type { Stride } from '../gait/step-tracker';
 import type { Sex } from '../calories/heart-rate-rate';
 import type { Repeat } from '../music/playback';
 import type { Units } from '../progress/body-measures';
@@ -24,6 +25,8 @@ export interface Settings {
   /** The live course behind a run, or the course as one line and nothing to load (L2-066). */
   courseView: 'live' | 'simple';
   quality: 'low' | 'medium' | 'high' | 'ultra';
+  /** One step, as the runner measured it. Null: taken from height (L2-115). */
+  stride: Stride | null;
 }
 
 export interface RememberedDevice {

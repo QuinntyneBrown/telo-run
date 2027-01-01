@@ -40,6 +40,6 @@ test('every screen opens offline after the first load', async ({ app, context, p
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   }
   await page.goto('/');
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
 });

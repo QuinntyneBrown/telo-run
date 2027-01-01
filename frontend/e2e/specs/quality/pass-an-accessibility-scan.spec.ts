@@ -31,7 +31,7 @@ for (const colorScheme of ['light', 'dark'] as const)
 test('the run, its pause and its finish pass the scan at night', async ({ app, clock, page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   expect(await app.information.violations()).toEqual([]);
   await clock.run({ minutes: 1 });

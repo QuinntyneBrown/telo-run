@@ -14,7 +14,7 @@ test('the headers are sent, and another origin is blocked', async ({
   expect(headers['content-security-policy']).toContain("default-src 'self'");
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect(headers['permissions-policy']).toContain('bluetooth=(self)');
-  await expect(app.home.quickStart('Run 10')).toBeVisible();
+  await expect(app.home.quickStart('Run')).toBeVisible();
   const blocked = await page.evaluate(
     () =>
       new Promise<string>((resolve) => {

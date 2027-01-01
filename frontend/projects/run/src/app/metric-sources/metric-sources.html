@@ -1,8 +1,7 @@
 <ul class="metric-sources">
-  <li><b>Speed: entered.</b> The number you set to match your treadmill's console.</li>
-  <li><b>Incline: entered.</b> The number you set to match your treadmill's console.</li>
-  <li><b>Pace: calculated</b> from the speed you entered.</li>
-  <li><b>Distance: calculated</b> from the speed you entered and the time you ran.</li>
+  <li><b>Steps: counted</b> by your band. They move you in the race.</li>
+  <li><b>Distance: estimated</b> from your steps and the stride in your settings.</li>
+  <li><b>Pace: estimated</b> from the same steps, over the last 20 seconds.</li>
   <li>
     @switch (heartRate()) {
       @case ('none') {
@@ -17,9 +16,9 @@
     }
   </li>
   <li>
-    <b>Calories: estimated</b> from the speed and incline you entered and your weight, by the ACSM
-    metabolic equations. With a measured heart rate of 90 bpm or more, and your age and sex, by the
-    equations of Keytel and others (2005). Your own figure will differ.
+    <b>Calories: estimated</b> from that pace, on the flat, and your weight, by the ACSM metabolic
+    equations. With a measured heart rate of 90 bpm or more, and your age and sex, by the equations
+    of Keytel and others (2005). Your own figure will differ.
   </li>
   <li><b>Place and gaps: calculated</b> against simulated runners and your own earlier runs.</li>
 </ul>

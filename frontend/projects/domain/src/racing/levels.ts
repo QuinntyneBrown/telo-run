@@ -1,5 +1,12 @@
 /** The 5 km time of each level, in seconds. */
-export const levels = { easy: 2700, steady: 2100, brisk: 1680, fast: 1320, elite: 960 } as const;
+export const levels = {
+  walk: 3600,
+  easy: 2700,
+  steady: 2100,
+  brisk: 1680,
+  fast: 1320,
+  elite: 960,
+} as const;
 export type Level = keyof typeof levels;
 export type FieldSize = 3 | 5 | 7 | 11;
 

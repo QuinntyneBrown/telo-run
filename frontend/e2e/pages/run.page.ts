@@ -1,9 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { CourseLine } from '../components/course-line';
-import { SpeedControl } from '../components/speed-control';
 
 export class RunPage {
-  readonly speed: SpeedControl;
   readonly course: CourseLine;
   readonly countdown: Locator;
   readonly instruction: Locator;
@@ -23,10 +21,9 @@ export class RunPage {
   readonly details: Locator;
 
   constructor(private readonly page: Page) {
-    this.speed = new SpeedControl(page);
     this.course = new CourseLine(page);
     this.countdown = page.getByTestId('countdown');
-    this.instruction = page.getByRole('heading', { level: 1, name: /^Bring the belt up to/ });
+    this.instruction = page.getByRole('heading', { level: 1, name: /^Get ready/ });
     this.place = page.getByTestId('place');
     this.gap = page.getByRole('button', { name: /full field$/ });
     this.pace = page.getByTestId('pace');

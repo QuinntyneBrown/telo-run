@@ -12,13 +12,12 @@ import {
   type ResultRow,
   type RunSnapshot,
 } from '@telo-run/domain';
-import { ConsoleDistance } from '../console-distance/console-distance';
 import { UnitsChoice } from '../session/units-choice';
 
 /** The end of a run on the run screen: a place and a time, or the distance of a race that was not finished. */
 @Component({
   selector: 'tr-finish-panel',
-  imports: [Button, ConsoleDistance, RouterLink, RunnerTable],
+  imports: [Button, RouterLink, RunnerTable],
   templateUrl: './finish-panel.html',
   styleUrl: './finish-panel.scss',
 })

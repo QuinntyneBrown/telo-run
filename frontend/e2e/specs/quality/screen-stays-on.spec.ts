@@ -31,7 +31,7 @@ test('a long pause lets the screen sleep, and running again keeps it lit', async
 }) => {
   await wakeLock(page, true);
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1 });
   await expect.poll(held(page)).toBe(1);
@@ -56,7 +56,7 @@ test('a device that refuses gets one piece of advice, and the run goes on', asyn
 }) => {
   await wakeLock(page, false);
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1 });
   await expect(page.getByText(advice)).toBeVisible();

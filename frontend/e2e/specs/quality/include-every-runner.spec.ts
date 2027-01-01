@@ -20,7 +20,7 @@ for (const size of [
     await app.home.open();
     await expect(app.home.heading).toBeVisible();
     await check('home');
-    await app.home.quickStart('Run 10').click();
+    await app.home.race('Run', 10);
     await expect(app.run.countdown).toBeVisible();
     await check('countdown');
     await clock.run({ minutes: 2 });
@@ -28,9 +28,6 @@ for (const size of [
     await expect(app.run.standings).toHaveCount(9);
     await check('race with the full field');
     await app.run.closeField();
-    await app.run.speed.openAll();
-    await expect(app.run.speed.allSpeeds).toBeVisible();
-    await check('race with all speeds');
     await app.run.pause();
     await app.run.endButton.click();
     await expect(app.run.question).toBeVisible();

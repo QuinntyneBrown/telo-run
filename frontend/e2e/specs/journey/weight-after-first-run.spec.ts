@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 
 test('a weight added after the first run works out its calories', async ({ app, clock, page }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();

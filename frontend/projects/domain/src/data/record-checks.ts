@@ -1,3 +1,4 @@
+import { strideRange, type Stride } from '../gait/step-tracker';
 import { cleanDeviceName } from '../band/device-name';
 import { longestName, maxEntries, type PlaylistEntry } from '../music/playlist';
 import { videoIdFrom, watchAddress } from '../music/youtube-link';
@@ -22,6 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'device',
   courseView: 'live',
   quality: 'medium',
+  stride: null,
 };
 
 export const asRecord = (value: unknown): Record<string, unknown> | undefined =>
@@ -84,6 +86,14 @@ export const checkPlaylist = (values: readonly unknown[]): PlaylistEntry[] =>
     .filter((entry) => entry !== undefined)
     .slice(0, maxEntries);
 
+const checkStride = (value: unknown): Stride | null => {
+  const found = asRecord(value);
+  const { min, max } = strideRange;
+  return found && between(found['walkCm'], min, max) && between(found['runCm'], min, max)
+    ? { walkCm: found['walkCm'], runCm: found['runCm'] }
+    : null;
+};
+
 /** Every setting has a default, so a damaged one never loses the others. */
 export function readSettings(value: unknown): Settings {
   const found = asRecord(value) ?? {};
@@ -104,6 +114,7 @@ export function readSettings(value: unknown): Settings {
     quality: oneOf(found['quality'], ['low', 'medium', 'high', 'ultra'] as const)
       ? found['quality']
       : DEFAULT_SETTINGS.quality,
+    stride: checkStride(found['stride']),
   };
 }
 

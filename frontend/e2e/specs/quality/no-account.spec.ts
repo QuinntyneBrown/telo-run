@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 
 test('no cookie is set, and no account is asked for', async ({ app, clock, context, page }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();

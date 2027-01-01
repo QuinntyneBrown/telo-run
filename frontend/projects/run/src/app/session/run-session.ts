@@ -7,13 +7,12 @@ import {
   replayRun,
   RunEngine,
   RunRecorder,
-  stepIncline,
-  stepSpeed,
   type RunPoint,
   type SpeedChange,
 } from '@telo-run/domain';
 import { BandMonitor } from './band-monitor';
 import { planField, runPoints } from './ghosts';
+import { Motion } from './motion';
 import { RunEffort } from './run-effort';
 import { RunHistory } from './run-history';
 import { RunLock } from './run-lock';
@@ -22,6 +21,9 @@ import { UnfinishedRun, type SavedRun } from './unfinished-run';
 
 const TICK_MS = 500;
 const SAVE_MS = 5000;
+/** Distance still owed by the runner's steps is caught up over this long, and never in a jump. */
+const CATCH_UP_S = 30;
+const MOST_CATCH_UP = 0.25;
 /** A pause this long lets the screen sleep (L2-095). */
 const SLEEP_AFTER_MS = 10 * 60_000;
 
@@ -30,6 +32,7 @@ const SLEEP_AFTER_MS = 10 * 60_000;
 export class RunSession implements OnDestroy {
   private readonly clock = inject(MONOTONIC_CLOCK);
   private readonly monitor = inject(BandMonitor);
+  private readonly motion = inject(Motion);
   private readonly effort = inject(RunEffort);
   private readonly starter = inject(RunStarter);
   private readonly plan = this.requiredPlan();
@@ -58,6 +61,7 @@ export class RunSession implements OnDestroy {
   readonly distanceM = this.plan.free ? null : this.plan.distanceM;
 
   constructor() {
+    void this.motion.useStride();
     this.lock.hold();
     const { recovered } = this.plan;
     if (recovered) this.restore(recovered);
@@ -92,27 +96,31 @@ export class RunSession implements OnDestroy {
     this.publish();
   }
 
-  step(kmh: number): void {
-    const { speedKmh } = this.engine.snapshot(this.clock.now());
-    this.setSpeed(stepSpeed(speedKmh, kmh));
-  }
+  /** The pace of the runner's steps as last followed, and the distance those steps had made. */
+  private followed: { speedKmh: number; metres: number | null } | null = null;
+  /** What the steps had made when this running began, less the distance run by then. */
+  private steppedOff: number | null = null;
 
-  setSpeed(speedKmh: number): void {
-    this.engine.setSpeed(this.clock.now(), speedKmh);
-    this.changed();
-  }
-
-  stepIncline(percent: number): void {
-    const { inclinePercent } = this.engine.snapshot(this.clock.now());
-    this.engine.setIncline(this.clock.now(), stepIncline(inclinePercent, percent));
-    this.changed();
-  }
-
-  private changed(): void {
-    const { runningMs, speedKmh, inclinePercent } = this.engine.snapshot(this.clock.now());
-    this.changes.push({ atMs: runningMs, speedKmh, inclinePercent });
-    this.publish();
-    this.save();
+  /** Moves the runner as their steps do. Steps taken before the start or in a pause count for nothing. */
+  private follow(): void {
+    const now = this.clock.now();
+    const { state, distanceM, runningMs, speedKmh: before } = this.engine.snapshot(now);
+    if (state === 'finished' || state === 'ended') return;
+    const steps = { speedKmh: this.motion.speedKmh(), metres: this.motion.metres() };
+    if (state !== 'running') this.steppedOff = null;
+    else if (steps.metres !== null) this.steppedOff ??= steps.metres - distanceM;
+    const { followed } = this;
+    if (followed?.speedKmh === steps.speedKmh && followed.metres === steps.metres) return;
+    this.followed = steps;
+    let speedKmh = steps.speedKmh;
+    if (steps.metres !== null && this.steppedOff !== null) {
+      const owed = ((steps.metres - this.steppedOff - distanceM) / CATCH_UP_S) * 3.6;
+      const most = speedKmh * MOST_CATCH_UP;
+      speedKmh += Math.min(Math.max(owed, -most), most);
+    }
+    this.engine.setSpeed(now, speedKmh);
+    const { speedKmh: after, inclinePercent } = this.engine.snapshot(now);
+    if (after !== before) this.changes.push({ atMs: runningMs, speedKmh: after, inclinePercent });
   }
 
   readonly notSaving = inject(UnfinishedRun).failing;
@@ -154,7 +162,7 @@ export class RunSession implements OnDestroy {
     if (id) this.bests.set(await this.history.bests(id).catch(() => []));
   }
 
-  /** The same race from the start, at the speed it began with. */
+  /** The same race from the start. */
   again(): void {
     this.engine = this.newEngine();
     this.keptId.set('');
@@ -202,6 +210,8 @@ export class RunSession implements OnDestroy {
     this.recorder = new RunRecorder();
     this.startedAt = new Date().toISOString();
     this.kept = false;
+    this.followed = null;
+    this.steppedOff = null;
     this.engine.start(this.clock.now());
     this.tick();
   }
@@ -214,6 +224,7 @@ export class RunSession implements OnDestroy {
   }
 
   private publish(): void {
+    this.follow();
     this.engine.setHeartRate(this.clock.now(), this.monitor.heartRate());
     const view = this.read();
     this.view.set(view);

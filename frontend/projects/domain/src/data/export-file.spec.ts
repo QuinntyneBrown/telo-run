@@ -27,6 +27,7 @@ const data: ExportData = {
     youtubeAccepted: '2026-12-01',
     motion: 'device',
     courseView: 'live',
+    stride: { walkCm: 78, runCm: 110 },
     quality: 'medium',
     theme: 'dark',
     shortcuts: false,

@@ -30,7 +30,7 @@ describe('RunRecorder', () => {
       startedAt: '2026-12-31T10:00:00.000Z',
       distanceM: 4.167,
       runningMs: 1500,
-      sources: { speed: ['entered'], heartRate: ['simulated'] },
+      sources: { speed: ['estimated'], heartRate: ['simulated'] },
     });
   });
 

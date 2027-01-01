@@ -2,8 +2,8 @@ import type { OnInit } from '@angular/core';
 import { Component, computed, inject, Injector, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LOCAL_STORE } from '@telo-run/api';
-import { Button, SpeedControl } from '@telo-run/components';
-import { stepSpeed, type StoredRun } from '@telo-run/domain';
+import { Button } from '@telo-run/components';
+import type { Level, StoredRun } from '@telo-run/domain';
 import { RunRepositoryOnStore } from '@telo-run/infrastructure';
 import { ghostChoice, runPoints, type GhostChoice } from '../session/ghosts';
 import { RunStarter } from '../session/run-starter';
@@ -23,16 +23,16 @@ const opponents = [
 ] as const;
 type Against = (typeof opponents)[number]['key'];
 
-/** What Change opens below the line: distance, who to race and the speed. Home's Start uses it. */
+/** What Change opens below the line: distance, who to race and how fast they go. Home's Start uses it. */
 @Component({
   selector: 'tr-home-change',
-  imports: [Button, RouterLink, SpeedControl],
+  imports: [Button, RouterLink],
   templateUrl: './home-change.html',
   styleUrl: './home-change.scss',
 })
 export class HomeChange implements OnInit {
-  /** The speed offered first: the last race's, or a jog. */
-  readonly firstSpeedKmh = input(8);
+  /** How fast the others went in the last race, which is offered first. */
+  readonly firstLevel = input<Level>('steady');
   /** The last race's distance, which is chosen first and offered even when it is not in the list. */
   readonly firstDistanceM = input(5000);
 
@@ -51,7 +51,12 @@ export class HomeChange implements OnInit {
       '5k',
   );
   protected readonly against = signal<Against>('field');
-  readonly speedKmh = linkedSignal(() => this.firstSpeedKmh());
+  protected readonly paces = [
+    { level: 'walk', name: 'Walk' },
+    { level: 'steady', name: 'Jog' },
+    { level: 'brisk', name: 'Run' },
+  ] as const;
+  protected readonly level = linkedSignal(() => this.firstLevel());
   private readonly last = signal<{ run: StoredRun; ghost: GhostChoice } | null>(null);
 
   private readonly chosen = computed(
@@ -79,10 +84,6 @@ export class HomeChange implements OnInit {
     this.last.set({ run, ghost: ghostChoice(run, runPoints(await runs.points(run.id))) });
   }
 
-  protected step(kmh: number): void {
-    this.speedKmh.update((speed) => stepSpeed(speed, kmh));
-  }
-
   /** Starts what is chosen. Answers false when the run screen did not open. */
   start(): Promise<boolean> {
     const { key, metres } = this.chosen();
@@ -90,10 +91,10 @@ export class HomeChange implements OnInit {
       ? this.against()
       : 'field';
     const last = this.last();
-    return this.starter.start(this.speedKmh(), {
+    return this.starter.start({
       distanceM: metres,
       free: key === 'free',
-      level: 'steady',
+      level: this.level(),
       size: 7,
       alone: against === 'ghost' || against === 'none',
       ghosts: last && (against === 'ghost' || against === 'both') ? [last.ghost] : [],

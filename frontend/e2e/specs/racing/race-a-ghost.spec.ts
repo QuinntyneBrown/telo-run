@@ -17,13 +17,13 @@ test('a finished run is raced from the history and from race setup', async ({
   await app.raceSetup.choose('1 mile');
   await app.raceSetup.startAt('12');
   await expect(app.run.countdown).toBeVisible();
-  await clock.run({ minutes: 9 });
+  await clock.run({ minutes: 11 });
   await expect(app.run.finishTime).toBeVisible();
 
   await app.runs.open();
   await page.getByRole('button', { name: 'Race it' }).click();
   await expect(app.run.countdown).toBeVisible();
-  await clock.run({ minutes: 9 });
+  await clock.run({ minutes: 11 });
   await expect(app.run.result).toContainText('of 2');
 
   await app.raceSetup.open();
@@ -43,20 +43,20 @@ test('a finished run is raced from the history and from race setup', async ({
 });
 
 // Traces to: L2-012
-test('a run takes the distance the console shows, and gives it back', async ({
+test('a run takes the distance the runner gives, and gives it back', async ({
   app,
   clock,
   page,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
   await app.runs.open();
   const correct = async (km: string) => {
     await page.getByRole('button', { name: 'Correct distance' }).click();
-    await page.getByRole('textbox', { name: 'Distance on the console, in km' }).fill(km);
+    await page.getByRole('textbox', { name: 'Distance you ran, in km' }).fill(km);
     await page.getByRole('button', { name: 'Use it' }).click();
   };
   await correct('5,2');

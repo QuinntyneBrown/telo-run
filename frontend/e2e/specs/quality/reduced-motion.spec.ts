@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 
 const start = async (app: Parameters<Parameters<typeof test>[2]>[0]['app']) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
 };
 

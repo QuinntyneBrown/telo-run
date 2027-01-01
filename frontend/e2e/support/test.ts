@@ -11,7 +11,7 @@ import { RunPage } from '../pages/run.page';
 import { RunsPage } from '../pages/runs.page';
 import { SettingsPage } from '../pages/settings.page';
 import { WeightPage } from '../pages/weight.page';
-import { TestBand, TestClock } from './test-hooks';
+import { TestBand, TestClock, TestLegs } from './test-hooks';
 
 export interface App {
   home: HomePage;
@@ -31,11 +31,14 @@ export interface App {
 interface Fixtures {
   /** `manual`: the run's time passes only when the test says so. `real`: the browser's own clock. */
   clockMode: 'manual' | 'real';
+  /** What moves the runner: the speed a test sets, or the steps of the simulated band. */
+  motion: 'set' | 'band';
   app: App;
   /** Moves the run's time. */
   clock: TestClock;
   /** Makes the simulated band fail as a real one does. */
   band: TestBand;
+  legs: TestLegs;
   /** Console errors that a test causes on purpose. */
   expectedErrors: RegExp[];
 }
@@ -46,10 +49,11 @@ interface Fixtures {
  */
 export const test = base.extend<Fixtures>({
   clockMode: ['manual', { option: true }],
+  motion: ['set', { option: true }],
   // Playwright needs the empty pattern to read which fixtures this one uses.
   // eslint-disable-next-line no-empty-pattern
   expectedErrors: async ({}, use) => use([]),
-  app: async ({ page, baseURL, clockMode, expectedErrors }, use) => {
+  app: async ({ page, baseURL, clockMode, motion, expectedErrors }, use) => {
     const faults: string[] = [];
     const add = (fault: string) => {
       if (!expectedErrors.some((expected) => expected.test(fault))) faults.push(fault);
@@ -65,9 +69,12 @@ export const test = base.extend<Fixtures>({
         await route.abort();
       },
     );
-    await page.addInitScript((clock) => {
-      Object.assign(window, { teloRunTest: { seed: 42, clock } });
-    }, clockMode);
+    await page.addInitScript(
+      (choices) => {
+        Object.assign(window, { teloRunTest: { seed: 42, ...choices } });
+      },
+      { clock: clockMode, motion },
+    );
     await use({
       home: new HomePage(page),
       run: new RunPage(page),
@@ -86,6 +93,7 @@ export const test = base.extend<Fixtures>({
   },
   clock: async ({ page }, use) => use(new TestClock(page)),
   band: async ({ page }, use) => use(new TestBand(page)),
+  legs: async ({ page }, use) => use(new TestLegs(page)),
 });
 
 export { expect };

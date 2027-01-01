@@ -37,6 +37,9 @@
       {{ monitor.kind() === 'simulated' ? 'simulated band' : 'band' }}. {{ totals.calories }} kcal,
       estimated by it.
     </p>
+    <p data-testid="speed">
+      <b>{{ speed() }}</b>, estimated from your steps.
+    </p>
   }
   <p data-testid="notice">{{ cannot() || message() }}</p>
   @if (off()) {
@@ -60,11 +63,15 @@
     } @else if (support() === 'off' || support() === 'blocked') {
       <button trButton type="button" (click)="check()">Check again</button>
     }
-    <section class="band-page__trying" aria-labelledby="trying">
-      <h2 id="trying">Try the app without a band</h2>
-      <p>The simulated band makes up a heart rate from your speed.</p>
-      <button trButton type="button" (click)="connect('simulated')">Use the simulated band</button>
-    </section>
+    @if (offersSimulator) {
+      <section class="band-page__trying" aria-labelledby="trying">
+        <h2 id="trying">Try the app without a band</h2>
+        <p>The simulated band makes up a heart rate from your speed.</p>
+        <button trButton type="button" (click)="connect('simulated')">
+          Use the simulated band
+        </button>
+      </section>
+    }
   } @else {
     <button trButton type="button" (click)="monitor.disconnect()">Disconnect</button>
   }

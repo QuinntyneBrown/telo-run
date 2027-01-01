@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 
 test('a finished run that does not fit is stored on trying again', async ({ app, clock, page }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   // Storage is full for finished runs only.
   await page.evaluate(() => {
@@ -31,7 +31,7 @@ test('saves that fail during a run are said once, and the run goes on', async ({
   page,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await page.evaluate(() => {
     IDBObjectStore.prototype.put = () => {

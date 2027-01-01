@@ -29,6 +29,7 @@ const distances = [
   { key: 'own', name: 'My own', metres: 0 },
 ];
 const levels: readonly { level: Level; name: string }[] = [
+  { level: 'walk', name: 'Walk, 5 km in 60:00' },
   { level: 'easy', name: 'Easy, 5 km in 45:00' },
   { level: 'steady', name: 'Steady, 5 km in 35:00' },
   { level: 'brisk', name: 'Brisk, 5 km in 28:00' },
@@ -55,7 +56,6 @@ export class RaceSetupPage implements OnInit {
   protected readonly own = signal('');
   protected readonly level = signal<Level | 'mine'>('steady');
   protected readonly size = signal<FieldSize>(7);
-  protected readonly speed = signal('8');
   protected readonly failed = signal(false);
   /** The choices show once the kept ones are in, so that loading never overwrites a press. */
   protected readonly ready = signal(false);
@@ -99,20 +99,15 @@ export class RaceSetupPage implements OnInit {
   protected readonly myPaceText = computed(() => clockText((this.myPace() ?? 0) * 1000));
   protected readonly anyGhost = computed(() => this.ghosts().some(({ covers }) => covers));
 
-  private readonly metres = computed(() => {
+  protected readonly metres = computed(() => {
     if (this.distance() !== 'own')
       return distances.find((item) => item.key === this.distance())?.metres ?? 5000;
     const km = parseDecimal(this.own());
     return km !== undefined && km >= 0.5 && km <= 42.2 ? km * 1000 : null;
   });
-  private readonly speedKmh = computed(() => {
-    const kmh = parseDecimal(this.speed());
-    return kmh !== undefined && kmh > 0 && kmh <= 30 ? kmh : null;
-  });
   protected readonly problem = computed(() => {
-    if (this.failed()) return 'The run did not open. Press start again.';
     if (this.metres() === null) return 'Enter a distance from 0.5 to 42.2 km.';
-    return this.speedKmh() === null ? 'Enter a speed above 0, up to 30 km/h.' : '';
+    return this.failed() ? this.starter.problem() : '';
   });
 
   async ngOnInit(): Promise<void> {
@@ -137,7 +132,6 @@ export class RaceSetupPage implements OnInit {
     if (typeof kept['own'] === 'string') this.own.set(kept['own'].slice(0, 8));
     if (levels.some((item) => item.level === kept['level'])) this.level.set(kept['level'] as Level);
     if (sizes.includes(kept['size'] as FieldSize)) this.size.set(kept['size'] as FieldSize);
-    if (typeof kept['speed'] === 'string') this.speed.set(kept['speed'].slice(0, 8));
   }
 
   protected choose(id: string, chosen: boolean): void {
@@ -146,14 +140,12 @@ export class RaceSetupPage implements OnInit {
 
   protected async start(): Promise<void> {
     const distanceM = this.metres();
-    const speedKmh = this.speedKmh();
-    if (distanceM === null || speedKmh === null) return;
+    if (distanceM === null) return;
     const choices = {
       distance: this.distance(),
       own: this.own(),
       level: this.level(),
       size: this.size(),
-      speed: this.speed(),
     };
     await this.store.transact(['settings'], (writer) => writer.put('settings', 'race', choices));
     this.failed.set(false);
@@ -172,6 +164,6 @@ export class RaceSetupPage implements OnInit {
       ghosts,
       alone: !this.simulated(),
     };
-    this.failed.set(!(await this.starter.start(speedKmh, race)));
+    this.failed.set(!(await this.starter.start(race)));
   }
 }

@@ -11,7 +11,7 @@ test('a finished race is listed with its best efforts and survives a reload', as
   await app.runs.open();
   await expect(app.runs.empty).toBeVisible();
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
@@ -21,7 +21,7 @@ test('a finished race is listed with its best efforts and survives a reload', as
   await expect(app.runs.runs).toContainText('30:00');
   await expect(app.runs.bests).toContainText('1 km');
   await expect(app.runs.bests).toContainText('6:00');
-  await expect(app.runs.bests).toContainText('from the speed you set');
+  await expect(app.runs.bests).toContainText('estimated from your steps');
   await page.reload();
   await expect(app.runs.runs).toHaveCount(1);
   await app.runs.deleteFirst();
@@ -37,7 +37,7 @@ test('a run in the history opens its results, with speed over the run', async ({
   clock,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();

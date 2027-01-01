@@ -35,7 +35,7 @@ test('a run after a weight is saved shows estimated calories', async ({ app, clo
   await app.settings.saveBody('175', '70');
   await expect(app.settings.status).toHaveText('Saved.');
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await app.run.openDetails();
@@ -47,7 +47,7 @@ test('runs and progress read in miles when imperial is chosen', async ({ app, cl
   await app.settings.choose('Imperial');
   await expect(app.settings.status).toHaveText('Saved.');
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();

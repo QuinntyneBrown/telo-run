@@ -7,7 +7,7 @@ type Fixtures = Parameters<Parameters<typeof test>[2]>[0];
 
 const running = async ({ app, clock }: Pick<Fixtures, 'app' | 'clock'>) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ seconds: 20 });
 };
@@ -36,5 +36,5 @@ test('turned off in settings, P does nothing', async ({ app, clock, page }) => {
 test('help lists the shortcuts and copies the problem log', async ({ page }) => {
   await page.goto('/help');
   const keys = page.getByRole('region', { name: 'Keyboard' });
-  for (const words of ['P', 'M', 'Escape', 'Arrow up']) await expect(keys).toContainText(words);
+  for (const words of ['P', 'M', 'Escape']) await expect(keys).toContainText(words);
 });

@@ -1,7 +1,7 @@
 | Name | Description | Estimate (days) | % Completed |
 | --- | --- | ---: | ---: |
-| J01: Start a first race | A new runner enters the console speed and starts at once. | 12 | 70% |
-| J02: Keep speed matched to the console | Match each belt change with large buttons; distance follows. | 6 | 60% |
+| J01: Start a first race | A new runner picks a pace to race against and starts at once. | 12 | 70% |
+| J02: Race on your own steps | Your steps move you: fall behind when slow, catch and pass when fast. | 6 | 80% |
 | J03: Read live metrics at a glance | See pace, distance, time, heart rate and calories, with sources. | 7 | 45% |
 | J04: Race simulated runners | Choose distance, level and field, then chase places to the finish. | 17 | 55% |
 | J05: Run through the real course | Run a beautiful real place with living scenery, lap after lap. | 50 | 30% |
@@ -21,7 +21,7 @@
 | J19: Review past runs and bests | Browse, open, race or delete runs; see bests and race results. | 5 | 60% |
 | J20: Keep running when the band drops | Carry on while heart rate reconnects by itself. | 3 | 30% |
 | J21: Run a full two hours | Finish a long run with true time, steady drawing and lit screen. | 6 | 40% |
-| J22: Correct distance to the console | Enter the console distance; pace, bests and ghosts follow. | 3 | 75% |
+| J22: Correct the distance of a run | Enter the distance you ran; pace, bests and ghosts follow. | 3 | 75% |
 | J23: Run on any screen | Use phone, tablet, laptop or TV, turned or full screen. | 3 | 25% |
 | J24: Run with a screen reader | Hear race events and complete every task without sight. | 4 | 15% |
 | J25: Run with only a keyboard | Complete everything by keys, with shortcuts listed in help. | 2 | 45% |
@@ -38,7 +38,7 @@
 | J36: Run with reduced motion | Follow a steady course without sweeps, and keep all race information. | 1 | 70% |
 | J37: Choose day or night colours | Follow the device or fix a light or dark look. | 1 | 55% |
 | J38: Change the camera view | Switch between follow, eyes and wide; enjoy composed race moments. | 5 | 40% |
-| J39: Set the incline | Enter the console incline so later calories include the climb. | 1 | 50% |
+| J39: Set your stride | Enter your walking and running stride, so that distance is right. | 1 | 80% |
 | J40: Switch units | Change between metric and imperial everywhere without altering stored values. | 1 | 45% |
 | J41: Check where numbers come from | Open any metric to learn its device, formula and limits. | 2 | 60% |
 | J42: Use a standard heart rate monitor | Connect a chest strap or similar and see it named. | 1 | 35% |

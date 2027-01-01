@@ -1,7 +1,13 @@
 // Acceptance Test
 // Traces to: L2-020, L2-017, L2-008
 // Description: the FitPro driver connects, streams, asks again, reconnects and disconnects through the gate
-import { command, FITPRO_FACTS, heartRateCommand, type Reading } from '@telo-run/domain';
+import {
+  command,
+  FITPRO_FACTS,
+  heartRateCommand,
+  stepsCommand,
+  type Reading,
+} from '@telo-run/domain';
 import { ManualClock } from '../clock/manual-clock';
 import { FitProBand, type FitProLink } from './fitpro-band';
 
@@ -79,7 +85,8 @@ describe('FitProBand', () => {
     expect(band.state()).toBe('connected');
     expect(band.name).toBe('Band X');
     expect(band.battery()).toEqual({ kind: 'level', percent: 90 });
-    expect(link.writes).toEqual([on]);
+    await flush();
+    expect(link.writes).toEqual([on, [...stepsCommand()]]);
     band.disconnect();
     await flush();
     expect(link.writes.at(-1)).toEqual(off);
@@ -199,6 +206,17 @@ describe('FitProBand', () => {
     await flush();
     expect(link.opens).toBe(2);
     expect(band.state()).toBe('connected');
+  });
+
+  it('asks for the steps again when the band has not counted for 4 seconds', async () => {
+    const { band, link, pass } = setup();
+    await band.connect();
+    await flush();
+    const asked = () =>
+      link.writes.filter((write) => write.join() === [...stepsCommand()].join()).length;
+    expect(asked()).toBe(1);
+    await pass(4000);
+    expect(asked()).toBe(2);
   });
 
   it('leaves no timer behind', async () => {

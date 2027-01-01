@@ -14,7 +14,7 @@
   @if (bests().length) {
     <section class="runs-page__bests" aria-labelledby="bests-title">
       <h2 id="bests-title">Best efforts</h2>
-      <p>Distance is worked out from the speed you set.</p>
+      <p>Distance is estimated from your steps.</p>
       <dl>
         @for (effort of bests(); track effort.name) {
           <div class="runs-page__effort">
@@ -48,11 +48,11 @@
         @if (correcting() === run.id) {
           <form
             class="runs-page__correct"
-            (submit)="$event.preventDefault(); correct(run.id, console.value)"
+            (submit)="$event.preventDefault(); correct(run.id, ran.value)"
           >
             <label>
-              Distance on the console, in {{ unitName() }}
-              <input #console class="runs-page__input" inputmode="decimal" autocomplete="off" />
+              Distance you ran, in {{ unitName() }}
+              <input #ran class="runs-page__input" inputmode="decimal" autocomplete="off" />
             </label>
             <button trButton="main" type="submit">Use it</button>
           </form>

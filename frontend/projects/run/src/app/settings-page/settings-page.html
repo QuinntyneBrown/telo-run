@@ -159,6 +159,39 @@
     <button trButton="main" type="submit">Save</button>
   </form>
 
+  <form
+    class="settings-page__form"
+    aria-labelledby="stride"
+    (submit)="$event.preventDefault(); saveStride(walk.value, run.value)"
+  >
+    <h2 id="stride">Your stride</h2>
+    <p>
+      The length of one step, heel to heel. Your band counts steps, and this turns them into
+      distance. To measure it, walk 10 steps and divide the distance by 10.
+    </p>
+    <label class="settings-page__field">
+      Walking, in {{ units() === 'metric' ? 'cm' : 'inches' }}
+      <input
+        #walk
+        class="settings-page__input"
+        inputmode="decimal"
+        autocomplete="off"
+        [value]="stride().walk"
+      />
+    </label>
+    <label class="settings-page__field">
+      Running, in {{ units() === 'metric' ? 'cm' : 'inches' }}
+      <input
+        #run
+        class="settings-page__input"
+        inputmode="decimal"
+        autocomplete="off"
+        [value]="stride().run"
+      />
+    </label>
+    <button trButton="main" type="submit">Save stride</button>
+  </form>
+
   <h2>Your data</h2>
   <a trButton routerLink="/settings/data">Export, import and delete</a>
 </main>

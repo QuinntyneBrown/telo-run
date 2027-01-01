@@ -121,10 +121,10 @@ describe('start, pause and end', () => {
     expect(cancelled.snapshot(MINUTE)).toMatchObject({ state: 'ready', distanceM: 0 });
   });
 
-  it('does not start without a speed', () => {
+  it('starts at zero for a runner who stands still, who then stays on the line (L2-115)', () => {
     const engine = new RunEngine({ distanceM: null, speedKmh: 0, field: [], body, year: 2026 });
-    expect(engine.start(0)).toBe(false);
-    expect(engine.snapshot(MINUTE).state).toBe('ready');
+    expect(engine.start(0)).toBe(true);
+    expect(engine.snapshot(MINUTE)).toMatchObject({ state: 'running', distanceM: 0 });
   });
 
   it('holds time, distance and calories in a pause (L2-033 AC1, L2-029 AC4)', () => {

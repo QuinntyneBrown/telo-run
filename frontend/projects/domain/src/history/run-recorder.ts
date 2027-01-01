@@ -53,7 +53,7 @@ export class RunRecorder {
         distanceM: (latest?.[1] ?? 0) / 1000,
         runningMs: latest?.[0] ?? 0,
         ...(this.kcal !== null && { kcal: this.kcal }),
-        sources: { speed: ['entered'], heartRate },
+        sources: { speed: ['estimated'], heartRate },
       },
       rows,
     };

@@ -11,14 +11,17 @@ import {
   webBluetooth,
 } from '@telo-run/infrastructure';
 import { BandMonitor, type SourceKind } from '../session/band-monitor';
+import { Motion } from '../session/motion';
+import { OFFERS_SIMULATOR } from '../session/simulator';
+import { UnitsChoice } from '../session/units-choice';
 import { BandSearch } from '../session/band-search';
 import { Diagnostics } from '../session/diagnostics';
 
 const cannot: Record<Exclude<BluetoothSupport, 'ready'>, string> = {
   noWebBluetooth:
-    'This browser cannot connect to Bluetooth devices. Use Chrome or Edge on a computer or an Android device. Running without a band works fully.',
+    'This browser cannot connect to Bluetooth devices. Use Chrome or Edge on a computer or an Android device.',
   appleMobile:
-    'Safari, Chrome and Edge on an iPhone or iPad cannot connect to Bluetooth devices. Use an Android tablet or a computer. Running without a band works fully.',
+    'Safari, Chrome and Edge on an iPhone or iPad cannot connect to Bluetooth devices. Use an Android tablet or a computer.',
   notSecure: 'Connecting needs a secure page: HTTPS or localhost.',
   blocked: 'Bluetooth is blocked on this device. Allow it in the browser or system settings.',
   off: 'Bluetooth is off. Turn it on, then check again.',
@@ -29,9 +32,21 @@ const cannot: Record<Exclude<BluetoothSupport, 'ready'>, string> = {
   imports: [Button, RouterLink],
   templateUrl: './band-page.html',
   styleUrl: './band-page.scss',
+  providers: [UnitsChoice],
 })
 export class BandPage implements OnInit {
   protected readonly monitor = inject(BandMonitor);
+  protected readonly offersSimulator = inject(OFFERS_SIMULATOR);
+  private readonly motion = inject(Motion);
+  private readonly units = inject(UnitsChoice).units;
+  /** How fast the runner's steps move them now. */
+  protected readonly speed = computed(() => {
+    this.monitor.tick();
+    const kmh = this.motion.speedKmh();
+    return this.units() === 'metric'
+      ? `${kmh.toFixed(1)} km/h`
+      : `${(kmh / 1.609344).toFixed(1)} mph`;
+  });
   private readonly search = inject(BandSearch);
   private readonly diagnostics = inject(Diagnostics);
   private readonly clock = inject(MONOTONIC_CLOCK);

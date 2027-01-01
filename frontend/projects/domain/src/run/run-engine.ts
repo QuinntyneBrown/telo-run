@@ -71,7 +71,7 @@ export class RunEngine {
   }
 
   start(at: number): boolean {
-    return this.countDown(at, 'ready', 'countdown', this.speedKmh > 0);
+    return this.countDown(at, 'ready', 'countdown');
   }
 
   cancel(at: number): boolean {
@@ -238,9 +238,9 @@ export class RunEngine {
     return true;
   }
 
-  private countDown(at: number, from: RunState, to: RunState, allowed = true): boolean {
+  private countDown(at: number, from: RunState, to: RunState): boolean {
     this.advance(at);
-    if (this.state !== from || !allowed) return false;
+    if (this.state !== from) return false;
     this.state = to;
     this.zeroAt = this.at + COUNTDOWN_MS;
     return true;

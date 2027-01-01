@@ -27,13 +27,19 @@
       </label>
     }
   </fieldset>
-  <div>
-    <h2>Speed on your console</h2>
-    <tr-speed-control
-      [speedKmh]="speedKmh()"
-      (stepped)="step($event)"
-      (chosen)="speedKmh.set($event)"
-    />
-  </div>
+  <fieldset class="home-change__pick">
+    <legend>Their pace</legend>
+    @for (item of paces; track item.level) {
+      <label class="home-change__option">
+        <input
+          type="radio"
+          name="pace"
+          [checked]="level() === item.level"
+          (change)="level.set(item.level)"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
   <a trButton routerLink="/race">More distances, levels and past runs</a>
 </div>

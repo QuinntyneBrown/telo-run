@@ -1,5 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { SpeedControl } from '../components/speed-control';
+import { TestLegs } from '../support/test-hooks';
+
+type Pace = 'Walk' | 'Jog' | 'Run';
 
 export class HomePage {
   readonly heading: Locator;
@@ -7,7 +9,6 @@ export class HomePage {
   readonly safety: Locator;
   readonly problem: Locator;
   readonly fields: Locator;
-  readonly speed: SpeedControl;
   private readonly change: Locator;
   private readonly start: Locator;
   private readonly bandLink: Locator;
@@ -18,7 +19,6 @@ export class HomePage {
     this.safety = page.getByRole('note', { name: 'Safety' });
     this.problem = page.getByRole('alert');
     this.fields = page.getByRole('textbox');
-    this.speed = new SpeedControl(page);
     this.change = page.getByRole('button', { name: 'Change' });
     this.start = page.getByRole('button', { name: 'Start', exact: true });
     this.bandLink = page.getByRole('link', { name: 'Band', exact: true });
@@ -28,15 +28,22 @@ export class HomePage {
     await this.page.goto('/');
   }
 
-  quickStart(name: 'Walk 5' | 'Jog 8' | 'Run 10'): Locator {
-    return this.page.getByRole('button', { name });
+  /** The button that starts a race against runners of this pace. */
+  quickStart(name: Pace): Locator {
+    return this.page.getByRole('button', { name, exact: true });
   }
 
-  async openOtherSpeed(): Promise<void> {
+  /** Starts it, and runs at this speed. */
+  async race(name: Pace, kmh: number): Promise<void> {
+    await new TestLegs(this.page).goAt(kmh);
+    await this.quickStart(name).click();
+  }
+
+  async openChange(): Promise<void> {
     await this.change.click();
   }
 
-  async startAtOtherSpeed(): Promise<void> {
+  async startChosen(): Promise<void> {
     await this.start.click();
   }
 

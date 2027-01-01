@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 
 test('a run without a band has no heart rate', async ({ app, clock }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1 });
   await expect(app.run.heartRate).toHaveText(/^—\s*Not connected$/);
@@ -24,7 +24,7 @@ test('the runner chooses the simulated band, and every value says so', async ({ 
   await clock.run({ seconds: 1 });
   await expect(app.band.heartRate).toHaveText(/^62 bpm\s*Simulated$/);
   await app.band.goHome();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 3, seconds: 5 });
   await expect(app.run.heartRate).toHaveText(/^1[2-6]\d\s*Simulated$/);
@@ -35,7 +35,7 @@ test('a dropped band leaves the run alone, and comes back', async ({ app, clock,
   await app.band.useSimulatedBand();
   await clock.run({ seconds: 2 });
   await app.band.goHome();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1, seconds: 5 });
   await band.dropOut();

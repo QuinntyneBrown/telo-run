@@ -38,7 +38,7 @@
       <p class="run-page__countdown" data-testid="countdown" aria-hidden="true">{{ digit }}</p>
     }
     @if (run().state === 'countdown') {
-      <h1 class="run-page__instruction">Bring the belt up to {{ speed() }} km/h at the console</h1>
+      <h1 class="run-page__instruction">Get ready. Your steps move you.</h1>
     } @else if (!over()) {
       <h1 data-spoken>{{ raceName() }}</h1>
     }
@@ -126,7 +126,7 @@
           <div class="run-page__metrics">
             <p>
               <span class="run-page__value" data-testid="pace">{{ pace() }}</span>
-              <span class="run-page__label">Pace /{{ miles() ? 'mi' : 'km' }}</span>
+              <span class="run-page__label">Est. pace /{{ miles() ? 'mi' : 'km' }}</span>
             </p>
             <p>
               <span class="run-page__value" data-testid="distance-left">{{ left() }}</span>
@@ -139,38 +139,6 @@
               <span class="run-page__label">{{ heartRate().source }}</span>
             </p>
           </div>
-        </div>
-      }
-      <tr-speed-control
-        class="run-page__speed"
-        [speedKmh]="run().speedKmh"
-        (stepped)="session.step($event)"
-        (chosen)="session.setSpeed($event)"
-      />
-      @if (run().state !== 'countdown') {
-        <div class="run-page__incline" role="group" aria-label="Incline on your console">
-          <button
-            trButton
-            type="button"
-            aria-label="Lower the incline"
-            [disabled]="run().inclinePercent <= 0"
-            (click)="session.stepIncline(-0.5)"
-          >
-            −
-          </button>
-          <p>
-            <span class="run-page__incline-value">{{ run().inclinePercent.toFixed(1) }} %</span
-            >&ngsp;<span class="run-page__label">entered</span>
-          </p>
-          <button
-            trButton
-            type="button"
-            aria-label="Raise the incline"
-            [disabled]="run().inclinePercent >= 15"
-            (click)="session.stepIncline(0.5)"
-          >
-            +
-          </button>
         </div>
       }
       <div class="run-page__actions">

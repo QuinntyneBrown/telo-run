@@ -18,7 +18,7 @@ for (const size of [
   }) => {
     await page.setViewportSize(size);
     await app.home.open();
-    await app.home.quickStart('Jog 8').click();
+    await app.home.race('Jog', 8);
     await expect(app.run.countdown).toBeVisible();
     await clock.run({ minutes: 2, seconds: 5 });
     await expect(app.run.place).toHaveText(/^[1-8](st|nd|rd|th) of 8$/);
@@ -38,7 +38,7 @@ test('before there is a gap in seconds, a dash stands apart from the runner', as
   clock,
 }) => {
   await app.home.open();
-  await app.home.quickStart('Jog 8').click();
+  await app.home.race('Jog', 8);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ seconds: 5 });
   await expect(app.run.gap).toHaveText(/^— \p{L}+ (ahead|behind)/u);
@@ -47,7 +47,7 @@ test('before there is a gap in seconds, a dash stands apart from the runner', as
 
 test('the full field opens and closes in one press', async ({ app, clock }) => {
   await app.home.open();
-  await app.home.quickStart('Jog 8').click();
+  await app.home.race('Jog', 8);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 2, seconds: 5 });
   await expect(app.run.gap).toHaveText(gapWords);
@@ -63,7 +63,7 @@ test('the full field opens and closes in one press', async ({ app, clock }) => {
 
 test('everyone moves along the course', async ({ app, clock }) => {
   await app.home.open();
-  await app.home.quickStart('Run 10').click();
+  await app.home.race('Run', 10);
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 1, seconds: 5 });
   await expect(app.run.course.you).toHaveText('You, 167 m');

@@ -9,7 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Button, CourseLine, RunnerTable, SpeedControl } from '@telo-run/components';
+import { Button, CourseLine, RunnerTable } from '@telo-run/components';
 import {
   Announcer,
   distanceText,
@@ -25,6 +25,7 @@ import { FinishPanel } from '../finish-panel/finish-panel';
 import { MetricSources } from '../metric-sources/metric-sources';
 import { RunMusic } from '../run-music/run-music';
 import { LastRace } from '../session/last-race';
+import { Motion } from '../session/motion';
 import { RunSession } from '../session/run-session';
 import { UnitsChoice } from '../session/units-choice';
 
@@ -47,7 +48,6 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
     RouterLink,
     RunMusic,
     RunnerTable,
-    SpeedControl,
   ],
   providers: [RunSession, UnitsChoice],
   templateUrl: './run-page.html',
@@ -57,14 +57,13 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
     '(document:keydown.p)': 'letter($event, "p")',
     '(document:keydown.m)': 'letter($event, "m")',
     '(document:keydown.escape)': 'closePanels()',
-    '(document:keydown.arrowup)': 'arrow($event, 0.1)',
-    '(document:keydown.arrowdown)': 'arrow($event, -0.1)',
   },
 })
 export class RunPage {
   protected readonly session = inject(RunSession);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
+  private readonly motion = inject(Motion);
   protected readonly run = this.session.snapshot;
   private readonly choice = inject(UnitsChoice);
   private readonly units = this.choice.units;
@@ -90,7 +89,6 @@ export class RunPage {
   }
 
   protected readonly over = computed(() => ['finished', 'ended'].includes(this.run().state));
-  protected readonly speed = computed(() => this.run().speedKmh.toFixed(1));
   protected readonly pace = computed(
     () => paceInUnits(this.run().paceSeconds, this.units()).split(' ')[0],
   );
@@ -157,10 +155,14 @@ export class RunPage {
 
   /** The one line that is read aloud as it changes. */
   protected readonly message = computed(() => {
-    const { state, countdown } = this.run();
+    const { state, countdown, speedKmh } = this.run();
     if (countdown !== null) return `${countdown}`;
-    if (state === 'paused') return 'Paused. Stop the belt at the console.';
-    return this.over() ? 'Slow the belt at the console, then walk for a while.' : '';
+    if (state === 'paused') return 'Paused. Everyone waits for you.';
+    if (this.over()) return 'Keep walking for a while to cool down.';
+    if (speedKmh > 0) return '';
+    return this.motion.connected()
+      ? 'You are standing still. The race goes on.'
+      : 'No signal from your band, so you are not moving. It connects again by itself.';
   });
 
   /** A run in progress is left only once the runner has ended it. */
@@ -209,14 +211,6 @@ export class RunPage {
     if (key === 'm') this.toggle('music');
     else if (this.run().state === 'paused') this.session.resume();
     else this.session.pause();
-  }
-
-  /** The arrow keys change the speed, unless a question is open or the key belongs to something else. */
-  protected arrow(event: Event, kmh: number): void {
-    const { ctrlKey, metaKey, altKey, shiftKey } = event as KeyboardEvent;
-    if (ctrlKey || metaKey || altKey || shiftKey || this.asking() || this.over()) return;
-    event.preventDefault();
-    this.session.step(kmh);
   }
 }
 

@@ -9,6 +9,8 @@ import {
   poundsFromKg,
   readHeight,
   readWeight,
+  strideFor,
+  strideRange,
   weightOn,
   type Profile,
   type Settings,
@@ -16,6 +18,7 @@ import {
   type Units,
 } from '@telo-run/domain';
 import { ProfileRepository, SettingsRepository, WeightRepository } from '@telo-run/infrastructure';
+import { Motion } from '../session/motion';
 import { FirstCalories } from '../session/first-calories';
 import { OfflineCourse } from '../session/offline-course';
 import { Theme } from '../session/theme';
@@ -39,6 +42,9 @@ export class SettingsPage implements OnInit {
   protected readonly theme = inject(Theme);
   protected readonly offline = inject(OfflineCourse);
   private readonly firstCalories = inject(FirstCalories);
+  private readonly runner = inject(Motion);
+  /** One step, in the runner's units. */
+  protected readonly stride = signal({ walk: '', run: '' });
   protected readonly themes = [
     { value: 'device', name: 'As the device' },
     { value: 'light', name: 'Day' },
@@ -169,6 +175,7 @@ export class SettingsPage implements OnInit {
     };
     if (!this.saved(await this.profiles.save(profile))) return;
     this.profile = profile;
+    await this.runner.useStride();
     if (kg !== null && typed('weight') !== this.shown().weight) {
       if (!this.saved(await this.weights.save({ date: today(), kg }))) return;
       await this.firstCalories.fill(kg).catch(() => undefined);
@@ -177,8 +184,30 @@ export class SettingsPage implements OnInit {
     this.say('Saved.');
   }
 
+  protected async saveStride(walk: string, run: string): Promise<void> {
+    this.say('');
+    const metric = this.units() === 'metric';
+    const [walkCm, runCm] = [walk, run].map((typed) => {
+      const value = parseDecimal(typed);
+      const cm = value === undefined ? Number.NaN : value * (metric ? 1 : 2.54);
+      return cm >= strideRange.min && cm <= strideRange.max ? Math.round(cm * 10) / 10 : null;
+    });
+    if (!walkCm || !runCm) {
+      this.problem.set(`Enter a stride from ${metric ? '30 to 200 cm' : '12 to 78 in'}.`);
+      return;
+    }
+    const stride = { walkCm, runCm };
+    if (!this.saved(await this.settings.save({ ...(await this.settings.read()), stride }))) return;
+    await this.runner.useStride();
+    await this.show();
+    this.say('Saved.');
+  }
+
   private async show(): Promise<void> {
     const metric = this.units() === 'metric';
+    const stride = (await this.settings.read()).stride ?? strideFor(this.profile.heightCm);
+    const length = (cm: number) => String(Math.round((metric ? cm : cm / 2.54) * 10) / 10);
+    this.stride.set({ walk: length(stride.walkCm), run: length(stride.runCm) });
     const { heightCm, birthYear, sex } = this.profile;
     const kg = weightOn((await this.weights.all()).items, today());
     const inches = heightCm === null ? null : Math.round(heightCm / 2.54);
