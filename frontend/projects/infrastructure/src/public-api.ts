@@ -10,3 +10,4 @@ export * from './storage/memory-store';
 export * from './log/error-log';
 export * from './repositories/repositories';
 export * from './device/wake-lock-screen';
+export * from './bluetooth/recorded-link';

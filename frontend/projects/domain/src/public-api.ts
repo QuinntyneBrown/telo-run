@@ -1,6 +1,7 @@
 export * from './band/battery-notice';
 export * from './band/bluetooth-support';
 export * from './band/device-name';
+export * from './band/diagnostic-recording';
 export * from './band/retry-delay';
 export * from './calories/acsm';
 export * from './calories/body';
