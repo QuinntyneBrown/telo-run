@@ -47,7 +47,7 @@ is used until the runner holds a view, and again when they let go. The figures c
 | Front | 4.7 m ahead, 0.85 m to the side, 0.8 m up | The runner's chest | 38 mm | Rivals behind |
 | Duel | 2.4 m behind you on the rival's side, 1.5 m up, so you stand near on one side and the rival beyond on the other | Between the two | 27 mm | A rival within 3 seconds |
 | Ground | 1.9 m behind, 0.2 m up | 2.5 m ahead | 20 mm | Surges and sprints |
-| Sky | 9.5 m behind, 10.5 m to the side, 8 m up | 6.5 m ahead | 30 mm | Climbs and long views |
+| Sky | 9.5 m behind, 9.5 m to the open side, 7.8 m up | 8.5 m ahead | 30 mm | Climbs and long views |
 | Finish | 10.8 m ahead, 1.1 m up | The runner's chest | 68 mm | The last 400 m |
 
 - The next shot is chosen by event first, then by the least recently used. A shot that would be blocked is skipped.

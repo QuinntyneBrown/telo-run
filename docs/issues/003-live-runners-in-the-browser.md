@@ -42,16 +42,28 @@ This issue proves the riskiest criteria early. Later issues take the rest of eac
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI) — N/A: this issue adds no screen. The approved pictures are the design
 - [ ] 4. HTML mocks match the design (UI) — N/A: no screen
 - [ ] 5. Design system updated (UI) — N/A: no component
-- [ ] 6. Detailed design written
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and failing, then passing; all required checks green
 - [ ] 8. Design, mock and app have zero differing pixels; totals written here (UI) — N/A: live 3D is judged side by
-  side first (L2-114 AC4). The scores are written here instead
+  side first (L2-114 AC4). The scores are written below instead
 - [ ] 9. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+
+## What is left
+
+The app's own frames do not pass L2-114 AC4 yet, so this issue stays open. After ten independent reviews, body, cloth, motion, light and
+framing score 4. Face and hands scores 3, and the reviewer still prefers the approved Sky. The scores, the
+reasons, the speed and the devices nobody has tried are in [the live runners](../design-rounds/live-runners/README.md).
+
+- [ ] Better heads and hair, and hands that move (L2-114 AC4, L2-060 AC10)
+- [ ] Ground with its own plants and stones on far slopes, for Sky (L2-114 AC4)
+- [ ] A second direction for the reference pictures of sections 2, 12, 15, 16 and 18 (L2-050 AC2)
+
+Faster than needed on the build computer (L2-067 AC3): low 462–580 frames a second of 240, high 261–286 of 120.
 
 ## For the app
 

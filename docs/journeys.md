@@ -4,12 +4,12 @@
 | J02: Keep speed matched to the console | Match each belt change with large buttons; distance follows. | 6 | 45% |
 | J03: Read live metrics at a glance | See pace, distance, time, heart rate and calories, with sources. | 7 | 30% |
 | J04: Race simulated runners | Choose distance, level and field, then chase places to the finish. | 17 | 30% |
-| J05: Run through the real course | Run a beautiful real place with living scenery, lap after lap. | 50 | 0% |
+| J05: Run through the real course | Run a beautiful real place with living scenery, lap after lap. | 50 | 15% |
 | J06: Pause, resume or end a run | Hold the whole race, continue after a countdown, or end safely. | 2 | 60% |
 | J07: See race results | See place, time, splits, field, bests and the next step. | 4 | 20% |
 | J08: Race a past run | Chase up to three of your own runs, replayed as ghosts. | 5 | 0% |
 | J09: See live heart rate from the band | Connect the Brookstone band and watch real heart rate and battery. | 10 | 0% |
-| J10: Run among lifelike runners | Share the course with varied runners who move naturally. | 18 | 0% |
+| J10: Run among lifelike runners | Share the course with varied runners who move naturally. | 18 | 50% |
 | J11: Repeat the last run | A returning runner starts the last race with one press. | 1 | 0% |
 | J12: Play music during a run | Choose video, audio or none; skip within two taps. | 7 | 0% |
 | J13: Run freely without a race | Run any distance, alone or with company, and end when ready. | 2 | 0% |
@@ -37,7 +37,7 @@
 | J35: Keep data when storage fails | Retry, export or free space when saving is blocked or full. | 2 | 0% |
 | J36: Run with reduced motion | Follow a steady course without sweeps, and keep all race information. | 1 | 0% |
 | J37: Choose day or night colours | Follow the device or fix a light or dark look. | 1 | 0% |
-| J38: Change the camera view | Switch between follow, eyes and wide; enjoy composed race moments. | 5 | 0% |
+| J38: Change the camera view | Switch between follow, eyes and wide; enjoy composed race moments. | 5 | 40% |
 | J39: Set the incline | Enter the console incline so later calories include the climb. | 1 | 0% |
 | J40: Switch units | Change between metric and imperial everywhere without altering stored values. | 1 | 0% |
 | J41: Check where numbers come from | Open any metric to learn its device, formula and limits. | 2 | 0% |
