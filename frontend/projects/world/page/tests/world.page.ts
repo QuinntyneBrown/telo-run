@@ -13,6 +13,7 @@ interface WorldHooks {
   seconds(): number;
   facts(): Facts;
   finish(): number | null;
+  figures(): number;
 }
 declare const world: WorldHooks;
 
@@ -67,6 +68,18 @@ export class WorldPage {
 
   seconds(): Promise<number> {
     return this.page.evaluate(() => world.seconds());
+  }
+
+  /** One runner's file is missing. */
+  async loseRunner(name: string): Promise<void> {
+    await this.page.route(`**/assets/runners/${name}.glb`, (route) =>
+      route.fulfill({ status: 404 }),
+    );
+  }
+
+  /** How many runners are drawn. */
+  figures(): Promise<number> {
+    return this.page.evaluate(() => world.figures());
   }
 
   /** Metres along the path of the finish that is drawn, or null. */

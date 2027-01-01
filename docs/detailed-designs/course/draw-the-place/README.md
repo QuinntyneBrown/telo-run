@@ -44,6 +44,25 @@ Local terms:
 - **`docs/course/review/`** — for each stage: pictures beside the reference and ride-one, scores and
   reasons.
 
+### What stands today
+
+Issue [003](../../../issues/003-live-runners-in-the-browser.md) built a first stretch, 1,120 m from Mosjesee to Findeln (metres 8,060 to
+9,180 of the lap). `CourseWorld` shows it, and `CourseView` (`world/src/view`) holds the scene.
+
+- **`CourseWorld({ assets, tier, still, seed })`** — `assets` is the address that the folders `place` and
+  `runners` are served from, `assets/world` unless told otherwise. `hold(shot)` keeps one shot until
+  `hold(null)`.
+- **`placeOnStretch()`** — puts a race of any length on the stretch. The stretch repeats, with a cut of the
+  camera, until the whole lap is built. The app must not call this the whole lap.
+- **Layers** — `Air`, `GroundLayer`, `MeadowLayer`, `TreesLayer`, `StonesLayer`, `WaterLayer`,
+  `HousesLayer`, `FarLayer` and `FinishLayer` (`world/src/place`). Ground heights live in textures, and the
+  shaders and `heightAt()` read the same numbers, so grass, trees and feet stand on one ground.
+- **Trees** — `grown-tree.ts` grows boughs from a seed. The near tree is built from them, and the far pictures are
+  drawn from them. A tree between the lens and the followed runner fades out.
+- **Credits** — the app must show the line `attribution` of `place.json`.
+
+Birds, animals, people beside the path and a change of light during a run are not built.
+
 ### Principles of the picture
 
 - Shadows, indirect light and exposure come from one sun. No layer has its own light.

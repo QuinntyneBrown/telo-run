@@ -82,6 +82,7 @@ const world = {
   seconds: () => seconds,
   shot: () => drawn,
   finish: () => view.finishAt,
+  figures: () => view.figures,
   /** Draws one moment and keeps it. A second picture just before it gives the blur of a moving camera. */
   freeze(at: number, shot?: Shot, step = 1 / 60): void {
     seconds = at;
@@ -127,6 +128,8 @@ const world = {
 Object.assign(window, { world });
 world.freeze(seconds);
 const loaded = (performance.now() - began) / 1000;
+await view.everyone;
+world.freeze(seconds);
 if (!frozen) {
   let before = performance.now();
   view.renderer.setAnimationLoop((now: number) => {

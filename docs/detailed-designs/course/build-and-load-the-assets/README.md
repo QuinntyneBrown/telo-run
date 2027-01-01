@@ -42,6 +42,17 @@ Local terms:
 
 The sizes of parts are targets to work to, not measurements.
 
+### What stands today
+
+| Files | Made by | Size |
+| --- | --- | --- |
+| `frontend/projects/world/assets/runners/*.glb`, eight runners in three levels | [`tools/blender/runners/`](../../../../tools/blender/runners/) | 1.3 to 1.7 MB each |
+| `frontend/projects/world/assets/place/`, the stretch and the mountains round it | [`tools/scenery/`](../../../../tools/scenery/) | 4.9 MB |
+
+Both folders hold a `LICENCE.md` with sources. The first view loads the place and the
+first of the people, about 6.5 MB with Three.js. The other seven runners arrive behind it, 11 MB more, and a runner whose file
+cannot be loaded is left out. Files have no hash in their names yet, and there is no manifest.
+
 ### Loading order
 
 1. The world module and first view begin when the runner opens race setup or first uses the speed control

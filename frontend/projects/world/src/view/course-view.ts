@@ -96,6 +96,8 @@ const GLIDE_SECONDS = 1.7;
 
 export class CourseView {
   readonly path: CoursePath;
+  /** Settles when every runner has arrived, or could not be loaded and is left out. */
+  everyone: Promise<unknown> = Promise.resolve();
   private readonly people = new Map<string, Person>();
   private readonly frustum = new Frustum();
   private readonly seenFrom = new Matrix4();
@@ -121,19 +123,23 @@ export class CourseView {
     const loading = Promise.all([
       loadPlace(`${choices.assets}/place`),
       stones,
-      ...choices.people.map((name) => loadRunner(`${choices.assets}/runners/${name}.glb`)),
+      loadRunner(`${choices.assets}/runners/${choices.people[0]}.glb`),
       renderer.init(),
     ]);
-    const [files, rocks, ...people] = await loading.catch((error: unknown) => {
+    const [files, rocks, first] = await loading.catch((error: unknown) => {
       renderer.dispose();
       throw error;
     });
-    const cast = new Map(
-      people
-        .filter((p): p is GLTF => !!p && 'scene' in p)
-        .map((p) => [(p.asset.extras as RunnerFacts).name, p]),
+    const cast = new Map([[choices.people[0]!, first]]);
+    const view = new CourseView(host, renderer, files, rocks, cast, facts);
+    // The first picture waits for the place and the first runner. The others join as their files arrive.
+    view.everyone = Promise.all(
+      choices.people.slice(1).map(async (name) => {
+        const file = await loadRunner(`${choices.assets}/runners/${name}.glb`).catch(() => null);
+        if (file) cast.set(name, file);
+      }),
     );
-    return new CourseView(host, renderer, files, rocks, cast, facts);
+    return view;
   }
 
   private readonly scene = new Scene();
@@ -185,6 +191,7 @@ export class CourseView {
       this.finish.object,
       new HousesLayer(files).object,
     );
+    this.plainEdges(scene);
     scene.add(this.sun.light, this.sun.light.target);
     const away = positionWorld.sub(cameraPosition) as unknown as Node<'vec3'>;
     scene.fogNode = fog(air.haze(away) as never, air.thickness() as never);
@@ -198,6 +205,14 @@ export class CourseView {
     this.watcher = new ResizeObserver(() => this.fit());
     this.watcher.observe(host);
     this.fit();
+  }
+
+  /** Soft edges of leaves and hair need several samples for each pixel. With one they would get a dark outline. */
+  private plainEdges(under: Object3D): void {
+    if (this.tier.samples > 0) return;
+    under.traverse((o) => {
+      if (o instanceof Mesh) (o.material as Material).alphaToCoverage = false;
+    });
   }
 
   /** Dresses a figure for a runner the first time they are seen. */
@@ -219,6 +234,7 @@ export class CourseView {
           envMapIntensity: (o.material as Material).name === 'skin' ? 2 : 1.3,
         });
     });
+    this.plainEdges(figure.object);
     figure.object.visible = false;
     this.scene.add(figure.object);
     if (runner.ghost)
@@ -233,6 +249,11 @@ export class CourseView {
     const person = { figure, feet };
     this.people.set(runner.id, person);
     return person;
+  }
+
+  /** How many runners are drawn. */
+  get figures(): number {
+    return [...this.people.values()].filter((p) => p.figure.object.visible).length;
   }
 
   /** Metres along the path of the finish that is drawn, or null. */

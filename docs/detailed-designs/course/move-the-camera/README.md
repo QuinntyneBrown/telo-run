@@ -51,6 +51,8 @@ is used until the runner holds a view, and again when they let go. The figures c
 | Finish | 10.8 m ahead, 1.1 m up | The runner's chest | 68 mm | The last 400 m |
 
 - The next shot is chosen by event first, then by the least recently used. A shot that would be blocked is skipped.
+- `clearWish()` steps the camera aside when a runner comes between the lens and the followed runner.
+- `CourseWorld` stands the finish gate where the race ends, when that is within 160 m.
 - It cuts between shots on opposite sides and glides between near ones. It never cuts within 6 seconds.
 - Lens lengths are for a 36 mm wide picture. On a tall phone the camera moves back to keep the same framing.
 - Blur comes from the movement of the scene against the followed runner. It is the first effect the lower tiers drop.

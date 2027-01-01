@@ -90,6 +90,15 @@ test.describe('the world on its own page', () => {
     }
   });
 
+  test('goes on without a runner whose file is missing', async ({ page }) => {
+    const world = new WorldPage(page);
+    await world.loseRunner('mateo');
+    await world.open('frozen&at=375&tier=low');
+    await world.ready();
+    await expect(world.message).toBeHidden();
+    expect(await world.figures()).toBe(7);
+  });
+
   test('says so when the course cannot be loaded, and tries again', async ({ page }) => {
     const world = new WorldPage(page);
     await world.lose('place');

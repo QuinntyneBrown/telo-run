@@ -40,6 +40,10 @@ Local terms:
 
 Low and ultra limits come from L2-067. The two between are proposals.
 
+`TIER_FACTS` (`world/src/view/tiers.ts`) holds what the scene uses today. Low keeps one real shadow map, sharp
+to 20 m, and has no blur, bloom or multisampling. Medium has two maps, high and ultra three. The governor is not
+built: `CourseWorld` takes a fixed tier, and `CourseView.scale(share)` draws fewer pixels.
+
 ### Governor rules
 
 - Automatic starts at medium. The first 2 seconds after a start or a change do not count.

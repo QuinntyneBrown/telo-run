@@ -25,6 +25,9 @@ Local terms:
   built from `Course` and `RaceFrame` and loads no model.
 - **`CourseMessage`** (`components`) — one sentence and "Try the course again".
 
+Today `CourseWorld.open()` answers false when the scene cannot start. Three.js picks WebGL2 by itself where WebGPU
+is missing. A lost device during a run is not handled yet.
+
 ### Choice of view
 
 | From | Event | To |
