@@ -1,3 +1,7 @@
+export * from './band/battery-notice';
+export * from './band/bluetooth-support';
+export * from './band/device-name';
+export * from './band/retry-delay';
 export * from './calories/acsm';
 export * from './calories/body';
 export * from './calories/calorie-counter';
@@ -9,6 +13,8 @@ export * from './fitpro/fitpro-facts';
 export * from './fitpro/fitpro-frames';
 export * from './gait/cadence';
 export * from './heart-rate/current-heart-rate';
+export * from './heart-rate/decode-heart-rate';
+export * from './heart-rate/heart-rate-gate';
 export * from './heart-rate/heart-rate-view';
 export * from './music/playlist';
 export * from './music/youtube-link';
