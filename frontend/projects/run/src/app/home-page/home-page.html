@@ -63,6 +63,10 @@
       <button trButton type="button" (click)="changing.set(true)">Change</button>
     }
   }
+  <p>{{ bandState() }}</p>
+  @if (noBody()) {
+    <a trButton routerLink="/settings">Add height and weight</a>
+  }
   <p role="note" aria-label="Safety">
     You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on the
     safety key. The safety key and the console always win.

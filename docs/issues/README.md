@@ -98,3 +98,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [042 — Run freely without a race](042-run-freely.md)
 - [043 — Use letter shortcuts, and copy the problem log](043-keyboard-shortcuts-and-copy-log.md)
 - [044 — Show splits, and race the run just finished](044-fuller-results.md)
+- [045 — State the band on Home, offer body details, and hide weight](045-home-band-body-and-hidden-weight.md)

@@ -18,6 +18,8 @@ export interface Settings {
   motion: 'device' | 'reduced';
   /** The letter keys of a run, which a runner may turn off. */
   shortcuts: boolean;
+  /** No weight, goal or change is shown until the runner asks (L2-077). */
+  hideWeight: boolean;
   theme: 'device' | 'light' | 'dark';
 }
 

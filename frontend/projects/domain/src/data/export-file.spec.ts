@@ -28,6 +28,7 @@ const data: ExportData = {
     motion: 'device',
     theme: 'dark',
     shortcuts: false,
+    hideWeight: true,
   },
 };
 

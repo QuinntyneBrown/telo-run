@@ -48,6 +48,8 @@ export class WeightPage implements OnInit, OnDestroy {
   private release: Release = () => undefined;
 
   protected readonly today = today();
+  /** Unknown until the setting is read, so that a hidden weight never flashes up. */
+  protected readonly hidden = signal<boolean | null>(null);
   protected readonly status = signal('');
   protected readonly problem = signal('');
   protected readonly removed = signal<WeightEntry | null>(null);
@@ -98,10 +100,18 @@ export class WeightPage implements OnInit, OnDestroy {
   );
 
   async ngOnInit(): Promise<void> {
-    this.units.set((await new SettingsRepository(this.store).read()).units);
+    const { units, hideWeight } = await new SettingsRepository(this.store).read();
+    this.units.set(units);
     const profile = await this.profiles.read();
     if (profile) this.profile.set(profile);
     this.log.set((await this.weights.all()).items);
+    this.hidden.set(hideWeight);
+  }
+
+  protected async hide(hideWeight: boolean): Promise<void> {
+    const settings = new SettingsRepository(this.store);
+    const result = await settings.save({ ...(await settings.read()), hideWeight });
+    if (this.saved(result)) this.hidden.set(hideWeight);
   }
 
   ngOnDestroy(): void {

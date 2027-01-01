@@ -2,74 +2,80 @@
   <nav class="weight-page__links"><a trButton routerLink="/">Home</a></nav>
   <h1 class="weight-page__title">Weight</h1>
 
-  <form class="weight-page__form" (submit)="$event.preventDefault(); add(kg.value, date.value)">
-    <label class="weight-page__field">
-      Weight in {{ unit() }}
-      <input #kg class="weight-page__input" inputmode="decimal" autocomplete="off" />
-    </label>
-    <label class="weight-page__field">
-      Date
-      <input #date class="weight-page__input" type="date" [value]="today" />
-    </label>
-    <button trButton="main" type="submit">Add</button>
-  </form>
+  @if (hidden() === true) {
+    <p>Weight is hidden. Nothing was removed.</p>
+    <button trButton="main" type="button" (click)="hide(false)">Show weight</button>
+  } @else if (hidden() === false) {
+    <form class="weight-page__form" (submit)="$event.preventDefault(); add(kg.value, date.value)">
+      <label class="weight-page__field">
+        Weight in {{ unit() }}
+        <input #kg class="weight-page__input" inputmode="decimal" autocomplete="off" />
+      </label>
+      <label class="weight-page__field">
+        Date
+        <input #date class="weight-page__input" type="date" [value]="today" />
+      </label>
+      <button trButton="main" type="submit">Add</button>
+    </form>
 
-  <p role="status">{{ status() }}</p>
-  @if (problem()) {
-    <p class="weight-page__problem" role="alert">{{ problem() }}</p>
-  }
-  @if (removed()) {
-    <p>Weight deleted. <button trButton type="button" (click)="undo()">Undo</button></p>
-  }
-
-  <section aria-labelledby="so-far">
-    <h2 id="so-far">So far</h2>
-    @if (trend()) {
-      <p>7-day trend: {{ trend() }}</p>
-      <p>{{ change() }}</p>
-    } @else {
-      <p>Add two weights to see your trend.</p>
+    <p role="status">{{ status() }}</p>
+    @if (problem()) {
+      <p class="weight-page__problem" role="alert">{{ problem() }}</p>
     }
-    <p>{{ toGoal() }}</p>
-  </section>
+    @if (removed()) {
+      <p>Weight deleted. <button trButton type="button" (click)="undo()">Undo</button></p>
+    }
 
-  @if (points().length > 1) {
-    <tr-line-chart
-      [label]="sentence()"
-      [values]="points()"
-      [trend]="trendPoints()"
-      [goal]="goalShown()"
-    />
-  }
+    <section aria-labelledby="so-far">
+      <h2 id="so-far">So far</h2>
+      @if (trend()) {
+        <p>7-day trend: {{ trend() }}</p>
+        <p>{{ change() }}</p>
+      } @else {
+        <p>Add two weights to see your trend.</p>
+      }
+      <p>{{ toGoal() }}</p>
+    </section>
 
-  <form class="weight-page__form" (submit)="$event.preventDefault(); setGoal(goal.value)">
-    <label class="weight-page__field">
-      Goal in {{ unit() }}
-      <input
-        #goal
-        class="weight-page__input"
-        inputmode="decimal"
-        autocomplete="off"
-        [value]="goalShown()?.toFixed(1) ?? ''"
+    @if (points().length > 1) {
+      <tr-line-chart
+        [label]="sentence()"
+        [values]="points()"
+        [trend]="trendPoints()"
+        [goal]="goalShown()"
       />
-    </label>
-    <button trButton type="submit">Set goal</button>
-  </form>
-
-  <ul class="weight-page__list" aria-label="Weights">
-    @for (entry of entries(); track entry.date) {
-      <li class="weight-page__entry">
-        <span>{{ entry.name }}</span>
-        <span>{{ entry.text }}</span>
-        <button
-          trButton
-          type="button"
-          [attr.aria-label]="'Delete ' + entry.name"
-          (click)="remove(entry.date)"
-        >
-          Delete
-        </button>
-      </li>
     }
-  </ul>
+
+    <form class="weight-page__form" (submit)="$event.preventDefault(); setGoal(goal.value)">
+      <label class="weight-page__field">
+        Goal in {{ unit() }}
+        <input
+          #goal
+          class="weight-page__input"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="goalShown()?.toFixed(1) ?? ''"
+        />
+      </label>
+      <button trButton type="submit">Set goal</button>
+    </form>
+
+    <ul class="weight-page__list" aria-label="Weights">
+      @for (entry of entries(); track entry.date) {
+        <li class="weight-page__entry">
+          <span>{{ entry.name }}</span>
+          <span>{{ entry.text }}</span>
+          <button
+            trButton
+            type="button"
+            [attr.aria-label]="'Delete ' + entry.name"
+            (click)="remove(entry.date)"
+          >
+            Delete
+          </button>
+        </li>
+      }
+    </ul>
+    <button trButton type="button" (click)="hide(true)">Hide weight</button>
+  }
 </main>
