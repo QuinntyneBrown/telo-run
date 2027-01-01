@@ -35,3 +35,8 @@ See [the definition of done](../definition-of-done.md).
 ## Notes
 
 The owner asked for this on 1 January 2027, and ruled out every treadmill setting. Speed entry, incline and the console's distance were removed. [ADR 0006](../adr/0006-steps-move-the-runner.md) holds the decision. Steps 3, 4, 5 and 8 are open: the design, the mocks and the design system still show the speed control, so the run, Home, Race setup and Settings screens now differ from them. A whole race on the real band is a hardware check, not verified.
+
+On 1 January 2027 a script ran the published app with the owner's band. The first try gave up after 15 seconds, because
+the band can be found only part of the time, so the first connection now keeps trying for 45 seconds. After that the app
+connected, received step counts, started a race and left a runner who stood still on the line in last place. Nobody
+walked during this check, so moving, passing and finishing on real steps are still to be seen.

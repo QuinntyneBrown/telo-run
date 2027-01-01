@@ -45,6 +45,7 @@
   @if (off()) {
     @if (support() === 'ready') {
       <p>Disconnect the band from the FitPro2 phone app first: it talks to one device at a time.</p>
+      <p>The list may call it BROOKSTONE or “Unknown or Unsupported Device”.</p>
       @for (device of remembered(); track device.id) {
         <button trButton="main" type="button" (click)="connect('band', 'supported', device.id)">
           Reconnect {{ device.name }}

@@ -86,8 +86,13 @@ export class RunStarter {
   /** A race follows the runner's own steps, so it needs the band that counts them. */
   private async hasBand(): Promise<boolean> {
     this.problem.set('');
-    if (await this.injector.get(Motion).ready()) return true;
-    this.problem.set('Connect your band first. Its steps move you in the race.');
+    const ready = await this.injector.get(Motion).ready();
+    if (ready === 'connected') return true;
+    this.problem.set(
+      ready === 'noAnswer'
+        ? 'Your band did not answer. Bring it closer to this device and press start again.'
+        : 'Connect your band first. Its steps move you in the race. The list may call it BROOKSTONE or “Unknown or Unsupported Device”.',
+    );
     return false;
   }
 

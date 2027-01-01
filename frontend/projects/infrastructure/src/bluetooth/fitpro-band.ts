@@ -33,6 +33,8 @@ export interface FitProLink {
 
 const SECOND = 1000;
 const NO_ANSWER_MS = 15_000;
+/** The owner's band can be found only part of the time, so the first connection keeps trying this long. */
+const KEEP_TRYING_MS = 45_000;
 const SILENCE_MS = 30_000;
 /** Steps move the runner, so they are asked for whenever the band has not told them for this long. */
 const STEPS_MS = 4000;
@@ -81,10 +83,15 @@ export class FitProBand implements Band {
       return { kind: 'cancelled' };
     }
     this.link = link;
-    const opened = await this.open(session);
-    if (session !== this.session) return { kind: 'cancelled' };
-    if (opened) return { kind: 'connected' };
-    link.close();
+    const startedAt = this.clock.now();
+    while (this.clock.now() - startedAt < KEEP_TRYING_MS) {
+      const opened = await this.open(session);
+      if (session !== this.session) return { kind: 'cancelled' };
+      if (opened) return { kind: 'connected' };
+      link.close();
+      await this.pause();
+      if (session !== this.session) return { kind: 'cancelled' };
+    }
     this.state.set('failed');
     return { kind: 'noAnswer' };
   }
@@ -100,6 +107,15 @@ export class FitProBand implements Band {
     } else link?.close();
     this.state.set('notConnected');
     this.battery.set({ kind: 'notReported' });
+  }
+
+  private pause(): Promise<void> {
+    return new Promise((done) => {
+      const release = this.clock.every(SECOND, () => {
+        release();
+        done();
+      });
+    });
   }
 
   /** One attempt, limited to 15 seconds. True when the band is ready. */

@@ -134,11 +134,25 @@ describe('FitProBand', () => {
     expect(band.state()).toBe('notConnected');
   });
 
-  it('says there was no answer after 15 seconds or a failure', async () => {
-    const { band, link } = setup();
+  it('says there was no answer after trying for 45 seconds', async () => {
+    const { band, link, pass } = setup();
     link.failOpen = true;
-    expect(await band.connect()).toEqual({ kind: 'noAnswer' });
+    const answer = band.connect();
+    await pass(44_000);
+    expect(band.state()).toBe('connecting');
+    await pass(2000);
+    expect(await answer).toEqual({ kind: 'noAnswer' });
     expect(band.state()).toBe('failed');
+  });
+
+  it('connects to a band that can be found only on a later try', async () => {
+    const { band, link, pass } = setup();
+    link.failOpen = true;
+    const answer = band.connect();
+    await pass(10_000);
+    link.failOpen = false;
+    await pass(2000);
+    expect(await answer).toEqual({ kind: 'connected' });
   });
 
   it('reconnects by itself after 1, 2, 4, 8 and 15 seconds, and stops trying when told', async () => {

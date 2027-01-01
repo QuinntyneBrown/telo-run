@@ -1,5 +1,5 @@
 import { computed, inject, Injectable } from '@angular/core';
-import { LOCAL_STORE, MONOTONIC_CLOCK } from '@telo-run/api';
+import { LOCAL_STORE, MONOTONIC_CLOCK, type ConnectResult } from '@telo-run/api';
 import { strideFor, StepTracker } from '@telo-run/domain';
 import { ProfileRepository, SettingsRepository } from '@telo-run/infrastructure';
 import { BandMonitor } from './band-monitor';
@@ -24,9 +24,9 @@ export class Motion {
   }
 
   /** Called within the runner's own press, because the browser asks them to choose the band. */
-  async ready(): Promise<boolean> {
-    if (this.connected()) return true;
-    return (await this.monitor.connect('band')).kind === 'connected';
+  async ready(): Promise<ConnectResult['kind']> {
+    if (this.connected()) return 'connected';
+    return (await this.monitor.connect('band')).kind;
   }
 
   speedKmh(): number {

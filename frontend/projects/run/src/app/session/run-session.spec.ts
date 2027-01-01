@@ -29,7 +29,7 @@ describe('RunSession', () => {
           provide: Motion,
           useValue: {
             connected: () => true,
-            ready: async () => true,
+            ready: async () => 'connected',
             speedKmh: () => speedKmh,
             metres: () => null,
             useStride: async () => undefined,
