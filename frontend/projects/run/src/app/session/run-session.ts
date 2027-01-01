@@ -102,6 +102,9 @@ export class RunSession implements OnDestroy {
   readonly keptId = signal('');
   /** The recording of a run that is over, for its splits. */
   readonly points = signal<readonly RunPoint[]>([]);
+  readonly bests = signal<Awaited<ReturnType<RunHistory['bests']>>>([]);
+  /** Every heart rate of the run, with where it came from. */
+  readonly beats = signal<readonly { bpm: number; source: string }[]>([]);
 
   /** The run is over and could not be stored. It is still here, and can be tried again (L2-086). */
   readonly notStored = signal(false);
@@ -112,6 +115,8 @@ export class RunSession implements OnDestroy {
     if (id === null) return;
     this.keptId.set(id ?? '');
     await this.unfinished.clear();
+    // What the run beat is extra: a failed read costs only that line.
+    if (id) this.bests.set(await this.history.bests(id).catch(() => []));
   }
 
   /** The same race from the start, at the speed it began with. */
@@ -120,6 +125,8 @@ export class RunSession implements OnDestroy {
     this.keptId.set('');
     this.notStored.set(false);
     this.points.set([]);
+    this.bests.set([]);
+    this.beats.set([]);
     this.changes = [];
     this.begin();
   }
@@ -181,7 +188,11 @@ export class RunSession implements OnDestroy {
     if (state === 'finished' || state === 'ended') {
       this.release();
       if (!this.kept) {
-        this.points.set(runPoints(this.recorder.run('', this.startedAt).rows));
+        const { rows } = this.recorder.run('', this.startedAt);
+        this.points.set(runPoints(rows));
+        this.beats.set(
+          rows.flatMap((row) => (row[4] === null ? [] : [{ bpm: row[4], source: row[5] }])),
+        );
         void this.keep();
       }
       this.kept = true;

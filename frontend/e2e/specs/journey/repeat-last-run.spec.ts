@@ -67,3 +67,25 @@ test('results show splits, and offer to race the run or see progress', async ({
   await clock.run({ minutes: 31 });
   await expect(app.run.result).toContainText('of 2');
 });
+
+// Traces to: L2-048
+test('a faster run is named a new best, with sources and heart rate', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await expect(app.run.finishTime).toBeVisible();
+  await app.raceSetup.open();
+  await app.raceSetup.startAt('12');
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 26 });
+  await app.run.openDetails();
+  const details = page.getByRole('region', { name: 'Details' });
+  await expect(details).toContainText('New best 5 km: 25:00, 5:00 faster');
+  await expect(details).toContainText('Speed: entered by you');
+  await expect(details).toContainText('Heart rate: none');
+});

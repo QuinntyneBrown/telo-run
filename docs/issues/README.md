@@ -101,3 +101,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [045 — State the band on Home, offer body details, and hide weight](045-home-band-body-and-hidden-weight.md)
 - [046 — Keep a finished run that cannot be stored](046-keep-a-run-that-cannot-be-stored.md)
 - [047 — Prove offline use and a two-hour run](047-prove-offline-and-two-hours.md)
+- [048 — Name new bests, heart rate and sources on results](048-results-name-new-bests.md)

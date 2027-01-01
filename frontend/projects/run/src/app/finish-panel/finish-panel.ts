@@ -28,6 +28,8 @@ export class FinishPanel {
   readonly distanceM = input.required<number | null>();
   readonly again = output();
   readonly points = input<readonly RunPoint[]>([]);
+  readonly bests = input<readonly { name: string; ms: number; beforeMs: number }[]>([]);
+  readonly beats = input<readonly { bpm: number; source: string }[]>([]);
   /** Empty until the run is stored. */
   readonly keptId = input('');
   readonly raced = output<string>();
@@ -39,6 +41,21 @@ export class FinishPanel {
     return (
       row && { place: row.place, suffix: placeSuffix(row.place), time: finishText(row.seconds) }
     );
+  });
+  protected readonly records = computed(() =>
+    this.bests().map(({ name, ms, beforeMs }) => {
+      // To a tenth first, so that a whole second is not cut to the one before.
+      const whole = (value: number) => Math.round(value / 100) * 100;
+      return `New best ${name}: ${clockText(whole(ms))}, ${clockText(whole(beforeMs - ms))} faster`;
+    }),
+  );
+  protected readonly heart = computed(() => {
+    const beats = this.beats();
+    if (!beats.length) return 'Heart rate: none';
+    const average = Math.round(beats.reduce((sum, beat) => sum + beat.bpm, 0) / beats.length);
+    const highest = Math.max(...beats.map((beat) => beat.bpm));
+    const sources = [...new Set(beats.map((beat) => beat.source))].join(' and ');
+    return `Heart rate: average ${average} bpm, highest ${highest} bpm, ${sources}`;
   });
   protected readonly splits = computed(() => {
     const units = this.units();

@@ -30,6 +30,11 @@
         {{ fact.name }} <strong>{{ fact.value }}</strong>
       </p>
     }
+    @for (record of records(); track record) {
+      <p>{{ record }}</p>
+    }
+    <p>{{ heart() }}</p>
+    <p>Speed: entered by you. Distance and pace: worked out from it.</p>
     @if (splits().length) {
       <h2>Splits</h2>
       <ol aria-label="Splits">

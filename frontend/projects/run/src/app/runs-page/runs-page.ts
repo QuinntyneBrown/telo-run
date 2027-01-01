@@ -5,6 +5,7 @@ import { LOCAL_STORE, MONOTONIC_CLOCK, type Release, type RemovedRun } from '@te
 import { Button } from '@telo-run/components';
 import {
   bestStretch,
+  EFFORT_DISTANCES,
   clockText,
   type StoredRun,
   distanceText,
@@ -19,13 +20,6 @@ import { RunRepositoryOnStore, SettingsRepository } from '@telo-run/infrastructu
 import { LastRace } from '../session/last-race';
 
 const UNDO_MS = 8000;
-const DISTANCES = [
-  { name: '1 km', metres: 1000 },
-  { name: '1 mile', metres: 1609.344 },
-  { name: '5 km', metres: 5000 },
-  { name: '10 km', metres: 10_000 },
-  { name: 'Half marathon', metres: 21_097.5 },
-];
 
 const day = (instant: string): string =>
   new Date(instant).toLocaleDateString('en-GB', {
@@ -145,13 +139,13 @@ export class RunsPage implements OnInit, OnDestroy {
         ms,
         metres: mm / 1000,
       }));
-      for (const { name, metres } of DISTANCES) {
+      for (const { name, metres } of EFFORT_DISTANCES) {
         const found = bestStretch(points, metres);
         if (found && found.ms < (best.get(name)?.ms ?? Number.POSITIVE_INFINITY))
           best.set(name, { ms: found.ms, date: day(run.startedAt) });
       }
     }
-    const efforts = DISTANCES.flatMap(({ name }) => {
+    const efforts = EFFORT_DISTANCES.flatMap(({ name }): { name: string; value: string }[] => {
       const found = best.get(name);
       // To a tenth first, so that a whole second is not cut to the one before.
       const ms = Math.round((found?.ms ?? 0) / 100) * 100;

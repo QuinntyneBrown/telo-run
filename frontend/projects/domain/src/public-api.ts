@@ -19,6 +19,7 @@ export * from './gait/cadence';
 export * from './heart-rate/current-heart-rate';
 export * from './heart-rate/decode-heart-rate';
 export * from './heart-rate/heart-rate-view';
+export * from './history/best-efforts';
 export * from './history/chart';
 export * from './history/correct-run';
 export * from './history/progress-series';
