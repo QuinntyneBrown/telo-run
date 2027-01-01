@@ -53,8 +53,8 @@ def S(who,tablet,tall,arch=None):
     return dict(who=who,cam=dict(tablet=tablet,wide=wide,tall=tall),arch=arch)
 Y=14.
 SCENES=dict(
- # Home: you run towards us. Start swings the camera round behind you.
- home=S({'you':(Y,.1)},(at(Y+3.7,1.0,.72),at(Y,.05,.98),31,-.20,-.03,3.7,3.2),(at(Y+4.0,.9,.75),at(Y,.05,.98),44,0,.02,4.0,3.2)),
+ # Home: the whole place, and you are already in it. Start brings the camera in behind you.
+ home=S({'you':(Y+.6,.1)},(at(Y-4.9,3.3,2.45),at(Y+14,-.4,.6),25,-.02,-.06,6.3,6.),(at(Y-5.6,2.6,2.5),at(Y+14,-2.6,.7),33,.0,-.02,6.5,6.)),
  # Countdown: everybody is already moving. The line is nine metres away.
  count=S({'you':(Y,.05),'mateo':(Y+1.7,-.75),'ingrid':(Y+.7,.85),'kenji':(Y+3.1,.35),'amara':(Y+3.9,-.45),'finn':(Y+5.4,.55)},(at(Y-4.3,.5,1.62),at(Y+6,0,1.2),24,-.08,-.03,4.3,5.),(at(Y-5.2,.3,1.75),at(Y+6,0,1.2),36,0,.0,5,5.),arch=Y+9),
  race=S({'you':(Y,.55),'mateo':(Y+12,-.5),'amara':(Y+32,.3)},(at(Y-3.7,.35,1.4),at(Y+6,-.1,1.0),23,-.10,-.01,3.7,5.),(at(Y-4.3,.3,1.5),at(Y+6,-.1,1.05),36,.0,.0,4.3,5.)),

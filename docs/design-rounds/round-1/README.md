@@ -6,7 +6,7 @@ Assets for design round 1, "Straight In". The designs are indexed in [designs.md
 | Folder | Contents | Source and licence |
 | --- | --- | --- |
 | [brand/](brand/) | Logo, wordmark and app icon as SVG. `logo-small.svg` is a separate drawing for 20 pixels and below | Drawn for this project. MIT, like the repository |
-| [art/](art/) | The script that draws the pictures behind the screens | Made for this project with Blender 5.3, as described below. MIT, like the repository |
+| [art/](art/) | 45 still pictures of a coastal path, used behind the screens: 15 scenes in three shapes, and the script that draws them | Made for this project with Blender 5.3, as described below. MIT, like the repository |
 
 **The place in the pictures is invented.** The real course has not been chosen yet
 ([U-03](../../specs/uncertain-requirements.md#u-03-which-place-the-course-is)). The pictures show the light, the
