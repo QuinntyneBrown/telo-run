@@ -185,3 +185,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [167 — Say where the numbers come from](167-where-numbers-come-from.md)
 - [168 — Let the screen sleep when the run is over](168-let-the-screen-sleep.md)
 - [169 — Ask before keeping a very short run](169-ask-before-keeping-a-short-run.md)
+- [170 — Offer the console's distance on results](170-correct-distance-on-results.md)

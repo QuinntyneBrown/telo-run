@@ -23,6 +23,9 @@
   <a trButton routerLink="/progress">Progress</a>
   <a trButton routerLink="/">Done</a>
 </div>
+@if (keptId()) {
+  <tr-console-distance [runId]="keptId()" />
+}
 @if (showsDetails()) {
   <section class="finish-panel__details" aria-label="Details">
     @for (fact of facts(); track fact.name) {

@@ -21,7 +21,7 @@
 | J19: Review past runs and bests | Browse, open, race or delete runs; see bests and race results. | 5 | 60% |
 | J20: Keep running when the band drops | Carry on while heart rate reconnects by itself. | 3 | 30% |
 | J21: Run a full two hours | Finish a long run with true time, steady drawing and lit screen. | 6 | 40% |
-| J22: Correct distance to the console | Enter the console distance; pace, bests and ghosts follow. | 3 | 50% |
+| J22: Correct distance to the console | Enter the console distance; pace, bests and ghosts follow. | 3 | 75% |
 | J23: Run on any screen | Use phone, tablet, laptop or TV, turned or full screen. | 3 | 25% |
 | J24: Run with a screen reader | Hear race events and complete every task without sight. | 4 | 15% |
 | J25: Run with only a keyboard | Complete everything by keys, with shortcuts listed in help. | 2 | 45% |
