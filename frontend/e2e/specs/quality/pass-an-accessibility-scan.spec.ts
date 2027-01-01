@@ -13,16 +13,23 @@ const screens = [
   '/credits',
   '/help',
   '/nowhere',
+  '/settings',
+  '/race',
+  '/runs',
+  '/progress',
 ];
 
-for (const screen of screens)
-  test(`${screen} passes the scan`, async ({ app, page }) => {
-    await page.goto(screen);
-    await expect(app.information.title).toBeVisible();
-    expect(await app.information.violations()).toEqual([]);
-  });
+for (const colorScheme of ['light', 'dark'] as const)
+  for (const screen of screens)
+    test(`${screen} passes the scan in ${colorScheme} colours`, async ({ app, page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(screen);
+      await expect(app.information.title).toBeVisible();
+      expect(await app.information.violations()).toEqual([]);
+    });
 
-test('the run, its pause and its finish pass the scan', async ({ app, clock }) => {
+test('the run, its pause and its finish pass the scan at night', async ({ app, clock, page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await app.home.open();
   await app.home.quickStart('Run 10').click();
   await expect(app.run.countdown).toBeVisible();
