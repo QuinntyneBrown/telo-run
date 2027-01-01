@@ -357,6 +357,10 @@ export function browMaterial(source: MeshStandardMaterial): MeshStandardNodeMate
 export function farMaterial(source: MeshStandardMaterial): MeshStandardNodeMaterial {
   const m = shoeMaterial(source);
   m.name = 'far';
+  // Lit as the near figure is, or a runner would change colour on the way.
+  m.emissiveNode = texture(source.map!)
+    .rgb.mul(vec3(1, 0.82, 0.68))
+    .mul(normalWorld.y.mul(-0.5).add(0.5).mul(0.14).add(0.04));
   m.normalScale = new Vector2(0.7, 0.7);
   return m;
 }

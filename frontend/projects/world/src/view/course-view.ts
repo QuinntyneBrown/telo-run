@@ -236,7 +236,7 @@ export class CourseView {
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
           envMapIntensity:
-            { skin: 2.1, shoe: 2, hair: 1.7, beard: 1.8, eyes: 0.8 }[
+            { skin: 2.1, shoe: 2, hair: 1.7, beard: 1.8, eyes: 0.8, far: 1.7 }[
               (o.material as Material).name
             ] ?? 1,
         });
@@ -417,6 +417,9 @@ export class CourseView {
         };
       })
       .sort((a, b) => a.away - b.away);
+    // A long lens brings people near: what counts is how large they are in the picture.
+    const nearer = Math.tan((this.camera.fov * Math.PI) / 360) / Math.tan((41 * Math.PI) / 360);
+    const reach = this.tier.close > 1 ? 12.5 / Math.min(1, nearer) : 12.5;
     let rank = 0;
     byDistance.forEach(({ r, at, away }) => {
       const person = this.people.get(r.id) ?? this.join(r);
@@ -431,7 +434,9 @@ export class CourseView {
       const seen = this.sees(body.set(spot.set(at.x, ground + 0.9, at.z), 1.1));
       if (seen) rank++;
       const close =
-        r.id === you.id ? away < 12.5 : seen && !r.ghost && rank <= this.tier.close && away < 12.5;
+        r.id === you.id
+          ? away < reach
+          : seen && !r.ghost && rank <= this.tier.close && away < reach;
       figure.show(
         close
           ? 'close'

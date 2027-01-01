@@ -160,9 +160,13 @@ for i in np.flatnonzero(np.abs(skin.points[:, 2] - joints["joint-l-eye"][2]) < 0
     if far is not None:
         browed[i] = np.clip(1 - (far - 0.001) / 0.003, 0, 1) * 0.2 * (abs(skin.points[i, 0]) > 0.014)
 
+mouth = joints["lips"]
+across, above = skin.points[:, 0] / 0.027, (skin.points[:, 2] - mouth[2] + 0.004) / 0.0145
+lipped = np.clip((1.15 - np.hypot(across, above)) / 0.3, 0, 1) * (skin.points[:, 1] < mouth[1] + 0.006)
+
 bib = P.load(f"{B.LOOK}bib-{name}.png")
 pictures = dict(
-    skin=P.skin(look, shown, open_[0], np.maximum.reduce([hair.roots, browed, beard.roots * 0.6 if beard else browed])[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
+    skin=P.skin(look, shown, open_[0], np.maximum.reduce([hair.roots, browed, beard.roots * 0.6 if beard else browed])[shown.source], lipped[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
     shoe=P.shoe(look, footwear, open_[3], S.LAYOUT))
 files = {}
 for part, maps in pictures.items():

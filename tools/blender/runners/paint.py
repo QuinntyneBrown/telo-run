@@ -115,7 +115,7 @@ def hexed(colour):
     return np.array([int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 
 
-def skin(look, part, shade, roots, size=2048):
+def skin(look, part, shade, roots, lips, size=2048):
     """Skin: MakeHuman's photograph-based colour, toned for this runner, with pores and creases as a normal map, and sweat."""
     base = load(look["skin_path"], size)[..., :3].copy()
     tone = np.array(look.get("tone", (1, 1, 1)), np.float32)
@@ -124,6 +124,9 @@ def skin(look, part, shade, roots, size=2048):
     base = np.clip(base * tone, 0, 1) ** look.get("gamma", 1.0)
     blotch = cloudy(size, 9, look["seed"])[..., None] - 0.5
     base = base * (1 + blotch * np.array([0.05, 0.09, 0.09]))
+    # Lips are redder than the skin round them. In the photographs of dark skin they are grey, and look cold under the sky.
+    lipped = Map(part, size // 2, lips[:, None]).spread(3).values[..., 0].repeat(2, 0).repeat(2, 1)[..., None] * 0.75
+    base = base * (1 - lipped) + base.mean(-1, keepdims=True) * np.array([1.46, 0.74, 0.62]) * 0.95 * lipped
     # Roots darken the scalp, or a parting shines through like a bald spot.
     rooted = Map(part, size // 2, roots[:, None]).spread(6).values[..., 0].repeat(2, 0).repeat(2, 1)[..., None]
     base = base * (1 - 0.9 * rooted) + hexed(look["hair"]["colour"]) * 0.7 * 0.9 * rooted

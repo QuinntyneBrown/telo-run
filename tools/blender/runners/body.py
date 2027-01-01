@@ -78,7 +78,7 @@ def _lay_thumb(rig, side, across):
 
 
 def curl_fingers(human):
-    """Curl the fingers loosely, as a runner holds them, before anything is fitted."""
+    """Curl the fingers loosely, as a runner holds them, each a little more than the last, before anything is fitted."""
     rig = HumanService.add_builtin_rig(human, "default")
     bpy.context.view_layer.update()
     mask = next(m for m in human.modifiers if m.type == "MASK")
@@ -95,7 +95,7 @@ def curl_fingers(human):
         first, last = bones[f"finger2-1.{side}"].head_local, bones[f"finger5-1.{side}"].head_local
         across = (last - first).normalized()
         along = (first - bones[f"wrist.{side}"].head_local).normalized()
-        for finger, bends in ((2, (68, 92, 54)), (3, (68, 92, 52)), (4, (72, 92, 52)), (5, (74, 88, 52))):
+        for finger, bends in ((2, (50, 62, 30)), (3, (58, 70, 34)), (4, (64, 76, 38)), (5, (68, 78, 40))):
             for joint, bend in enumerate(bends):
                 pose = rig.pose.bones[f"finger{finger}-{joint + 1}.{side}"]
                 axis = across if finger > 1 else (across + along * 0.9).normalized()
