@@ -1,0 +1,19 @@
+.progress-nav {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  border-bottom: var(--stroke) solid var(--line);
+}
+
+.progress-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-3);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+
+  &[aria-current='page'] {
+    box-shadow: inset 0 calc(-1 * var(--stroke-you)) 0 var(--you);
+  }
+}

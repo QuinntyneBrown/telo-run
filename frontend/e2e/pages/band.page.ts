@@ -25,7 +25,7 @@ export class BandPage {
     this.recording = page.getByRole('checkbox', { name: 'Record what the band sends' });
     this.useSimulated = this.trying.getByRole('button', { name: 'Use the simulated band' });
     this.disconnectButton = page.getByRole('button', { name: 'Disconnect' });
-    this.homeLink = page.getByRole('link', { name: 'Run' });
+    this.homeLink = page.getByRole('main').getByRole('link', { name: 'Run' });
   }
 
   async addNote(note: string): Promise<void> {

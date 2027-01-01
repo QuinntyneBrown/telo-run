@@ -1,3 +1,4 @@
+import { ProgressNav } from '../progress-nav/progress-nav';
 import type { OnDestroy, OnInit } from '@angular/core';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -50,7 +51,7 @@ const listed = (run: StoredRun, units: Units) => ({
 /** Past runs and best efforts (L2-080). */
 @Component({
   selector: 'tr-runs-page',
-  imports: [Button, RouterLink],
+  imports: [ProgressNav, Button, RouterLink],
   templateUrl: './runs-page.html',
   styleUrl: './runs-page.scss',
 })

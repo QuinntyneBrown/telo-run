@@ -1,3 +1,26 @@
+@if (!inRun()) {
+  <header class="app__bar">
+    <a class="app__home" routerLink="/">
+      <img class="app__logo app__logo--day" src="brand/logo-and-wordmark.svg" alt="Telo Run" />
+      <img
+        class="app__logo app__logo--night"
+        src="brand/logo-and-wordmark-on-dark.svg"
+        alt="Telo Run"
+      />
+    </a>
+    <nav class="app__nav" aria-label="Main">
+      @for (tab of tabs; track tab.path) {
+        <a
+          class="app__tab"
+          [routerLink]="tab.path"
+          [attr.aria-current]="current(tab) ? 'page' : null"
+        >
+          {{ tab.name }}
+        </a>
+      }
+    </nav>
+  </header>
+}
 <router-outlet />
 <tr-music-bar />
 @if (!inRun()) {

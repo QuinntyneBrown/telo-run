@@ -1,3 +1,4 @@
+import { ProgressNav } from '../progress-nav/progress-nav';
 import type { OnDestroy, OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -36,7 +37,7 @@ const longDate = (date: string, withYear: boolean): string =>
 /** The weight log: add, trend, total change and goal (L2-075, L2-076). */
 @Component({
   selector: 'tr-weight-page',
-  imports: [Button, LineChart, RouterLink],
+  imports: [ProgressNav, Button, LineChart, RouterLink],
   templateUrl: './weight-page.html',
   styleUrl: './weight-page.scss',
 })

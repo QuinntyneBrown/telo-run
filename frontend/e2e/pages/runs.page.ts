@@ -12,7 +12,7 @@ export class RunsPage {
     this.runs = page.getByRole('list', { name: 'Runs' }).getByRole('listitem');
     this.bests = page.getByRole('region', { name: 'Best efforts' });
     this.empty = page.getByText('No runs yet. Your first one appears here.');
-    this.link = page.getByRole('link', { name: 'Runs' });
+    this.link = page.getByRole('link', { name: 'Runs and bests' });
   }
 
   async open(): Promise<void> {
@@ -21,6 +21,7 @@ export class RunsPage {
 
   /** From Home, without loading the app again. */
   async goFromHome(): Promise<void> {
+    await this.page.getByRole('link', { name: 'Progress' }).click();
     await this.link.click();
   }
 

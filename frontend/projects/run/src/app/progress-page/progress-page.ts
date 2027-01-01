@@ -1,3 +1,4 @@
+import { ProgressNav } from '../progress-nav/progress-nav';
 import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -42,7 +43,7 @@ const shortDate = (date: string): string =>
 /** Performance over time, from the stored runs (L2-079, L2-081). */
 @Component({
   selector: 'tr-progress-page',
-  imports: [Button, LineChart, RouterLink],
+  imports: [ProgressNav, Button, LineChart, RouterLink],
   templateUrl: './progress-page.html',
   styleUrl: './progress-page.scss',
 })
