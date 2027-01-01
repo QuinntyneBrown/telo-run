@@ -1,8 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, Injector, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button, SpeedControl } from '@telo-run/components';
 import { stepSpeed } from '@telo-run/domain';
 import { RunStarter } from '../session/run-starter';
+import { Recovery } from '../session/recovery';
+import { UnfinishedRun, type SavedRun } from '../session/unfinished-run';
 
 @Component({
   selector: 'tr-home-page',
@@ -10,8 +13,11 @@ import { RunStarter } from '../session/run-starter';
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
-export class HomePage {
+export class HomePage implements OnInit {
   private readonly starter = inject(RunStarter);
+  private readonly unfinished = inject(UnfinishedRun);
+  private readonly injector = inject(Injector);
+  protected readonly saved = signal<SavedRun | null>(null);
 
   protected readonly starts = [
     { name: 'Walk', speedKmh: 5 },
@@ -21,6 +27,26 @@ export class HomePage {
   protected readonly changing = signal(false);
   protected readonly speedKmh = signal(8);
   protected readonly failed = signal(false);
+
+  async ngOnInit(): Promise<void> {
+    this.saved.set(await this.unfinished.read().catch(() => null));
+  }
+
+  protected async carryOn(saved: SavedRun): Promise<void> {
+    this.failed.set(false);
+    this.failed.set(!(await this.starter.recover(saved)));
+  }
+
+  protected async keep(saved: SavedRun): Promise<void> {
+    // Asked for only now: keeping a run needs the store, which Home otherwise does without.
+    await this.injector.get(Recovery).keep(saved);
+    this.saved.set(null);
+  }
+
+  protected async discard(): Promise<void> {
+    await this.unfinished.clear();
+    this.saved.set(null);
+  }
 
   protected step(kmh: number): void {
     this.speedKmh.update((speed) => stepSpeed(speed, kmh));

@@ -15,6 +15,15 @@
   @if (failed()) {
     <p class="home-page__problem" role="alert">The run did not open. Press start again.</p>
   }
+  @if (saved(); as saved) {
+    <section aria-labelledby="unfinished">
+      <h2 id="unfinished">A run was not finished</h2>
+      <p>It is saved on this device. It goes on paused.</p>
+      <button trButton="main" type="button" (click)="carryOn(saved)">Continue it</button>
+      <button trButton type="button" (click)="keep(saved)">Keep it</button>
+      <button trButton type="button" (click)="discard()">Discard it</button>
+    </section>
+  }
   @if (changing()) {
     <tr-speed-control
       [speedKmh]="speedKmh()"

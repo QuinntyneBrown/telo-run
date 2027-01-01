@@ -1,13 +1,23 @@
 import type { OnDestroy } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { MONOTONIC_CLOCK, type Release } from '@telo-run/api';
-import { createField, raceResult, RunEngine, RunRecorder, stepSpeed } from '@telo-run/domain';
+import {
+  createField,
+  raceResult,
+  replayRun,
+  RunEngine,
+  RunRecorder,
+  stepSpeed,
+  type SpeedChange,
+} from '@telo-run/domain';
 import { BandMonitor } from './band-monitor';
 import { RunEffort } from './run-effort';
 import { RunHistory } from './run-history';
 import { RunStarter } from './run-starter';
+import { UnfinishedRun, type SavedRun } from './unfinished-run';
 
 const TICK_MS = 500;
+const SAVE_MS = 5000;
 
 /** Owns the engine of one run screen. It gives each command the time, and publishes what the engine answers. */
 @Injectable()
@@ -19,6 +29,9 @@ export class RunSession implements OnDestroy {
   private readonly plan = this.requiredPlan();
   private readonly field = createField(this.plan.distanceM, this.plan, this.plan.seed);
   private readonly history = inject(RunHistory);
+  private readonly unfinished = inject(UnfinishedRun);
+  private changes: SpeedChange[] = [];
+  private savedMs = 0;
   private engine = this.newEngine();
   private recorder = new RunRecorder();
   private startedAt = '';
@@ -33,12 +46,15 @@ export class RunSession implements OnDestroy {
   readonly distanceM = this.plan.distanceM;
 
   constructor() {
-    this.begin();
+    const { recovered } = this.plan;
+    if (recovered) this.restore(recovered);
+    else this.begin();
   }
 
   pause(): void {
     this.engine.pause(this.clock.now());
     this.publish();
+    this.save();
   }
 
   resume(): void {
@@ -58,12 +74,16 @@ export class RunSession implements OnDestroy {
 
   setSpeed(speedKmh: number): void {
     this.engine.setSpeed(this.clock.now(), speedKmh);
+    const { runningMs, speedKmh: set } = this.engine.snapshot(this.clock.now());
+    this.changes.push({ atMs: runningMs, speedKmh: set });
     this.publish();
+    this.save();
   }
 
   /** The same race from the start, at the speed it began with. */
   again(): void {
     this.engine = this.newEngine();
+    this.changes = [];
     this.begin();
   }
 
@@ -73,7 +93,29 @@ export class RunSession implements OnDestroy {
     this.starter.clear();
   }
 
+  private restore({ startedAt, runningMs, changes }: SavedRun): void {
+    this.startedAt = startedAt;
+    this.changes = [...changes];
+    this.savedMs = runningMs;
+    // The screen has already read the first engine, which moved its clock to now. A replay needs an unread one.
+    this.engine = this.newEngine();
+    replayRun(this.engine, changes, runningMs, this.clock.now(), (at) =>
+      this.recorder.note(this.engine.snapshot(at), this.monitor.heartRate()),
+    );
+    this.publish();
+  }
+
+  private save(): void {
+    const { state, runningMs } = this.view().snapshot;
+    if (runningMs === 0 || state === 'finished' || state === 'ended') return;
+    this.savedMs = runningMs;
+    const plan = { ...this.plan, recovered: undefined };
+    const { startedAt, changes } = this;
+    void this.unfinished.save({ plan, startedAt, runningMs, changes: [...changes] });
+  }
+
   private begin(): void {
+    this.savedMs = 0;
     this.recorder = new RunRecorder();
     this.startedAt = new Date().toISOString();
     this.kept = false;
@@ -96,10 +138,12 @@ export class RunSession implements OnDestroy {
     if (state === 'running') this.effort.set(speedKmh, inclinePercent);
     else this.effort.rest();
     if (state !== 'countdown') this.recorder.note(view.snapshot, this.monitor.heartRate());
+    if (state === 'running' && view.snapshot.runningMs - this.savedMs >= SAVE_MS) this.save();
     if (state === 'finished' || state === 'ended') {
       this.release();
       if (!this.kept) void this.history.keep(this.recorder, this.startedAt);
       this.kept = true;
+      void this.unfinished.clear();
     }
   }
 

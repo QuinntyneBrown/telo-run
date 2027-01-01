@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { LOCAL_STORE } from '@telo-run/api';
 import { weightOn, type Body, type FieldRequest } from '@telo-run/domain';
 import { ProfileRepository, WeightRepository } from '@telo-run/infrastructure';
+import type { SavedRun } from './unfinished-run';
 
 /** Everything that is chosen before a run. */
 export interface RunPlan extends FieldRequest {
@@ -13,6 +14,8 @@ export interface RunPlan extends FieldRequest {
   seed: number;
   /** Null: no weight is known, so the run shows no calories. */
   body: Body | null;
+  /** Set when a saved run goes on. */
+  recovered?: SavedRun;
 }
 
 /** Gives the seed of a new race. */
@@ -45,6 +48,16 @@ export class RunStarter {
       seed: this.seed(),
       body,
     };
+    return this.open();
+  }
+
+  /** Opens a saved run again, paused. */
+  recover(saved: SavedRun): Promise<boolean> {
+    this.chosen = { ...saved.plan, recovered: saved };
+    return this.open();
+  }
+
+  private async open(): Promise<boolean> {
     try {
       return await this.router.navigateByUrl('/run');
     } catch {

@@ -39,6 +39,7 @@ export * from './racing/race-frame';
 export * from './racing/race-result';
 export * from './racing/runner-look';
 export * from './racing/standings';
+export * from './run/replay-run';
 export * from './run/run-engine';
 export * from './run/run-track';
 export * from './run/sleep-detector';
