@@ -12,7 +12,7 @@ box "Frontend — domain library" #ECFDF3
 end box
 box "Frontend — components library" #EFF8FF
   participant "PlaceTile" as place
-  participant "GapTiles" as gaps
+  participant "GapTile" as gaps
   participant "CourseMap" as map
 end box
 actor Runner as r

@@ -10,7 +10,7 @@ Container_Boundary(b_domain, "domain library") {
 }
 Container_Boundary(b_components, "components library") {
   Component(place, "PlaceTile", "Angular component", "3 of 8")
-  Component(gaps, "GapTiles", "Angular component", "Nearest on each side")
+  Component(gaps, "GapTile", "Angular component", "Next rival")
   Component(list, "Standings", "Angular component", "Full field")
   Component(map, "CourseMap", "Angular component", "Marks on the route")
   Component(laps, "LapMarks", "Angular component", "Laps without digits")

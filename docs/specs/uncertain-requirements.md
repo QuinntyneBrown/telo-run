@@ -110,7 +110,6 @@ and [device support](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/branch
 **Affects:** [L2-026](L2.md#l2-026-live-metrics), [L2-043](L2.md#l2-043-position-and-gaps), [L2-004](L2.md#l2-004-quicker-and-clearer-than-the-nearest-app)
 
 - **Conflict:** the brief asks for live speed, pace, distance, calories and heart rate, with position, gaps
-  and the field "without clutter". The design benchmark allows at most 8 numbers in a race.
-- **For now:** a free run shows all six metrics. A race shows eight numbers, with calories and distance run
-  one press away and distance left in view.
-- **To settle:** the owner agrees when the screens are designed.
+  and the field "without clutter".
+- **Settled on 31 December 2026:** the owner found too much on the screen. A race shows five numbers (place, one gap,
+  pace, distance left and heart rate), with speed on its control. The rest is one press away.
