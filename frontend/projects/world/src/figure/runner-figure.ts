@@ -1,0 +1,250 @@
+// One runner: a skinned figure in three levels of detail on one skeleton, moved by how far its stride has come and never by time.
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { color } from 'three/tsl';
+import type { Bone, Material, MeshStandardMaterial, Node, Object3D, Skeleton } from 'three/webgpu';
+import {
+  AnimationMixer,
+  BufferAttribute,
+  BufferGeometry,
+  Group,
+  MathUtils,
+  Quaternion,
+  SkinnedMesh,
+  Vector3,
+} from 'three/webgpu';
+import type { HairLook } from './figure-materials';
+import {
+  browMaterial,
+  eyeMaterial,
+  farMaterial,
+  hairMaterial,
+  kitMaterial,
+  shoeMaterial,
+  skinMaterial,
+  tailMaterial,
+  teethMaterial,
+} from './figure-materials';
+
+/** What a runner's file says about itself (tools/blender/runners/build.py). */
+export interface RunnerFacts {
+  readonly name: string;
+  /** The speed at which the baked stride does not slide, and how long that stride takes. */
+  readonly metresPerSecond: number;
+  readonly strideSeconds: number;
+  readonly height: number;
+  readonly hair: HairLook;
+}
+
+export type Detail = 'close' | 'middle' | 'distant';
+
+/** Metres of hair that a full mark stands for (tools/blender/runners/hair.py). */
+const LONGEST = 0.08;
+const SIDEWAYS = new Vector3(1, 0, 0);
+
+const turn = new Quaternion();
+
+export class RunnerFigure {
+  /** Stand it on the path at the runner's place, facing the way they run: local -z is ahead. */
+  readonly object = new Group();
+  readonly facts: RunnerFacts;
+  private readonly pitch = new Group();
+  private readonly mixer: AnimationMixer;
+  private readonly stride: { time: number; seconds: number };
+  private readonly parts: Record<Detail, Object3D[]> = { close: [], middle: [], distant: [] };
+  private readonly back: Bone | undefined;
+  private readonly materials: Material[] = [];
+  private level: Detail | null = null;
+
+  constructor(file: GLTF) {
+    this.facts = file.asset.extras as RunnerFacts;
+    const figure = clone(file.scene);
+    this.pitch.add(figure);
+    this.object.add(this.pitch);
+    this.object.name = this.facts.name;
+    const hue = color(this.facts.hair.colour) as unknown as Node<'vec3'>;
+    const skinned: SkinnedMesh[] = [];
+    figure.traverse((o) => {
+      if (o instanceof SkinnedMesh) skinned.push(o);
+    });
+    let skeleton: Skeleton | null = null;
+    for (const mesh of skinned) {
+      // One skeleton for every part, so its matrices are worked out once a frame.
+      if (skeleton) mesh.bind(skeleton, mesh.bindMatrix);
+      else skeleton = mesh.skeleton;
+      const detail: Detail =
+        mesh.name === 'middle' || mesh.name === 'distant' ? mesh.name : 'close';
+      this.parts[detail].push(mesh);
+      if (mesh.name === 'hair' || mesh.name === 'beard')
+        growHair(
+          mesh,
+          mesh.name === 'beard' ? { ...this.facts.hair, layers: 7, lean: 0.35 } : this.facts.hair,
+        );
+      mesh.material = this.dress(mesh.material as MeshStandardMaterial, hue);
+      mesh.frustumCulled = false;
+      mesh.castShadow = !['beard', 'brows', 'lashes', 'eyes', 'teeth'].includes(mesh.name);
+      mesh.receiveShadow = true;
+    }
+    this.back = skeleton?.bones.find((b) => b.name === 'LowerBack');
+    this.mixer = new AnimationMixer(figure);
+    const clip = file.animations[0]!;
+    const action = this.mixer.clipAction(clip);
+    action.play();
+    this.stride = {
+      seconds: clip.duration,
+      get time() {
+        return action.time;
+      },
+      set time(t: number) {
+        action.time = t;
+      },
+    };
+    this.show('close');
+  }
+
+  private dress(source: MeshStandardMaterial, hue: Node<'vec3'>): Material {
+    const made = this.materials.find((m) => m.name === source.name);
+    if (made) return made;
+    const material = this.make(source, hue);
+    material.name = source.name;
+    this.materials.push(material);
+    return material;
+  }
+
+  private make(source: MeshStandardMaterial, hue: Node<'vec3'>): Material {
+    switch (source.name) {
+      case 'skin':
+        return skinMaterial(source);
+      case 'kit':
+        return kitMaterial(source);
+      case 'shoe':
+        return shoeMaterial(source);
+      case 'hair':
+        return hairMaterial(this.facts.hair, hue);
+      case 'beard':
+        return hairMaterial(this.facts.hair, hue, true);
+      case 'tail':
+        return tailMaterial(source, hue);
+      case 'eyes':
+        return eyeMaterial(source);
+      case 'teeth':
+        return teethMaterial(source);
+      case 'far':
+        return farMaterial(source);
+      default:
+        return browMaterial(source);
+    }
+  }
+
+  /** From close, every part throws its own shadow. */
+  show(detail: Detail): void {
+    if (detail === this.level) return;
+    this.level = detail;
+    for (const [level, parts] of Object.entries(this.parts))
+      for (const part of parts) part.visible = level === detail;
+  }
+
+  get detail(): Detail | null {
+    return this.level;
+  }
+
+  /**
+   * Puts the figure at a moment of its stride, from 0 to 1, on ground that rises by `gradient` metres a metre ahead. The feet
+   * follow the ground and the back stays near upright, leaning a little into a climb and a little back on a descent.
+   */
+  pose(stride: number, gradient = 0): void {
+    this.stride.time = (((stride % 1) + 1) % 1) * this.stride.seconds;
+    this.mixer.update(0);
+    const slope = Math.atan(MathUtils.clamp(gradient, -0.35, 0.35));
+    this.pitch.rotation.x = slope;
+    if (this.back) {
+      const upright = -slope * (slope > 0 ? 1.25 : 0.85);
+      this.back.parent!.getWorldQuaternion(turn).invert();
+      // About the runner's own left-right axis, whichever way the bone lies.
+      const axis = SIDEWAYS.clone()
+        .applyQuaternion(this.object.getWorldQuaternion(new Quaternion()))
+        .applyQuaternion(turn);
+      this.back.quaternion.premultiply(new Quaternion().setFromAxisAngle(axis, upright));
+    }
+  }
+
+  /** Strides in one second at a speed: the baked stride played faster or slower, so that no foot slides. */
+  stridesPerSecond(metresPerSecond: number): number {
+    return metresPerSecond / (this.facts.metresPerSecond * this.facts.strideSeconds);
+  }
+
+  dispose(): void {
+    this.mixer.stopAllAction();
+    for (const material of this.materials) material.dispose();
+    this.object.removeFromParent();
+  }
+}
+
+/** Grows layers of strands from the scalp in the file: each one further along the normal and the way the hair lies. */
+function growHair(mesh: SkinnedMesh, look: HairLook): void {
+  const scalp = mesh.geometry;
+  const count = scalp.getAttribute('position').count;
+  const grown = new BufferGeometry();
+  const layers = look.layers;
+  const read = (name: string, size: number): Float32Array => {
+    const a = scalp.getAttribute(name);
+    const out = new Float32Array(count * size);
+    for (let i = 0; i < count; i++)
+      for (let c = 0; c < size; c++) out[i * size + c] = a.getComponent(i, c);
+    return out;
+  };
+  const position = read('position', 3);
+  const normal = read('normal', 3);
+  const flow = read('tangent', 3);
+  const marks = read('color', 4);
+  // Positions are stored as parts of one box, which the bones' inverse matrices undo. Grow in metres through that.
+  const e = mesh.skeleton.boneInverses[0]!.elements;
+  const metres = 1 / Math.hypot(e[0], e[1], e[2]);
+  const points = new Float32Array(count * 3 * layers);
+  const normals = new Float32Array(count * 3 * layers);
+  const colours = new Float32Array(count * 4 * layers);
+  for (let l = 0; l < layers; l++) {
+    const t = (l + 0.35) / layers;
+    const rise = Math.sqrt(Math.max(1 - look.lean * look.lean * t * 0.5, 0.2));
+    for (let i = 0; i < count; i++) {
+      const length = (marks[i * 4] ?? 0) * LONGEST * t;
+      const to = (l * count + i) * 3;
+      for (let c = 0; c < 3; c++) {
+        const n = normal[i * 3 + c] ?? 0;
+        const f = flow[i * 3 + c] ?? 0;
+        points[to + c] =
+          (position[i * 3 + c] ?? 0) +
+          (n * (length * rise + 0.0004) + f * length * t * look.lean) * metres;
+        normals[to + c] = n + f * look.lean * 0.3;
+      }
+      const at = (l * count + i) * 4;
+      colours[at] = t;
+      colours[at + 1] = marks[i * 4 + 1] ?? 0;
+      colours[at + 2] = marks[i * 4] ?? 0;
+      colours[at + 3] = 1;
+    }
+  }
+  const again = (array: Float32Array, size: number): BufferAttribute => {
+    const out = new Float32Array(array.length * layers);
+    for (let l = 0; l < layers; l++) out.set(array, l * array.length);
+    return new BufferAttribute(out, size);
+  };
+  grown.setAttribute('position', new BufferAttribute(points, 3));
+  grown.setAttribute('normal', new BufferAttribute(normals, 3));
+  grown.setAttribute('color', new BufferAttribute(colours, 4));
+  grown.setAttribute('uv', again(read('uv', 2), 2));
+  grown.setAttribute('tangent', again(read('tangent', 4), 4));
+  grown.setAttribute('skinWeight', again(read('skinWeight', 4), 4));
+  const joints = new Uint16Array(count * 4 * layers);
+  const bones = scalp.getAttribute('skinIndex');
+  for (let l = 0; l < layers; l++)
+    for (let i = 0; i < count; i++)
+      for (let c = 0; c < 4; c++) joints[(l * count + i) * 4 + c] = bones.getComponent(i, c);
+  grown.setAttribute('skinIndex', new BufferAttribute(joints, 4));
+  const faces = scalp.getIndex()!;
+  const index = new Uint32Array(faces.count * layers);
+  for (let l = 0; l < layers; l++)
+    for (let i = 0; i < faces.count; i++) index[l * faces.count + i] = faces.getX(i) + l * count;
+  grown.setIndex(new BufferAttribute(index, 1));
+  mesh.geometry = grown;
+}

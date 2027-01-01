@@ -96,6 +96,7 @@ There is no CI yet.
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [package.json](package.json) | Commands for the whole repository. The app has its own in `frontend/` |
 | [frontend/](frontend/) | Angular workspace: the application `run` and the libraries `domain`, `api`, `components`, `infrastructure`, `music` and `world` in `frontend/projects/`, browser tests in `frontend/e2e/`, and rule checks in `frontend/tools/checks/` |
+| [tools/blender/](tools/blender/README.md) | Blender scripts that build the runners' files, their sources and licences |
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/deployment.md](docs/deployment.md) | What a static host needs |
 | [docs/assets/](docs/assets/) | Template logos, not used by the README |
@@ -106,7 +107,6 @@ Planned locations. The skills expect most of these paths, so use them as written
 
 | Planned path | Contents |
 | --- | --- |
-| `tools/blender/` | Repeatable Blender scripts for the course and runners |
 | `docs/mocks/` | HTML mocks of every screen and state |
 | `docs/design-system/` | Tokens and components taken from the mocks |
 | `docs/hardware-checks.md` | Checks only the owner can do with the real band |
@@ -160,8 +160,9 @@ This command does not work yet. Run it from `frontend/` once it is added:
 | --- | --- |
 | `npm run parity` | Compare the approved designs, the mocks and the app pixel by pixel. Add `-- <screen>` for one screen |
 
-Course and runner models will be built with Blender 5.x scripts. Document each script's exact
-command here when it is added.
+The runners are built with Blender 5.x scripts: [tools/blender](tools/blender/README.md) has the exact commands. Document
+each further script's command when it is added. `node frontend/projects/world/page/serve.mjs` serves the page that shows the
+runners on their own at `http://127.0.0.1:4300/figures.html`.
 
 ## Conventions
 

@@ -36,7 +36,7 @@ Local terms:
 | World module and Three.js | 0.6 MB |
 | Base file: sky, far scenery, water | 2.2 MB |
 | First two sections | 3.2 MB |
-| Runner file, two levels | 1.4 MB |
+| Runner file, three levels, for each of eight people | 1.6 to 2.3 MB |
 | **First view, limit 8 MB** | **7.4 MB** |
 | **Everything, limit 30 MB** | **At most 30 MB** |
 

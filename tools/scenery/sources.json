@@ -1,0 +1,7 @@
+{
+  "about": "Photographed and scanned materials from Poly Haven. Every asset there is CC0 1.0: free to use, change and share.",
+  "licence": { "name": "CC0 1.0", "url": "https://polyhaven.com/license" },
+  "skies": ["kloppenheim_06_puresky", "evening_road_01_puresky", "qwantani_sunrise_puresky", "belfast_sunset_puresky"],
+  "textures": ["gravel_floor", "gravel_ground_01", "rocky_trail", "marble_cliff_05", "marble_cliff_04", "rocky_terrain_02"],
+  "models": ["rock_moss_set_01", "rock_moss_set_02", "boulder_01", "dandelion_01", "pine_sapling_medium", "pine_sapling_small"]
+}

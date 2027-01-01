@@ -21,10 +21,11 @@ Local terms:
 
 Build side, in `tools/blender/`:
 
-- **`runner.py`** — starts from a detailed, licensed human base, shapes it into the runner, bakes its sculpted
-  detail to normal and occlusion maps, models hair, shoes and kit with thickness and folds, paints vertex colours, rigs 22 bones, and bakes 5 actions: `idle`, `walk`, `jog`, `run`,
-  `sprint`. It exports two levels of detail on one armature.
-- **`runner_checks.py`** — fails the build for a hole, a loose part, more than 4 weights, weights that do
+- **`runners/build.py`** — builds one file for each of eight people named in `cast.py` ([commands](../../../../tools/blender/README.md)).
+  Issue 003 builds the run only. The other gaits are still to be added. It starts from a detailed, licensed human base, shapes it into the runner, bakes its sculpted
+  detail to normal and occlusion maps, models hair, shoes and kit with thickness and folds, uses 31 bones, and bakes the stride with its cloth. Later it also
+  bakes `idle`, `walk`, `jog` and `sprint`. It exports three levels of detail on one armature.
+- **`runners/checks.py`** — fails the build for a hole, a loose part, more than 4 weights, weights that do
   not add up to 1, limbs through the body, or a joint narrower than 70 % of its width at rest.
 
 App side:
@@ -32,7 +33,8 @@ App side:
 - **`gaitFor()`** (`domain`) — picks the gait from speed with a margin, so it does not switch back and
   forth.
 - **`cadenceFor()`** (`domain`) — steps a minute from speed and height.
-- **`RunnerFigure`** (`world`) — plays and blends the actions by stride phase, not by time.
+- **`RunnerFigure`** (`world`) — plays and blends the actions by stride phase, not by time. Each look of the field is one of
+  the eight built people. `world` picks the person from the look, so `domain` knows nothing of files.
 - **`FootLock`** (`world`) — records where a foot lands, and bends hip, knee and ankle so it stays there
   until it lifts. It also fits both feet to slope and bend.
 - **`RunnerCrowd`** (`world`) — draws up to 15 figures with shared materials and picks detail by distance.

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "runners": [
+    {
+      "name": "amara",
+      "metresPerSecond": 3.0344,
+      "strideSeconds": 0.7083,
+      "height": 1.615,
+      "hair": {
+        "colour": "#1b1210",
+        "curl": 2.2,
+        "rows": 0,
+        "pulled": false,
+        "layers": 26,
+        "lean": 0.05
+      },
+      "file": "amara.glb",
+      "bytes": 1624480,
+      "sha256": "9c8af488ed19e44d1de9fc83319a5a3279a1f03385a32a6b402dcb9238f0c136"
+    },
+    {
+      "name": "finn",
+      "metresPerSecond": 3.8058,
+      "strideSeconds": 0.725,
+      "height": 1.855,
+      "hair": {
+        "colour": "#9a4f22",
+        "curl": 0.5,
+        "rows": 0,
+        "pulled": false,
+        "layers": 14,
+        "lean": 0.62
+      },
+      "file": "finn.glb",
+      "bytes": 2225392,
+      "sha256": "c522aa3542d13d73ae77cb6887c4c9abcefffd6072c96f2d619621df715b073b"
+    },
+    {
+      "name": "ingrid",
+      "metresPerSecond": 3.169,
+      "strideSeconds": 0.7667,
+      "height": 1.706,
+      "hair": {
+        "colour": "#c49a5c",
+        "curl": 0,
+        "rows": 0,
+        "pulled": true,
+        "layers": 9,
+        "lean": 0.85
+      },
+      "file": "ingrid.glb",
+      "bytes": 1787812,
+      "sha256": "7d09e448f8441753431296ed22a0ee3708d3635cdef59eefa38c9254a0c18ddc"
+    },
+    {
+      "name": "kenji",
+      "metresPerSecond": 2.3813,
+      "strideSeconds": 0.7917,
+      "height": 1.552,
+      "hair": {
+        "colour": "#141317",
+        "curl": 0,
+        "rows": 0,
+        "pulled": false,
+        "layers": 16,
+        "lean": 0.8
+      },
+      "file": "kenji.glb",
+      "bytes": 2054552,
+      "sha256": "8a2e2e4123f0593e3bd6535093f4e682db92904c7fb1c0a35f803e1946b016af"
+    },
+    {
+      "name": "mateo",
+      "metresPerSecond": 3.408,
+      "strideSeconds": 0.7417,
+      "height": 1.725,
+      "hair": {
+        "colour": "#0f0d0c",
+        "curl": 1,
+        "rows": 0,
+        "pulled": false,
+        "layers": 12,
+        "lean": 0.1
+      },
+      "file": "mateo.glb",
+      "bytes": 1844976,
+      "sha256": "02be539269e202ed4255ed37da81487aaff83d5baed7911ea83a8dc849d141c7"
+    },
+    {
+      "name": "omar",
+      "metresPerSecond": 3.9794,
+      "strideSeconds": 0.7417,
+      "height": 1.975,
+      "hair": {
+        "colour": "#15120f",
+        "curl": 0,
+        "rows": 0,
+        "pulled": false,
+        "layers": 9,
+        "lean": 0.3
+      },
+      "file": "omar.glb",
+      "bytes": 2022816,
+      "sha256": "4ba33e8363ce6f59a52a3d519b9b9d1d33752f4d3af959a213d3074c1e8995bd"
+    },
+    {
+      "name": "rosa",
+      "metresPerSecond": 2.3016,
+      "strideSeconds": 0.7917,
+      "height": 1.53,
+      "hair": {
+        "colour": "#b9bcc2",
+        "curl": 0.25,
+        "rows": 0,
+        "pulled": false,
+        "layers": 14,
+        "lean": 0.7
+      },
+      "file": "rosa.glb",
+      "bytes": 1853708,
+      "sha256": "2314fa4091e56ee39e17d86adc3f1a4180b7704873821ca246c4ee329aaec0e6"
+    },
+    {
+      "name": "you",
+      "metresPerSecond": 3.2496,
+      "strideSeconds": 0.725,
+      "height": 1.65,
+      "hair": {
+        "colour": "#17110f",
+        "curl": 0,
+        "rows": 17,
+        "pulled": true,
+        "layers": 9,
+        "lean": 0.75
+      },
+      "file": "you.glb",
+      "bytes": 1961488,
+      "sha256": "af29bf416093bd7e0590b6926660529f801fd9ddec38a1bf7b9f24b901fcab2b"
+    }
+  ]
+}
