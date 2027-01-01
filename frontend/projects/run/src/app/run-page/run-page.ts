@@ -27,6 +27,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
   templateUrl: './run-page.html',
   styleUrl: './run-page.scss',
   host: {
+    '(window:beforeunload)': 'warn($event)',
     '(document:keydown.arrowup)': 'arrow($event, 0.1)',
     '(document:keydown.arrowdown)': 'arrow($event, -0.1)',
   },
@@ -67,6 +68,22 @@ export class RunPage {
     if (state === 'paused') return 'Paused. Stop the belt at the console.';
     return this.over() ? 'Slow the belt at the console, then walk for a while.' : '';
   });
+
+  /** A run in progress is left only once the runner has ended it. */
+  mayLeave(): boolean {
+    if (!this.inProgress()) return true;
+    this.asking.set(true);
+    return false;
+  }
+
+  /** Asks the browser for its leave warning before the tab closes or reloads. */
+  protected warn(event: Event): void {
+    if (this.inProgress()) event.preventDefault();
+  }
+
+  private inProgress(): boolean {
+    return ['running', 'paused', 'resuming'].includes(this.run().state);
+  }
 
   protected answer(answer: 'end' | 'back'): void {
     this.asking.set(false);

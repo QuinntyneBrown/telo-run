@@ -13,6 +13,7 @@ import {
   HEART_RATE_MONITOR,
   LOCAL_STORE,
   MONOTONIC_CLOCK,
+  SCREEN_AWAKE,
   MUSIC_PLAYER,
   SIMULATED_BAND,
   type LocalStore,
@@ -24,6 +25,7 @@ import {
   FitProBand,
   HeartRateMonitorDriver,
   openStore,
+  WakeLockScreen,
   recordedLink,
   SimulatedBand,
   webBluetooth,
@@ -92,6 +94,7 @@ export const appConfig: ApplicationConfig = {
           () => location.pathname === '/run',
         ),
     },
+    { provide: SCREEN_AWAKE, useFactory: () => new WakeLockScreen() },
     ...provideTestHooks(),
   ],
 };

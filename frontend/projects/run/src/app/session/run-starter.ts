@@ -5,6 +5,7 @@ import { LOCAL_STORE } from '@telo-run/api';
 import { weightOn, type Body, type FieldRequest } from '@telo-run/domain';
 import { ProfileRepository, WeightRepository } from '@telo-run/infrastructure';
 import type { GhostChoice } from './ghosts';
+import { RunLock } from './run-lock';
 import type { SavedRun } from './unfinished-run';
 
 /** Everything that is chosen before a run. */
@@ -35,6 +36,7 @@ export class RunStarter {
   private readonly router = inject(Router);
   private readonly seed = inject(RACE_SEED);
   private readonly store = inject(LOCAL_STORE, { optional: true });
+  private readonly lock = inject(RunLock);
   private chosen: RunPlan | null = null;
 
   get plan(): RunPlan | null {
@@ -67,6 +69,11 @@ export class RunStarter {
   }
 
   private async open(): Promise<boolean> {
+    // One run at a time, whatever tab it is in (L2-003).
+    if (await this.lock.elsewhere()) {
+      this.clear();
+      return false;
+    }
     try {
       return await this.router.navigateByUrl('/run');
     } catch {

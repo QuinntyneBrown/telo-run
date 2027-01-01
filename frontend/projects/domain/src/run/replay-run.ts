@@ -4,6 +4,7 @@ import type { RunEngine } from './run-engine';
 export interface SpeedChange {
   atMs: number;
   speedKmh: number;
+  inclinePercent?: number;
 }
 
 const COUNTDOWN_MS = 5000;
@@ -29,8 +30,9 @@ export function replayRun(
     ms = ms === runningMs ? ms + 1 : Math.min(ms + 1000, runningMs)
   ) {
     while (pending[0] && pending[0].atMs <= ms) {
-      const { atMs, speedKmh } = pending.shift() as SpeedChange;
+      const { atMs, speedKmh, inclinePercent = 0 } = pending.shift() as SpeedChange;
       engine.setSpeed(zero + atMs, speedKmh);
+      engine.setIncline(zero + atMs, inclinePercent);
     }
     engine.advance(zero + ms);
     each(zero + ms);

@@ -15,43 +15,47 @@
   @if (failed()) {
     <p class="home-page__problem" role="alert">The run did not open. Press start again.</p>
   }
-  @if (saved(); as saved) {
-    <section aria-labelledby="unfinished">
-      <h2 id="unfinished">A run was not finished</h2>
-      <p>It is saved on this device. It goes on paused.</p>
-      <button trButton="main" type="button" (click)="carryOn(saved)">Continue it</button>
-      <button trButton type="button" (click)="keep(saved)">Keep it</button>
-      <button trButton type="button" (click)="discard()">Discard it</button>
-    </section>
-  }
-  @if (changing()) {
-    <tr-speed-control
-      [speedKmh]="speedKmh()"
-      (stepped)="step($event)"
-      (chosen)="speedKmh.set($event)"
-    />
-    <button
-      trButton="start"
-      type="button"
-      [disabled]="speedKmh() === 0"
-      (click)="start(speedKmh())"
-    >
-      Start
-    </button>
+  @if (elsewhere()) {
+    <p class="home-page__problem">A run is in progress in another tab. Finish it there first.</p>
   } @else {
-    <div class="home-page__starts">
-      @for (quick of starts; track quick.name) {
-        <button
-          trButton="start"
-          type="button"
-          class="home-page__start"
-          (click)="start(quick.speedKmh)"
-        >
-          {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
-        </button>
-      }
-    </div>
-    <button trButton type="button" (click)="changing.set(true)">Change</button>
+    @if (saved(); as saved) {
+      <section aria-labelledby="unfinished">
+        <h2 id="unfinished">A run was not finished</h2>
+        <p>It is saved on this device. It goes on paused.</p>
+        <button trButton="main" type="button" (click)="carryOn(saved)">Continue it</button>
+        <button trButton type="button" (click)="keep(saved)">Keep it</button>
+        <button trButton type="button" (click)="discard()">Discard it</button>
+      </section>
+    }
+    @if (changing()) {
+      <tr-speed-control
+        [speedKmh]="speedKmh()"
+        (stepped)="step($event)"
+        (chosen)="speedKmh.set($event)"
+      />
+      <button
+        trButton="start"
+        type="button"
+        [disabled]="speedKmh() === 0"
+        (click)="start(speedKmh())"
+      >
+        Start
+      </button>
+    } @else {
+      <div class="home-page__starts">
+        @for (quick of starts; track quick.name) {
+          <button
+            trButton="start"
+            type="button"
+            class="home-page__start"
+            (click)="start(quick.speedKmh)"
+          >
+            {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
+          </button>
+        }
+      </div>
+      <button trButton type="button" (click)="changing.set(true)">Change</button>
+    }
   }
   <p role="note" aria-label="Safety">
     You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on the

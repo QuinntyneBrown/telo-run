@@ -82,6 +82,34 @@
         (stepped)="session.step($event)"
         (chosen)="session.setSpeed($event)"
       />
+      @if (run().state !== 'countdown') {
+        <div class="run-page__incline" role="group" aria-label="Incline on your console">
+          <button
+            trButton
+            type="button"
+            aria-label="Lower the incline"
+            [disabled]="run().inclinePercent <= 0"
+            (click)="session.stepIncline(-0.5)"
+          >
+            −
+          </button>
+          <p>
+            <span class="run-page__value">{{ run().inclinePercent.toFixed(1) }} %</span>&ngsp;<span
+              class="run-page__label"
+              >entered</span
+            >
+          </p>
+          <button
+            trButton
+            type="button"
+            aria-label="Raise the incline"
+            [disabled]="run().inclinePercent >= 15"
+            (click)="session.stepIncline(0.5)"
+          >
+            +
+          </button>
+        </div>
+      }
       <div class="run-page__actions">
         @switch (run().state) {
           @case ('countdown') {

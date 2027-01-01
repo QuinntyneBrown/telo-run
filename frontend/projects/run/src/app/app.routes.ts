@@ -1,3 +1,4 @@
+import { asksBeforeLeaving } from './session/leaving-run';
 import type { Routes } from '@angular/router';
 import { HomePage } from './home-page/home-page';
 import { needsPlan } from './session/run-starter';
@@ -6,6 +7,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', component: HomePage },
   {
     path: 'run',
+    canDeactivate: [asksBeforeLeaving],
     canActivate: [needsPlan],
     loadComponent: () => import('./run-page/run-page').then((m) => m.RunPage),
   },

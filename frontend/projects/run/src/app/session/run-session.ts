@@ -1,11 +1,12 @@
 import type { OnDestroy } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { MONOTONIC_CLOCK, type Release } from '@telo-run/api';
+import { MONOTONIC_CLOCK, SCREEN_AWAKE, type Release } from '@telo-run/api';
 import {
   raceResult,
   replayRun,
   RunEngine,
   RunRecorder,
+  stepIncline,
   stepSpeed,
   type SpeedChange,
 } from '@telo-run/domain';
@@ -13,6 +14,7 @@ import { BandMonitor } from './band-monitor';
 import { planField } from './ghosts';
 import { RunEffort } from './run-effort';
 import { RunHistory } from './run-history';
+import { RunLock } from './run-lock';
 import { RunStarter } from './run-starter';
 import { UnfinishedRun, type SavedRun } from './unfinished-run';
 
@@ -30,6 +32,8 @@ export class RunSession implements OnDestroy {
   private readonly field = planField(this.plan);
   private readonly history = inject(RunHistory);
   private readonly unfinished = inject(UnfinishedRun);
+  private readonly lock = inject(RunLock);
+  private readonly awake = inject(SCREEN_AWAKE, { optional: true });
   private changes: SpeedChange[] = [];
   private savedMs = 0;
   private engine = this.newEngine();
@@ -46,6 +50,8 @@ export class RunSession implements OnDestroy {
   readonly distanceM = this.plan.distanceM;
 
   constructor() {
+    this.lock.hold();
+    void this.awake?.hold();
     const { recovered } = this.plan;
     if (recovered) this.restore(recovered);
     else this.begin();
@@ -74,8 +80,18 @@ export class RunSession implements OnDestroy {
 
   setSpeed(speedKmh: number): void {
     this.engine.setSpeed(this.clock.now(), speedKmh);
-    const { runningMs, speedKmh: set } = this.engine.snapshot(this.clock.now());
-    this.changes.push({ atMs: runningMs, speedKmh: set });
+    this.changed();
+  }
+
+  stepIncline(percent: number): void {
+    const { inclinePercent } = this.engine.snapshot(this.clock.now());
+    this.engine.setIncline(this.clock.now(), stepIncline(inclinePercent, percent));
+    this.changed();
+  }
+
+  private changed(): void {
+    const { runningMs, speedKmh, inclinePercent } = this.engine.snapshot(this.clock.now());
+    this.changes.push({ atMs: runningMs, speedKmh, inclinePercent });
     this.publish();
     this.save();
   }
@@ -89,6 +105,8 @@ export class RunSession implements OnDestroy {
 
   ngOnDestroy(): void {
     this.release();
+    this.lock.release();
+    void this.awake?.release();
     this.effort.rest();
     this.starter.clear();
   }

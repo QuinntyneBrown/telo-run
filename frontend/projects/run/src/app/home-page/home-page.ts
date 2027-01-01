@@ -5,6 +5,7 @@ import { Button, SpeedControl } from '@telo-run/components';
 import { stepSpeed } from '@telo-run/domain';
 import { RunStarter } from '../session/run-starter';
 import { Recovery } from '../session/recovery';
+import { RunLock } from '../session/run-lock';
 import { UnfinishedRun, type SavedRun } from '../session/unfinished-run';
 
 @Component({
@@ -18,6 +19,8 @@ export class HomePage implements OnInit {
   private readonly unfinished = inject(UnfinishedRun);
   private readonly injector = inject(Injector);
   protected readonly saved = signal<SavedRun | null>(null);
+  private readonly lock = inject(RunLock);
+  protected readonly elsewhere = signal(false);
 
   protected readonly starts = [
     { name: 'Walk', speedKmh: 5 },
@@ -29,6 +32,8 @@ export class HomePage implements OnInit {
   protected readonly failed = signal(false);
 
   async ngOnInit(): Promise<void> {
+    this.elsewhere.set(await this.lock.elsewhere());
+    if (this.elsewhere()) return;
     this.saved.set(await this.unfinished.read().catch(() => null));
   }
 
