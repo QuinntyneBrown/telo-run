@@ -83,3 +83,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [027 — Keep a problem log the runner can read and clear](027-problem-log.md)
 - [028 — Fit every width and pass an accessibility scan](028-fit-and-scan.md)
 - [029 — Store runs and show history and best efforts](029-run-history.md)
+- [030 — Chart performance over time](030-progress-page.md)

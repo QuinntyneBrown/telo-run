@@ -22,6 +22,11 @@ export class LineChart {
   readonly values = input.required<readonly ChartPoint[]>();
   readonly trend = input<readonly ChartPoint[]>([]);
   readonly goal = input<number | null>(null);
+  /** A name for each value. With names, each point can be reached by keyboard and is announced. */
+  readonly names = input<readonly string[]>([]);
+  /** Draws the smallest value at the top, as for pace, where less is faster. */
+  readonly upsideDown = input(false);
+  readonly tickText = input<(value: number) => string>(String);
 
   protected readonly box = `0 0 ${WIDTH} ${HEIGHT}`;
   protected readonly left = LEFT;
@@ -45,11 +50,13 @@ export class LineChart {
     const ticks = this.ticks();
     const from = ticks[0] as number;
     const span = (ticks.at(-1) as number) - from;
-    return (y: number) => HEIGHT - EDGE - ((y - from) / span) * (HEIGHT - 2 * EDGE);
+    const share = (y: number) => (y - from) / span;
+    return (y: number) =>
+      EDGE + (this.upsideDown() ? share(y) : 1 - share(y)) * (HEIGHT - 2 * EDGE);
   });
 
   protected readonly lines = computed(() =>
-    this.ticks().map((value) => ({ value, at: this.y()(value) })),
+    this.ticks().map((value) => ({ value, text: this.tickText()(value), at: this.y()(value) })),
   );
   protected readonly dots = computed(() =>
     this.values().map((point) => ({ x: this.x()(point.x), y: this.y()(point.y) })),

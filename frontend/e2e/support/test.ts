@@ -5,6 +5,7 @@ import { HomePage } from '../pages/home.page';
 import { InformationPage } from '../pages/information.page';
 import { MusicPage } from '../pages/music.page';
 import { NotFoundPage } from '../pages/not-found.page';
+import { ProgressPage } from '../pages/progress.page';
 import { RunPage } from '../pages/run.page';
 import { RunsPage } from '../pages/runs.page';
 import { WeightPage } from '../pages/weight.page';
@@ -15,6 +16,7 @@ export interface App {
   run: RunPage;
   band: BandPage;
   data: DataPage;
+  progress: ProgressPage;
   runs: RunsPage;
   music: MusicPage;
   information: InformationPage;
@@ -67,6 +69,7 @@ export const test = base.extend<Fixtures>({
       run: new RunPage(page),
       band: new BandPage(page),
       data: new DataPage(page),
+      progress: new ProgressPage(page),
       runs: new RunsPage(page),
       music: new MusicPage(page),
       information: new InformationPage(page),

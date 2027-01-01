@@ -1,4 +1,9 @@
-<svg class="line-chart" role="img" [attr.aria-label]="label()" [attr.viewBox]="box">
+<svg
+  class="line-chart"
+  [attr.role]="names().length ? 'group' : 'img'"
+  [attr.aria-label]="label()"
+  [attr.viewBox]="box"
+>
   @for (line of lines(); track line.value) {
     <line
       class="line-chart__grid"
@@ -7,7 +12,7 @@
       [attr.y1]="line.at"
       [attr.y2]="line.at"
     />
-    <text class="line-chart__tick" x="0" [attr.y]="line.at + 5">{{ line.value }}</text>
+    <text class="line-chart__tick" x="0" [attr.y]="line.at + 5">{{ line.text }}</text>
   }
   @if (goalAt() !== null) {
     <line
@@ -20,6 +25,14 @@
   }
   <polyline class="line-chart__trend" [attr.points]="path()" />
   @for (dot of dots(); track $index) {
-    <circle class="line-chart__dot" [attr.cx]="dot.x" [attr.cy]="dot.y" r="4" />
+    <circle
+      class="line-chart__dot"
+      [attr.cx]="dot.x"
+      [attr.cy]="dot.y"
+      r="4"
+      [attr.tabindex]="names().length ? 0 : null"
+      [attr.role]="names().length ? 'img' : null"
+      [attr.aria-label]="names()[$index] ?? null"
+    />
   }
 </svg>

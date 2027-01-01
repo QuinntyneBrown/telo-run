@@ -1,0 +1,61 @@
+<main class="progress-page">
+  <nav class="progress-page__links"><a trButton routerLink="/">Home</a></nav>
+  <h1 class="progress-page__title">Progress</h1>
+
+  @if (loaded() && runs().length === 0) {
+    <p>Your charts appear after your first run.</p>
+  } @else if (loaded()) {
+    <fieldset class="progress-page__ranges">
+      <legend>Range</legend>
+      @for (item of ranges; track item.range) {
+        <label class="progress-page__range">
+          <input
+            type="radio"
+            name="range"
+            [checked]="range() === item.range"
+            (change)="range.set(item.range)"
+          />
+          {{ item.name }}
+        </label>
+      }
+    </fieldset>
+
+    @for (chart of charts(); track chart.metric) {
+      <section class="progress-page__chart" [attr.aria-labelledby]="'chart-' + chart.metric">
+        <h2 [id]="'chart-' + chart.metric">{{ chart.name }}</h2>
+        <p>{{ chart.sentence }}</p>
+        @if (chart.metric === 'pace') {
+          <p>Faster is higher.</p>
+        }
+        @if (chart.points.length) {
+          <tr-line-chart
+            [label]="chart.sentence"
+            [values]="chart.points"
+            [names]="chart.names"
+            [upsideDown]="chart.metric === 'pace'"
+            [tickText]="chart.show"
+          />
+          <details>
+            <summary class="progress-page__summary">Show as a table</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">When</th>
+                  <th scope="col">{{ chart.name }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of chart.rows; track row.when) {
+                  <tr>
+                    <td>{{ row.when }}</td>
+                    <td>{{ row.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </details>
+        }
+      </section>
+    }
+  }
+</main>
