@@ -110,3 +110,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [054 — Scan every screen by day and night](054-scan-every-screen-by-day-and-night.md)
 - [055 — Title each screen, move focus with panels and speak the race](055-titles-focus-and-announcements.md)
 - [056 — Say when the band was lost, and open music with M](056-lost-band-note-and-music-shortcut.md)
+- [057 — Check that there is no treadmill connection and no account](057-check-no-treadmill-and-no-account.md)
