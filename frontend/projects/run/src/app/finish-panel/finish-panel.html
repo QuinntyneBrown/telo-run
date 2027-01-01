@@ -26,6 +26,9 @@
         {{ fact.name }} <strong>{{ fact.value }}</strong>
       </p>
     }
+    @if (run().kcal === null) {
+      <a trButton routerLink="/weight">Add your weight for calories</a>
+    }
     @if (rows().length > 0) {
       <tr-runner-table [rows]="rows()" valueHeading="Time" />
     }
