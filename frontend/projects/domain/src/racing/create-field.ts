@@ -7,6 +7,8 @@ import { SeededRandom } from './seeded-random';
 export interface FieldRequest {
   size: FieldSize;
   level: Level;
+  /** Set for "around my pace": the middle runner's 5 km time. */
+  own5kSeconds?: number;
 }
 
 /** A simulated runner. Everything about them is fixed before the start. */
@@ -29,7 +31,7 @@ const at = <T>(values: readonly T[], index: number): T => values[index % values.
 /** The field of one race, decided by the seed. */
 export function createField(
   distanceM: number,
-  { size, level }: FieldRequest,
+  { size, level, own5kSeconds }: FieldRequest,
   seed: number,
 ): readonly FieldRunner[] {
   const random = new SeededRandom(seed);
@@ -40,7 +42,7 @@ export function createField(
     hairs: random.shuffled(sixths),
     kits: random.shuffled(kits),
   };
-  return fieldTargets(level, size, distanceM).map((targetSeconds, index) => {
+  return fieldTargets(level, size, distanceM, own5kSeconds).map((targetSeconds, index) => {
     const style = pacingStyles[index] ?? at(pacingStyles, random.whole());
     const plan = createPacePlan({ distanceM, targetSeconds, style, seed: random.whole() });
     return {

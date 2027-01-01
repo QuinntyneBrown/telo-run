@@ -11,8 +11,14 @@ export function scaleTime(seconds: number, fromM: number, toM: number): number {
 }
 
 /** Target times in even steps, from 12 % faster to 12 % slower than the level. The middle runner holds it exactly. */
-export function fieldTargets(level: Level, size: FieldSize, distanceM: number): number[] {
-  const middle = scaleTime(levels[level], 5000, distanceM);
+export function fieldTargets(
+  level: Level,
+  size: FieldSize,
+  distanceM: number,
+  /** Takes the level's place, for "around my pace". */
+  own5kSeconds?: number,
+): number[] {
+  const middle = scaleTime(own5kSeconds ?? levels[level], 5000, distanceM);
   return Array.from(
     { length: size },
     (_, index) => middle * (1 - SPREAD + (2 * SPREAD * index) / (size - 1)),

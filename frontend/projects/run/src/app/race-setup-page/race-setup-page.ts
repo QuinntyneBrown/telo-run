@@ -7,6 +7,7 @@ import {
   bestStretch,
   clockText,
   distanceText,
+  myFiveKSeconds,
   paceInUnits,
   parseDecimal,
   type FieldSize,
@@ -50,7 +51,7 @@ export class RaceSetupPage implements OnInit {
   protected readonly sizes = sizes;
   protected readonly distance = signal('5k');
   protected readonly own = signal('');
-  protected readonly level = signal<Level>('steady');
+  protected readonly level = signal<Level | 'mine'>('steady');
   protected readonly size = signal<FieldSize>(7);
   protected readonly speed = signal('8');
   protected readonly failed = signal(false);
@@ -82,6 +83,14 @@ export class RaceSetupPage implements OnInit {
     const marked = rows.find((row) => row.covers && row.best === fastest);
     return rows.map((row) => ({ ...row, isBest: row === marked }));
   });
+  /** The runner's own 5 km time, or null before a run of 1 km. */
+  protected readonly myPace = computed(() =>
+    myFiveKSeconds(
+      this.kept().map(({ run }) => run),
+      new Date(),
+    ),
+  );
+  protected readonly myPaceText = computed(() => clockText((this.myPace() ?? 0) * 1000));
   protected readonly anyGhost = computed(() => this.ghosts().some(({ covers }) => covers));
 
   private readonly metres = computed(() => {
@@ -109,6 +118,8 @@ export class RaceSetupPage implements OnInit {
       ),
     );
     const kept = await this.store.read<Record<string, unknown>>('settings', 'race');
+    // The runner's own pace is the first offer, once there is one.
+    if (this.myPace() !== null && (!kept || kept['level'] === 'mine')) this.level.set('mine');
     if (!kept) return;
     if (distances.some((item) => item.key === kept['distance']))
       this.distance.set(kept['distance'] as string);
@@ -139,9 +150,12 @@ export class RaceSetupPage implements OnInit {
     const ghosts = this.kept()
       .filter(({ run }) => covering.has(run.id) && this.chosen().includes(run.id))
       .map(({ run, points }) => ghostChoice(run, points));
+    const level = this.level();
+    const own = level === 'mine' ? this.myPace() : null;
     const race = {
       distanceM,
-      level: this.level(),
+      level: level === 'mine' ? ('steady' as const) : level,
+      ...(own !== null && { own5kSeconds: own }),
       size: this.size(),
       ghosts,
       alone: !this.simulated(),

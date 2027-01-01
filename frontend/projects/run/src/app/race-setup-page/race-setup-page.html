@@ -31,6 +31,17 @@
 
   <fieldset class="race-setup-page__choices">
     <legend>Level of the simulated runners</legend>
+    @if (myPace() !== null) {
+      <label class="race-setup-page__choice">
+        <input
+          type="radio"
+          name="level"
+          [checked]="level() === 'mine'"
+          (change)="level.set('mine')"
+        />
+        Around my pace, 5 km in {{ myPaceText() }}
+      </label>
+    }
     @for (item of levels; track item.level) {
       <label class="race-setup-page__choice">
         <input

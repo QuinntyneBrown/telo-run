@@ -34,6 +34,7 @@ export * from './racing/create-field';
 export * from './racing/field-names';
 export * from './racing/ghost';
 export * from './racing/levels';
+export * from './racing/my-pace';
 export * from './racing/next-rival';
 export * from './racing/pace-plan';
 export * from './racing/race-frame';

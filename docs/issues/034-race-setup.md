@@ -36,5 +36,5 @@ See [the definition of done](../definition-of-done.md).
 
 ## Notes
 
-- A free run, one lap of the course, ghosts, no opponents and "around my pace" are not built.
+- A free run and one lap of the course are not built. Ghosts and "around my pace" came with 036 and after.
 - The browser tests were written with the code; a separate failing run was not made.

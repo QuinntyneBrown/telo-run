@@ -27,6 +27,8 @@ test('a finished run is raced from the history and from race setup', async ({
   await expect(app.run.result).toContainText('of 2');
 
   await app.raceSetup.open();
+  await expect(app.raceSetup.choice('5 km')).toBeVisible();
+  await expect(page.getByRole('radio', { name: /Around my pace, 5 km in/ })).toBeVisible();
   await page.getByRole('checkbox', { name: /1 January 2027.*best at this distance/ }).check();
   await page.getByRole('checkbox', { name: 'No simulated runners' }).check();
   await app.raceSetup.start.click();
