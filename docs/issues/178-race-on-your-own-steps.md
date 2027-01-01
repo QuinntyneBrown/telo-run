@@ -30,7 +30,7 @@ See [the definition of done](../definition-of-done.md).
 - [x] 6. Detailed design written
 - [x] 7. Acceptance tests written and failing, then passing; all required checks green
 - [ ] 8. Design, mock and app have zero differing pixels; totals written here (UI)
-- [ ] 9. This issue updated — pushed to `main`
+- [x] 9. This issue updated — pushed to `main`: `ba342f3`
 
 ## Notes
 
