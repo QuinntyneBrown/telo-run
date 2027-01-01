@@ -4,7 +4,7 @@
 
 ## Goal
 
-The pure rules behind the band: standard heart rate frames, staleness and source choice, retry waits, browser
+The pure rules behind the band: standard heart rate frames, retry waits, browser
 support, untrusted device names and the low battery message.
 
 ## Dependencies
@@ -16,7 +16,8 @@ support, untrusted device names and the low battery message.
 - [L2-005](../specs/L2.md#l2-005-browser-support-explained) — the classification behind the messages
 - [L2-008](../specs/L2.md#l2-008-dropped-connections) AC2 — retry waits
 - [L2-018](../specs/L2.md#l2-018-standard-heart-rate-monitors) AC2 and AC3 — frames and skin contact
-- [L2-022](../specs/L2.md#l2-022-valid-and-stale-heart-rate) AC1 to AC4 — range, staleness and source
+- The range and the 30-second staleness of L2-022 are in upstream's `current-heart-rate.ts` (issue 002). A standard
+  monitor's 10 seconds and its preference over the band (AC2, AC4) remain open.
 - [L2-023](../specs/L2.md#l2-023-band-battery) AC2 — one low battery message a session
 
 ## Design
