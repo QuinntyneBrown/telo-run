@@ -9,6 +9,28 @@
       }}</span>
     </p>
   }
+  @if (monitor.state() === 'connected') {
+    @if (monitor.battery(); as battery) {
+      <p>
+        @if (battery.kind === 'level') {
+          Battery {{ battery.percent }} %
+        } @else {
+          Battery not reported
+        }
+      </p>
+    }
+  }
+  @if (monitor.silent()) {
+    <section aria-labelledby="silent">
+      <h2 id="silent">No heart rate yet</h2>
+      <p>
+        Disconnect the band from the FitPro2 phone app first, or turn off Bluetooth on the phone: it
+        talks to one device at a time.
+      </p>
+      <button trButton="main" type="button" (click)="tryAgain()">Try again</button>
+      <button trButton type="button" (click)="record(true)">Record what the band sends</button>
+    </section>
+  }
   <p data-testid="notice">{{ cannot() || message() }}</p>
   @if (off()) {
     @if (support() === 'ready') {

@@ -10,6 +10,8 @@ import {
 import { currentHeartRate, isHeartRate, type Reading } from '@telo-run/domain';
 
 const SECOND = 1000;
+/** A connected band that has given nothing for this long needs help (L2-021). */
+const SILENT_AFTER_MS = 60_000;
 
 export type SourceKind = 'simulated' | 'band' | 'monitor';
 
@@ -25,12 +27,21 @@ export class BandMonitor {
   private readonly last = signal<Reading<number> | null>(null);
   private readonly now = signal(0);
   private release: Release = () => undefined;
+  private connectedAt = 0;
 
   readonly kind = signal<SourceKind>('simulated');
   private readonly source = computed(() => this.sources[this.kind()] ?? this.sources.simulated);
   readonly state = computed(() => this.source().state());
   readonly deviceName = computed(() => (this.state() === 'connected' ? this.source().name : ''));
   readonly heartRate = computed(() => currentHeartRate(this.state(), this.last(), this.now()));
+
+  readonly battery = computed(() => this.source().battery());
+  readonly silent = computed(
+    () =>
+      this.state() === 'connected' &&
+      this.last() === null &&
+      this.now() - this.connectedAt >= SILENT_AFTER_MS,
+  );
 
   constructor() {
     // The sources and this service all live as long as the app.
@@ -44,7 +55,8 @@ export class BandMonitor {
     if (kind !== this.kind()) this.disconnect();
     this.kind.set(kind);
     this.release();
-    this.now.set(this.clock.now());
+    this.connectedAt = this.clock.now();
+    this.now.set(this.connectedAt);
     this.release = this.clock.every(SECOND, () => this.now.set(this.clock.now()));
     // Called at once, so that the browser still counts the runner's press.
     return this.source().connect();

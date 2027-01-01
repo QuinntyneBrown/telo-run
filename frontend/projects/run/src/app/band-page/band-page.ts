@@ -68,6 +68,12 @@ export class BandPage implements OnInit {
     return { bpm: heartRate.bpm, source };
   });
 
+  protected tryAgain(): Promise<void> {
+    const kind = this.monitor.kind();
+    this.monitor.disconnect();
+    return this.connect(kind);
+  }
+
   protected record(on: boolean): void {
     if (on) this.diagnostics.start();
     else this.diagnostics.stop();
