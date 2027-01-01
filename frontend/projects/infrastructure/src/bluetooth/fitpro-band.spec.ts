@@ -1,13 +1,7 @@
 // Acceptance Test
 // Traces to: L2-020, L2-017, L2-008
 // Description: the FitPro driver connects, streams, asks again, reconnects and disconnects through the gate
-import {
-  command,
-  FITPRO_FACTS,
-  stepsCommand,
-  heartRateCommand,
-  type Reading,
-} from '@telo-run/domain';
+import { command, FITPRO_FACTS, heartRateCommand, type Reading } from '@telo-run/domain';
 import { ManualClock } from '../clock/manual-clock';
 import { FitProBand, type FitProLink } from './fitpro-band';
 
@@ -85,9 +79,7 @@ describe('FitProBand', () => {
     expect(band.state()).toBe('connected');
     expect(band.name).toBe('Band X');
     expect(band.battery()).toEqual({ kind: 'level', percent: 90 });
-    // Live heart rate on, then real-time steps, which are written one after the other.
-    await flush();
-    expect(link.writes).toEqual([on, [...stepsCommand()]]);
+    expect(link.writes).toEqual([on]);
     band.disconnect();
     await flush();
     expect(link.writes.at(-1)).toEqual(off);
@@ -180,6 +172,33 @@ describe('FitProBand', () => {
     const opens = link.opens;
     await pass(60_000);
     expect(link.opens).toBe(opens);
+  });
+
+  // The owner's band measures once for each request, and hangs up every few seconds.
+  const measured = [
+    0xcd, 0x00, 0x0f, 0x15, 0x01, 0x04, 0x00, 0x0a, 0x32, 0x8f, 0x00, 0x01, 0x00, 0x00, 0xa0, 0x00,
+    72, 0x01,
+  ];
+
+  it('asks for the next reading as soon as one arrives', async () => {
+    const { band, link, rates } = setup();
+    await band.connect();
+    link.receive(measured);
+    await flush();
+    expect(rates.map(({ value }) => value)).toEqual([72]);
+    expect(heartRateOnWrites(link.writes)).toBe(2);
+  });
+
+  it('reconnects at once, without a fuss, when a band that was sending hangs up', async () => {
+    const { band, link } = setup();
+    await band.connect();
+    link.receive(measured);
+    await flush();
+    link.drop();
+    expect(band.state()).toBe('connected');
+    await flush();
+    expect(link.opens).toBe(2);
+    expect(band.state()).toBe('connected');
   });
 
   it('leaves no timer behind', async () => {

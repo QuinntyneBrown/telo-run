@@ -25,7 +25,14 @@ export async function chooseFitPro(
 ): Promise<FitProLink | null> {
   const options: RequestDeviceOptions =
     search === 'supported'
-      ? { filters: [{ services: [FITPRO_FACTS.service] }], optionalServices: [BATTERY] }
+      ? {
+          filters: [
+            { services: [FITPRO_FACTS.service] },
+            { name: FITPRO_FACTS.advertisedName },
+            { manufacturerData: [{ companyIdentifier: FITPRO_FACTS.makerId }] },
+          ],
+          optionalServices: [FITPRO_FACTS.service, BATTERY],
+        }
       : { acceptAllDevices: true, optionalServices: [FITPRO_FACTS.service, BATTERY] };
   const device = await bluetooth.requestDevice(options).catch(() => null);
   return device ? new WebBluetoothLink(device) : null;

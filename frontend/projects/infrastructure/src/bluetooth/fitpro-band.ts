@@ -50,6 +50,8 @@ export class FitProBand implements Band {
   private heardAt = 0;
   private askedAt = 0;
   private startUpSent = false;
+  /** This connection has given data, so a drop is the band's own habit and not a fault. */
+  private sending = false;
   /** Changes on each connect or disconnect, so a late answer from an old attempt is ignored. */
   private session = 0;
 
@@ -118,6 +120,7 @@ export class FitProBand implements Band {
   private ready(battery: number | undefined): void {
     this.assembler = new FitProAssembler();
     this.startUpSent = false;
+    this.sending = false;
     this.heardAt = this.askedAt = this.clock.now();
     this.state.set('connected');
     this.battery.set(
@@ -126,8 +129,6 @@ export class FitProBand implements Band {
     this.release();
     this.release = this.clock.every(SECOND, () => this.second());
     void this.send(heartRateCommand(true));
-    // Steps and calories, which a band that is already sending heart rate may not give unasked.
-    void this.send(stepsCommand());
   }
 
   private second(): void {
@@ -142,11 +143,14 @@ export class FitProBand implements Band {
   }
 
   private received(data: Uint8Array): void {
+    this.sending = true;
     for (const frame of this.assembler.push(data)) {
       const message = decode(frame);
       if (message?.kind === 'heartRate') {
         this.heardAt = this.clock.now();
         this.heartRate.next(this.reading(message.bpm));
+        // One request gives one measurement on the owner's band, so the next is asked for at once.
+        if (frame[5] === FITPRO_FACTS.measurement.command) void this.send(heartRateCommand(true));
       } else if (message?.kind === 'totals')
         this.totals.next(this.reading({ steps: message.steps, calories: message.calories }));
       if (frame[3] === FITPRO_FACTS.group.activity)
@@ -157,6 +161,16 @@ export class FitProBand implements Band {
   private lost(session: number): void {
     if (session !== this.session) return;
     this.release();
+    // The owner's band hangs up every few seconds. It is taken up again at once, and only a failure shows.
+    if (this.sending) {
+      this.sending = false;
+      void this.open(session).then((ready) => {
+        if (!ready && session === this.session) this.retry(session);
+      });
+    } else this.retry(session);
+  }
+
+  private retry(session: number): void {
     this.state.set('reconnecting');
     this.battery.set({ kind: 'notReported' });
     this.reconnector.start(

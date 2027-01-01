@@ -38,7 +38,7 @@ it('records both directions, with the reading of a frame', async () => {
   expect(wrapped.name).toBe('Band');
   const lines = recording.text().trim().split('\n').slice(1);
   expect(lines).toEqual([
-    expect.stringMatching(/^7\tin\t6e400001-.*\t6e400003-.*\tcd 00 11 .*\theartRate 71 bpm$/),
-    expect.stringMatching(/^7\tout\t6e400001-.*\t6e400002-.*\tcd 00 06 12 01 18 00 01 01\tsent$/),
+    expect.stringMatching(/^7\tin\t7e400001-.*\t7e400003-.*\tcd 00 11 .*\theartRate 71 bpm$/),
+    expect.stringMatching(/^7\tout\t7e400001-.*\t7e400002-.*\tcd 00 06 12 01 18 00 01 01\tsent$/),
   ]);
 });

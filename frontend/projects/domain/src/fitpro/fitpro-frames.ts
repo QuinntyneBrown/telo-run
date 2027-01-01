@@ -58,7 +58,13 @@ export function decode(frame: Uint8Array): FitProMessage | undefined {
   const view = new DataView(frame.buffer, frame.byteOffset, frame.byteLength);
   if (view.getUint16(1) !== frame.length - 3 || frame[3] !== FITPRO_FACTS.group.activity)
     return undefined;
-  const { heartRateValue, dayTotals } = FITPRO_FACTS;
+  const { heartRateValue, measurement, dayTotals } = FITPRO_FACTS;
+  if (frame[5] === measurement.command && frame.length >= measurement.offset + 2) {
+    const bpm = view.getUint8(measurement.offset);
+    // 0 means the sensor found no pulse.
+    const plausible = bpm >= measurement.lowest && bpm <= measurement.highest;
+    return plausible ? { kind: 'heartRate', bpm } : undefined;
+  }
   if (frame[5] === heartRateValue.command && frame.length > heartRateValue.offset) {
     const bpm = view.getUint8(heartRateValue.offset);
     return bpm > 0 ? { kind: 'heartRate', bpm } : undefined;

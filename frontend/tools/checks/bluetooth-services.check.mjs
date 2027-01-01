@@ -7,8 +7,9 @@ import { test } from 'node:test';
 import { projects } from './paths.mjs';
 import { filesUnder } from './rules.mjs';
 
-const allowed = ['6e400001', '6e400002', '6e400003'];
-const forbidden = /00010203-0405-0607-0809-0a0b0c0d1912|0xfe59|0000fe59|['"]fe59['"]/i;
+// The data channel of the owner's band, and its two characteristics. Nothing else may be named.
+const allowed = ['7e400001', '7e400002', '7e400003'];
+const forbidden = /00010203-0405-0607-0809-0a0b0c0d1912|0xfe59|0000fe59|5833ff0|['"]fe59['"]/i;
 
 const breaches = (text) => {
   const found = [];

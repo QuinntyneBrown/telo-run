@@ -49,8 +49,12 @@ describe('chooseFitPro', () => {
     const bluetooth = { requestDevice: async (options: unknown) => ((asked = options), device) };
     const link = await chooseFitPro(bluetooth as unknown as WebBluetooth, 'supported');
     expect(asked).toEqual({
-      filters: [{ services: [FITPRO_FACTS.service] }],
-      optionalServices: ['battery_service'],
+      filters: [
+        { services: [FITPRO_FACTS.service] },
+        { name: 'BROOKSTONE' },
+        { manufacturerData: [{ companyIdentifier: 0xaa01 }] },
+      ],
+      optionalServices: [FITPRO_FACTS.service, 'battery_service'],
     });
     let heard: number[] = [];
     let lost = 0;
