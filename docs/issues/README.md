@@ -73,3 +73,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [017 — List every check that needs real hardware](017-hardware-checklist.md)
 - [018 — Record band frames for diagnosis](018-diagnostic-recording.md)
 - [019 — Choose chart ticks and sum a chart up in words](019-chart-helpers.md)
+- [020 — Export, import and delete the runner's data](020-export-import-delete.md)

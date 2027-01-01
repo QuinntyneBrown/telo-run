@@ -11,3 +11,5 @@ export * from './log/error-log';
 export * from './repositories/repositories';
 export * from './device/wake-lock-screen';
 export * from './bluetooth/recorded-link';
+export * from './repositories/run-repository';
+export * from './data/data-transfer';
