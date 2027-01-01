@@ -244,9 +244,16 @@ for part, (u, v, size) in ATLAS.items():
 for kind, picture in (("colour", whole), ("normal", bump), ("orm", rough)):
     P.save(f"{folder}/far-{kind}.png", picture)
 m_far = w.material("far", f"{folder}/far-colour.png", f"{folder}/far-normal.png", f"{folder}/far-orm.png", both=True)
-pieces = [("skin", shown), *(("kit", g.part) for g in garments), ("shoe", footwear), ("hair", hair.cap), ("eyes", parts["eyes"])]
+def grown(cap, marks, least):
+    """The part of a scalp or beard where hair stands thick. From far away its thin edge would be a solid patch on the face."""
+    kept = cap.keep(np.flatnonzero(marks[cap.tris][:, :, 1].min(1) > least))
+    kept.normal = cap.normal[kept.source]
+    return kept
+
+
+pieces = [("skin", shown), *(("kit", g.part) for g in garments), ("shoe", footwear), ("hair", grown(hair.cap, hair.marks, 0.3)), ("eyes", parts["eyes"])]
 if beard is not None:
-    pieces.append(("hair", beard.cap))
+    pieces.append(("hair", grown(beard.cap, beard.marks, 0.55)))
 if spec.get("tail"):
     pieces.append(("hair", swinging))
 placed = []

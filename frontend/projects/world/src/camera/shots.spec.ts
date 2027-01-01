@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { straightCourse } from '../testing/straight-course';
 import { CoursePath } from '../place/course-path';
-import { SHOTS, shotWish } from './shots';
+import { otherSide, SHOTS, shotWish } from './shots';
 
 const flat = new CoursePath(straightCourse({ length: 1000, rise: 0 }));
 const climb = new CoursePath(straightCourse({ length: 1000, rise: 0.12 }));
@@ -70,6 +70,45 @@ describe('L2-059 the shots', () => {
       }
     },
   );
+
+  it.each([
+    [0.3, -0.5],
+    [-0.3, 0.5],
+  ])('films from the side where the next runner is not hidden (AC6)', (lateral, rivalLateral) => {
+    const rival = { distance: 502.2, lateral: rivalLateral };
+    for (const shot of ['chase', 'ground'] as const) {
+      const wish = shotWish(shot, {
+        path: flat,
+        distance: 500,
+        lateral,
+        height: 1.75,
+        rival,
+        mirrored: otherSide(shot, lateral, rival),
+        aspect: 16 / 9,
+      });
+      const you = flat.beside(500, lateral);
+      const them = flat.beside(rival.distance, rival.lateral);
+      const seen = (p: typeof you): number => inPicture(wish, [p.x, 1.4, p.z], 16 / 9).x;
+      expect(Math.abs(seen(you) - seen(them)), shot).toBeGreaterThan(0.2);
+    }
+  });
+
+  it.each([-0.5, 0.5])('keeps the rival of a Duel to one side, and the path open', (lateral) => {
+    const rival = { distance: 504, lateral };
+    const wish = shotWish('duel', {
+      path: flat,
+      distance: 500,
+      lateral: 0,
+      height: 1.75,
+      rival,
+      mirrored: otherSide('duel', 0, rival),
+      aspect: 16 / 9,
+    });
+    const back = flat.beside(504, lateral);
+    const x = inPicture(wish, [back.x, 1.3, back.z], 16 / 9).x * Math.sign(lateral);
+    expect(x).toBeGreaterThan(0.25);
+    expect(x).toBeLessThan(0.7);
+  });
 
   it('looks past the rival in a Duel, with the path ahead in view', () => {
     const wish = shotWish('duel', {

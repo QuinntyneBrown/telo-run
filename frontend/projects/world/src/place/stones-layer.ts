@@ -1,4 +1,5 @@
 // Stones beside the path and boulders in the meadow, from scans. They stand where chance puts them, never on the path.
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import {
   attribute,
   float,
@@ -19,6 +20,7 @@ import type { MeshStandardMaterial, Node } from 'three/webgpu';
 import type { BufferGeometry } from 'three/webgpu';
 import {
   Group,
+  BufferAttribute,
   IcosahedronGeometry,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
@@ -55,7 +57,7 @@ export class StonesLayer {
       const lateral = (next() < 0.5 ? -1 : 1) * (big ? 6.4 + far * 24 : 1.35 + far ** 2.4 * 20);
       const at = path.beside(d, lateral);
       if (files.metresFromPath(at.x, at.z) < (big ? 3 : 1.25)) continue;
-      const tall = big ? 0.8 + next() ** 2 * 1.9 : 0.05 + next() ** 3 * 0.42;
+      const tall = big ? 0.8 + next() ** 2 * 1.9 : 0.05 + next() ** 3 * 0.27;
       const from: readonly (Mesh | BufferGeometry)[] = big ? shapes : pebbles;
       const which = Math.floor(next() * from.length);
       const key = `${Math.floor(d / stretch)}:${big}:${which}`;
@@ -118,7 +120,14 @@ export class StonesLayer {
 /** A loose stone of few triangles, for the hundreds that lie along the path. */
 function pebble(seed: number): BufferGeometry {
   const next = seeded(seed);
-  const g = new IcosahedronGeometry(1, 1);
+  const g = mergeVertices(
+    new IcosahedronGeometry(1, 1).deleteAttribute('normal').deleteAttribute('uv'),
+    1e-3,
+  );
+  g.setAttribute(
+    'uv',
+    new BufferAttribute(new Float32Array(g.getAttribute('position').count * 2), 2),
+  );
   const at = g.getAttribute('position');
   const pushed = new Map<string, number>();
   for (let i = 0; i < at.count; i++) {
@@ -129,7 +138,6 @@ function pebble(seed: number): BufferGeometry {
     g.getAttribute('uv').setXY(i, 0.3 + at.getX(i) * 0.1, 0.5 + at.getZ(i) * 0.1);
   }
   g.computeVertexNormals();
-  g.setIndex(Array.from({ length: at.count }, (_, i) => i));
   return g;
 }
 
@@ -155,16 +163,18 @@ function stone(source: MeshStandardMaterial): MeshStandardNodeMaterial {
   const rough = mx_noise_float(positionWorld.mul(7)).mul(0.5).add(0.5);
   // The stone of this valley is pale gneiss with orange and grey lichen.
   const gneiss = mix(vec3(grey), scan, 0.35)
-    .mul(vec3(1.5, 1.44, 1.36))
+    .mul(vec3(1.7, 1.64, 1.56))
+    .max(vec3(0.17, 0.16, 0.15))
     .mul(varying(turn.y));
   const lichen = smoothstep(
     0.66,
     0.78,
     mx_noise_float(positionWorld.mul(3.3).add(9)).mul(0.5).add(0.5),
   ).mul(0.5);
-  m.colorNode = mix(gneiss, vec3(0.42, 0.33, 0.14), lichen).mul(
-    rough.mul(0.3).add(0.82),
-  ) as unknown as Vec3;
+  const colour = mix(gneiss, vec3(0.42, 0.33, 0.14), lichen).mul(rough.mul(0.3).add(0.82));
+  m.colorNode = colour as unknown as Vec3;
+  // Light thrown back by the path and the meadow reaches the shaded side.
+  m.emissiveNode = colour.mul(vec3(0.3, 0.27, 0.2)) as unknown as Vec3;
   m.roughnessNode = float(0.92);
   return m;
 }

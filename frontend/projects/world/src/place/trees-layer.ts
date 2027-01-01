@@ -1,6 +1,8 @@
 // The real trees of the valley, each at its own place and height: arolla pine and larch, full close by and a picture far off.
 import {
   attribute,
+  cameraPosition,
+  smoothstep,
   dot,
   float,
   Fn,
@@ -57,6 +59,7 @@ export class TreesLayer {
   constructor(
     private readonly files: PlaceFiles,
     private readonly shape: GroundShape,
+    private readonly sunward: Vector3,
     private readonly share = 1,
   ) {
     this.object.name = 'trees';
@@ -81,7 +84,7 @@ export class TreesLayer {
         const mesh = new Mesh(
           g,
           detail
-            ? this.material(whole[kind]!, kind === 1, false)
+            ? this.material(whole[kind]!, kind === 1, false, detail === 2)
             : this.material(bough[kind]!, kind === 1, true),
         );
         mesh.frustumCulled = false;
@@ -94,7 +97,12 @@ export class TreesLayer {
     });
   }
 
-  private material(drawn: CanvasTexture, larch: boolean, near: boolean): SoftPhysicalMaterial {
+  private material(
+    drawn: CanvasTexture,
+    larch: boolean,
+    near: boolean,
+    far = false,
+  ): SoftPhysicalMaterial {
     const m = new SoftPhysicalMaterial();
     m.name = larch ? 'larch' : 'pine';
     m.side = DoubleSide;
@@ -132,13 +140,20 @@ export class TreesLayer {
             .mul(vec2(1 / DRAWN_TREES, 1))
             .add(vec2(which, 0)),
     );
-    const bark = picture.b.sub(picture.r).mul(4).clamp(0, 1);
+    const bark = picture.b
+      .sub(picture.r)
+      .mul(far ? 1.6 : 4)
+      .clamp(0, 1);
     const deep = vertexColor().g;
     const tone = varying(chance).mul(0.6).add(vertexColor().r.mul(0.4));
     const needles = larch
-      ? mix(vec3(0.13, 0.2, 0.045), vec3(0.2, 0.25, 0.07), tone)
-      : mix(vec3(0.06, 0.105, 0.045), vec3(0.095, 0.15, 0.058), tone);
-    const colour = mix(needles.mul(picture.r.mul(1.5).add(0.42)), vec3(0.13, 0.085, 0.06), bark)
+      ? mix(vec3(0.1, 0.19, 0.045), vec3(0.155, 0.24, 0.065), tone)
+      : mix(vec3(0.046, 0.105, 0.05), vec3(0.074, 0.145, 0.062), tone);
+    const colour = mix(
+      needles.mul(picture.r.mul(1.5).add(0.42)),
+      far ? vec3(0.055, 0.08, 0.042) : vec3(0.13, 0.085, 0.06),
+      bark,
+    )
       .mul(deep.mul(0.75).add(0.25))
       // Shadow maps end close by. Further off a wood lies in the mountain's own shade.
       .mul(
@@ -146,9 +161,20 @@ export class TreesLayer {
           .mul(0.72)
           .add(0.28),
       ) as unknown as Vec3;
-    m.colorNode = colour;
+    // Against the sun a whole crown shows its shaded side, which two crossed pictures cannot know.
+    const from = cameraPosition.xz.sub(place.xz).normalize();
+    const shaded = varying(
+      mix(
+        float(0.42),
+        float(1),
+        smoothstep(-0.9, 0.35, from.dot(vec2(this.sunward.x, this.sunward.z))),
+      ),
+    );
+    m.colorNode = near ? colour : colour.mul(shaded);
     m.opacityNode = picture.a;
-    m.alphaTestNode = float(near ? 0.4 : 0.3).add(varying(attribute('gone', 'float')).mul(0.8));
+    m.alphaTestNode = float(near ? 0.4 : far ? 0.13 : 0.26).add(
+      varying(attribute('gone', 'float')).mul(0.8),
+    );
     m.alphaToCoverage = true;
     m.roughnessNode = float(0.85);
     m.specularIntensity = 0.2;
@@ -156,7 +182,7 @@ export class TreesLayer {
     m.softLight = ({ lightDirection, lightColor }) => {
       const through = dot(positionViewDirection, lightDirection.negate()).clamp(0, 1).pow(3);
       return colour
-        .mul(vec3(1.3, 1.2, 0.6))
+        .mul(vec3(1.0, 1.25, 0.6))
         .mul(lightColor)
         .mul(through.mul(0.2).add(0.06))
         .mul(float(1).sub(bark))

@@ -135,7 +135,9 @@ def skin(look, part, shade, roots, size=2048):
     occlusion = m.values[..., 0]
     sweat = cloudy(half, 24, look["seed"] + 20)
     roughness = np.clip(0.50 - 0.16 * np.clip(sweat - 0.42, 0, 1) * 2.2 + 0.05 * noise(half, 128, 8), 0.28, 0.75)
-    orm = np.stack([occlusion, roughness, np.zeros_like(occlusion)], -1)
+    # Blue says where hair grows: the scalp between strands must not shine.
+    dull = rooted[::4, ::4, 0] if rooted.shape[0] == 4 * half else rooted[:: rooted.shape[0] // half, :: rooted.shape[0] // half, 0]
+    orm = np.stack([occlusion, np.maximum(roughness, dull * 0.9), dull], -1)
     return base, normal[::2, ::2], orm
 
 

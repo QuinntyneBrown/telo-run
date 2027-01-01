@@ -327,9 +327,28 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
                 short[low] = np.maximum(short[low], need)
             step = _calm(normal * short[:, None], edges, degree, np.ones((count, 1)), 2)
             lift += step + normal * np.maximum(short - (step * normal).sum(1), 0)[:, None]
+        if g.name == "top":
+            lift += _even_hem(part, lift)
         g.report["lifted"] = float(np.linalg.norm(lift, axis=1).max())
         part.points = part.points + lift
         under = part.tris, np.array([blend(seen[k] + lift, part.weights, moves[k])[0] for k in range(steps)])
+
+
+def _even_hem(part, lift):
+    """Raise the few points that hang below the line of the hem round them, where the seat of the shorts pushed them down."""
+    points = part.points + lift
+    rim = np.unique(boundary(part.tris))
+    rim = rim[points[rim, 2] < np.median(points[:, 2]) - 0.1]
+    middle = points[rim, :2].mean(0)
+    turn = np.arctan2(*(points[rim, :2] - middle).T)
+    near = np.abs(np.angle(np.exp(1j * (turn[:, None] - turn[None])))) < 0.45
+    line = np.array([np.median(points[rim[n], 2]) for n in near])
+    up = np.maximum(line - 0.002 - points[rim, 2], 0)
+    far = np.linalg.norm(points[:, None] - points[rim][None], axis=2)
+    share = np.clip(1 - far / 0.05, 0, 1)
+    out = np.zeros_like(points)
+    out[:, 2] = (share * up[None]).max(1)
+    return out
 
 
 def _corner_shares(p, corners):
@@ -508,7 +527,7 @@ def _top(human, bones, surface, marks, spec):
         return max(beyond)
 
     def ease(c):
-        base = 0.0050 if tight else 0.007 + 0.021 * loose * _ramp(shoulder[2] - 0.08 - c.z, 0, shoulder[2] - 0.08 - low)
+        base = 0.0050 if tight else 0.007 + 0.013 * loose * _ramp(shoulder[2] - 0.08 - c.z, 0, shoulder[2] - 0.08 - low)
         if sleeve is not None:
             reach = along_arm(c)
             if reach > 0.12:

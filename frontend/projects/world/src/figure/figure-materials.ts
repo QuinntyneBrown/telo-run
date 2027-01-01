@@ -91,9 +91,13 @@ export function skinMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial
   m.normalNode = normalMap(texture(source.normalMap!), vec2(0.7, 0.7));
   m.aoNode = orm.r;
   const edge = float(1).sub(saturate(dot(normalView, positionViewDirection)));
-  m.roughnessNode = orm.g.add(0.02);
-  m.specularIntensity = 0.62;
-  m.clearcoat = 0.16;
+  m.roughnessNode = orm.g.add(0.05).add(mx_noise_float(uv().mul(60)).mul(0.05));
+  m.specularIntensityNode = float(0.55).mul(float(1).sub(orm.b.mul(0.9)));
+  // Sweat shines in patches, never as one coat of varnish, and not between the hair.
+  const sweat = smoothstep(0.1, 0.6, mx_noise_float(uv().mul(26)))
+    .mul(0.16)
+    .add(0.03);
+  m.clearcoatNode = sweat.mul(float(1).sub(orm.b));
   m.clearcoatRoughness = 0.32;
   m.softLight = ({ lightDirection, lightColor }) => {
     const facing = dot(normalView, lightDirection);
@@ -224,7 +228,7 @@ export function hairMaterial(
       .mul(loose)
       .add(clump.g.mul(0.38))
       .add(0.62 - loose),
-    clump.g.mul(0.3).add(0.42),
+    clump.g.mul(0.3).add(0.56),
     crowd,
   ) as Node<'float'>;
   if (look.rows > 0) {
@@ -233,12 +237,14 @@ export function hairMaterial(
     const plait = at.y.mul(55).add(row.mul(5)).fract().sub(0.5).abs().mul(1.2);
     reach = reach.mul(0.35).add(0.62).mul(ridge).mul(plait.oneMinus().mul(0.5).add(0.6));
   }
+  // At the whorl all strands meet in one point of the picture, and would leave it bare.
+  reach = mix(reach, float(0.6), smoothstep(0.3, 0.1, at.y));
   const soft = saturate(fwidth(reach).mul(0.8).add(0.08).add(crowd.mul(0.12)));
   const keep = smoothstep(
     layer.sub(soft),
     layer.add(soft),
     reach.mul(inside.mul(0.55).add(0.5)),
-  ).mul(smoothstep(chance.a.mul(0.3), chance.a.mul(0.3).add(0.08), inside));
+  ).mul(smoothstep(chance.a.mul(0.46), chance.a.mul(0.46).add(0.1), inside));
   m.opacityNode = keep;
   m.alphaToCoverage = true;
   m.alphaTestNode = float(0.34);
@@ -255,9 +261,9 @@ export function hairMaterial(
     along,
     colour,
     // Round the whorl strands run every way at once: no line of light there.
-    smoothstep(0.08, 0.3, at.y)
+    smoothstep(0.2, 0.55, at.y)
       .mul(deep)
-      .mul(look.rows > 0 ? 0.3 : look.pulled ? 0.7 : look.curl > 0.8 ? 0.12 : 0.3),
+      .mul(look.rows > 0 ? 0.3 : look.pulled ? 0.7 : look.curl > 0.8 ? 0.06 : 0.2),
   );
   return m;
 }

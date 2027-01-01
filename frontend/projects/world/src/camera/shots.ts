@@ -12,6 +12,8 @@ export interface ShotSubject {
   readonly lateral: number;
   readonly height: number;
   readonly rival: { readonly distance: number; readonly lateral: number } | null;
+  /** Stand on the other side of the runner than usual. */
+  readonly mirrored?: boolean;
   /** Width of the picture over its height. */
   readonly aspect: number;
 }
@@ -68,12 +70,12 @@ const FRAMES: Record<Shot, Frame> = {
     whole: false,
   },
   duel: {
-    ahead: -1.9,
-    right: 0.62,
-    up: 1.6,
+    ahead: -2.15,
+    right: 0.5,
+    up: 1.5,
     lookAhead: 7,
-    lookRight: -0.5,
-    lookUp: 1.15,
+    lookRight: 2.1,
+    lookUp: 1.1,
     lens: 27,
     whole: false,
   },
@@ -112,9 +114,23 @@ const WIDE = 16 / 9;
 /** How much of the picture, from its middle to its edge, head and feet may reach. */
 const EDGE = 0.94;
 
+/** Whether a shot should be filmed from the other side, so that the next runner ahead is seen beside you and not behind you. */
+export function otherSide(
+  shot: Shot,
+  lateral: number,
+  rival: { readonly lateral: number } | null,
+): boolean {
+  if (!rival) return false;
+  if (shot === 'duel') return rival.lateral > 0;
+  return (shot === 'chase' || shot === 'ground') && rival.lateral < lateral;
+}
+
 /** Where the camera would like to be. It steps back until the whole runner is in the picture, whatever its shape. */
 export function shotWish(shot: Shot, subject: ShotSubject): CameraWish {
-  const f = FRAMES[shot];
+  const usual = FRAMES[shot];
+  const f = subject.mirrored
+    ? { ...usual, right: -usual.right, lookRight: -usual.lookRight }
+    : usual;
   const about = shot === 'duel' && subject.rival ? subject.rival : subject;
   const fieldOfView = (360 / Math.PI) * Math.atan(18 / f.lens / WIDE);
   let wish = place(f, 1, about, subject.path, fieldOfView);

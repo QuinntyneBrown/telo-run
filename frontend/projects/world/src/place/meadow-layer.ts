@@ -237,7 +237,13 @@ export class MeadowLayer {
     m.specularIntensity = 0;
     const slope = vec3(marks.x.negate(), 1, marks.y);
     m.normalNode = transformNormalToView(
-      varying(slope.add(vec3(cos(blade.x.add(tuft.z)), 0, sin(blade.x.add(tuft.z))).mul(0.45))),
+      varying(
+        slope.add(
+          vec3(cos(blade.x.add(tuft.z)), 0, sin(blade.x.add(tuft.z))).mul(
+            ring.from > 20 ? 0.12 : 0.45,
+          ),
+        ),
+      ),
     ).normalize();
     m.aoNode = ring.blades ? up.mul(0.65).add(0.35) : up.mul(0.3).add(0.7);
     const lit = varying(marks.w);
@@ -249,7 +255,7 @@ export class MeadowLayer {
       return colour
         .mul(vec3(1.25, 1.2, 0.5))
         .mul(lightColor)
-        .mul(through.mul(0.75).add(0.16))
+        .mul(through.mul(ring.from > 20 ? 0.3 : 0.75).add(ring.from > 20 ? 0.08 : 0.16))
         .mul(up)
         .mul(0.318) as unknown as Vec3;
     };

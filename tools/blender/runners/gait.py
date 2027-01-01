@@ -97,6 +97,7 @@ def retarget(rig, stride, skeleton):
                 if name in ("LeftShoulder", "RightShoulder"):  # a runner's shoulders hang; the capture's markers sit high
                     aim = Quaternion((0, 1, 0), math.radians(-SHOULDERS_DOWN if name[0] == "L" else SHOULDERS_DOWN)) @ aim
                 if name.endswith("ForeArm"):
+                    aim = bent(bones, done, name, aim, own, along)
                     aim = thumbs_up(bones, name, aim, own, along)
                 done[name] = Matrix.Translation(at) @ aim.to_matrix().to_4x4()
             else:
@@ -107,6 +108,18 @@ def retarget(rig, stride, skeleton):
                 done[name] = Matrix.Translation(at) @ aim.to_matrix().to_4x4()
         poses.append([np.array(done[n]) for n in skeleton["names"]])
     return np.array(poses), stride["speed"] * leg
+
+
+def bent(bones, done, name, aim, own, along):
+    """Keep the elbow bent as a runner does. The capture lets some arms hang almost straight."""
+    upper = bones[name.replace("ForeArm", "Arm")]
+    over = ((done[upper.name].to_quaternion() @ upper.matrix_local.to_quaternion().inverted()) @ (upper.tail_local - upper.head_local)).normalized()
+    fore = ((aim @ own.inverted()) @ along).normalized()
+    angle = math.degrees(over.angle(fore))
+    if angle >= 82:
+        return aim
+    axis = over.cross(fore)
+    return Quaternion(axis.normalized(), math.radians((82 - angle) * 0.7)) @ aim
 
 
 def thumbs_up(bones, name, aim, own, along):

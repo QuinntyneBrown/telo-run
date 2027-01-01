@@ -28,7 +28,7 @@ import {
 } from 'three/webgpu';
 import type { CameraWish, Point, Shot } from '../camera/shots';
 import { clearWish } from '../camera/clear-view';
-import { shotWish } from '../camera/shots';
+import { otherSide, shotWish } from '../camera/shots';
 import { loadRunner } from '../figure/runner-files';
 import type { RunnerFacts } from '../figure/runner-figure';
 import { RunnerFigure } from '../figure/runner-figure';
@@ -103,6 +103,7 @@ export class CourseView {
   private readonly seenFrom = new Matrix4();
   private readonly sees = (sphere: Sphere): boolean => this.frustum.intersectsSphere(sphere);
   private shot: Shot | null = null;
+  private mirrored = false;
   private from: CameraWish | null = null;
   private since = 0;
   private lens = 0;
@@ -174,7 +175,7 @@ export class CourseView {
     this.sun = new Sun(air.sunward, tier.shadows);
     this.ground = new GroundLayer(files, shape, { cells: tier.ground });
     this.meadow = new MeadowLayer(shape, tier.meadow);
-    this.trees = new TreesLayer(files, shape, tier.trees);
+    this.trees = new TreesLayer(files, shape, air.sunward, tier.trees);
     this.stones = new StonesLayer(files, this.path, rocks, tier.stones);
     this.water = new WaterLayer(files, shape, air, { strength: SUN_STRENGTH });
     this.finish = new FinishLayer(files, this.path);
@@ -325,11 +326,14 @@ export class CourseView {
       .filter((r) => r.id !== you.id && r.metres > you.metres)
       .sort((a, b) => a.metres - b.metres)[0];
     const near = ahead && ahead.metres - you.metres < 14 ? ahead : null;
+    // Chosen once for each shot: to change sides in the middle would sweep across the runner.
+    if (moment.shot !== this.shot) this.mirrored = otherSide(moment.shot, you.lateral, near);
     const plain = shotWish(moment.shot, {
       path: this.path,
       distance: you.metres,
       lateral: you.lateral,
       height,
+      mirrored: this.mirrored,
       rival: near ? { distance: near.metres, lateral: near.lateral } : null,
       aspect: this.camera.aspect,
     });

@@ -1,6 +1,16 @@
 // The finish: a gate across the path, a chequered line under it, and flags and boards that lead up to it.
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { normalLocal, positionLocal, sin, texture, uniform, uv } from 'three/tsl';
+import {
+  faceDirection,
+  mix,
+  normalLocal,
+  positionLocal,
+  sin,
+  texture,
+  uniform,
+  uv,
+  vec2,
+} from 'three/tsl';
 import type { Node } from 'three/webgpu';
 import {
   BoxGeometry,
@@ -52,9 +62,11 @@ export class FinishLayer {
     this.clear();
     const cloth = (drawn: CanvasTexture, flies = 0): MeshStandardNodeMaterial => {
       const m = new MeshStandardNodeMaterial({ roughness: 0.75, side: DoubleSide });
-      m.colorNode = texture(drawn, uv()).rgb;
+      // Printed on both sides, so that it reads from either.
+      const at = vec2(mix(uv().x.oneMinus(), uv().x, faceDirection.step(0)), uv().y);
+      m.colorNode = texture(drawn, at).rgb;
       // Sun behind the cloth shines through it.
-      m.emissiveNode = texture(drawn, uv()).rgb.mul(0.16);
+      m.emissiveNode = texture(drawn, at).rgb.mul(0.16);
       if (flies > 0) {
         const wave = sin(uv().x.mul(3.3).add(uv().y.mul(3.4)).sub(this.time.mul(4)));
         m.positionNode = positionLocal.add(
@@ -177,8 +189,8 @@ function words(
     c.fillStyle = CORAL;
     c.fillRect(wide / 2, 0, wide / 2, tall);
     c.fillStyle = '#ffffff';
-    c.fillText(first, wide * 0.25, tall * 0.53, wide * 0.44);
-    c.fillText(second, wide * 0.75, tall * 0.53, wide * 0.44);
+    c.fillText(first, wide * 0.27, tall * 0.53, wide * 0.36);
+    c.fillText(second, wide * 0.73, tall * 0.53, wide * 0.36);
   });
 }
 

@@ -53,10 +53,11 @@ export class FarLayer {
       mix(sharp as never, blurred as never, close as never) as unknown as T;
     const patches = mx_noise_float(positionWorld.mul(0.011))
       .mul(0.16)
-      .add(mx_noise_float(positionWorld.mul(0.05)).mul(0.1))
+      .add(mx_noise_float(positionWorld.mul(0.05)).mul(0.2))
+      .add(mx_noise_float(positionWorld.mul(0.16)).mul(0.22))
       .mul(close)
       .add(1);
-    const root = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 5).rgb).mul(
+    const root = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 4).rgb).mul(
       patches,
     );
     const light = soft(texture(files.horizonLight, at), texture(files.horizonLight, at, 3));
