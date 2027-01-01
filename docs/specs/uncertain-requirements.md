@@ -39,7 +39,7 @@ Checked on 2026-12-31.
 
 - **Open:** the place, route length, lap, water, plants and landmarks are unknown until the research is
   done. The requirements state what any choice must meet.
-- **For now:** no place is assumed. One lap is whatever length the chosen real route has.
+- **For now:** no place is assumed. A [first look at views](../research/course-views.md) finds the Tre Cime loop the strongest lead. One lap is whatever length the chosen real route has.
 - **To settle:** complete `docs/course/choice.md`, then add the place's own details to these requirements.
 
 ## U-04: The FitPro band's bytes

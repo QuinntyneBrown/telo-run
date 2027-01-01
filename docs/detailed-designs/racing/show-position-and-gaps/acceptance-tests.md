@@ -25,14 +25,14 @@ field with exact speeds in unit tests.
 
 ### L2-043 AC2
 
-> Given runners ahead and behind, when gaps show, then the nearest one on each side is named with the gap in seconds. The full field also gives it in metres or feet.
+> Given runners ahead and behind, when gaps show, then the next runner ahead, or the one behind when the runner leads, is named with the gap in seconds. The full field gives every gap, also in metres or feet.
 
 - **Proof:** Playwright — `frontend/e2e/specs/racing/show-position-and-gaps.spec.ts`
-- **Test:** "the nearest rivals are named"
+- **Test:** "the next rival is named"
 - **Arrange:** The race at 2 minutes.
-- **Act:** Read both gap tiles, then open the full field.
-- **Assert:** Each tile has a name and seconds. The full field adds metres, or feet in imperial units.
-- **Failure and recovery:** At the front the tile reads "Leading" with no number.
+- **Act:** Read the gap tile, then open the full field.
+- **Assert:** The tile names the runner ahead with seconds. The full field gives every gap and adds metres, or feet in imperial units.
+- **Failure and recovery:** At the front the tile reads "Leading" and names the runner behind.
 
 ### L2-043 AC3
 

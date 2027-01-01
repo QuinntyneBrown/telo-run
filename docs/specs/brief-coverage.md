@@ -118,6 +118,18 @@ When the brief changes, update this file in the same change.
 | "Epic shadows" | [L2-060](L2.md#l2-060-runner-figures), [L2-055](L2.md#l2-055-light-and-atmosphere) |
 | "Prove it with close renders" | [L2-060](L2.md#l2-060-runner-figures) |
 
+## Variety, hills and mountains
+
+| Brief | Requirements |
+| --- | --- |
+| "Up hills, down hills, mountains" | [L2-049](L2.md#l2-049-choosing-the-course-by-research), [L2-113](L2.md#l2-113-variety-along-the-run) |
+| "Research the views" | [L2-049](L2.md#l2-049-choosing-the-course-by-research) |
+| "The place changes" | [L2-113](L2.md#l2-113-variety-along-the-run) |
+| "The light changes slowly through the run" | [L2-113](L2.md#l2-113-variety-along-the-run) |
+| "The race changes" | [L2-113](L2.md#l2-113-variety-along-the-run) |
+| "The camera changes gently at natural moments" | [L2-113](L2.md#l2-113-variety-along-the-run), [L2-059](L2.md#l2-059-cinematic-camera) |
+| "Variety is in the world, never in more panels, numbers or messages on the screen" | [L2-113](L2.md#l2-113-variety-along-the-run) |
+
 ## Music
 
 | Brief | Requirements |

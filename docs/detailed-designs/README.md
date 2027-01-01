@@ -79,9 +79,9 @@ The one real place: evidence, data, look, figures, files and frame rate.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | `L2-049` `L2-050` `L2-051` | [12 scenarios and 1 failure scenario](course/choose-and-evidence-the-course/acceptance-tests.md) |
+| [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | `L2-049` `L2-050` `L2-051` | [14 scenarios and 1 failure scenario](course/choose-and-evidence-the-course/acceptance-tests.md) |
 | [Build the course data](course/build-the-course-data/README.md) | `L2-052` `L2-053` | [10 scenarios and 2 failure scenarios](course/build-the-course-data/acceptance-tests.md) |
-| [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` | [20 scenarios and 2 failure scenarios](course/draw-the-place/acceptance-tests.md) |
+| [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` `L2-113` | [26 scenarios and 2 failure scenarios](course/draw-the-place/acceptance-tests.md) |
 | [Move the camera](course/move-the-camera/README.md) | `L2-059` | [4 scenarios and 2 failure scenarios](course/move-the-camera/acceptance-tests.md) |
 | [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [22 scenarios and 3 failure scenarios](course/animate-the-runners/acceptance-tests.md) |
 | [Build and load the assets](course/build-and-load-the-assets/README.md) | `L2-063` `L2-064` | [8 scenarios and 1 failure scenario](course/build-and-load-the-assets/acceptance-tests.md) |
@@ -205,7 +205,7 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-046](../specs/L2.md#l2-046-race-start) | Race start | L1-012 | [Build the race moments](racing/build-the-race-moments/README.md) | [2](racing/build-the-race-moments/acceptance-tests.md#l2-046-race-start) | Playwright |
 | [L2-047](../specs/L2.md#l2-047-race-finish) | Race finish | L1-012 | [Build the race moments](racing/build-the-race-moments/README.md) | [4](racing/build-the-race-moments/acceptance-tests.md#l2-047-race-finish) | Playwright, Unit |
 | [L2-048](../specs/L2.md#l2-048-results) | Results | L1-012 | [Show results](racing/show-results/README.md) | [5](racing/show-results/acceptance-tests.md#l2-048-results) | Playwright |
-| [L2-049](../specs/L2.md#l2-049-choosing-the-course-by-research) | Choosing the course by research | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [4](course/choose-and-evidence-the-course/acceptance-tests.md#l2-049-choosing-the-course-by-research) | Build check, Review |
+| [L2-049](../specs/L2.md#l2-049-choosing-the-course-by-research) | Choosing the course by research | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [6](course/choose-and-evidence-the-course/acceptance-tests.md#l2-049-choosing-the-course-by-research) | Build check, Review |
 | [L2-050](../specs/L2.md#l2-050-the-reference-set) | The reference set | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [4](course/choose-and-evidence-the-course/acceptance-tests.md#l2-050-the-reference-set) | Build check, Review |
 | [L2-051](../specs/L2.md#l2-051-sources-and-licences) | Sources and licences | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [4](course/choose-and-evidence-the-course/acceptance-tests.md#l2-051-sources-and-licences) | Build check |
 | [L2-052](../specs/L2.md#l2-052-real-route-and-elevation) | Real route and elevation | L1-013 | [Build the course data](course/build-the-course-data/README.md) | [5](course/build-the-course-data/acceptance-tests.md#l2-052-real-route-and-elevation) | Unit, Build check, Review |
@@ -269,6 +269,7 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-110](../specs/L2.md#l2-110-the-hardware-checklist) | The hardware checklist | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [4](platform/track-hardware-checks/acceptance-tests.md#l2-110-the-hardware-checklist) | Build check, Review, Hardware |
 | [L2-111](../specs/L2.md#l2-111-never-wait-for-hardware) | Never wait for hardware | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [3](platform/track-hardware-checks/acceptance-tests.md#l2-111-never-wait-for-hardware) | Build check, Review |
 | [L2-112](../specs/L2.md#l2-112-simple-white-and-free-of-filler) | Simple, white and free of filler | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [5](quality/fit-every-screen/acceptance-tests.md#l2-112-simple-white-and-free-of-filler) | Playwright, Review |
+| [L2-113](../specs/L2.md#l2-113-variety-along-the-run) | Variety along the run | L1-014 | [Draw the place](course/draw-the-place/README.md) | [6](course/draw-the-place/acceptance-tests.md#l2-113-variety-along-the-run) | Build check, Unit, Playwright, Review |
 
 ## Coverage of L1 requirements
 

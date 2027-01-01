@@ -20,7 +20,7 @@ Local terms:
   `passed`, `passedBy`, `finalStretch`, `closeRival`, `split` and `finished`.
 - **`MomentQueue`** (`domain`) — decides which message shows now, for how long, and what is dropped.
 - **`MomentBanner`** (`components`) — shows one message in a fixed place. A message with a number takes
-  the place of a gap tile, so a race never shows more than eight numbers.
+  the place of a gap tile, so a race never shows more than five numbers.
 - **`StartGrid`** (`domain`) — start positions behind the line, at least 1.2 m apart, and side lanes that
   keep figures apart.
 - **`FinishBanner`** (`components`) — finish line, time and place for 5 seconds.

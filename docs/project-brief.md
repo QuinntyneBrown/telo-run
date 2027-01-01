@@ -53,6 +53,16 @@ The owner rejected the first runner: smooth joined shapes, balloon shorts, no mu
 - Epic shadows: a long, crisp, moving sun shadow of the whole figure on the path, self-shadow under the arms, chin and shirt, contact shadow under each foot, and light bounced from the ground. Every runner in the field casts one.
 - Prove it with close renders from behind, the side, the front and the feet, in motion, beside photographs of real runners and Telo Ride's rider. If someone would call it a mannequin or a toy, it is not finished.
 
+## Variety, hills and mountains
+The owner's rule: the run must never feel like the same picture for half an hour.
+- Up hills, down hills, mountains. The route has real climbs and real descents, and mountains stand over it. The runner sees the climb coming, feels the crest open the view, and runs down the other side. Bodies lean, shorten and lengthen their stride with the slope, and the camera shows how steep it is.
+- Research the views. Before choosing the place, study what a runner really sees along each candidate route, view by view and in both directions: where the mountains open up, where the water appears, what each crest reveals. Start from docs/research/course-views.md. Choose the route with the best run of views, not one famous photo.
+- The place changes. The route passes through clearly different stretches, such as a rocky pass, a meadow, woodland shade, a lake or coast, a ridge or a village, each with its own path surface, plants, shapes and colour. Something new comes into view at least every 60 seconds.
+- The light changes slowly through the run, and a second lap is never a copy of the first.
+- The race changes. Runners surge, fade, run in small groups, pass and are passed. The moments differ from one race to the next.
+- The camera changes gently at natural moments, and stays where the runner puts it if they choose a view.
+- Variety is in the world, never in more panels, numbers or messages on the screen. Keep the real place honest: vary it with what is really there.
+
 ## Music
 Like ride-one, but even easier. Paste a YouTube link to add it, rename, reorder, remove, choose what plays, skip and repeat, all reachable mid-run in one or two taps. Offer YouTube video, YouTube audio with the picture hidden, and no music. Follow the YouTube player's terms and say when a video is unavailable. Seed the playlist with exactly the same two entries as ride-one, in order: https://www.youtube.com/watch?v=xfgZRgPkoME and https://www.youtube.com/watch?v=uxzgYztkaB4.
 

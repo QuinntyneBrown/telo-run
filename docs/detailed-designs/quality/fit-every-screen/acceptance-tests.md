@@ -25,13 +25,13 @@ and 1920, and the sizes 667 × 375 and 1194 × 834.
 
 ### L2-098 AC2
 
-> Given a phone held sideways, 667 by 375, when the run screen shows, then speed, distance, time, place and pause are visible without scrolling.
+> Given a phone held sideways, 667 by 375, when the run screen shows, then speed, distance, place and pause are visible without scrolling.
 
 - **Proof:** Playwright — `frontend/e2e/specs/quality/layout.spec.ts`
 - **Test:** "a phone on its side shows the essentials"
 - **Arrange:** 667 × 375, a race.
 - **Act:** Read the screen.
-- **Assert:** Speed, distance left, time, place and "Pause run" are inside the viewport. In a free run distance is too.
+- **Assert:** Speed, distance left, place and "Pause run" are inside the viewport. In a free run distance is too.
 
 ### L2-098 AC3
 
@@ -266,7 +266,7 @@ is a scenario below, for a failure that no criterion covers in full.
 
 ### L2-112 AC5
 
-> Given the run screen, when a race is running, then it shows at most five numbers, each readable as L2-099 asks. More are one tap deeper.
+> Given the run screen, when a race is running, then it shows at most five numbers and the speed on its control, each readable as L2-099 asks. More are one tap deeper.
 
 - **Proof:** Playwright — `frontend/e2e/specs/quality/fit-every-screen.spec.ts`
 - **Test:** "five numbers in a race"

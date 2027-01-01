@@ -222,6 +222,68 @@ hour, and known sun positions of two other places from a published almanac.
 - **Act:** Measure the distance between them over the lap.
 - **Assert:** It is never below 0.75 m.
 
+## [L2-113](../../../specs/L2.md#l2-113-variety-along-the-run): Variety along the run
+
+### L2-113 AC1
+
+> Given the route, when it is divided by surface, plants, land shape and openness, then any 5 km has at least 4 clearly different stretches, and none lasts longer than 1.5 km without a clear change.
+
+- **Proof:** Build check — `frontend/tools/checks/course-variety.check.mjs`
+- **Test:** "the place changes along the route"
+- **Arrange:** The course file with its stretches.
+- **Act:** Slide a 5 km window along the route, across the lap line too.
+- **Assert:** Each window has at least 4 kinds of stretch and none is longer than 1.5 km.
+
+### L2-113 AC2
+
+> Given a run at 10 km/h, when pictures are taken every 60 seconds, then a reviewer can name something new in each that was not in the one before.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "something new every minute"
+- **Arrange:** Pictures every 60 seconds at 10 km/h, with a fixed seed.
+- **Act:** Compare each with the one before.
+- **Assert:** The reviewer names something new in each.
+
+### L2-113 AC3
+
+> Given a climb or descent of 3 % or more, when a runner is on it, then body lean, stride and the camera follow the slope, and the slope can be seen in a picture without a number.
+
+- **Proof:** Unit test — `frontend/projects/world/src/scene/course-world.spec.ts`; Documented review — `docs/course/review/README.md`
+- **Test:** "slopes are felt"
+- **Arrange:** Figures and the follow camera on a climb, a flat and a descent.
+- **Act:** Read lean, stride and camera pitch, and take a picture of each.
+- **Assert:** All three follow the slope, and the reviewer tells the pictures apart.
+
+### L2-113 AC4
+
+> Given a run of 20 minutes or longer, when its start and end are compared, then the light has changed visibly, and a second lap differs from the first in light and in life.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "light and life move on"
+- **Arrange:** Pictures at the same place on lap 1 and lap 2.
+- **Act:** Compare them.
+- **Assert:** The light and the birds, boats, animals or people differ.
+
+### L2-113 AC5
+
+> Given five races with the same settings, when their events are listed, then the order of passes and surges differs in each, while each can be repeated from its seed.
+
+- **Proof:** Unit test — `frontend/projects/domain/src/racing/race-field.spec.ts`
+- **Test:** "no two races are alike"
+- **Arrange:** Five seeds with the same settings, and one seed twice.
+- **Act:** Run each race and list passes and surges.
+- **Assert:** The five lists differ. The repeated seed gives the same list.
+
+### L2-113 AC6
+
+> Given variety in the scene, when the run screen is compared at any two moments, then no panel or number was added to the screen for it.
+
+- **Proof:** Playwright — `frontend/e2e/specs/course/draw-the-place.spec.ts`
+- **Test:** "variety adds nothing to the screen"
+- **Arrange:** A race at three points of the route.
+- **Act:** List the panels and numbers.
+- **Assert:** The lists are the same.
+
 ## Failure and recovery
 
 Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number

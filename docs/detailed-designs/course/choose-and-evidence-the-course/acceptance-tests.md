@@ -54,6 +54,26 @@ browser tests use the test course's facts and a credits file with three entries.
 - **Act:** Compare name, country, length and climb with the choice and the race setup template.
 - **Assert:** All four are present and equal. A screenshot in the document shows them on race setup.
 
+### L2-049 AC5
+
+> Given the chosen route, when its elevation is read, then any 5 km of it has at least one climb and one descent of 30 m or more each, and mountains are in view from at least half of its 500 m sections.
+
+- **Proof:** Build check — `frontend/tools/checks/course-choice.check.mjs`
+- **Test:** "the route climbs, descends and has mountains"
+- **Arrange:** The elevation and the manifest of the chosen route.
+- **Act:** Slide a 5 km window along it, and count sections marked with mountains.
+- **Assert:** Each window climbs and descends 30 m or more. At least half of the sections have mountains in view.
+
+### L2-049 AC6
+
+> Given each of the three best candidates, when `docs/course/choice.md` is read, then it lists the views in the order a runner meets them in each direction, with the distance, what comes into view and a source, and says which direction is better.
+
+- **Proof:** Documented review — `docs/course/choice.md`
+- **Test:** "the views were studied in order"
+- **Arrange:** The three best candidates.
+- **Act:** Read the list of views in each direction.
+- **Assert:** Each view has a distance, what appears and a source, and the better direction is stated.
+
 ## [L2-050](../../../specs/L2.md#l2-050-the-reference-set): The reference set
 
 ### L2-050 AC1

@@ -3,7 +3,7 @@
 ## Overview
 
 In a race the runner wants two facts at a glance: the place, and how far away the next runner is. This
-feature works out the order and the gaps in seconds, shows the nearest rival on each side, and marks
+feature works out the order and the gaps in seconds, shows the next rival, and marks
 everyone on a small map of the course. The full list is one press away.
 
 Local terms:
@@ -22,12 +22,13 @@ Local terms:
   seconds.
 - **`RunnerTrack`** (`domain`) — the runner's own distance at each second, used for the gap behind. It has
   the same `timeAt()` as a plan.
-- **`PlaceTile`** and **`GapTiles`** (`components`) — "3 of 8", and the names and seconds on each side.
+- **`PlaceTile`** and **`GapTile`** (`components`) — "3 of 8", and the name and seconds of the next runner ahead, or
+  of the one behind when the runner leads. Pressing the gap opens the full list.
 - **`Standings`** (`components`) — full list with place, name, kind, seconds, and metres or feet.
 - **`CourseMap`** (`components`) — route outline with elevation profile below, drawn as SVG from the course
   data. Marks for the runner, field, ghosts and finish differ in shape.
 - **`LapMarks`** (`components`) — one small mark for each lap of the race, filled as laps are completed. It
-  uses no digit, so a race still shows eight numbers. Its name for assistive technology is "Lap 2 of 4".
+  uses no digit, so a race still shows five numbers. Its name for assistive technology is "Lap 2 of 4".
   Above 12 laps it is one bar.
 
 ### Interfaces and data
@@ -49,8 +50,8 @@ Distance left is a metric of its own.
 
 ### Failure handling
 
-- With nobody ahead the tile reads "Leading". With nobody behind it reads "Last on the course". Neither
-  is a number, and neither scolds.
+- In the lead the tile reads "Leading" and names the runner behind. With nobody else left on the course it shows no
+  gap.
 - A runner at the start line has no earlier time at a point, so the gap reads "—" for the first second.
 - A course file that failed its check gives a straight line with the distances, and the marks still move.
 
@@ -67,7 +68,7 @@ The feature realizes the level-2 (L2) requirements below. The text is copied fro
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-043`](../../../specs/L2.md#l2-043-position-and-gaps) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Position and gaps.**<br>**AC1.** Given a race, when the run screen shows, then the runner's place and the field size are always visible, for example "3 of 8". Simulated runners and ghosts both count.<br>**AC2.** Given runners ahead and behind, when gaps show, then the nearest one on each side is named with the gap in seconds. The full field also gives it in metres or feet.<br>**AC3.** Given a gap in seconds to a runner ahead, when it is worked out, then it is the time since that runner passed the place where the runner is now. For a runner behind it is the time since the runner passed the place where they are now.<br>**AC4.** Given places change, when the standings update, then they do so within 1 second and at most once a second.<br>**AC5.** Given two runners within 0.5 m, when places are worked out, then the order does not switch back and forth more than once in 3 seconds.<br>**AC6.** Given the runner opens the full field, when it shows, then every runner is listed with place and gap, reached in one press and closed in one press, while the main metrics stay visible. |
+| [`L2-043`](../../../specs/L2.md#l2-043-position-and-gaps) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Position and gaps.**<br>**AC1.** Given a race, when the run screen shows, then the runner's place and the field size are always visible, for example "3 of 8". Simulated runners and ghosts both count.<br>**AC2.** Given runners ahead and behind, when gaps show, then the next runner ahead, or the one behind when the runner leads, is named with the gap in seconds. The full field gives every gap, also in metres or feet.<br>**AC3.** Given a gap in seconds to a runner ahead, when it is worked out, then it is the time since that runner passed the place where the runner is now. For a runner behind it is the time since the runner passed the place where they are now.<br>**AC4.** Given places change, when the standings update, then they do so within 1 second and at most once a second.<br>**AC5.** Given two runners within 0.5 m, when places are worked out, then the order does not switch back and forth more than once in 3 seconds.<br>**AC6.** Given the runner opens the full field, when it shows, then every runner is listed with place and gap, reached in one press and closed in one press, while the main metrics stay visible. |
 | [`L2-044`](../../../specs/L2.md#l2-044-where-everyone-is) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Where everyone is.**<br>**AC1.** Given a race or free run, when the run screen shows, then a small map or profile of the course marks the runner, the field and the finish.<br>**AC2.** Given the race distance, when the runner advances, then the distance remaining and the lap, where there is more than one, are shown.<br>**AC3.** Given a width below 576 CSS pixels, when the run screen shows, then the map is reachable in one press if it does not fit beside the main metrics. |
 
 ## Diagrams

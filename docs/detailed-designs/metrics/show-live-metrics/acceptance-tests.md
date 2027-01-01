@@ -15,23 +15,23 @@ and a race with seed 42.
 
 ### L2-026 AC1
 
-> Given a free run, when the run screen shows, then speed, pace, distance, elapsed time, calories and heart rate are visible without scrolling at every width from 320 CSS pixels.
+> Given a free run, when the run screen shows, then speed, pace, distance, elapsed time and heart rate are visible without scrolling at every width from 320 CSS pixels. Calories are one press away.
 
 - **Proof:** Playwright — `frontend/e2e/specs/metrics/show-live-metrics.spec.ts`
 - **Test:** "a free run shows six metrics at any width"
 - **Arrange:** A free run with the simulated band.
 - **Act:** Set the width to 320, 375, 576, 768 and 1194.
-- **Assert:** Speed, pace, distance, elapsed time, calories and heart rate are inside the viewport without scrolling.
+- **Assert:** Speed, pace, distance, elapsed time and heart rate are inside the viewport without scrolling. Calories show after one press.
 
 ### L2-026 AC2
 
-> Given a race, when the run screen shows, then its numbers are place, gap ahead, gap behind, pace, distance left, speed, elapsed time and heart rate. Calories, distance run and the rest are one press away.
+> Given a race, when the run screen shows, then its numbers are place, the gap to the nearest rival, pace, distance left and heart rate, with the speed on its own control. Elapsed time, calories, distance run and the rest are one press away.
 
 - **Proof:** Playwright — `frontend/e2e/specs/metrics/show-live-metrics.spec.ts`
 - **Test:** "a race shows its eight and hides the rest"
 - **Arrange:** A 5 km race.
 - **Act:** Read the screen, then press "Details".
-- **Assert:** Place, gap ahead, gap behind, pace, distance left, speed, elapsed time and heart rate show. Calories and distance run show only after the press.
+- **Assert:** Place, one gap, pace, distance left and heart rate show, with speed on its control. Elapsed time, calories and distance run show only after the press.
 - **Failure and recovery:** Escape closes the panel, and the eight remain.
 
 ### L2-026 AC3

@@ -67,13 +67,13 @@ from the build. Data: empty storage, then one `aRun()`.
 
 ### L2-004 AC6
 
-> Given a race of 5 km, when the numbers on the run screen are counted at the start, middle and finish, then there are at most 8, not counting button labels.
+> Given a race of 5 km, when the numbers on the run screen are counted at the start, middle and finish, then there are at most 5, not counting labels on controls.
 
 - **Proof:** Playwright — `frontend/e2e/specs/journey/meet-the-tenfold-measures.spec.ts`
-- **Test:** "at most eight numbers in a race"
+- **Test:** "at most five numbers in a race"
 - **Arrange:** A 5 km race with a connected simulated band.
 - **Act:** Count with `RunNumbers` at 10 s, 2.5 km and 4.95 km.
-- **Assert:** Each count is at most 8.
+- **Assert:** Each count is at most 5.
 - **Failure and recovery:** The count holds while a pass message with a number is shown.
 
 ### L2-004 AC7
