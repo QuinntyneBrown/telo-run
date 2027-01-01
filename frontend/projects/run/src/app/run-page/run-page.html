@@ -67,15 +67,6 @@
             <button class="btn" type="button" (click)="session.keep()">Try storing again</button>
           </div>
         }
-        @if (over() && session.short()) {
-          <section class="run__say run__say--act" aria-labelledby="short-run">
-            <h2 id="short-run">Keep this short run?</h2>
-            <button class="btn" type="button" (click)="session.answerShort(true)">Keep it</button>
-            <button class="btn" type="button" (click)="session.answerShort(false)">
-              Discard it
-            </button>
-          </section>
-        }
       </div>
       <p class="sr" aria-live="polite" data-testid="announcement">{{ spoken() }}</p>
     </div>
@@ -315,6 +306,12 @@
       [race]="!alone()"
       [paused]="run().state === 'paused'"
       (answered)="answer($event)"
+    />
+  }
+  @if (over() && session.short()) {
+    <tr-end-question
+      [shortMs]="run().runningMs"
+      (answered)="session.answerShort($event !== 'discard')"
     />
   }
 </div>

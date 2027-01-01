@@ -46,4 +46,7 @@ tests were written with the code and were not seen to fail first.
 whole field, by day at 1280 × 800, 1920 × 1080, 768 × 1024, 360 × 800 and 844 × 390: 20 comparisons. The course picture behind
 them is left out.
 
-Still open: these four by night, the mark over the finish arch in the final stretch, and a browser test of the close rival.
+By night, at 1280 × 800 and 360 × 800, the same four have 0 differing pixels: 8 comparisons, counted in issue 179. A browser test
+now follows a runner closely and sees the gap marked after 10 seconds.
+
+Still open: the mark over the finish arch in the final stretch. Its place depends on the course picture.

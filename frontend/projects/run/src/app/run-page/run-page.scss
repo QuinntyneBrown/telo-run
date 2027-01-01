@@ -72,3 +72,10 @@
 .run--paused tr-course-view {
   filter: grayscale(1);
 }
+
+// The design system knows night only by its own mark. Here night may also come from the device.
+@media (prefers-color-scheme: dark) {
+  :host-context(:root:not([data-theme='light'])) .sheet__body {
+    --sheet-shade: var(--color-player-line);
+  }
+}

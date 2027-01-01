@@ -245,7 +245,7 @@ export class RunPage {
     this.session.again();
   }
 
-  protected answer(answer: 'end' | 'pause' | 'back'): void {
+  protected answer(answer: string): void {
     this.asking.set(false);
     if (answer === 'pause') this.session.pause();
     if (answer === 'end') {

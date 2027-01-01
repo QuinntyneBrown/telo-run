@@ -82,6 +82,23 @@ test.describe('by the steps a band counts', () => {
     await expect(app.run.alert.getByRole('button', { name: 'Connect' })).toBeVisible();
   });
 
+  test('a band that was given up on can be connected again in the race', async ({
+    app,
+    band,
+    clock,
+    page,
+  }) => {
+    await fakeBluetooth(page, 'band');
+    await start(app, clock);
+    await band.dropOut();
+    await clock.run({ seconds: 30 });
+    await app.run.alert.getByRole('button', { name: 'Stop trying' }).click();
+    await app.run.alert.getByRole('button', { name: 'Connect' }).click();
+    await expect(app.run.alert).toBeHidden();
+    await expect(app.run.message).toContainText('standing still');
+    await expect(app.run.pauseButton).toBeVisible();
+  });
+
   test('distance is the steps times the stride', async ({ app, clock, legs }) => {
     await start(app, clock);
     await legs.stepAt(5);

@@ -194,14 +194,22 @@ for (const [width, height] of everywhere) {
   });
 }
 
-for (const [width, height] of sizes)
-  test(`messages, a split and the field are the design at ${width} × ${height}`, async ({
+/** By day at every size, and by night at a large and a small one. */
+const looks = [
+  ...sizes.map((size) => [...size, 'light'] as const),
+  [1280, 800, 'dark'],
+  [360, 800, 'dark'],
+] as const;
+
+for (const [width, height, theme] of looks)
+  test(`messages, a split and the field are the design at ${width} × ${height}, ${theme}`, async ({
     app,
     clock,
     legs,
     page,
   }) => {
     await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme: theme });
     await app.home.open();
     await app.home.race('Jog', 5);
     await expect(app.run.countdown).toBeVisible();
@@ -213,32 +221,33 @@ for (const [width, height] of sizes)
     await expect(app.run.message).toHaveText(/^You passed/);
     const message = '.run__say';
     expect
-      .soft(await differing(page, 'notifications/run-messages/passed', 'light', message))
+      .soft(await differing(page, 'notifications/run-messages/passed', theme, message))
       .toBe('0 differing');
     for (let tick = 0; tick < 800 && !(await app.run.split.count()); tick++)
       await clock.run({ seconds: 0.5 });
     await expect(app.run.split).toContainText('Km 1');
-    expect.soft(await differing(page, 'pages/run/split'), 'split').toBe('0 differing');
+    expect.soft(await differing(page, 'pages/run/split', theme), 'split').toBe('0 differing');
     await clock.run({ seconds: 10 });
     await app.run.openField();
     await expect(app.run.standings).toHaveCount(8);
     expect
-      .soft(await differing(page, 'dialogs/field-panel/default', 'light', 'section.sheet'), 'field')
+      .soft(await differing(page, 'dialogs/field-panel/default', theme, 'section.sheet'), 'field')
       .toBe('0 differing');
     await app.run.closeField();
     await app.run.pause();
     expect
-      .soft(await differing(page, 'pages/run/paused', 'light', message), 'paused message')
+      .soft(await differing(page, 'pages/run/paused', theme, message), 'paused message')
       .toBe('0 differing');
   });
 
-for (const [width, height] of sizes)
-  test(`sources, more, and the end question are the design at ${width} × ${height}`, async ({
+for (const [width, height, theme] of looks)
+  test(`sources, more, and the end question are the design at ${width} × ${height}, ${theme}`, async ({
     app,
     clock,
     page,
   }) => {
     await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme: theme });
     await app.weight.open();
     await app.weight.addWeight('78.4');
     await expect(app.weight.entries).toHaveCount(1);
@@ -248,7 +257,7 @@ for (const [width, height] of sizes)
     await clock.run({ minutes: 2 });
     await page.getByRole('button', { name: 'Dismiss' }).click();
     const same = async (mock: string, part: string, missing: readonly string[] = []) =>
-      expect.soft(await differing(page, mock, 'light', part, missing), mock).toBe('0 differing');
+      expect.soft(await differing(page, mock, theme, part, missing), mock).toBe('0 differing');
     await app.run.ask(app.run.pace);
     await same('dialogs/source-panel/default', '.ask', ['Camera: ']);
     await app.run.ask(app.run.heartRate);
@@ -258,21 +267,33 @@ for (const [width, height] of sizes)
     await same('dialogs/more-panel/default', '.sheet', ['Course map', 'Climbed on course']);
     await app.run.more.getByRole('button', { name: 'End run' }).click();
     await expect(app.run.question).toBeVisible();
-    // Open in issue 179: on a sideways phone 36 pixels at the edge of the close icon are smoothed differently.
+    // Open in issue 179: on a sideways phone, the edges of the two questions' icon and buttons are smoothed differently.
     if (height > 390) await same('dialogs/end-run/default', '.dialog');
+    await app.run.question.getByRole('button', { name: 'End run' }).click();
+    await expect(app.run.question).toBeHidden();
+
+    await app.raceSetup.open();
+    await app.raceSetup.startAt('10');
+    await expect(app.run.countdown).toBeVisible();
+    await clock.run({ seconds: 40 });
+    await app.run.pause();
+    await app.run.end('End run');
+    await expect(page.getByRole('dialog', { name: 'Keep this short run?' })).toBeVisible();
+    if (height > 390) await same('dialogs/end-run/end-short', '.dialog');
   });
 
 test.describe('without a band', () => {
   test.use({ motion: 'band' });
 
-  for (const [width, height] of sizes)
-    test(`its messages are the design at ${width} × ${height}`, async ({
+  for (const [width, height, theme] of looks)
+    test(`its messages are the design at ${width} × ${height}, ${theme}`, async ({
       app,
       band,
       clock,
       page,
     }) => {
       await page.setViewportSize({ width, height });
+      await page.emulateMedia({ colorScheme: theme });
       await app.band.open();
       await app.band.useSimulatedBand();
       await clock.run({ seconds: 2 });
@@ -284,7 +305,7 @@ test.describe('without a band', () => {
       const same = async (mock: string) =>
         expect
           .soft(
-            await differing(page, `notifications/run-messages/${mock}`, 'light', '.run__say', [
+            await differing(page, `notifications/run-messages/${mock}`, theme, '.run__say', [
               'Camera: ',
             ]),
             mock,

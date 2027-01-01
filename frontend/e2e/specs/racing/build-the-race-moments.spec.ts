@@ -129,3 +129,31 @@ test('the last 400 m are marked, and each kilometre gives its time', async ({ ap
   await clock.run({ seconds: 6 });
   await expect(app.run.message).toHaveText('Final stretch');
 });
+
+test('a rival who stays within 3 seconds for 10 seconds is marked', async ({
+  app,
+  clock,
+  legs,
+}) => {
+  await app.home.open();
+  await app.home.race('Jog', 5);
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 1 });
+  let held = 0;
+  let marked = 0;
+  // Catch the last runner, then stay just behind them.
+  for (let second = 0; second < 150 && marked < 3; second++) {
+    const gap = Number.parseFloat(await app.run.gap.innerText());
+    await legs.goAt(gap > 2 ? 14 : 4);
+    held = gap <= 3 ? held + 1 : 0;
+    const close = /stat--close/.test((await app.run.gap.getAttribute('class')) ?? '');
+    if (held < 10) expect(close, `after ${held} seconds`).toBe(false);
+    if (held > 12) expect(close, `after ${held} seconds`).toBe(true);
+    if (close) marked++;
+    await clock.run({ seconds: 1 });
+  }
+  expect(marked).toBe(3);
+  await legs.goAt(1);
+  await clock.run({ seconds: 15 });
+  await expect(app.run.gap).not.toHaveClass(/stat--close/);
+});
