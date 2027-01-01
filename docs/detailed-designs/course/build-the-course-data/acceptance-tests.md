@@ -1,7 +1,8 @@
 # Acceptance tests: build the course data
 
 Each scenario shall fail for the expected reason before the code of
-[build the course data](README.md) is written. None has been written or run yet. [Test strategy](../../test-strategy.md) defines the page objects,
+[build the course data](README.md) is written. The build
+checks are written and run by `npm run test:course`; the app's tests are not written yet. [Test strategy](../../test-strategy.md) defines the page objects,
 fixtures, mocks and rules they share.
 
 **Expected first failure:** `checkCourse()` does not exist.
@@ -17,7 +18,7 @@ Unit tests use a square lap of 400 m with a hill of 8 m, and the real file. `Run
 
 > Given the course data, when `docs/course/data.md` is read, then it names the map and elevation sources, their licences, the date they were fetched and the script that turns them into the course file.
 
-- **Proof:** Documented review — `docs/course/data.md`; Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Proof:** Documented review — `docs/course/data.md`; Build check — `tools/course/course-data.check.mjs`
 - **Test:** "the data's origin is documented"
 - **Arrange:** The document and the input folder.
 - **Act:** Check that each input has a source, licence, date and script named.
@@ -27,7 +28,7 @@ Unit tests use a square lap of 400 m with a hill of 8 m, and the real file. `Run
 
 > Given the built route, when it is compared with the source route, then every point is within 10 m of it and the length differs by at most 1 %.
 
-- **Proof:** Unit test — `frontend/projects/domain/src/course/built-course.spec.ts`; Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Proof:** Build check — `tools/course/course-data.check.mjs`
 - **Test:** "the route follows the source"
 - **Arrange:** Built and source route.
 - **Act:** Measure each built point to the source line, and both lengths.
@@ -37,7 +38,7 @@ Unit tests use a square lap of 400 m with a hill of 8 m, and the real file. `Run
 
 > Given the built elevation, when it is compared with the source elevation every 50 m, then it is within 5 m, and smoothing is described in the document.
 
-- **Proof:** Unit test — `frontend/projects/domain/src/course/built-course.spec.ts`
+- **Proof:** Build check — `tools/course/course-data.check.mjs`
 - **Test:** "the heights follow the source"
 - **Arrange:** Built and source heights each 50 m.
 - **Act:** Compare.
@@ -47,7 +48,7 @@ Unit tests use a square lap of 400 m with a hill of 8 m, and the real file. `Run
 
 > Given the script and its saved inputs, when it is run twice, then the course file is identical.
 
-- **Proof:** Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Proof:** Build check — `tools/course/course-data.check.mjs`
 - **Test:** "the script repeats itself"
 - **Arrange:** Saved inputs.
 - **Act:** Run the script twice.
@@ -132,9 +133,9 @@ is a scenario below, for a failure that no criterion covers in full.
 > **A height gap in the source** is filled from its neighbours up to 50 m, and the script fails beyond that.
 
 - **Traces to:** [L2-052](../../../specs/L2.md#l2-052-real-route-and-elevation)
-- **Proof:** Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Proof:** Build check — `tools/course/course-data.check.mjs`
 - **Test:** "a small height gap is filled and a large one stops the build"
-- **Arrange:** Saved example inputs with a height gap of 48 m and of 52 m.
+- **Arrange:** Example inputs, made by the test, with a height gap of 48 m and of 52 m.
 - **Act:** Run `build-course-data.mjs` on each.
 - **Assert:** The first succeeds, with heights on a straight line across the gap. The second exits with an error that names the place and the 52 m, and writes no file.
 - **Failure and recovery:** With the missing heights added, the second succeeds.
@@ -144,9 +145,9 @@ is a scenario below, for a failure that no criterion covers in full.
 > **The route does not close within 10 m.** The script fails and names the distance.
 
 - **Traces to:** [L2-052](../../../specs/L2.md#l2-052-real-route-and-elevation)
-- **Proof:** Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Proof:** Build check — `tools/course/course-data.check.mjs`
 - **Test:** "a route that does not close stops the build"
-- **Arrange:** Saved example routes whose ends are 9 m and 12 m apart.
+- **Arrange:** Example routes, made by the test, whose ends are 9 m and 12 m apart.
 - **Act:** Run `build-course-data.mjs` on each.
 - **Assert:** The first is closed, so its last point equals its first. The second exits with an error that names 12 m, and writes no file.
 - **Failure and recovery:** With its end moved within 10 m, the second succeeds.

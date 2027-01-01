@@ -9,7 +9,7 @@ missing.
 
 ## Test data and page objects
 
-The checks run on the real documents and on small bad examples in `frontend/tools/checks/examples/`. The
+The checks run on the real documents and on small bad examples in `tools/course/tests/`. The
 browser tests use the test course's facts and a credits file with three entries.
 
 ## [L2-049](../../../specs/L2.md#l2-049-choosing-the-course-by-research): Choosing the course by research
@@ -18,7 +18,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given `docs/course/choice.md`, when it is read, then it compares at least 10 real places on at least 4 continents by beauty, variety along the route, water, vegetation, light, path surface, landmarks, freely licensed references, map and elevation data, and feasibility in real time, each scored from 1 to 5 with a reason and a source.
 
-- **Proof:** Build check — `frontend/tools/checks/course-choice.check.mjs`; Documented review — `docs/course/choice.md`
+- **Proof:** Build check — `tools/course/course-choice.check.mjs`; Documented review — `docs/course/choice.md`
 - **Test:** "ten places are compared fairly"
 - **Arrange:** The scores file and the document.
 - **Act:** Count places, continents, criteria, reasons and sources.
@@ -58,7 +58,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given the chosen route, when its elevation is read, then any 5 km of it has at least one climb and one descent of 30 m or more each, and mountains are in view from at least half of its 500 m sections.
 
-- **Proof:** Build check — `frontend/tools/checks/course-choice.check.mjs`
+- **Proof:** Build check — `tools/course/course-choice.check.mjs`
 - **Test:** "the route climbs, descends and has mountains"
 - **Arrange:** The elevation and the manifest of the chosen route.
 - **Act:** Slide a 5 km window along it, and count sections marked with mountains.
@@ -80,7 +80,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given `docs/course/references/`, when its manifest is checked, then it lists at least 100 images, with at least 5 in each of these groups: terrain, vegetation, water, sky, light, path surface, landmarks, small details.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "the set is large and even"
 - **Arrange:** The manifest.
 - **Act:** Count images and groups.
@@ -90,7 +90,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given the route is divided into 500 m sections, when the manifest is checked, then each section has at least 3 images from at least 2 directions.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "every section is seen from two sides"
 - **Arrange:** The manifest and the route length.
 - **Act:** Group by 500 m section.
@@ -101,7 +101,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given the chosen time of day, when the manifest is checked, then at least 20 images show it.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "the chosen light is well covered"
 - **Arrange:** The manifest.
 - **Act:** Count `atChosenTime`.
@@ -111,7 +111,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given a place with no water, sky or landmark in a section, when the section is checked, then the manifest says so instead of leaving a gap.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`; Documented review — `docs/course/choice.md`
+- **Proof:** Build check — `tools/course/references.check.mjs`; Documented review — `docs/course/choice.md`
 - **Test:** "absences are stated"
 - **Arrange:** A section without water.
 - **Act:** Run the check with and without its `absences` entry.
@@ -123,7 +123,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given every image in the manifest, when it is checked, then it has a source address, author, licence name and licence address, the date it was seen, the route section and the group.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "each entry is complete"
 - **Arrange:** The manifest.
 - **Act:** Check fields.
@@ -133,7 +133,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given an image file in the repository, when it is checked, then its licence is public domain, CC0, CC BY or CC BY-SA, and the manifest gives the attribution it requires. Every other image is a link only.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "only free licences become files"
 - **Arrange:** Entries with files.
 - **Act:** Check the licence and attribution.
@@ -143,7 +143,7 @@ browser tests use the test course's facts and a credits file with three entries.
 
 > Given an image file without a manifest entry, when the check runs, then it fails.
 
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "an unknown image fails"
 - **Arrange:** A folder with one extra image.
 - **Act:** Run the check.
@@ -175,7 +175,7 @@ is a scenario below, for a failure that no criterion covers in full.
 > A source that disappears keeps its entry with the date it was seen. A committed file stays valid under the licence recorded.
 
 - **Traces to:** [L2-051](../../../specs/L2.md#l2-051-sources-and-licences)
-- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Proof:** Build check — `tools/course/references.check.mjs`
 - **Test:** "a vanished source does not break the evidence"
 - **Arrange:** An example manifest whose source address no longer answers, with its committed file, licence and `seenOn` date. A copy lacks the date.
 - **Act:** Run the check on both with the network off.

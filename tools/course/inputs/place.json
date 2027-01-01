@@ -1,0 +1,22 @@
+{
+  "id": "five-lakes",
+  "name": "Five Lakes, Zermatt",
+  "country": "Switzerland",
+  "attribution": "Map © OpenStreetMap contributors. Terrain © swisstopo.",
+  "sections": [
+    { "to": 480, "name": "Leisee", "file": "leisee" },
+    { "to": 1480, "name": "Findeln pastures", "file": "pastures" },
+    { "to": 2060, "name": "The zigzags", "file": "zigzags" },
+    { "to": 2680, "name": "High pasture", "file": "high-pasture" },
+    { "to": 3060, "name": "Stellisee", "file": "stellisee" },
+    { "to": 4460, "name": "The long descent", "file": "descent" },
+    { "to": 4860, "name": "Grindjisee", "file": "grindjisee" },
+    { "to": 5440, "name": "The moraine", "file": "moraine" },
+    { "to": 6300, "name": "Pine wood track", "file": "pine-track" },
+    { "to": 6840, "name": "Grünsee", "file": "gruensee" },
+    { "to": 7900, "name": "Forest descent", "file": "forest" },
+    { "to": 8420, "name": "Mosjesee", "file": "mosjesee" },
+    { "to": 9220, "name": "Findeln meadows", "file": "meadows" },
+    { "name": "Findeln and the last climb", "file": "findeln" }
+  ]
+}

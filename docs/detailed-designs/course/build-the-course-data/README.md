@@ -19,6 +19,10 @@ Local terms:
 - **`build-course-data.mjs`** (`tools/course/`) — reads saved inputs, never the network. It projects,
   samples each 4 m, smooths the heights, closes the lap and writes the file.
 - **`tools/course/inputs/`** — route and height extracts as fetched, with address and date.
+- **`fetch-route.py`**, **`fetch-terrain.py`** and **`make-scene-data.py`** (`tools/course/`) — fetch the inputs and the
+  terrain grids. They are run by hand, and the grids stay out of the repository.
+- **`course-data.check.mjs`** (`tools/course/`) — compares the file, its inputs and its document. `npm run test:course`
+  runs it, with bad examples.
 - **`docs/course/data.md`** — sources, licences, date, script and smoothing method.
 - **`course.schema.json`** and **`checkCourse()`** (`domain`) — the schema and the check the app runs
   before it uses a file.
@@ -44,8 +48,8 @@ positionAt(course: Course, distanceM: number): CoursePlace;   // lap, x, y, z, h
 jump in place, height or heading. `positionAt()` finds the point by binary search and reads between points
 by a straight line. Gradient is taken over 20 m.
 
-Likely sources are OpenStreetMap for the route (ODbL) and an open elevation model. The final sources are
-`<TO SUPPLY>` with the place (U-03).
+The route comes from OpenStreetMap (ODbL) and the heights from swissALTI3D (swisstopo). [data.md](../../../course/data.md)
+gives every source, licence and date.
 
 ### Failure handling
 

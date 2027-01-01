@@ -87,6 +87,8 @@ There is no CI yet.
 | [docs/benchmark-ui/](docs/benchmark-ui/README.md) | Screens of the eight benchmarked apps and what to beat. Owned by their makers and kept at the owner's request: never use them in the product |
 | [docs/specs/](docs/specs/) | [L1](docs/specs/L1.md) and [L2](docs/specs/L2.md) requirements, their [coverage of the brief](docs/specs/brief-coverage.md) and [uncertain requirements](docs/specs/uncertain-requirements.md) |
 | [docs/detailed-designs/](docs/detailed-designs/) | Designs by subsystem and feature, with their coverage of the requirements, an [architecture](docs/detailed-designs/architecture.md), a [test strategy](docs/detailed-designs/test-strategy.md) and [dependencies](docs/detailed-designs/dependencies.md) |
+| [docs/course/](docs/course/) | The course: where its [data](docs/course/data.md) comes from |
+| [tools/course/](tools/course/) | Scripts that fetch and build the course data, its saved inputs and its checks |
 | [docs/journeys.md](docs/journeys.md) | Every user journey, highest value first, with its fixed estimate and completion |
 | [docs/estimates/](docs/estimates/README.md) | Effort and completion of each detailed design. The journey estimates are derived from them |
 | [docs/designs.md](docs/designs.md) | The approved design in Magic Patterns: frames, states and checks. Build only from this version |
@@ -126,8 +128,9 @@ Run these from the repository root. The app needs Node.js 24.15 or later, or 22.
 | --- | --- |
 | `npm ci && npx playwright install chromium` | Install the packages of the tools and of `frontend/`, and the test browser |
 | `npm start` | Serve the app at `http://localhost:4200`. Add `-- --port 4300` for another port |
-| `npm test` | Run every required check: the issues viewer's tests and `npm run verify` of the app |
+| `npm test` | Run every required check: the issues viewer's tests, the course checks and `npm run verify` of the app |
 | `npm run issues` | Browse the issues at `http://127.0.0.1:4321`. Needs no install; `PORT` changes the port |
+| `npm run test:course` | Check the course data against its sources, with the evidence behind it |
 | `npm run test:server`, `npm run test:e2e` | Run only the issues viewer's server tests, or only its Playwright tests |
 
 Run these from `frontend/`:
