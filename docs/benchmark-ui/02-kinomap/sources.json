@@ -365,6 +365,61 @@
       "page": "https://remote.kinomap.com/association",
       "collected": "2026-12-31",
       "bytes": 150808
+    },
+    {
+      "file": "video-home-007s5.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 2048,
+      "height": 1152,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 162827,
+      "time": 7.5
+    },
+    {
+      "file": "video-home-018s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 2048,
+      "height": 1152,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 161694,
+      "time": 18.0
+    },
+    {
+      "file": "video-intro-027s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 200174,
+      "time": 27.0
+    },
+    {
+      "file": "video-intro-035s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 124187,
+      "time": 35.0
+    },
+    {
+      "file": "video-intro-037s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.kinomap.com/en-us/",
+      "collected": "2026-12-31",
+      "bytes": 234259,
+      "time": 37.0
     }
   ]
 }

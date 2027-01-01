@@ -387,6 +387,72 @@
       "page": "https://www.onepeloton.com/app-membership/app-one/monthly",
       "collected": "2026-12-31",
       "bytes": 102133
+    },
+    {
+      "file": "video-pace-targets-001s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 68029,
+      "time": 1.0
+    },
+    {
+      "file": "video-pace-targets-003s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 66705,
+      "time": 3.0
+    },
+    {
+      "file": "video-pace-targets-008s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 185621,
+      "time": 8.0
+    },
+    {
+      "file": "video-pace-targets-010s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 183480,
+      "time": 10.0
+    },
+    {
+      "file": "video-pace-targets-013s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 207346,
+      "time": 13.0
+    },
+    {
+      "file": "video-pace-targets-019s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.onepeloton.com/blog/pace-targets",
+      "collected": "2026-12-31",
+      "bytes": 193999,
+      "time": 19.0
     }
   ]
 }

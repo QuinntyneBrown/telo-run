@@ -549,6 +549,39 @@
       "page": "https://gentlerstories.com/gentlerstreak",
       "collected": "2026-12-31",
       "bytes": 236950
+    },
+    {
+      "file": "video-activity-path-001s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://gentlerstories.com/gentlerstreak",
+      "collected": "2026-12-31",
+      "bytes": 74332,
+      "time": 1.0
+    },
+    {
+      "file": "video-activity-path-003s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://gentlerstories.com/gentlerstreak",
+      "collected": "2026-12-31",
+      "bytes": 75815,
+      "time": 3.0
+    },
+    {
+      "file": "video-activity-path-005s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://gentlerstories.com/gentlerstreak",
+      "collected": "2026-12-31",
+      "bytes": 76065,
+      "time": 5.0
     }
   ]
 }
