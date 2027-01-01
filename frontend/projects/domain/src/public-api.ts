@@ -32,6 +32,7 @@ export * from './racing/runner-look';
 export * from './racing/standings';
 export * from './run/run-engine';
 export * from './run/run-track';
+export * from './run/sleep-detector';
 export * from './run/speed-rules';
 export * from './simulated-band/heart-rate-model';
 export * from './simulated-band/step-model';

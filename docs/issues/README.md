@@ -69,3 +69,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [013 — Keep data in the browser, and cope when it cannot](013-store-on-the-device.md)
 - [014 — Keep a local error log, and fuzz the decoders](014-error-log-and-decoder-fuzzing.md)
 - [015 — Keep the profile, weights, playlist, settings and devices](015-repositories.md)
+- [016 — Keep the screen lit, notice sleep and load YouTube's script](016-wake-lock-sleep-and-player-loader.md)
