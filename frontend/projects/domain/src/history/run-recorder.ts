@@ -7,6 +7,8 @@ export interface Moment {
   distanceM: number;
   speedKmh: number;
   inclinePercent: number;
+  /** Left out or null when no weight is known. */
+  kcal?: number | null;
 }
 
 const SECOND = 1000;
@@ -24,6 +26,7 @@ const row = (moment: Moment, heartRate: HeartRateView): PointRow => [
 export class RunRecorder {
   private readonly rows: PointRow[] = [];
   private latest: PointRow | null = null;
+  private kcal: number | null = null;
 
   get moved(): boolean {
     return (this.latest?.[1] ?? 0) >= SECOND;
@@ -31,6 +34,7 @@ export class RunRecorder {
 
   note(moment: Moment, heartRate: HeartRateView): void {
     this.latest = row(moment, heartRate);
+    this.kcal = moment.kcal ?? null;
     const last = this.rows.at(-1);
     if (!last || this.latest[0] - last[0] >= SECOND) this.rows.push(this.latest);
   }
@@ -48,6 +52,7 @@ export class RunRecorder {
         startedAt,
         distanceM: (latest?.[1] ?? 0) / 1000,
         runningMs: latest?.[0] ?? 0,
+        ...(this.kcal !== null && { kcal: this.kcal }),
         sources: { speed: ['entered'], heartRate },
       },
       rows,

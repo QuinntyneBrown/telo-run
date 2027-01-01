@@ -84,3 +84,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [028 — Fit every width and pass an accessibility scan](028-fit-and-scan.md)
 - [029 — Store runs and show history and best efforts](029-run-history.md)
 - [030 — Chart performance over time](030-progress-page.md)
+- [031 — Choose units and body details, and estimate calories](031-settings-and-calories.md)

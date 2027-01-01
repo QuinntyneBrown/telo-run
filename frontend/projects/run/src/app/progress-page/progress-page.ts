@@ -91,7 +91,7 @@ export class ProgressPage implements OnInit {
         date: localDate(new Date(run.startedAt)),
         distanceM: run.distanceM,
         runningMs: run.runningMs,
-        kcal: null,
+        kcal: run.kcal ?? null,
         heartRate: beats.length
           ? {
               bpm: beats.reduce((sum, row) => sum + (row[4] ?? 0), 0) / beats.length,

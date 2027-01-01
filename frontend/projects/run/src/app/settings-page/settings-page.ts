@@ -1,0 +1,137 @@
+import type { OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LOCAL_STORE, type SaveResult } from '@telo-run/api';
+import { Button } from '@telo-run/components';
+import {
+  heightFromImperial,
+  parseDecimal,
+  poundsFromKg,
+  readHeight,
+  readWeight,
+  weightOn,
+  type Profile,
+  type Sex,
+  type Units,
+} from '@telo-run/domain';
+import { ProfileRepository, SettingsRepository, WeightRepository } from '@telo-run/infrastructure';
+
+const today = (): string => {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, '0'))
+    .join('-');
+};
+
+/** Units, and height, weight, birth year and sex (L2-028, L2-074). */
+@Component({
+  selector: 'tr-settings-page',
+  imports: [Button, RouterLink],
+  templateUrl: './settings-page.html',
+  styleUrl: './settings-page.scss',
+})
+export class SettingsPage implements OnInit {
+  private readonly store = inject(LOCAL_STORE);
+  private readonly settings = new SettingsRepository(this.store);
+  private readonly profiles = new ProfileRepository(this.store);
+  private readonly weights = new WeightRepository(this.store);
+  private profile: Profile = { heightCm: null, birthYear: null, sex: null, goalKg: null };
+
+  protected readonly units = signal<Units>('metric');
+  protected readonly status = signal('');
+  protected readonly problem = signal('');
+  protected readonly shown = signal({
+    cm: '',
+    feet: '',
+    inches: '',
+    weight: '',
+    year: '',
+    sex: '',
+  });
+
+  async ngOnInit(): Promise<void> {
+    this.units.set((await this.settings.read()).units);
+    this.profile = (await this.profiles.read()) ?? this.profile;
+    await this.show();
+  }
+
+  protected async chooseUnits(units: Units): Promise<void> {
+    this.say('');
+    const result = await this.settings.save({ ...(await this.settings.read()), units });
+    if (!this.saved(result)) return;
+    this.units.set(units);
+    await this.show();
+    this.say('Saved.');
+  }
+
+  protected async save(form: HTMLFormElement): Promise<void> {
+    this.say('');
+    const typed = (name: string) =>
+      (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? '';
+    const metric = this.units() === 'metric';
+
+    let heightCm: number | null = null;
+    if (metric ? typed('cm') : typed('feet')) {
+      const read = metric
+        ? readHeight(typed('cm'), 'metric')
+        : heightFromImperial(typed('feet'), typed('inches') || '0');
+      if (read === undefined) {
+        this.problem.set(
+          `Enter a height from ${metric ? '100 to 250 cm' : '3 ft 4 in to 8 ft 2 in'}.`,
+        );
+        return;
+      }
+      heightCm = read;
+    }
+    const kg = typed('weight') ? readWeight(typed('weight'), this.units()) : null;
+    if (kg === undefined) {
+      this.problem.set(`Enter a weight from ${metric ? '25 to 300 kg' : '56 to 661 lb'}.`);
+      return;
+    }
+    const year = typed('year') ? parseDecimal(typed('year')) : null;
+    const thisYear = new Date().getFullYear();
+    if (year === undefined || (year !== null && (year < 1900 || year > thisYear))) {
+      this.problem.set(`Enter a birth year from 1900 to ${thisYear}.`);
+      return;
+    }
+    const sex = typed('sex');
+
+    const profile: Profile = {
+      ...this.profile,
+      heightCm,
+      birthYear: year,
+      sex: sex === 'female' || sex === 'male' ? (sex as Sex) : null,
+    };
+    if (!this.saved(await this.profiles.save(profile))) return;
+    this.profile = profile;
+    if (kg !== null && typed('weight') !== this.shown().weight)
+      if (!this.saved(await this.weights.save({ date: today(), kg }))) return;
+    await this.show();
+    this.say('Saved.');
+  }
+
+  private async show(): Promise<void> {
+    const metric = this.units() === 'metric';
+    const { heightCm, birthYear, sex } = this.profile;
+    const kg = weightOn((await this.weights.all()).items, today());
+    const inches = heightCm === null ? null : Math.round(heightCm / 2.54);
+    this.shown.set({
+      cm: heightCm === null ? '' : String(Math.round(heightCm)),
+      feet: inches === null ? '' : String(Math.floor(inches / 12)),
+      inches: inches === null ? '' : String(inches % 12),
+      weight: kg === null ? '' : (metric ? kg : poundsFromKg(kg)).toFixed(1),
+      year: birthYear === null ? '' : String(birthYear),
+      sex: sex ?? '',
+    });
+  }
+
+  private say(status: string): void {
+    this.status.set(status);
+    this.problem.set('');
+  }
+
+  private saved(result: SaveResult): boolean {
+    if (result.kind !== 'saved') this.problem.set('That was not saved. Try again.');
+    return result.kind === 'saved';
+  }
+}

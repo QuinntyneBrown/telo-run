@@ -42,6 +42,11 @@ export const routes: Routes = [
     loadComponent: () => import('./progress-page/progress-page').then((m) => m.ProgressPage),
   },
   {
+    path: 'settings',
+    pathMatch: 'full',
+    loadComponent: () => import('./settings-page/settings-page').then((m) => m.SettingsPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },

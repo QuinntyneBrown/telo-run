@@ -74,7 +74,12 @@ export class SettingsRepository {
   constructor(private readonly store: LocalStore) {}
 
   async read(): Promise<Settings> {
-    return readSettings(await this.store.read('settings', 'app'));
+    const stored = await this.store.read('settings', 'app');
+    const settings = readSettings(stored);
+    // Until the runner chooses, the browser's language decides (L2-028).
+    if (stored === undefined && globalThis.navigator?.language === 'en-US')
+      return { ...settings, units: 'imperial' };
+    return settings;
   }
 
   save(item: Settings): Promise<SaveResult> {

@@ -109,10 +109,9 @@ export class RunSession implements OnDestroy {
   }
 
   private newEngine(): RunEngine {
-    const { distanceM, speedKmh } = this.plan;
-    // No weight is known yet, so the run shows no calories.
+    const { distanceM, speedKmh, body } = this.plan;
     const year = new Date().getFullYear();
-    return new RunEngine({ distanceM, speedKmh, field: this.field, body: null, year });
+    return new RunEngine({ distanceM, speedKmh, field: this.field, body, year });
   }
 
   private requiredPlan() {

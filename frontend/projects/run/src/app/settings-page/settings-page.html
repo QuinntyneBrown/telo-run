@@ -1,0 +1,87 @@
+<main class="settings-page">
+  <nav class="settings-page__links"><a trButton routerLink="/">Home</a></nav>
+  <h1 class="settings-page__title">Settings</h1>
+
+  <p role="status">{{ status() }}</p>
+  @if (problem()) {
+    <p class="settings-page__problem" role="alert">{{ problem() }}</p>
+  }
+
+  <fieldset class="settings-page__choice">
+    <legend>Units</legend>
+    <label class="settings-page__option">
+      <input
+        type="radio"
+        name="units"
+        [checked]="units() === 'metric'"
+        (change)="chooseUnits('metric')"
+      />
+      Metric
+    </label>
+    <label class="settings-page__option">
+      <input
+        type="radio"
+        name="units"
+        [checked]="units() === 'imperial'"
+        (change)="chooseUnits('imperial')"
+      />
+      Imperial
+    </label>
+  </fieldset>
+
+  <form #form class="settings-page__form" (submit)="$event.preventDefault(); save(form)">
+    <h2>You</h2>
+    <p>Weight gives the calorie estimate. Height and weight stay on this device.</p>
+    @if (units() === 'metric') {
+      <label class="settings-page__field">
+        Height in cm
+        <input name="cm" class="settings-page__input" inputmode="decimal" [value]="shown().cm" />
+      </label>
+    } @else {
+      <label class="settings-page__field">
+        Height, feet
+        <input
+          name="feet"
+          class="settings-page__input"
+          inputmode="numeric"
+          [value]="shown().feet"
+        />
+      </label>
+      <label class="settings-page__field">
+        Height, inches
+        <input
+          name="inches"
+          class="settings-page__input"
+          inputmode="decimal"
+          [value]="shown().inches"
+        />
+      </label>
+    }
+    <label class="settings-page__field">
+      Weight in {{ units() === 'metric' ? 'kg' : 'lb' }}
+      <input
+        name="weight"
+        class="settings-page__input"
+        inputmode="decimal"
+        [value]="shown().weight"
+      />
+    </label>
+    <p>Birth year and sex are optional, and used only for calories from heart rate.</p>
+    <label class="settings-page__field">
+      Birth year (optional)
+      <input name="year" class="settings-page__input" inputmode="numeric" [value]="shown().year" />
+    </label>
+    <label class="settings-page__field">
+      Sex (optional)
+      <select name="sex" class="settings-page__input">
+        <option value="" [selected]="shown().sex === ''">Not said</option>
+        <option value="female" [selected]="shown().sex === 'female'">Female</option>
+        <option value="male" [selected]="shown().sex === 'male'">Male</option>
+      </select>
+    </label>
+    <button trButton="main" type="submit">Save</button>
+  </form>
+
+  <h2>Your data</h2>
+  <a trButton routerLink="/settings/data">Export, import and delete</a>
+</main>

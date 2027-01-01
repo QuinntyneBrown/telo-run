@@ -1,7 +1,9 @@
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import type { CanActivateFn } from '@angular/router';
 import { Router } from '@angular/router';
-import type { FieldRequest } from '@telo-run/domain';
+import { LOCAL_STORE } from '@telo-run/api';
+import { weightOn, type Body, type FieldRequest } from '@telo-run/domain';
+import { ProfileRepository, WeightRepository } from '@telo-run/infrastructure';
 
 /** Everything that is chosen before a run. */
 export interface RunPlan extends FieldRequest {
@@ -9,6 +11,8 @@ export interface RunPlan extends FieldRequest {
   speedKmh: number;
   /** Decides the field, so that the same seed gives the same runners and pacing. */
   seed: number;
+  /** Null: no weight is known, so the run shows no calories. */
+  body: Body | null;
 }
 
 /** Gives the seed of a new race. */
@@ -22,6 +26,7 @@ export const RACE_SEED = new InjectionToken<() => number>('RaceSeed', {
 export class RunStarter {
   private readonly router = inject(Router);
   private readonly seed = inject(RACE_SEED);
+  private readonly store = inject(LOCAL_STORE, { optional: true });
   private chosen: RunPlan | null = null;
 
   get plan(): RunPlan | null {
@@ -30,13 +35,34 @@ export class RunStarter {
 
   /** Opens the ready race at this speed. Answers false when the run screen did not open. */
   async start(speedKmh: number): Promise<boolean> {
-    this.chosen = { distanceM: 5000, size: 7, level: 'steady', speedKmh, seed: this.seed() };
+    const body = await this.body().catch(() => null);
+    this.chosen = {
+      distanceM: 5000,
+      size: 7,
+      level: 'steady',
+      speedKmh,
+      seed: this.seed(),
+      body,
+    };
     try {
       return await this.router.navigateByUrl('/run');
     } catch {
       this.clear();
       return false;
     }
+  }
+
+  /** The newest weight on or before today (L2-075). */
+  private async body(): Promise<Body | null> {
+    if (!this.store) return null;
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map((part) => String(part).padStart(2, '0'))
+      .join('-');
+    const kg = weightOn((await new WeightRepository(this.store).all()).items, today);
+    if (kg === null) return null;
+    const profile = await new ProfileRepository(this.store).read();
+    return { kg, birthYear: profile?.birthYear ?? null, sex: profile?.sex ?? null };
   }
 
   clear(): void {

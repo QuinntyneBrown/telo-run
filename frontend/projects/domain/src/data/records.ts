@@ -30,6 +30,8 @@ export interface StoredRun {
   startedAt: string;
   distanceM: number;
   runningMs: number;
+  /** Estimated. Null when no weight was known. */
+  kcal?: number | null;
   /** Where each metric came from, so that no value is shown as measured when it was not. */
   sources: { speed: string[]; heartRate: string[] };
 }

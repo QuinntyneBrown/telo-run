@@ -67,11 +67,22 @@ describe('repositories', () => {
     expect(entries[0]?.name).toHaveLength(80);
   });
 
+  it('preselects imperial units for the United States only, until the runner chooses', async () => {
+    const language = vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US');
+    const settings = new SettingsRepository(new MemoryStore());
+    expect((await settings.read()).units).toBe('imperial');
+    await settings.save({ ...(await settings.read()), units: 'metric' });
+    expect((await settings.read()).units).toBe('metric');
+    language.mockRestore();
+  });
+
   it('keeps settings with their defaults', async () => {
+    const language = vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-GB');
     const settings = new SettingsRepository(new MemoryStore());
     expect(await settings.read()).toMatchObject({ units: 'metric', music: 'none', repeat: 'all' });
     await settings.save({ ...(await settings.read()), units: 'imperial' });
     expect((await settings.read()).units).toBe('imperial');
+    language.mockRestore();
   });
 
   it('remembers a device with a clean name, and forgets it', async () => {
