@@ -22,12 +22,13 @@ const types = {
 
 const isFile = (path) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
 
-export function serveStatic(folder, port) {
+/** Answers a request as a static host does. The local HTTPS install uses it too. */
+export function staticHandler(folder) {
   const root = resolve(folder);
   // The one source of the security headers, published beside the app (L2-089).
   const list = join(root, 'headers.json');
   const headers = isFile(list) ? JSON.parse(readFileSync(list, 'utf8')) : {};
-  const server = createServer((request, response) => {
+  return (request, response) => {
     let path;
     try {
       path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
@@ -48,7 +49,11 @@ export function serveStatic(folder, port) {
       'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
     });
     createReadStream(file).pipe(response);
-  });
+  };
+}
+
+export function serveStatic(folder, port) {
+  const server = createServer(staticHandler(folder));
   return new Promise((done, failed) => {
     server.once('error', failed);
     server.listen(port, '127.0.0.1', () =>

@@ -25,3 +25,11 @@ elements; scripts never have it.
 | `Strict-Transport-Security` | `max-age=31536000` |
 
 `npm run check` tests these rules against `frontend/tools/serve.mjs`, over HTTP on this computer. No test uses HTTPS or a real host yet.
+
+## On this computer, at https://run.local
+
+From `frontend/`, run `pwsh -File tools/local/install.ps1`. It builds the app, copies it to `%LOCALAPPDATA%\TeloRun`,
+serves it over HTTPS on `127.0.0.7` with the headers above, and starts it at each sign-in through the scheduled task
+"Telo Run HTTPS". The first run asks once for administrator rights, to add `run.local` to the hosts file and to trust a
+certificate made for that name only. Run it again to deploy a newer build; the open app then offers the update.
+Only this computer can reach it.

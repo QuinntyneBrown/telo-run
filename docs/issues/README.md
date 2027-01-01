@@ -191,3 +191,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [173 — Work out the first run's calories from a later weight](173-weight-after-the-first-run.md)
 - [174 — Start a run while the course loads](174-start-while-the-course-loads.md)
 - [175 — Read steps and calories, and write as the real band allows](175-read-the-real-band.md)
+- [176 — Install the app on this computer at https://run.local](176-install-at-run-local.md)
