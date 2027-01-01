@@ -8,6 +8,10 @@ import {
   clockText,
   type StoredRun,
   distanceText,
+  correctionNeedsConfirming,
+  correctRun,
+  parseDecimal,
+  undoCorrection,
   paceInUnits,
   type Units,
 } from '@telo-run/domain';
@@ -31,6 +35,7 @@ const day = (instant: string): string =>
   });
 
 const listed = (run: StoredRun, units: Units) => ({
+  corrected: run.correction !== undefined,
   id: run.id,
   date: day(run.startedAt),
   distance: distanceText(run.distanceM, units),
@@ -51,6 +56,37 @@ export class RunsPage implements OnInit, OnDestroy {
   private readonly repository = new RunRepositoryOnStore(this.store);
   private units: Units = 'metric';
   private readonly lastRace = inject(LastRace);
+
+  /** The run whose distance is being typed, and a value that waits for a second yes. */
+  protected readonly correcting = signal('');
+  protected readonly doubt = signal<{ id: string; metres: number; from: string } | null>(null);
+  protected readonly unitName = signal('km');
+
+  protected ask(id: string): void {
+    this.correcting.set(id);
+    this.doubt.set(null);
+    this.unitName.set(this.units === 'metric' ? 'km' : 'miles');
+  }
+
+  protected async correct(id: string, typed: string): Promise<void> {
+    const value = parseDecimal(typed);
+    const run = (await this.repository.summaries()).find((item) => item.id === id);
+    if (!run || value === undefined || value <= 0) return;
+    const metres = value * (this.units === 'metric' ? 1000 : 1609.344);
+    const recorded = run.recordedM ?? run.distanceM;
+    if (correctionNeedsConfirming(recorded, metres))
+      this.doubt.set({ id, metres, from: distanceText(recorded, this.units) });
+    else await this.use(id, metres);
+  }
+
+  protected async use(id: string, metres: number | null): Promise<void> {
+    const run = (await this.repository.summaries()).find((item) => item.id === id);
+    if (!run) return;
+    await this.repository.update(metres === null ? undoCorrection(run) : correctRun(run, metres));
+    this.correcting.set('');
+    this.doubt.set(null);
+    await this.read();
+  }
 
   /** Counts down at once, against this run, over its distance (L2-041). */
   protected async race(id: string): Promise<void> {

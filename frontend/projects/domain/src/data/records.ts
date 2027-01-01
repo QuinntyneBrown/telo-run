@@ -32,6 +32,9 @@ export interface StoredRun {
   runningMs: number;
   /** Estimated. Null when no weight was known. */
   kcal?: number | null;
+  /** Set when the runner corrected the distance: what was recorded, and what every point is multiplied by. */
+  recordedM?: number;
+  correction?: number;
   /** Where each metric came from, so that no value is shown as measured when it was not. */
   sources: { speed: string[]; heartRate: string[] };
 }

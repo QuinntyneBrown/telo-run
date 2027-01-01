@@ -41,3 +41,33 @@ test('a finished run is raced from the history and from race setup', async ({
     page.getByRole('checkbox', { name: /shorter than this race/ }).first(),
   ).toBeDisabled();
 });
+
+// Traces to: L2-012
+test('a run takes the distance the console shows, and gives it back', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await expect(app.run.finishTime).toBeVisible();
+  await app.runs.open();
+  const correct = async (km: string) => {
+    await page.getByRole('button', { name: 'Correct distance' }).click();
+    await page.getByRole('textbox', { name: 'Distance on the console, in km' }).fill(km);
+    await page.getByRole('button', { name: 'Use it' }).click();
+  };
+  await correct('5,2');
+  await expect(app.runs.runs).toContainText('5.20 km');
+  await expect(app.runs.runs).toContainText('corrected by you');
+  await expect(app.runs.runs).toContainText('5:46 /km');
+  await page.getByRole('button', { name: 'Undo correction' }).click();
+  await expect(app.runs.runs).toContainText('5.00 km');
+  await correct('9');
+  await expect(page.getByText('That is far from 5.00 km. Is it right?')).toBeVisible();
+  await expect(app.runs.runs).toContainText('5.00 km');
+  await page.getByRole('button', { name: 'Yes, use it' }).click();
+  await expect(app.runs.runs).toContainText('9.00 km');
+});

@@ -30,8 +30,7 @@ export class DataTransfer {
   async gather(): Promise<ExportData> {
     const runs = new RunRepositoryOnStore(this.store);
     const full: ExportData['runs'] = [];
-    for (const run of await runs.summaries())
-      full.push({ ...run, rows: await runs.points(run.id) });
+    for (const run of await runs.summaries()) full.push({ ...run, rows: await runs.rows(run.id) });
     return {
       profile: (await new ProfileRepository(this.store).read()) ?? null,
       weights: (await new WeightRepository(this.store).all()).items,

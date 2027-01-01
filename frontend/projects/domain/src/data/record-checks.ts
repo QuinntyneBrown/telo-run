@@ -116,7 +116,7 @@ export const checkRun: Checker<StoredRun> = (value) => {
   const speed = words(sources?.['speed']);
   const heartRate = words(sources?.['heartRate']);
   if (!found || !speed || !heartRate) return undefined;
-  const { id, startedAt, distanceM, runningMs, kcal } = found;
+  const { id, startedAt, distanceM, runningMs, kcal, recordedM, correction } = found;
   return typeof id === 'string' &&
     id.length > 0 &&
     id.length <= 64 &&
@@ -130,6 +130,8 @@ export const checkRun: Checker<StoredRun> = (value) => {
         distanceM,
         runningMs,
         ...(between(kcal, 0, 100_000) && { kcal }),
+        ...(between(recordedM, 1, 200_000) &&
+          between(correction, 0.001, 1000) && { recordedM, correction }),
         sources: { speed, heartRate },
       }
     : undefined;

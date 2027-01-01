@@ -93,3 +93,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [037 — Set the incline, and leave a run safely](037-incline-and-leaving-a-run.md)
 - [038 — Explain calories, and offer to add a weight](038-explain-calories.md)
 - [039 — Repeat the last run, and see miles while running](039-repeat-the-last-run.md)
+- [040 — Correct a run's distance to the console](040-correct-a-runs-distance.md)
