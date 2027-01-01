@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const types = {
@@ -21,7 +21,7 @@ export async function serveMocks(port = 0) {
       const path = fileURLToPath(
         new URL(
           `.${new URL(request.url, 'http://localhost').pathname}`,
-          `file://${encodeURI(root)}`,
+          pathToFileURL(root),
         ),
       );
       if (!path.startsWith(`${root}docs${sep}`)) throw new Error('Outside docs/');
