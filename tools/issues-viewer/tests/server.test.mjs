@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { once } from 'node:events';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import http from 'node:http';
@@ -28,7 +29,7 @@ describe('API over a temporary folder', () => {
   before(async () => {
     root = await mkdtemp(path.join(tmpdir(), 'telo-run-issues-'));
     await writeFile(path.join(root, 'secret.md'), 'secret');
-    const { createServer } = await import(SERVER);
+    const { createServer } = await import(pathToFileURL(SERVER).href);
     server = createServer(root);
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
