@@ -219,70 +219,40 @@ def fabric(name,hexc,ghost=False):
     if ghost:
         lw=m.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.45; em=m.new('ShaderNodeEmission'); em.inputs[0].default_value=srgb('#e8f4ff'); em.inputs[1].default_value=1.5; tr=m.new('ShaderNodeBsdfTransparent'); mx=m.new('ShaderNodeMixShader'); cl=m.new('ShaderNodeMath',operation='MULTIPLY_ADD'); cl.inputs[1].default_value=.75; cl.inputs[2].default_value=.16; m.link(lw.outputs['Facing'],cl.inputs[0]); m.link(cl.outputs[0],mx.inputs[0]); m.link(tr.outputs[0],mx.inputs[1]); m.link(em.outputs[0],mx.inputs[2]); m.link(mx.outputs[0],m.o.inputs[0])
     return m.done(.65)
-def runner(x,y,ph0,kit,shorts,skin,hair,style,scale=1.,ghost=False,yaw=None,stand=False):
-    """One figure: tapered limbs fused by a voxel remesh, coloured by which part each point belongs to."""
-    ph=ph0; lean=.0 if stand else .12
-    def leg(side,p):
-        hip=np.array([side*.095,0,.93]); 
-        if stand: th,kn=(.12*side,.06)
-        else: th=.18+.62*math.sin(p); kn=.35+.95*max(0,math.sin(p-1.15+math.pi*0)*-1)+(.25 if math.sin(p)>.5 else 0)
-        k=hip+.44*np.array([0,math.sin(th),-math.cos(th)]); s=th-kn; a=k+.43*np.array([0,math.sin(s),-math.cos(s)]); f=s*.75-.05; t=a+.19*np.array([side*.03,math.cos(f),math.sin(f)-.22]); hl=a+np.array([0,-.05*math.cos(f),-.05-.05*math.sin(f)]); return hip,k,a,t,hl
-    def arm(side,p):
-        sh=np.array([side*.185,.04+lean*.3,1.41]); sw=0.1*side if stand else .75*math.sin(p); el=sh+.29*np.array([side*.28,math.sin(sw)-.12,-math.cos(sw)*.95]); 
-        bend=(.35 if stand else 1.65); s=sw+bend; ha=el+.27*np.array([-side*.25,math.sin(s),-math.cos(s)]); return sh,el,ha
-    LL,RL=leg(-1,ph),leg(1,ph+math.pi); LA,RA=arm(-1,ph+math.pi),arm(1,ph)
-    seg=[]
-    def s(a,b,r0,r1,tag,n=10,flat=1):
-        for t in np.linspace(0,1,n): seg.append((a+(b-a)*t,r0+(r1-r0)*t,tag,flat))
-    P=np.array
-    s(P([0,-.005,.93]),P([0,.0,1.06]),.132,.118,'shorts',5,.82); s(P([0,0,1.08]),P([0,.035,1.32]),.116,.150,'kit',8,.74); s(P([-.10,.045,1.37]),P([.10,.045,1.37]),.088,.088,'kit',6); s(P([0,.05,1.42]),P([0,.075,1.54]),.056,.052,'skin',5)
-    head=P([0,.10,1.655]); s(P([0,.09,1.63]),P([0,.105,1.70]),.088,.094,'skin',4)
-    for (h,k,a,t,hl) in (LL,RL):
-        s(h,h+(k-h)*.55,.098,.078,'shorts',8); s(h+(k-h)*.55,k,.071,.054,'skin',8); c=k+(a-k)*.32+P([0,-.018,0]); s(k,c,.053,.058,'skin',6); s(c,a,.056,.036,'skin',8); s(a+(k-a)*.16,a,.040,.040,'sock',3); s(hl,t,.045,.036,'shoe',8)
-    for (sh,e,ha) in (LA,RA): s(sh,e,.055,.042,'skin',10); s(e,ha,.041,.029,'skin',8); s(ha,ha+(ha-e)*.22,.036,.030,'skin',4)
-    me=bpy.data.metaballs
-    objs=[]
-    V=[];F=[];b=0; import mathutils
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=14,ring_count=9,radius=1); sp=bpy.context.object; sv=np.array([v.co for v in sp.data.vertices]); sf=[tuple(p.vertices) for p in sp.data.polygons]; bpy.data.objects.remove(sp)
-    for (c,r,tag,fl) in seg:
-        V.append(sv*r*np.array([1.12 if fl<1 else 1,fl,1])+c); F+=[tuple(i+b for i in f) for f in sf]; b+=len(sv)
-    mesh=bpy.data.meshes.new('runner'); mesh.from_pydata(np.concatenate(V),[],F); o=bpy.data.objects.new('runner',mesh); col.objects.link(o); bpy.context.view_layer.objects.active=o; o.select_set(True)
-    r=o.modifiers.new('r','REMESH'); r.mode='VOXEL'; r.voxel_size=.011; q=o.modifiers.new('s','SMOOTH'); q.iterations=7; q.factor=.6
-    dg=bpy.context.evaluated_depsgraph_get(); m2=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data=m2
-    C=np.array([q[0] for q in seg]); R=np.array([q[1] for q in seg]); tags=[q[2] for q in seg]; order=['skin','kit','shorts','sock','shoe']
-    mats={'skin':skin,'kit':kit,'shorts':shorts,'sock':'#f3efe6','shoe':'#fbf7ef'}
-    for t in order: m2.materials.append(fabric('g',mats[t],True) if ghost else fabric(t,mats[t]))
-    fc=np.array([p.center for p in m2.polygons]); best=np.full(len(fc),1e9); bi=np.zeros(len(fc),int)
-    for i in range(len(C)):
-        dd=np.linalg.norm(fc-C[i],axis=1)-R[i]; w=dd<best; best[w]=dd[w]; bi[w]=order.index(tags[i])
-    m2.polygons.foreach_set('material_index',bi.astype(np.int32)); m2.polygons.foreach_set('use_smooth',np.ones(len(fc),bool))
-    # hair
-    hv=[];hf=[];b=0
-    def ball(c,r):
-        nonlocal b; hv.append(sv*np.array(r)+np.array(c)); hf.extend(tuple(i+b for i in f) for f in sf); b+=len(sv)
-    ball(head+[0,-.012,.028],(.1,.108,.098))
-    if style=='tail':
-        ball(head+[0,-.115,.03],(.032,.036,.032))
-        for t in np.linspace(0,1,9): ball(head+[.05*math.sin(ph)*t,-.135-.13*t,.02-.13*t**1.5],(.034*(1-.6*t),)*3)
-    if style=='bun': ball(head+[0,-.10,.085],(.05,.05,.046))
-    if style=='curl':
-        for _ in range(40): u=rng.normal(size=3); u/=np.linalg.norm(u); u[2]=abs(u[2]); ball(head+u*np.array([.09,.095,.09])+[0,-.015,.03],(.034,)*3)
-    hm=bpy.data.meshes.new('hair'); hm.from_pydata(np.concatenate(hv),[],hf); hm.polygons.foreach_set('use_smooth',np.ones(len(hf),bool)); hm.materials.append(o.data.materials[0] if ghost else fabric('hair',hair)); ho=bpy.data.objects.new('hair',hm); col.objects.link(ho); ho.parent=o
-    if style=='cap' and not ghost: hm.materials[0]=fabric('cap',kit)
-    low=min(LL[3][2],RL[3][2],LL[4][2],RL[4][2])-.045; lift=0 if stand else .03
-    o.scale=(scale,)*3; gz=float(land(np.array([x]),np.array([y]))[0]); slope=math.atan2(float(pathx(np.array(y+1.))-pathx(np.array(y-1.))),2)
-    o.location=(x,y,gz-low*scale+lift); o.rotation_euler=(-lean*.45,0,-slope if yaw is None else yaw); 
-    return o
+PEOPLE=os.environ.get('TELO_PEOPLE',os.path.join(OUT,'people'))
+def haze(mt):
+    """Gives a loaded material the same distance haze as the land."""
+    if not mt or not mt.use_nodes or mt.get('hazed'): return
+    w=M.__new__(M); w.m=mt; w.n=mt.node_tree.nodes; w.l=mt.node_tree.links; w.b=None; w.h=1700.; w.o=[k for k in w.n if k.type=='OUTPUT_MATERIAL'][0]
+    if w.o.inputs[0].links: w.done(None); mt['hazed']=1
+def runner(x,y,who,pose,ghost=False,yaw=None):
+    """Loads one figure built by people.py: a skinned human body in real kit, posed at one moment of a running gait."""
+    with bpy.data.libraries.load(os.path.join(PEOPLE,f'{who}-{pose}.blend')) as (src,dst): dst.objects=[n for n in src.objects]
+    em=bpy.data.objects.new('runner',None); col.objects.link(em); rig=None
+    for o in dst.objects:
+        if o is None or o.type not in ('MESH','ARMATURE'): continue
+        col.objects.link(o)
+        if o.type=='ARMATURE': rig=o; o.hide_render=True
+    rig.parent=em; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); low=9
+    gm=fabric('ghost','#ffffff',True) if ghost else None
+    for o in dst.objects:
+        if o is None or o.type!='MESH': continue
+        e=o.evaluated_get(dg); z=min((e.matrix_world@v.co).z for v in e.data.vertices); low=min(low,z)
+        for sl in o.material_slots:
+            if ghost: sl.material=gm
+            else: haze(sl.material)
+    slope=math.atan2(float(pathx(np.array(y+1.))-pathx(np.array(y-1.))),2)
+    em.location=(x,y,float(land(np.array([x]),np.array([y]))[0])-low+rig.get('lift',0)+.004); em.rotation_euler=(0,0,math.pi-slope if yaw is None else yaw)
 def px(y,off): return float(pathx(np.array(float(y))))+off
-SK=['#8d5a3c','#c98f6b','#e0ac86','#5a3825','#b57a55']
+def at(y,off,who,pose,**k): runner(px(y,off),y,who,pose,**k)
 def race():
-    runner(px(3.4,.05),3.4,5.75,'#ff5f8a','#143a42',SK[1],'#3a241a','tail')
-    runner(px(10.5,.5),10.5,2.75,'#f4efe4','#2b3338',SK[3],'#16100d','curl',1.03); runner(px(8.6,-.62),8.6,5.5,'#e8b24a','#263238',SK[2],'#6b4329','short',1.05)
-    runner(px(19,.2),19,2.5,'#3f8f8a','#1e2a2e',SK[0],'#1c1310','bun',.97); runner(px(31,-.3),31,5.7,'#d8e2e4','#30414a',SK[2],'#a77a49','tail',.98); runner(px(33,.5),33,.4,'#7a3b52','#22282c',SK[4],'#20150f','cap',1.04)
+    """Third: Mateo is 12 m ahead, Amara 32 m. Ingrid is 7 m behind, out of view unless the camera steps aside."""
+    at(3.4,.05,'you','toeoff'); at(15.4,-.35,'mateo','flight-'); at(35.4,.3,'amara','toeoff'); at(-3.6,-.3,'ingrid','drive')
+def stretch():
+    at(3.4,.05,'you','toeoff'); at(8.4,-.6,'mateo','flight-'); at(12.5,.45,'amara','toeoff')
 def start():
-    k=['#f4efe4','#e8b24a','#3f8f8a','#d8e2e4','#7a3b52','#5d7fa3','#c9774f']; st=['curl','short','bun','tail','cap','short','tail']
-    runner(px(3.6,0),3.6,0,'#ff5f8a','#143a42',SK[1],'#3a241a','tail',stand=True)
-    for i,(off,yy) in enumerate([(-.78,3.9),(.8,3.95),(-1.15,5.1),(-.38,5.2),(.42,5.15),(1.15,5.3),(0,6.5)]): runner(px(yy,off),yy,i,k[i],'#263238',SK[i%5],'#2a1b14',st[i],.96+.02*(i%5),stand=True)
+    at(3.6,0,'you','stand')
+    for who,off,yy in (('amara',-.78,3.9),('mateo',.8,3.95),('ingrid',-1.15,5.1),('kenji',-.38,5.2),('leila',.42,5.15),('tomas',1.15,5.3),('priya',0,6.5)): at(yy,off,who,'stand')
 def arch(y):
     z=float(land(np.array([px(y,0)]),np.array([y]))[0]); pk=M('p'); pk.color(srgb('#ff6f91')); pk=pk.done(.5); wd=M('w'); wd.color(srgb('#f7f1e6')); wd=wd.done(.6)
     for s in (-1,1):
@@ -290,7 +260,7 @@ def arch(y):
     bpy.ops.mesh.primitive_cube_add(size=1,location=(px(y,0),y,z+2.85)); o=bpy.context.object; o.scale=(4.02,.06,.42); o.data.materials.append(pk)
     bpy.ops.mesh.primitive_cube_add(size=1,location=(px(y,0),y,z+.012)); o=bpy.context.object; o.scale=(2.7,.22,.02); o.data.materials.append(wd)
 def ghostrace():
-    runner(px(3.4,.35),3.4,5.75,'#ff5f8a','#143a42',SK[1],'#3a241a','tail'); runner(px(7.4,-.5),7.4,2.6,'#ffffff','#ffffff','#ffffff','#ffffff','tail',ghost=True); runner(px(17,.4),17,4,'#f4efe4','#2b3338',SK[3],'#16100d','curl')
+    at(3.4,.35,'you','toeoff'); at(7.4,-.5,'you','drive',ghost=True); at(17,.4,'amara','flight-')
 # ---- light
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; N=w.node_tree.nodes; K=w.node_tree.links; bg=N['Background']
 tc=N.new('ShaderNodeTexCoord'); sx=N.new('ShaderNodeSeparateXYZ'); K.new(tc.outputs['Generated'],sx.inputs[0]); rp=N.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements
@@ -305,8 +275,8 @@ gl=N.new('ShaderNodeValToRGB'); g=gl.color_ramp.elements; g[0].position=.55; g[0
 mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.2,1.2,7); K.new(tc.outputs['Generated'],mp.inputs[0]); cn=N.new('ShaderNodeTexNoise'); cn.inputs['Scale'].default_value=2.1; cn.inputs['Detail'].default_value=9; cn.inputs['Roughness'].default_value=.6; K.new(mp.outputs[0],cn.inputs[0]); cr=N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.52; cr.color_ramp.elements[1].position=.78; cr.color_ramp.elements[1].color=(.7,.7,.7,1); K.new(cn.outputs[0],cr.inputs[0])
 m1=N.new('ShaderNodeMix'); m1.data_type='RGBA'; K.new(cr.outputs[0],m1.inputs[0]); K.new(rp.outputs[0],m1.inputs[6]); m1.inputs[7].default_value=srgb('#ffdccb')
 ad=N.new('ShaderNodeMix'); ad.data_type='RGBA'; ad.blend_type='ADD'; ad.inputs[0].default_value=1; K.new(m1.outputs[2],ad.inputs[6]); K.new(gl.outputs[0],ad.inputs[7]); K.new(ad.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=1.0
-s=bpy.data.lights.new('sun','SUN'); s.energy=5.2; s.angle=math.radians(1.2); s.color=(1,.70,.46); so=bpy.data.objects.new('sun',s); col.objects.link(so); so.rotation_euler=(-SUN).to_track_quat('-Z','Y').to_euler()
-f=bpy.data.lights.new('fill','SUN'); f.energy=.9; f.angle=2; f.color=(.80,.88,1); fo=bpy.data.objects.new('fill',f); col.objects.link(fo); fo.rotation_euler=Vector((-.25,1,-.6)).to_track_quat('-Z','Y').to_euler()
+s=bpy.data.lights.new('sun','SUN'); s.energy=6.4; s.angle=math.radians(.7); s.color=(1,.70,.46); so=bpy.data.objects.new('sun',s); col.objects.link(so); LAMP=Vector((SUN.x,SUN.y,math.hypot(SUN.x,SUN.y)*math.tan(math.radians(17)))).normalized(); so.rotation_euler=(-LAMP).to_track_quat('-Z','Y').to_euler()
+f=bpy.data.lights.new('fill','SUN'); f.energy=.45; f.angle=2; f.color=(.80,.88,1); fo=bpy.data.objects.new('fill',f); col.objects.link(fo); fo.rotation_euler=Vector((-.25,1,-.6)).to_track_quat('-Z','Y').to_euler()
 # ---- camera
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); col.objects.link(co); sc.camera=co
 def look(p,t,lens): co.location=p; co.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler(); cam.lens=lens; cam.clip_end=20000
@@ -315,14 +285,15 @@ V={'race':(race,lambda:look((px(-1.6,.25),-1.6,gz(px(-1.6,0),-1.6)+2.35),(px(9,.
  'race_tall':(race,lambda:look((px(-2.6,.1),-2.6,gz(px(-2.6,0),-2.6)+2.5),(px(9,.3),12,gz(px(12,0),12)+.9),30)),
  'hero':(lambda:None,lambda:look((px(-9,-1.5),-9,gz(px(-9,0),-9)+5.2),(px(30,5),42,3.2),24)),
  'start':(lambda:(start(),arch(8.2)),lambda:look((px(-2.4,.9),-2.4,gz(px(-2.4,0),-2.4)+2.15),(px(8,.3),8,gz(px(8,0),8)+1.45),27)),
- 'finish':(lambda:(race(),arch(14)),lambda:look((px(-1.2,-1.0),-1.2,gz(px(-1.2,0),-1.2)+1.75),(px(12,.5),13,gz(px(12,0),12)+1.6),27)),
+ 'finish':(lambda:(stretch(),arch(16)),lambda:look((px(-1.2,-1.0),-1.2,gz(px(-1.2,0),-1.2)+1.75),(px(12,.5),13,gz(px(12,0),12)+1.6),27)),
  'ghost':(ghostrace,lambda:look((px(-1.6,.25),-1.6,gz(px(-1.6,0),-1.6)+2.35),(px(9,.75),12,gz(px(12,0),12)+1.35),26))}
 V['eyes']=(race,lambda:look((px(3.4,.05),4.6,gz(px(4.6,0),4.6)+1.62),(px(14,.6),16,gz(px(14,0),16)+1.25),26))
 V['wide']=(race,lambda:look((px(-3,-7.5),-4,gz(px(-4,-7.5),-4)+3.9),(px(14,1.5),15,gz(px(14,0),15)+.4),25))
-V['solo']=(lambda:runner(px(3.4,.05),3.4,5.75,'#ff5f8a','#143a42',SK[1],'#3a241a','tail'),V['race'][1])
+V['tape']=(lambda:(at(3.4,.05,'you','toeoff'),arch(7.5)),V['finish'][1])
+V['solo']=(lambda:at(3.4,.05,'you','toeoff'),V['race'][1])
 V[VIEW][0](); V[VIEW][1]()
 sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',True) for d in pr.devices]; sc.cycles.device='GPU'
-sc.cycles.samples=S; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=8
+sc.render.use_simplify=True; sc.cycles.texture_limit_render='2048'; sc.cycles.samples=S; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=8
 sc.render.resolution_x,sc.render.resolution_y=W,H; sc.view_settings.view_transform='AgX'; 
 try: sc.view_settings.look='AgX - High Contrast'
 except Exception as ex: print(ex)
