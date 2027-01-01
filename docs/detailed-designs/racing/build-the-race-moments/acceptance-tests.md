@@ -8,7 +8,7 @@ fixtures, mocks and rules they share.
 
 ## Test data and page objects
 
-`RunPage`, `MomentBanner`, `Standings`, `CourseMap` and `ResultsPage`. Data: a race of 1.2 km with rivals
+`RunPage`, `Standings`, `CourseMap` and `ResultsPage`. Data: a race of 1.2 km with rivals
 whose exact paces are set by the seed hook.
 
 ## [L2-045](../../../specs/L2.md#l2-045-moments-of-tension): Moments of tension
@@ -70,7 +70,7 @@ whose exact paces are set by the seed hook.
 
 - **Proof:** Playwright — `frontend/e2e/specs/racing/build-the-race-moments.spec.ts`
 - **Test:** "every message is kind"
-- **Arrange:** All texts of `momentText`, shown in a race through each moment.
+- **Arrange:** All texts of `RaceMoments`, shown in a race through each moment.
 - **Act:** Read them.
 - **Assert:** None is on the list of mocking or commanding words, and none has a speed or pace to reach.
 

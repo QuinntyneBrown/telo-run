@@ -87,7 +87,7 @@
               <tr-metric-sources [heartRate]="heartRateDevice()" />
             }
             @case ('field') {
-              <tr-runner-table [rows]="rows()" valueHeading="Gap" />
+              <tr-field-list [standings]="run().standings" [frame]="session.frame()" />
             }
             @case ('details') {
               <tr-finish-details
@@ -152,16 +152,18 @@
             <span class="place__of">{{ miles() ? 'mi' : 'km' }} run</span>
             <span class="sr">. Where this comes from</span>
           </button>
-          <button
-            type="button"
-            class="stat"
-            [attr.aria-expanded]="panel() === 'sources'"
-            (click)="toggle('sources')"
-          >
-            <span class="digit" data-testid="time">{{ time() }}</span>
-            <span class="stat__name">Time</span>
-            <span class="sr">. Where this comes from</span>
-          </button>
+          @if (session.moment().split === null) {
+            <button
+              type="button"
+              class="stat"
+              [attr.aria-expanded]="panel() === 'sources'"
+              (click)="toggle('sources')"
+            >
+              <span class="digit" data-testid="time">{{ time() }}</span>
+              <span class="stat__name">Time</span>
+              <span class="sr">. Where this comes from</span>
+            </button>
+          }
         } @else {
           <button
             type="button"
@@ -177,7 +179,7 @@
               >{{ place().place }}<sup>{{ place().suffix }}</sup></span
             >&ngsp;<span class="place__of">of {{ place().size }}</span>
           </button>
-          @if (gap(); as gap) {
+          @if (session.moment().split === null && gap(); as gap) {
             <button
               type="button"
               class="stat stat--gap"
@@ -193,6 +195,13 @@
               <span class="sr">. Open the whole field</span>
             </button>
           }
+        }
+        @if (session.moment().split; as split) {
+          <div class="stat stat--gap" role="status" aria-label="Split">
+            <span class="digit">{{ split.time }}</span>&ngsp;<span class="stat__name">{{
+              split.text
+            }}</span>
+          </div>
         }
         <div class="nums">
           <button

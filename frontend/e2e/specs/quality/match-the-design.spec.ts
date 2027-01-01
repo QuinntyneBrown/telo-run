@@ -2,7 +2,7 @@
 // Traces to: L2-114
 // Description: everything below the line of a race is the mock's, pixel for pixel, with the app's own numbers
 import type { Page } from '@playwright/test';
-import { DesignPage, placesOf, wordsOf } from '../../pages/design.page';
+import { coloursOf, DesignPage, placesOf, wordsOf } from '../../pages/design.page';
 import { expect, test } from '../../support/test';
 import { TestLegs } from '../../support/test-hooks';
 
@@ -19,16 +19,26 @@ async function differing(
   page: Page,
   mock: string,
   theme: 'light' | 'dark' = 'light',
+  part = 'section.band',
 ): Promise<string> {
-  const band = page.locator('section.band');
+  const band = page.locator(part);
   // No button is under the pointer in the design.
   await page.mouse.move(0, 0);
   const design = await DesignPage.open(page, mock, theme);
-  await design.say(await wordsOf(band));
-  await design.place(await placesOf(band));
+  const drawnPart = design.page.locator(part);
+  const field = band.locator('.fieldlist');
+  if (await field.count()) await design.order(await coloursOf(field));
+  await design.say(await wordsOf(band), drawnPart);
+  if (part === 'section.band') await design.place(await placesOf(band));
+  // The course picture is compared apart (L2-114 AC5). Here it would show through rounded corners.
+  else
+    for (const one of [page, design.page])
+      await one.addStyleTag({
+        content: '.run__scene { background: none !important } tr-course-view { display: none }',
+      });
   const still = { animations: 'disabled' } as const;
   // Painted whole, once: a browser that repaints only the digits that changed smooths their edges differently.
-  for (const one of [band, design.band])
+  for (const one of [band, drawnPart])
     await one.evaluate(async (element: HTMLElement) => {
       const frame = () => new Promise((done) => requestAnimationFrame(done));
       element.style.visibility = 'hidden';
@@ -37,7 +47,7 @@ async function differing(
       element.style.visibility = '';
       await frame();
     });
-  const [app, drawn] = [await band.screenshot(still), await design.band.screenshot(still)];
+  const [app, drawn] = [await band.screenshot(still), await drawnPart.screenshot(still)];
   await design.close();
   return page.evaluate(
     async (pictures) => {
@@ -176,3 +186,41 @@ for (const [width, height] of everywhere) {
     expect.soft(await differing(page, 'pages/run/final-stretch')).toBe('0 differing');
   });
 }
+
+for (const [width, height] of sizes)
+  test(`messages, a split and the field are the design at ${width} × ${height}`, async ({
+    app,
+    clock,
+    legs,
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await app.home.open();
+    await app.home.race('Jog', 5);
+    await expect(app.run.countdown).toBeVisible();
+    await clock.run({ minutes: 2 });
+    await page.getByRole('button', { name: 'Dismiss' }).click();
+    await legs.goAt(16);
+    for (let tick = 0; tick < 240 && !(await app.run.message.innerText()); tick++)
+      await clock.run({ seconds: 0.5 });
+    await expect(app.run.message).toHaveText(/^You passed/);
+    const message = '.run__say';
+    expect
+      .soft(await differing(page, 'notifications/run-messages/passed', 'light', message))
+      .toBe('0 differing');
+    for (let tick = 0; tick < 800 && !(await app.run.split.count()); tick++)
+      await clock.run({ seconds: 0.5 });
+    await expect(app.run.split).toContainText('Km 1');
+    expect.soft(await differing(page, 'pages/run/split'), 'split').toBe('0 differing');
+    await clock.run({ seconds: 10 });
+    await app.run.openField();
+    await expect(app.run.standings).toHaveCount(8);
+    expect
+      .soft(await differing(page, 'dialogs/field-panel/default', 'light', 'section.sheet'), 'field')
+      .toBe('0 differing');
+    await app.run.closeField();
+    await app.run.pause();
+    expect
+      .soft(await differing(page, 'pages/run/paused', 'light', message), 'paused message')
+      .toBe('0 differing');
+  });

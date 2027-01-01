@@ -14,6 +14,7 @@ export class RunPage {
   readonly resumeButton: Locator;
   readonly endButton: Locator;
   readonly message: Locator;
+  readonly split: Locator;
   readonly question: Locator;
   readonly standings: Locator;
   readonly result: Locator;
@@ -32,9 +33,10 @@ export class RunPage {
     this.pauseButton = page.getByRole('button', { name: 'Pause run' });
     this.resumeButton = page.getByRole('button', { name: 'Resume run' });
     this.endButton = page.getByRole('button', { name: 'End run', exact: true });
-    this.message = page.getByRole('status');
+    this.message = page.locator('.run-page__says').getByRole('status');
+    this.split = page.getByRole('status', { name: 'Split' });
     this.question = page.getByRole('dialog', { name: 'End this run?' });
-    this.standings = page.getByRole('region', { name: 'Full field', exact: true }).getByRole('row');
+    this.standings = page.getByRole('region', { name: 'The whole field' }).getByRole('listitem');
     this.result = page
       .getByTestId('result')
       .or(page.getByRole('heading', { level: 1, name: /^You ran/ }));

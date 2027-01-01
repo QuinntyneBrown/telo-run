@@ -3,10 +3,12 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { MONOTONIC_CLOCK, SCREEN_AWAKE, type Release } from '@telo-run/api';
 import {
   heartNote,
+  RaceMoments,
   raceResult,
   replayRun,
   RunEngine,
   RunRecorder,
+  type Moments,
   type RunPoint,
   type SpeedChange,
 } from '@telo-run/domain';
@@ -17,6 +19,7 @@ import { RunEffort } from './run-effort';
 import { RunHistory } from './run-history';
 import { RunLock } from './run-lock';
 import { RunStarter } from './run-starter';
+import { UnitsChoice } from './units-choice';
 import { UnfinishedRun, type SavedRun } from './unfinished-run';
 
 const TICK_MS = 500;
@@ -59,6 +62,11 @@ export class RunSession implements OnDestroy {
   readonly heartRate = this.monitor.heartRate;
   /** Null: a free run. */
   readonly distanceM = this.plan.free ? null : this.plan.distanceM;
+
+  private readonly units = inject(UnitsChoice, { optional: true });
+  private moments = new RaceMoments();
+  /** What the race has to say right now. */
+  readonly moment = signal<Moments>({ message: null, split: null, close: false });
 
   constructor() {
     void this.motion.useStride();
@@ -208,6 +216,7 @@ export class RunSession implements OnDestroy {
   private begin(): void {
     this.savedMs = 0;
     this.recorder = new RunRecorder();
+    this.moments = new RaceMoments();
     this.startedAt = new Date().toISOString();
     this.kept = false;
     this.followed = null;
@@ -229,6 +238,13 @@ export class RunSession implements OnDestroy {
     const view = this.read();
     this.view.set(view);
     const { state, speedKmh, inclinePercent } = view.snapshot;
+    this.moment.set(
+      this.moments.next({
+        ...view.snapshot,
+        raceM: this.distanceM,
+        everyM: this.units?.units() === 'imperial' ? 1609.344 : 1000,
+      }),
+    );
     this.keepAwake(state);
     if (state === 'running') this.effort.set(speedKmh, inclinePercent);
     else this.effort.rest();

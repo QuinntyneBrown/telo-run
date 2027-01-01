@@ -9,7 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { CourseLine, Icon, RunnerTable } from '@telo-run/components';
+import { CourseLine, FieldList, Icon } from '@telo-run/components';
 import {
   Announcer,
   clockText,
@@ -40,7 +40,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 
 const panels = {
   music: 'Music',
-  field: 'Full field',
+  field: 'The whole field',
   sources: 'Where the numbers come from',
   details: 'Details',
 };
@@ -52,13 +52,13 @@ type Panel = keyof typeof panels;
     CourseLine,
     CourseView,
     EndQuestion,
+    FieldList,
     FinishDetails,
     FinishPanel,
     Icon,
     MetricSources,
     RouterLink,
     RunMusic,
-    RunnerTable,
   ],
   providers: [RunSession, UnitsChoice],
   templateUrl: './run-page.html',
@@ -127,9 +127,7 @@ export class RunPage {
     const rival = nextRival(this.run().standings);
     if (!rival) return null;
     const seconds = rival.gapSeconds?.toFixed(1);
-    // Within a second, either of you can take the place.
-    const close = seconds !== undefined && Number(seconds) < 1;
-    return { seconds, close, text: `${rival.name} ${side(rival)}` };
+    return { seconds, close: this.session.moment().close, text: `${rival.name} ${side(rival)}` };
   });
   protected readonly heartRate = computed(() => {
     const heartRate = this.session.heartRate();
@@ -142,9 +140,6 @@ export class RunPage {
     if (heartRate.kind === 'none') return 'none';
     return heartRate.source === 'simulated' ? 'simulated' : heartRate.device;
   });
-  protected readonly rows = computed(() =>
-    this.run().standings.map((standing) => ({ ...standing, value: gapText(standing) })),
-  );
 
   /** What was last said of the race. The numbers themselves are never read out (L2-103). */
   protected readonly spoken = signal('');
@@ -181,7 +176,7 @@ export class RunPage {
     if (countdown !== null) return `${countdown}`;
     if (state === 'paused') return 'Paused. Everyone waits for you.';
     if (this.over()) return 'Keep walking for a while to cool down.';
-    if (speedKmh > 0) return '';
+    if (speedKmh > 0) return this.session.moment().message ?? '';
     return this.motion.connected()
       ? 'You are standing still. The race goes on.'
       : 'No signal from your band, so you are not moving. It connects again by itself.';
@@ -241,12 +236,4 @@ export class RunPage {
 
 function side({ gapMetres, place }: Standing): 'ahead' | 'behind' {
   return gapMetres > 0 || (gapMetres === 0 && place === 1) ? 'ahead' : 'behind';
-}
-
-function gapText(standing: Standing): string {
-  const { kind, gapSeconds, gapMetres } = standing;
-  if (kind === 'you') return '';
-  if (gapSeconds === null) return '—';
-  const metres = Math.round(Math.abs(gapMetres));
-  return `${gapSeconds.toFixed(1)} s, ${metres} m ${side(standing)}`;
 }

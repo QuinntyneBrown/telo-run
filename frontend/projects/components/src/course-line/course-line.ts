@@ -1,8 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import type { FigureState, RaceFrame } from '@telo-run/domain';
+import { kitColour } from '../kits';
 import { block, heightAt, land, line } from './land';
-
-const kits = ['', 'violet', 'teal', 'deep-teal', 'amber', 'silver', 'plum', 'copper'];
 
 // The dots stay clear of the edge, the flag and each other at any size. These are the design's own sums.
 const edge = 'var(--inset, max(17px, 2vh))';
@@ -61,7 +60,7 @@ export class CourseLine {
                   id: other.id,
                   left: `clamp(${edge}, calc(${left} ${side} ${gap}), calc(100% - ${flag}))`,
                   top: heightAt(percent(other)),
-                  colour: `var(--color-kit-${kits[other.look.kit] || 'steel'})`,
+                  colour: kitColour(other.look),
                 };
               }),
     };

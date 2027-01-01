@@ -49,7 +49,11 @@ line. It failed first, because the app had no such band. Now 0 pixels differ in 
 | Race and finish in miles; countdown and run of a free run | 1280 × 800, 360 × 800 |
 | Run, pause and finish alone; countdown against an earlier run; its final stretch | 1280 × 800, 360 × 800 |
 
-Step 8 stays open for the course picture (L2-114 AC5), the messages over it and the panels. The camera button is missing because
+Issue [180](180-say-who-you-pass.md) added the message of a pass, the message of a pause, a split and the whole field. Each
+has 0 differing pixels at the five sizes by day.
+
+Step 8 stays open for the course picture (L2-114 AC5), the other messages over it, and the panels for sources, music and the
+finish's details. The camera button is missing because
 the app has no camera choice yet. Other pages belong to their own issues.
 
 A saved run's results still said "Speed: entered by you." They now say that distance and pace are estimated from the band's

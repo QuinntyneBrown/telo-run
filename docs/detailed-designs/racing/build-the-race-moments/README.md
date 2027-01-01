@@ -16,11 +16,11 @@ Local terms:
 
 ### Building blocks
 
-- **`raceEvents()`** (`domain`) — compares two settled standings and the distance, and returns events:
-  `passed`, `passedBy`, `finalStretch`, `closeRival`, `split` and `finished`.
-- **`MomentQueue`** (`domain`) — decides which message shows now, for how long, and what is dropped.
-- **`MomentBanner`** (`components`) — shows one message in a fixed place. A message with a number takes
-  the place of a gap tile, so a race never shows more than five numbers.
+- **`RaceMoments`** (`domain`) — compares each reading of the run with the one before. It finds passes, splits,
+  the final stretch and a close rival, decides which message shows now and for how long, and drops what is
+  no longer news. It is told the time and never asks for it.
+- **The run screen** (`run`) — shows a message over the course in the design's `run__say`. A split takes the
+  place of the gap, so a race never shows more than five numbers.
 - **`StartGrid`** (`domain`) — the moving start: lanes at least 1.2 m apart, and how far behind the line each
   runner is at each moment of the countdown, so that all cross it together at zero.
 - **`FinishResult`** (`components`) — turns the run screen into the result: finish line, place, time, race this
@@ -43,7 +43,7 @@ At least 5 seconds pass between two messages, apart from the start and the finis
 higher rank shows. A pass older than 5 seconds is dropped, because it is no longer news. A split waits up
 to 15 seconds.
 
-Messages come from `momentText`, one constant file. They name the rival and encourage: "You passed Amara".
+All messages are worded in `race-moments.ts`. They name the rival and encourage: "You passed Amara".
 None gives a speed to reach (L2-016).
 
 ### The finish

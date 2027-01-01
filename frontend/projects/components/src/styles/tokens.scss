@@ -38,6 +38,11 @@
   --column-speed: 26rem;
   --control: 4rem;
   --control-large: 7.5rem;
+
+  // What the design leaves free beside a message over the course, and how wide the finish's words run.
+  --beside-message: 110px;
+  --beside-message-phone: 80px;
+  --message-done: 16em;
   --radius: var(--radius-md);
   --stroke: var(--border-width-control);
   --stroke-you: 8px;

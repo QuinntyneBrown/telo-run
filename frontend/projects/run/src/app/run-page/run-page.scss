@@ -20,8 +20,35 @@
   pointer-events: none;
 
   .run__say {
+    // The design leaves room for the camera button, measured from the whole picture.
+    --room: calc(100% + var(--space-3) - var(--beside-message));
+
     position: static;
+    max-width: var(--room);
     pointer-events: auto;
+  }
+}
+
+.run-page__says .run__say--done {
+  max-width: min(var(--room), var(--message-done));
+}
+
+// The design's own widths for phones, upright and on their side.
+@media (width <= 767px) {
+  .run-page__says .run__say {
+    --room: calc(100% + var(--space-3) - var(--beside-message-phone));
+
+    max-width: var(--room);
+  }
+}
+
+@media (height <= 480px) and (orientation: landscape) {
+  .run-page__says .run__say {
+    max-width: calc((100% + var(--space-3)) * 0.54);
+  }
+
+  .run-page__says .run__say--done {
+    max-width: calc((100% + var(--space-3)) * 0.42);
   }
 }
 

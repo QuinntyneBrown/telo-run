@@ -52,8 +52,8 @@ test('the full field opens and closes in one press', async ({ app, clock }) => {
   await clock.run({ minutes: 2, seconds: 5 });
   await expect(app.run.gap).toHaveText(gapWords);
   await app.run.openField();
-  await expect(app.run.standings).toHaveCount(9);
-  await expect(app.run.standings.filter({ hasText: 'Simulated' })).toHaveCount(7);
+  await expect(app.run.standings).toHaveCount(8);
+  await expect(app.run.standings.filter({ hasText: /(ahead|behind), \d+ m/ })).toHaveCount(7);
   await expect(app.run.standings.filter({ hasText: 'You' })).toHaveCount(1);
   await expect(app.run.place).toBeVisible();
   await expect(app.run.pauseButton).toBeInViewport({ ratio: 1 });

@@ -45,6 +45,7 @@ export * from './racing/my-pace';
 export * from './racing/next-rival';
 export * from './racing/pace-plan';
 export * from './racing/race-frame';
+export * from './racing/race-moments';
 export * from './racing/race-result';
 export * from './racing/runner-look';
 export * from './racing/standings';

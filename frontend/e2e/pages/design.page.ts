@@ -20,8 +20,10 @@ interface Places {
 /** A mock from docs/mocks, in a second page of the same browser, to put beside the app's own screen. */
 export class DesignPage {
   readonly band: Locator;
+  readonly page: Page;
 
-  private constructor(private readonly page: Page) {
+  private constructor(page: Page) {
+    this.page = page;
     this.band = page.locator('section.band');
   }
 
@@ -42,8 +44,8 @@ export class DesignPage {
   }
 
   /** Puts the app's own words and numbers in the mock, in order. The mock's look and elements stay as they are. */
-  async say(words: readonly string[]): Promise<void> {
-    await this.band.evaluate((band, texts) => {
+  async say(words: readonly string[], part = this.band): Promise<void> {
+    await part.evaluate((band, texts) => {
       const nodes = visibleText(band);
       if (nodes.length !== texts.length)
         throw new Error(
@@ -82,6 +84,18 @@ export class DesignPage {
     );
   }
 
+  /** Puts your row, and each runner's colour, where the app has them in the list of the field. */
+  async order(colours: readonly (string | null)[]): Promise<void> {
+    await this.page.locator('.fieldlist').evaluate((list, fills) => {
+      const you = list.querySelector('[data-you="true"]')!;
+      you.remove();
+      list.insertBefore(you, list.children[fills.indexOf(null)] ?? null);
+      fills.forEach((fill, index) => {
+        if (fill) list.children[index]!.querySelector('circle')!.setAttribute('fill', fill);
+      });
+    }, colours);
+  }
+
   async close(): Promise<void> {
     await this.page.close();
   }
@@ -110,4 +124,11 @@ export function placesOf(band: Locator): Promise<Places> {
     })),
     done: root.querySelector<SVGElement>('.line__done')?.ownerSVGElement?.style.clipPath ?? '',
   }));
+}
+
+/** The colour of each runner in the app's list of the field, and null for you. */
+export function coloursOf(list: Locator): Promise<(string | null)[]> {
+  return list.evaluate((root) =>
+    [...root.children].map((row) => row.querySelector('circle')?.getAttribute('fill') ?? null),
+  );
 }
