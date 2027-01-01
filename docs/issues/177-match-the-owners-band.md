@@ -34,6 +34,6 @@ See [the definition of done](../definition-of-done.md).
 
 ## Notes
 
-- The bytes come from the owner's own pulseband project and one reading from the band on this computer. The app itself has not yet connected to it.
+- The bytes come from the owner's own pulseband project and one reading from the band on this computer. Afterwards, on 2027-01-01, the app at https://run.local connected to the band in Chrome, driven by a script that picked the device, and showed five heart rates in about 100 seconds at 100 % battery. The owner has not yet confirmed it, so the hardware checks stay unverified.
 - Steps and calories from this band are not yet read.
 - The new tests failed first for the missing behaviour.
