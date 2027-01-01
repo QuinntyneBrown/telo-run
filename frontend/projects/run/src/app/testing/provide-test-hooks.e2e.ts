@@ -1,5 +1,5 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
-import { inject, provideEnvironmentInitializer } from '@angular/core';
+import { ErrorHandler, inject, provideEnvironmentInitializer } from '@angular/core';
 import { MONOTONIC_CLOCK, SIMULATED_BAND } from '@telo-run/api';
 import { BrowserClock, ManualClock, openStore, SimulatedBand } from '@telo-run/infrastructure';
 import { RACE_SEED } from '../session/run-starter';
@@ -21,8 +21,10 @@ export function provideTestHooks(): (Provider | EnvironmentProviders)[] {
     { provide: MONOTONIC_CLOCK, useValue: clock },
     provideEnvironmentInitializer(() => {
       const band = inject(SIMULATED_BAND);
+      const errors = inject(ErrorHandler);
       Object.assign((page.teloRunTest ??= {}), {
         openStore,
+        fail: (message: string) => errors.handleError(new TypeError(message)),
         pass: (ms: number) => clock instanceof ManualClock && clock.pass(ms),
         band: band instanceof SimulatedBand ? band.controls : undefined,
       });

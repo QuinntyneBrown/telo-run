@@ -21,4 +21,19 @@
     Each number says where it comes from. Speed is what you entered. Calories are an estimate, and
     nothing here is medical advice.
   </p>
+
+  <section class="help-page__log" aria-labelledby="log-title">
+    <h2 id="log-title">Problem log</h2>
+    <p>The last 200 failures, by kind only. It stays on this device.</p>
+    @if (entries().length) {
+      <ul>
+        @for (entry of entries(); track $index) {
+          <li>{{ entry.at }} · {{ entry.part }} · {{ entry.event }}</li>
+        }
+      </ul>
+      <button trButton type="button" (click)="clear()">Clear the log</button>
+    } @else {
+      <p>Nothing has gone wrong.</p>
+    }
+  </section>
 </main>

@@ -1,4 +1,4 @@
-import type { ApplicationConfig } from '@angular/core';
+import { ErrorHandler, type ApplicationConfig } from '@angular/core';
 import {
   inject,
   isDevMode,
@@ -18,6 +18,7 @@ import {
 import { BrowserClock, openStore, SimulatedBand } from '@telo-run/infrastructure';
 import { loadYouTubeApi, YouTubePlayer } from '@telo-run/music';
 import { routes } from './app.routes';
+import { LoggingErrorHandler } from './session/logging-error-handler';
 import { PlayerHost } from './session/player-host';
 import { RunEffort } from './session/run-effort';
 import { provideTestHooks } from './testing/provide-test-hooks';
@@ -28,6 +29,7 @@ let store: LocalStore;
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: LoggingErrorHandler },
     provideRouter(routes),
     { provide: MONOTONIC_CLOCK, useClass: BrowserClock },
     { provide: EFFORT_SOURCE, useExisting: RunEffort },

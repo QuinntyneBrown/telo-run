@@ -80,3 +80,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [024 — Work offline, and offer updates](024-offline-and-updates.md)
 - [025 — Build the playlist](025-playlist-page.md)
 - [026 — Play the playlist from YouTube](026-play-music.md)
+- [027 — Keep a problem log the runner can read and clear](027-problem-log.md)
