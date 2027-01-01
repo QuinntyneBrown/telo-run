@@ -20,12 +20,12 @@
 | J18: Build a playlist | Paste YouTube links, then rename, reorder, remove or restore entries. | 4 | 55% |
 | J19: Review past runs and bests | Browse, open, race or delete runs; see bests and race results. | 5 | 50% |
 | J20: Keep running when the band drops | Carry on while heart rate reconnects by itself. | 3 | 30% |
-| J21: Run a full two hours | Finish a long run with true time, steady drawing and lit screen. | 6 | 5% |
+| J21: Run a full two hours | Finish a long run with true time, steady drawing and lit screen. | 6 | 30% |
 | J22: Correct distance to the console | Enter the console distance; pace, bests and ghosts follow. | 3 | 50% |
 | J23: Run on any screen | Use phone, tablet, laptop or TV, turned or full screen. | 3 | 25% |
 | J24: Run with a screen reader | Hear race events and complete every task without sight. | 4 | 15% |
 | J25: Run with only a keyboard | Complete everything by keys, with shortcuts listed in help. | 2 | 45% |
-| J26: Run without a connection | Use everything except YouTube offline after the course downloads. | 3 | 35% |
+| J26: Run without a connection | Use everything except YouTube offline after the course downloads. | 3 | 60% |
 | J27: Keep running without 3D | Race on a simple map when the course fails or by choice. | 4 | 0% |
 | J28: Keep running when something fails | Get a plain message and carry on without losing data. | 3 | 35% |
 | J29: Try the simulated band | Explore heart rate without hardware, always labelled as simulated. | 3 | 55% |

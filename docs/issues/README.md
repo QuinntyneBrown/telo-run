@@ -100,3 +100,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [044 — Show splits, and race the run just finished](044-fuller-results.md)
 - [045 — State the band on Home, offer body details, and hide weight](045-home-band-body-and-hidden-weight.md)
 - [046 — Keep a finished run that cannot be stored](046-keep-a-run-that-cannot-be-stored.md)
+- [047 — Prove offline use and a two-hour run](047-prove-offline-and-two-hours.md)
