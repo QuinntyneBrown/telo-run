@@ -5,9 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > [!IMPORTANT]
-> **There is no app to run yet.** This repository holds the product brief, the
-> requirements, the technical designs, the issues with a local viewer, shared instructions for coding agents and their
-> skills. Everything under [Planned features](#planned-features) is still to be built.
+> **The app is at its start.** It opens and shows the first screen. Most of what is under
+> [Planned features](#planned-features) is still to be built. The [journeys](docs/journeys.md) show how much is done.
 
 ## Contents
 
@@ -26,9 +25,9 @@
 
 ## About
 
-Telo Run will be a responsive web app for one runner on a treadmill at home. The runner looks at a
-tablet, laptop or TV from about a metre away, so text and controls must be easy to read and use
-while moving. It will also work on phones, and by touch or keyboard.
+Telo Run is a responsive web app, now being built, that turns a treadmill run at home into a race through one beautiful real
+place. The runner looks at a tablet, laptop or TV from about a metre away, so text and controls must be easy to read and
+use while moving. It will also work on phones, and by touch or keyboard.
 
 It is the running member of the Telo family. Its closest relative and main reference is
 [ride-one](https://github.com/QuinntyneBrown/ride-one), an indoor cycling app by the same owner.
@@ -44,9 +43,9 @@ It is the running member of the Telo family. Its closest relative and main refer
 | Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written; none is implemented yet |
 | [Technical designs](docs/detailed-designs/README.md) | Written for every requirement; nothing is built yet |
 | [User journeys](docs/journeys.md) and [estimates](docs/estimates/README.md) | Written; every journey is at 0% |
-| Web app, band simulator and course | Planned |
-| Issues viewer tests | Available |
-| App tests, continuous integration and deployment | Planned |
+| Web app | Started: [issue 002](docs/issues/002-first-running-slice.md). The course and most screens are planned |
+| Issues viewer tests and app tests | Available |
+| Continuous integration and deployment | Planned. [What a host needs](docs/deployment.md) |
 
 ## Planned features
 
@@ -75,15 +74,13 @@ the treadmill's console and safety key, which always win.
 
 ## Prerequisites
 
-**Now:** [Git](https://git-scm.com/downloads) and a macOS or Linux terminal. On Windows, use
-Git Bash. To browse the issues or run the tests, you also need
-[Node.js](https://nodejs.org/) 22 or later. You need no accounts or devices.
+- [Git](https://git-scm.com/downloads) and a macOS or Linux terminal. On Windows, use Git Bash.
+- [Node.js](https://nodejs.org/) 24.15 or later (22.22.3 or later also works) with npm 10 or later. `npm ci` stops and
+  names the version needed when yours is too old.
+- Chromium for the tests, installed by the command under [Testing](#testing).
 
-**Once the app exists:**
-
-- Node.js and npm, to build and run it. The exact version will be set when the app is created.
-- Chrome or Edge, to connect the band through Web Bluetooth. The simulator will need no hardware.
-- Blender 5.x, only to rebuild the course and runner models.
+You need no account, treadmill, band or Blender to run the app. To connect a real band through Web Bluetooth, the app will
+need Chrome or Edge. Blender 5.x will be needed only to rebuild the course and runner models.
 
 ## Getting started
 
@@ -97,15 +94,31 @@ cd telo-run
 The `-c core.autocrlf=false` option keeps line endings unchanged on Windows, which the check under
 [Testing](#testing) needs. It makes no difference on a default macOS or Linux setup.
 
-There is no app to build or start. Next:
+Then install and start the app:
 
-1. Read the [product brief](docs/project-brief.md) to learn what is being built.
-2. Read [AGENTS.md](AGENTS.md) for the conventions, test rules and definition of done.
-3. Run the check under [Testing](#testing) to confirm that your copy is intact.
+```sh
+npm ci
+npm start
+```
+
+Open <http://localhost:4200>. Ctrl+C stops it, and `npm start -- --port 4300` uses another port.
+
+`npm ci` installs the packages of the repository's tools and of `frontend/`. Running `npm ci` and `npm start` inside
+`frontend/` does the same for the app alone.
+
+To contribute, read the [product brief](docs/project-brief.md) and [AGENTS.md](AGENTS.md) next.
 
 ## Local development
 
-You can edit the documents, agent instructions and skills today in any text editor.
+The app is an Angular and TypeScript workspace in `frontend/`. It is a static site with no backend.
+
+| Command, from `frontend/` | Purpose |
+| --- | --- |
+| `npm start` | Serve the app at <http://localhost:4200> and reload it on each change |
+| `npm run build` | Write the production build to `dist/run/browser/` |
+| `npm run format` | Format the files |
+
+**Band:** the app will use a simulated band, labelled as simulated, for demos and tests. No hardware is needed.
 
 To browse the epics and issues, run this from the repository root and open
 <http://127.0.0.1:4321>. It needs no install, and Ctrl+C stops it:
@@ -116,19 +129,9 @@ npm run issues
 
 The [issues guide](docs/issues/README.md) explains the viewer and how to add an issue.
 
-The app will be an Angular and TypeScript workspace in `frontend/`, with Three.js for the course.
-It will be a static site with no backend. **These commands do not work yet**, and their names may
-change when the workspace is added:
-
-| Planned command, run from `frontend/` | Purpose |
-| --- | --- |
-| `npm ci` | Install the dependencies |
-| `npm start` | Run the app locally |
-| `npm run build` | Create the production build |
-
 ## Testing
 
-The issues viewer has server tests and Playwright browser tests. Run them from the repository root:
+From the repository root, these run every required check of the issues viewer and the app:
 
 ```sh
 npm ci
@@ -136,7 +139,20 @@ npx playwright install chromium
 npm test
 ```
 
-A second check confirms that each agent instruction file still points to `AGENTS.md`:
+To run a part of the app's checks, use these from `frontend/`:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run verify` | All of the checks below, side by side where possible |
+| `npm test` | Unit tests |
+| `npm run e2e` | Playwright browser tests, on a build served as static files |
+| `npm run check` | Workspace rules, such as allowed imports. Needs `npm run build` first |
+| `npm run lint` | Lint rules, styles and types |
+| `npm run format:check` | Formatting |
+| `npm run check:checkout` | Copy the tracked files, install them and start the app. It takes longer and needs the network, so `npm test` leaves it out |
+
+Another check confirms that each agent instruction file still points to `AGENTS.md`. It prints nothing when every file is
+correct:
 
 ```sh
 for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md .cursorrules .windsurfrules; do
@@ -144,19 +160,7 @@ for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md .cursorrules .winds
 done
 ```
 
-It prints nothing when every file is correct and names any file that differs.
-
-These commands are planned and **do not work yet**:
-
-| Planned command, run from `frontend/` | Purpose |
-| --- | --- |
-| `npm test` | Run the unit tests |
-| `npm run e2e` | Run the Playwright browser tests |
-| `npm run lint` | Check lint rules and types |
-| `npm run format:check` | Check formatting |
-
-Browser tests will use the simulated band, so no hardware is needed. The
-[test rules](AGENTS.md#test-rules) apply to every change.
+The [test rules](AGENTS.md#test-rules) apply to every change.
 
 ## Repository layout
 
@@ -165,6 +169,7 @@ Browser tests will use the simulated band, so no hardware is needed. The
 | [AGENTS.md](AGENTS.md) | Shared instructions for all coding agents |
 | [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursorrules](.cursorrules), [.windsurfrules](.windsurfrules) | One-line pointers to `AGENTS.md`; do not edit |
 | [docs/](docs/) | Product brief, requirements, technical designs, issues, design link and other documents |
+| [frontend/](frontend/) | The app: an Angular workspace with the application and six libraries in `frontend/projects/` |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |

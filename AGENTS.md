@@ -74,7 +74,8 @@ earlier copy: use it as background only and never write to it.
 ## Repository structure
 
 The repository holds the brief, research, the requirements, the detailed designs, the journeys with
-their estimates, these instructions, the skills and the issues with their viewer. There is no application code or CI yet.
+their estimates, these instructions, the skills, the issues with their viewer, and the start of the app in `frontend/`.
+There is no CI yet.
 
 | Path | Contents |
 | --- | --- |
@@ -93,7 +94,10 @@ their estimates, these instructions, the skills and the issues with their viewer
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
-| [package.json](package.json) | Commands for the repository's tools. The app will have its own in `frontend/` |
+| [package.json](package.json) | Commands for the whole repository. The app has its own in `frontend/` |
+| [frontend/](frontend/) | Angular workspace: the application `run` and the libraries `domain`, `api`, `components`, `infrastructure`, `music` and `world` in `frontend/projects/`, browser tests in `frontend/e2e/`, and rule checks in `frontend/tools/checks/` |
+| [docs/adr/](docs/adr/) | Architecture decision records |
+| [docs/deployment.md](docs/deployment.md) | What a static host needs |
 | [docs/assets/](docs/assets/) | Template logos, not used by the README |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
@@ -102,11 +106,9 @@ Planned locations. The skills expect most of these paths, so use them as written
 
 | Planned path | Contents |
 | --- | --- |
-| `frontend/` | Angular workspace with the app and its libraries under `frontend/projects/` |
 | `tools/blender/` | Repeatable Blender scripts for the course and runners |
 | `docs/mocks/` | HTML mocks of every screen and state |
 | `docs/design-system/` | Tokens and components taken from the mocks |
-| `docs/adr/` | Architecture decision records |
 | `docs/hardware-checks.md` | Checks only the owner can do with the real band |
 
 ## Commands
@@ -118,15 +120,29 @@ git clone https://github.com/QuinntyneBrown/telo-run.git
 cd telo-run
 ```
 
-The issues viewer and its tests need Node.js 22 or later. Run these from the repository root:
+Run these from the repository root. The app needs Node.js 24.15 or later, or 22.22.3 or later in version 22:
 
 | Command | Purpose |
 | --- | --- |
+| `npm ci && npx playwright install chromium` | Install the packages of the tools and of `frontend/`, and the test browser |
+| `npm start` | Serve the app at `http://localhost:4200`. Add `-- --port 4300` for another port |
+| `npm test` | Run every required check: the issues viewer's tests and `npm run verify` of the app |
 | `npm run issues` | Browse the issues at `http://127.0.0.1:4321`. Needs no install; `PORT` changes the port |
-| `npm ci && npx playwright install chromium` | Install what the tests need |
-| `npm test` | Run every issues viewer test |
-| `npm run test:server` | Run only its server tests, over a temporary folder |
-| `npm run test:e2e` | Run only its Playwright tests, with every API call mocked |
+| `npm run test:server`, `npm run test:e2e` | Run only the issues viewer's server tests, or only its Playwright tests |
+
+Run these from `frontend/`:
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci`, `npm start` | Install and serve the app alone |
+| `npm run build` | Create the production build in `dist/run/browser/` |
+| `npm run verify` | Run every check below, side by side where possible |
+| `npm test` | Run the unit tests once, without watching |
+| `npm run e2e` | Run the Playwright acceptance tests on a build served as static files |
+| `npm run check` | Check the workspace rules on the sources and the production build |
+| `npm run lint` | Check lint rules, styles and types |
+| `npm run format:check`, `npm run format` | Check or repair the formatting |
+| `npm run check:checkout` | Install and start a copy of the tracked files. Run it when the setup or its commands change |
 
 After changing an instruction file, run this from the repository root. It prints nothing when every pointer is correct:
 
@@ -138,27 +154,18 @@ done
 
 ### Planned
 
-None of these commands work yet. Run them from `frontend/` once the Angular workspace exists.
-They need Node.js and npm. The names follow ride-one and the skills; the change that adds a
-command confirms its name here.
+This command does not work yet. Run it from `frontend/` once it is added:
 
 | Planned command | Purpose |
 | --- | --- |
-| `npm ci` | Install the locked dependencies |
-| `npm start` | Run the app locally |
-| `npm run build` | Create the production build |
-| `npm test` | Run the unit tests once, without watching |
-| `npm run e2e` | Run the Playwright acceptance tests |
 | `npm run parity` | Compare the approved designs, the mocks and the app pixel by pixel. Add `-- <screen>` for one screen |
-| `npm run lint` | Check lint rules and types |
-| `npm run format:check` | Check formatting |
 
 Course and runner models will be built with Blender 5.x scripts. Document each script's exact
 command here when it is added.
 
 ## Conventions
 
-These apply to the planned application code.
+These apply to the application code.
 
 - **Stack:** a static Angular and TypeScript app, with Three.js rendering through WebGPU and a
   WebGL2 fallback. Prefer current Angular practice: standalone components, signals and lazy routes.
@@ -178,12 +185,11 @@ These apply to the planned application code.
   running pace.
 - **Offline:** everything except YouTube works offline after the first load.
 - **YouTube:** follow the player's terms and say when a video is unavailable.
-- **Decisions:** record a significant technical choice in `docs/adr/` (planned).
+- **Decisions:** record a significant technical choice in [docs/adr/](docs/adr/).
 - **Writing:** use plain language in documents and the interface. Check every path, command and
   link against the checkout.
 
-When generating the workspace, pass `--ai-config=none` to `ng new`, whatever the
-`angular-new-app` skill suggests. Other values write agent instruction files. Keep the
+The workspace was made with `--ai-config=none`, because other values write agent instruction files. Keep the
 root `.gitignore` covering dependencies, build output and test reports.
 
 ## Issue tracking
@@ -324,9 +330,8 @@ Follow this order for every slice:
   handing off. During implementation, check for unpushed work at least every 15 minutes. If it
   cannot be pushed, record why and check again. Never publish an empty or broken commit.
 - **Before every push:** review the outgoing commits, fetch, and rebase your own commits onto the
-  latest `main`. Run all required checks on that exact revision, and fix failures first. Until the
-  application exists, the checks are `npm test`, the pointer check above and a review of paths and
-  links.
+  latest `main`. Run all required checks on that exact revision, and fix failures first. They are
+  `npm test` from the repository root, the pointer check above and a review of paths and links.
 - **Safety:** use a normal push. Never force-push, bypass protections, discard someone else's work
   or weaken tests.
 - **After every push:** fetch, then confirm that `origin/main` is your commit or contains it.

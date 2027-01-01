@@ -1,0 +1,31 @@
+// First values, read from the round 1 pictures. The design system replaces them.
+:root {
+  color-scheme: light;
+
+  --ground: #fff;
+  --ink: #10292e;
+  --ink-muted: #515151;
+  --line: #6b6b6b;
+  --you: #ff6f92;
+  --font: archivo, system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-strong: 700;
+  --weight-display: 800;
+  --text-body: 1.125rem;
+  --text-label: 1.25rem;
+  --text-title: clamp(1.5rem, 4vw, 2.75rem);
+  --text-display: clamp(2.25rem, 6vw, 4rem);
+  --text-metric: clamp(2.25rem, 8vw, 5.5rem);
+  --text-count: clamp(6rem, 24vw, 12rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.75rem;
+  --space-5: 3rem;
+  --control: 4.5rem;
+  --control-large: 7.5rem;
+  --radius: 0.75rem;
+  --stroke: 2px;
+  --stroke-you: 8px;
+  --focus: 3px;
+}

@@ -1,0 +1,39 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "paths": {
+      "@telo-run/api": ["./projects/api/src/public-api.ts"],
+      "@telo-run/components": ["./projects/components/src/public-api.ts"],
+      "@telo-run/domain": ["./projects/domain/src/public-api.ts"],
+      "@telo-run/infrastructure": ["./projects/infrastructure/src/public-api.ts"],
+      "@telo-run/music": ["./projects/music/src/public-api.ts"],
+      "@telo-run/world": ["./projects/world/src/public-api.ts"]
+    },
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "types": []
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true,
+    "strictStandalone": true
+  },
+  "files": [],
+  "references": [
+    { "path": "./projects/run/tsconfig.app.json" },
+    { "path": "./projects/run/tsconfig.spec.json" }
+  ]
+}

@@ -1,0 +1,7 @@
+/dist/
+/out-tsc/
+/coverage/
+/.angular/
+/test-results/
+/playwright-report/
+node_modules/

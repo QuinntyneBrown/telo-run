@@ -1,0 +1,18 @@
+.not-found-page {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: var(--space-4);
+}
+
+.not-found-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}
+
+.not-found-page__home {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  font-weight: var(--weight-strong);
+}
