@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Protect the browser
+class Checked<T> {
+  +ok: boolean
+  +value: T
+  +reason: string
+}
+class Boundary <<functions>> {
+  +decodeHeartRate(bytes): HeartRateFrame | null
+  +decode(frame): FitProMessage | null
+  +videoIdFrom(text): VideoIdResult
+  +readExport(files): ImportCheck
+  +checkCourse(json): CourseCheck
+  +check(area, record): Checked<T>
+  +plainText(text, limit): string
+}
+class HeaderSet {
+  +csp: Map<Directive, Source[]>
+  +others: Map<string, string>
+}
+class HeaderCheck <<script>> {
+  +compare(headers, rules): Problem[]
+}
+Boundary --> Checked
+HeaderCheck ..> HeaderSet
+@enduml

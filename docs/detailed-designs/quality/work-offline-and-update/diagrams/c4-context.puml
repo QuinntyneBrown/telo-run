@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Work offline and update
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(host, "Static host", "Serves the published files over HTTPS")
+Rel(runner, telo, "Runs without a network in")
+Rel(telo, host, "Checks for new versions at")
+@enduml

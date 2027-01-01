@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — A capture corrects an interpretation
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Owner as o
+actor Builder as b
+box "Build tools" #F2F4F7
+  participant "scrubCapture" as scr
+  participant "fitpro-captures.spec.ts" as spec
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "FITPRO_FACTS" as facts
+end box
+box "Outside the app" #FEF3F2
+  participant "hardware-checks.md" as list
+end box
+o -> b : Recording, and "the band showed 71"
+b -> scr : Recording
+scr --> b : Frame without names, dates and body readings
+b -> spec : Add frame, expect 71
+spec --> b : Fails with the old meaning
+b -> facts : Correct the offset
+spec --> b : Passes
+b -> list : New meaning and date
+opt frame agrees with the old meaning
+  spec --> b : Passes at once
+  b -> list : confirmed, with date
+end
+@enduml

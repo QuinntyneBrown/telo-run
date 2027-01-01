@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Keep height and weight
+class Profile {
+  +heightCm: number | null
+  +birthYear: number | null
+  +sex: 'female' | 'male' | null
+  +goalKg: number | null
+}
+class WeightEntry {
+  +date: LocalDate
+  +kg: number
+}
+class BodyStore {
+  +profile: Signal<Profile>
+  +weights: Signal<WeightEntry[]>
+  +saveProfile(part): Promise<SaveResult>
+  +addWeight(entry): Promise<Replaced | null>
+  +removeWeight(date): Promise<void>
+  +undo(): Promise<void>
+}
+class BodyRules <<functions>> {
+  +readNumber(text): number | null
+  +checkHeight(cm): Problem | null
+  +checkWeight(kg): Problem | null
+  +weightFor(log, day): number | null
+}
+interface ProfileRepository
+interface WeightRepository
+BodyStore --> Profile
+BodyStore "1" --> "*" WeightEntry
+BodyStore ..> BodyRules
+BodyStore --> ProfileRepository
+BodyStore --> WeightRepository
+@enduml

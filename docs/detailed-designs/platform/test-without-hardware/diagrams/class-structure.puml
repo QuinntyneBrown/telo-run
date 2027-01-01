@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Test without hardware
+class TestFixtures {
+  +app: App
+  +clock: ClockDriver
+  +band: BandDriver
+  +youtube: YouTubeStub
+  +courseFiles: CourseMock
+  +storedData: DataSeeder
+  +network: NetworkDriver
+}
+class App {
+  +home: HomePage
+  +setup: RaceSetupPage
+  +run: RunPage
+  +results: ResultsPage
+}
+class RunPage {
+  +speed: SpeedControl
+  +standings: Standings
+  +music: MusicPanel
+  +pause(): Promise<void>
+  +metric(name): MetricTile
+}
+class Trace {
+  +requirement: string
+  +criterion: number
+  +paths: string[]
+}
+class VerifyReport {
+  +commit: string
+  +steps: StepResult[]
+}
+TestFixtures --> App
+App *-- RunPage
+VerifyReport ..> Trace
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Chart progress
+Container_Boundary(b_run, "run application") {
+  Component(page, "ProgressPage", "Angular component", "Range and charts")
+  Component(store, "ProgressStore", "Signal store", "Runs, weights, range")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(ser, "progressSeries", "Function", "Buckets, sums, averages")
+  Component(sen, "chartSentence", "Function", "Sentence")
+  Component(tick, "axisTicks", "Function", "Round ticks that fit")
+}
+Container_Boundary(b_components, "components library") {
+  Component(card, "ChartCard", "Angular component", "Title, sentence, table")
+  Component(line, "LineChart", "Angular component", "SVG, keyboard")
+  Component(bar, "BarChart", "Angular component", "SVG, keyboard")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "RunRepository", "LocalStore client", "Summaries")
+}
+Rel(page, store, "Reads")
+Rel(store, repo, "Loads with")
+Rel(store, ser, "Builds with")
+Rel(page, card, "Shows")
+Rel(card, sen, "Sums up with")
+Rel(card, line, "Shows")
+Rel(card, bar, "Shows")
+Rel(line, tick, "Places ticks with")
+@enduml

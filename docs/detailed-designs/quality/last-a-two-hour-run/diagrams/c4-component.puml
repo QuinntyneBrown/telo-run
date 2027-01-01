@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Last a two-hour run
+Container_Boundary(b_run, "run application") {
+  Component(page, "RunPage", "Angular component", "Owns view and shortcuts")
+  Component(session, "RunSession", "Service", "Owns clock, worker and draft")
+}
+Container_Boundary(b_world, "world library") {
+  Component(world, "CourseWorld", "Three.js", "Owns graphics memory")
+}
+Container_Boundary(b_music, "music library") {
+  Component(yt, "YouTubePlayer", "Adapter", "Owns the frame")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(track, "RunTrack", "Class", "Bounded arrays")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(res, "Resources", "Class", "Release functions")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(soak, "soak.check.mjs", "Node.js, Playwright", "Two real hours")
+}
+Container_Boundary(b_e2e, "e2e tests") {
+  Component(cnt, "ResourceCounter", "Support class", "Counts what is open")
+}
+Rel(page, res, "Empties when it closes")
+Rel(session, res, "Empties when it ends")
+Rel(world, res, "Empties when it closes")
+Rel(yt, res, "Empties when it closes")
+Rel(session, track, "Records in")
+Rel(soak, cnt, "Uses")
+Rel(cnt, page, "Counts after leaving")
+@enduml

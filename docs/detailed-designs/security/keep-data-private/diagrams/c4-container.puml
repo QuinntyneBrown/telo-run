@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Keep data private
+Person(runner, "Runner", "Reads the privacy page")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Privacy page and log")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Data and the last 200 errors")
+}
+System_Ext(host, "Static host", "Static files only")
+System_Ext(youtube, "YouTube", "Optional music")
+Rel(runner, app, "Uses without an account")
+Rel(app, idb, "Keeps data in")
+Rel(app, host, "Downloads from", "HTTPS")
+Rel(app, youtube, "Plays after consent", "HTTPS")
+@enduml

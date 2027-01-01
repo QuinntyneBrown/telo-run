@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Test without hardware
+Container_Boundary(b_tools, "tools") {
+  Component(ver, "verify.mjs", "Node.js", "All checks in order")
+  Component(tr, "traces.check.mjs", "Node.js", "Requirement to test")
+  Component(rul, "test-rules.check.mjs", "Node.js", "Forbidden forms")
+  Component(cov, "coverage.check.mjs", "Node.js", "90 % of branches")
+}
+Container_Boundary(b_e2e, "e2e tests") {
+  Component(fix, "test.ts", "Playwright fixtures", "Mocks, clock, band")
+  Component(pages, "Page objects", "TypeScript", "Locators and actions")
+  Component(specs, "Specs", "Playwright", "Visible outcomes")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(units, "Unit tests", "Vitest", "Exact inputs and outputs")
+}
+Rel(ver, tr, "Runs")
+Rel(ver, rul, "Runs")
+Rel(ver, cov, "Runs")
+Rel(ver, specs, "Runs")
+Rel(ver, units, "Runs")
+Rel(specs, fix, "Start with")
+Rel(specs, pages, "Act through")
+Rel(rul, specs, "Searches")
+Rel(tr, specs, "Reads headers of")
+Rel(cov, units, "Measures")
+@enduml

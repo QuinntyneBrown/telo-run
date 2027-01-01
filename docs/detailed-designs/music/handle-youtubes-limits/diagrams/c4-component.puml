@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Handle YouTube's limits
+Container_Boundary(b_components, "components library") {
+  Component(notice, "YouTubeNotice", "Angular component", "Asks first")
+  Component(msg, "MusicMessage", "Angular component", "One message, one action")
+}
+Container_Boundary(b_run, "run application") {
+  Component(cons, "YouTubeConsent", "Service", "Remembers the answer")
+  Component(ctl, "MusicController", "Service", "Plays, skips, stops")
+}
+Container_Boundary(b_music, "music library") {
+  Component(yt, "YouTubePlayer", "IFrame API adapter", "Loads and listens")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(fail, "playerFailure", "Function", "Code to kind")
+  Component(round, "FailureRound", "Class", "One try for each entry")
+}
+Rel(ctl, cons, "Checks")
+Rel(cons, notice, "Opens when there is no answer")
+Rel(ctl, yt, "Plays with")
+Rel(yt, cons, "Loads only with")
+Rel(yt, fail, "Reads errors with")
+Rel(ctl, round, "Counts failures in")
+Rel(msg, ctl, "Shows the failure of")
+@enduml

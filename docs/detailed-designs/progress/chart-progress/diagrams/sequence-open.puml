@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Progress opens and a range changes
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "ProgressPage" as page
+  participant "ProgressStore" as store
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "progressSeries" as ser
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+end box
+box "Frontend — components library" #EFF8FF
+  participant "ChartCard" as card
+end box
+r -> page : Open progress
+page -> store : load()
+store -> repo : summaries()
+repo --> store : Runs
+store -> ser : 3 months, each metric
+ser --> card : Series with gaps (AC2, AC5)
+card --> r : Sentence, chart, table button
+r -> page : All time
+page -> store : setRange(all)
+store -> ser : Again
+ser --> card : Months
+r -> card : Show as table (1 press)
+card --> r : Dates and values
+@enduml

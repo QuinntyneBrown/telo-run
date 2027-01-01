@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Last a two-hour run
+class Resources {
+  -releases: Release[]
+  +add(release): void
+  +releaseAll(): void
+}
+class RunSession
+class CourseWorld
+class YouTubePlayer
+class RunPage
+class RunTrack {
+  -values: Float64Array
+  +push(value): void
+  +length: number
+}
+class SoakReport {
+  +heapMb: number[]
+  +frameMs: number[]
+  +errors: string[]
+}
+RunSession *-- Resources
+CourseWorld *-- Resources
+YouTubePlayer *-- Resources
+RunPage *-- Resources
+RunSession *-- RunTrack
+@enduml

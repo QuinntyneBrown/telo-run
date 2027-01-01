@@ -1,0 +1,25 @@
+@startuml
+title UML sequence behaviour — A new version arrives during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Browser" #F2F4F7
+  participant "Service worker" as sw
+end box
+box "Frontend — run application" #E0F2FE
+  participant "AppUpdates" as upd
+  participant "RunActivity" as act
+end box
+actor Runner as r
+sw -> upd : Version ready
+upd -> act : Run in progress?
+act --> upd : yes
+upd -> upd : Wait
+act -> upd : Run ended and results left
+upd --> r : "A new version is ready"
+r -> upd : Update now
+upd -> sw : activateUpdate()
+upd -> upd : Reload, adopt unchanged course files
+@enduml

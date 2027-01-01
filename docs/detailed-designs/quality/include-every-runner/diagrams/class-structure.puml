@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Include every runner
+interface Announcer {
+  +say(text, urgency, key?): void
+}
+class LiveAnnouncer {
+  -waiting: Map<string, string>
+}
+class RaceAnnouncer {
+  -lastPlaceAt: number
+  +on(event: RaceEvent, at): void
+}
+interface MotionPolicy {
+  +reduced: Signal<boolean>
+}
+class DeviceMotionPolicy {
+  +setting: Signal<'device' | 'reduced' | 'full'>
+}
+class FocusKeeper {
+  +enter(panel): void
+  +leave(): void
+}
+class CourseDescription {
+  +frame: Input<RaceFrame>
+  +text: Signal<string>
+}
+Announcer <|.. LiveAnnouncer
+MotionPolicy <|.. DeviceMotionPolicy
+RaceAnnouncer --> Announcer
+CourseDescription ..> RaceAnnouncer
+@enduml

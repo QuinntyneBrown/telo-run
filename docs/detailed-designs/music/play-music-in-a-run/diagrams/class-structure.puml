@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Play music in a run
+enum MusicMode {
+  none
+  video
+  audio
+}
+enum Repeat {
+  off
+  all
+  one
+}
+class MusicController {
+  +mode: Signal<MusicMode>
+  +current: Signal<PlaylistEntry | null>
+  +setMode(mode): Promise<void>
+  +play(entry): Promise<void>
+  +next(): void
+  +previous(): void
+}
+interface MusicPlayer {
+  +state: Signal<PlayerState>
+  +play(entry): Promise<void>
+  +pause(): void
+  +resume(): void
+  +setVolume(percent): void
+  +close(): void
+}
+class YouTubePlayer
+class PlayerHost
+class NextEntry <<function>> {
+  +nextEntry(list, current, repeat): PlaylistEntry | null
+}
+MusicPlayer <|.. YouTubePlayer
+MusicController --> MusicPlayer
+MusicController --> MusicMode
+MusicController --> Repeat
+MusicController ..> NextEntry
+YouTubePlayer --> PlayerHost
+@enduml

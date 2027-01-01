@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Follow weight over time
+class WeightCardView {
+  +points: WeightEntry[]
+  +trend: TrendPoint[]
+  +goalKg: number | null
+  +changeText: string | null
+  +goalText: string | null
+  +emptyText: string | null
+}
+class WeightFunctions <<functions>> {
+  +weightTrend(log): TrendPoint[]
+  +weightSummary(log, goal): WeightSummary
+}
+class WeightSummary {
+  +changeKg: number | null
+  +since: LocalDate | null
+  +toGoalKg: number | null
+}
+class TrendPoint {
+  +date: LocalDate
+  +kg: number
+}
+class KindWords <<constants>>
+WeightFunctions --> WeightSummary
+WeightFunctions --> TrendPoint
+WeightCardView "1" *-- "*" TrendPoint
+WeightCardView ..> KindWords
+WeightCardView ..> WeightSummary
+@enduml

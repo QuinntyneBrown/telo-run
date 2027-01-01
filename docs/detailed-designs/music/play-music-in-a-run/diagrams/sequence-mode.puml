@@ -1,0 +1,39 @@
+@startuml
+title UML sequence behaviour — The runner hides the picture in the middle of a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "MusicBar" as bar
+  participant "MusicPanel" as panel
+end box
+box "Frontend — run application" #E0F2FE
+  participant "MusicController" as ctl
+  participant "PlayerHost" as host
+end box
+box "Frontend — music library" #FDF2FA
+  participant "YouTubePlayer" as yt
+end box
+box "Outside the app" #FEF3F2
+  participant "YouTube" as you
+end box
+r -> bar : Playlist (press 1)
+bar -> panel : Open beside the metrics
+r -> panel : Audio (press 2) (L2-071 AC2)
+panel -> ctl : setMode(audio)
+ctl -> host : Class hidden, inert
+host --> r : "Playing from YouTube" and a link
+note over yt, you : Playback goes on in the same frame
+r -> bar : Next (1 press)
+bar -> ctl : next()
+ctl -> yt : play(entry)
+yt -> you : loadVideoById
+opt No music
+  r -> panel : No music
+  ctl -> yt : close()
+  yt -> host : Remove the frame
+end
+@enduml

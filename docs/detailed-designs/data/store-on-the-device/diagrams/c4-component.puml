@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Store on the device
+Container_Boundary(b_run, "run application") {
+  Component(health, "StorageHealth", "Service", "Status and messages")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(open, "openStore", "Function", "Chooses and migrates")
+  Component(repos, "Repositories", "Classes", "One for each kind of data")
+  Component(space, "SpaceMaker", "Service", "Frees course files")
+  Component(idbs, "IndexedDbStore", "Class", "In the browser")
+  Component(mems, "MemoryStore", "Class", "For the session, and for tests")
+}
+Container_Boundary(b_api, "api library") {
+  Component(ls, "LocalStore", "Interface", "Read, list, transact")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(mig, "migrations", "Functions", "Version to version")
+  Component(val, "validators", "Functions", "Check each record")
+}
+Rel(repos, ls, "Use")
+Rel(idbs, ls, "Implements")
+Rel(mems, ls, "Implements")
+Rel(open, idbs, "Tries first")
+Rel(open, mems, "Falls back to")
+Rel(open, mig, "Runs")
+Rel(repos, val, "Check with")
+Rel(repos, space, "Ask when full")
+Rel(health, open, "Reads the status of")
+@enduml

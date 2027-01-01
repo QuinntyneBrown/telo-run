@@ -1,0 +1,30 @@
+@startuml
+title UML sequence behaviour — A finished run does not fit
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+  participant "ResultsPage" as page
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+  participant "SpaceMaker" as space
+end box
+session -> repo : save(run)
+repo --> session : full
+session -> space : makeRoom()
+space -> space : Delete course cache (AC3)
+session -> repo : save(run) again
+alt fits
+  repo --> page : Saved
+else still full
+  repo --> session : full
+  session --> page : "Not stored yet": Export, Free space, Try again (AC1)
+  r -> page : Try again
+  page -> repo : save(run)
+end
+@enduml

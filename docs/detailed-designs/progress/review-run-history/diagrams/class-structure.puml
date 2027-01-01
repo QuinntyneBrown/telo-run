@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Review run history
+class RunSummary {
+  +id: RunId
+  +date: string
+  +type: RunType
+  +distanceM: number
+  +runningMs: number
+  +place: number | null
+  +bests: Map<BestDistance, number>
+}
+class BestEffort {
+  +distance: BestDistance
+  +ms: number
+  +run: RunId
+  +date: string
+}
+class Best <<functions>> {
+  +bestStretch(points, distanceM): Stretch | null
+  +bestEfforts(summaries): BestEffort[]
+}
+class HistoryStore {
+  +runs: Signal<RunSummary[]>
+  +remove(id): Promise<void>
+  +undo(): Promise<void>
+}
+interface RunRepository
+HistoryStore "1" --> "*" RunSummary
+HistoryStore --> RunRepository
+HistoryStore ..> Best
+Best --> BestEffort
+@enduml

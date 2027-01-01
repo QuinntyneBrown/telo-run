@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Test without hardware
+Person(builder, "Builder", "Runs verify before a push")
+System_Boundary(telo, "Telo Run") {
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Test runners and rule checks")
+  Container(dist, "Static build", "HTML, CSS, JavaScript, GLB", "Build under test")
+}
+System_Ext(github, "GitHub", "Repeats the checks")
+Rel(builder, checks, "Runs")
+Rel(checks, dist, "Serves and drives")
+Rel(github, checks, "Runs on each push")
+@enduml

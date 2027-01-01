@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Work offline and update
+Person(runner, "Runner", "Runs offline and accepts updates")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Downloader, offline card and updates")
+  Container(sw, "Service worker", "Angular service worker", "App shell of one version")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Course files of one version")
+}
+System_Ext(host, "Static host", "New versions")
+Rel(runner, app, "Uses offline")
+Rel(sw, app, "Serves the shell to")
+Rel(sw, host, "Checks for versions at", "HTTPS")
+Rel(app, host, "Downloads course files from", "HTTPS")
+Rel(app, cache, "Stores files in")
+@enduml

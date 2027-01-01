@@ -1,0 +1,31 @@
+@startuml
+title UML sequence behaviour — The runner opens progress
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "ProgressPage" as page
+  participant "HideWeight" as hide
+  participant "BodyStore" as store
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "weightTrend and weightSummary" as fn
+end box
+box "Frontend — components library" #EFF8FF
+  participant "WeightCard" as card
+end box
+r -> page : Open progress
+page -> hide : hidden?
+alt weight hidden
+  hide --> page : yes
+  page --> r : Running only, and where to show weight again
+else shown
+  page -> store : Log and goal
+  store -> fn : 80.0, 79.0, 78.0 on days 1, 4, 7
+  fn --> card : Trend 79.0, 2.0 kg less (L2-076 AC4)
+  card --> r : Chart, goal line and sentence
+end
+@enduml

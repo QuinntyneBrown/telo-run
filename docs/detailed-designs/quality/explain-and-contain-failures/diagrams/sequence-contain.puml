@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — The course and storage fail together
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+  participant "guard" as guard
+  participant "Messages" as msgs
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseScene" as scene
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunDraftWriter" as draft
+  participant "DeviceLog" as log
+end box
+actor Runner as r
+session -> guard : scene: show(frame)
+guard -> scene : show(frame)
+scene --> guard : throws
+guard -> log : sceneFailed
+guard -> msgs : show(courseFailed)
+session -> guard : draft: save()
+guard -> draft : save()
+draft --> guard : full
+guard -> msgs : show(draftNotSaved)
+session --> r : Time, distance, speed and pause go on
+msgs --> r : One message at a time
+note over session : Next tick as usual
+@enduml

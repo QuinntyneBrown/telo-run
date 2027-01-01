@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Explain and contain failures
+class FailureText {
+  +happened: string
+  +stillWorks: string
+  +todo: string
+  +action: ActionName | null
+}
+class Message {
+  +key: FailureKey
+  +text: FailureText
+  +kind: 'notice' | 'action'
+  +since: number
+}
+class Messages {
+  +current: Signal<Message[]>
+  +show(key, facts): void
+  +resolve(key): void
+}
+class Guard <<function>> {
+  +guard(part, work): void
+}
+class AppErrorHandler {
+  +handleError(error): void
+}
+interface AppLog
+Messages "1" *-- "*" Message
+Message --> FailureText
+Guard ..> Messages
+Guard ..> AppLog
+AppErrorHandler ..> AppLog
+@enduml

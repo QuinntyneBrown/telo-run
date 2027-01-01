@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Keep data private
+Container_Boundary(b_run, "run application") {
+  Component(page, "PrivacyPage", "Angular component", "Plain statements")
+}
+Container_Boundary(b_api, "api library") {
+  Component(log, "AppLog", "Interface", "Fixed names and facts")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(dlog, "DeviceLog", "Service", "Last 200 on the device")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(c1, "privacy.check.mjs", "Node.js", "Other origins and trackers")
+  Component(c2, "dependencies.check.mjs", "Node.js", "Known vulnerabilities")
+  Component(c3, "static-only.check.mjs", "Node.js", "No server code")
+  Component(c4, "no-database-in-tests.check.mjs", "Node.js", "Rule for a later backend")
+}
+Container_Boundary(b_host, "static build") {
+  Component(dist, "Static build", "Files", "What is published")
+}
+Rel(dlog, log, "Implements")
+Rel(c1, dist, "Searches")
+Rel(c2, dist, "Checks packages shipped in")
+Rel(c3, dist, "Lists")
+Rel(c4, dlog, "Checks the tests of every library, such as")
+Rel(page, log, "Links to")
+@enduml

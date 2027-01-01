@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Chart progress
+Person(runner, "Runner", "Looks at change over time")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Series rules and charts")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Run summaries and weights")
+}
+Rel(runner, app, "Reads progress in")
+Rel(app, idb, "Reads summaries and weights from")
+@enduml

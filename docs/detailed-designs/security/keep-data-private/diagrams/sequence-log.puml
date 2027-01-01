@@ -1,0 +1,23 @@
+@startuml
+title UML sequence behaviour — An error is logged without personal values
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "Any part" as part
+  participant "guard()" as guard
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "DeviceLog" as log
+end box
+part -> guard : throws Error("weight 70.3 not valid")
+guard -> log : error(unexpectedError, screen run, file body-rules.ts)
+log -> log : Keep name, screen, file and time
+log -> log : Drop message and values
+alt more than 200
+  log -> log : Remove the oldest
+end
+guard --> part : The rest goes on
+@enduml

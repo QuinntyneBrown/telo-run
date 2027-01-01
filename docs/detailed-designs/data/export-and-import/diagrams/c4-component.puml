@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Export and import
+Container_Boundary(b_run, "run application") {
+  Component(page, "DataPage", "Angular component", "Actions and questions")
+  Component(store, "DataStore", "Signal store", "Steps of an import")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(exp, "exportData", "Function", "Records to file form")
+  Component(rd, "readExport", "Function", "Checks a file")
+  Component(plan, "planImport", "Function", "What would change")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(wr, "ExportWriter", "Service", "Batches and parts")
+  Component(imp, "Importer", "Service", "One transaction")
+  Component(sav, "BrowserFileSaver", "Service", "Download")
+  Component(ls, "LocalStore", "Interface", "Stored records")
+}
+Rel(page, store, "Uses")
+Rel(store, wr, "Exports with")
+Rel(wr, exp, "Shapes with")
+Rel(wr, ls, "Reads")
+Rel(wr, sav, "Saves with")
+Rel(store, rd, "Checks files with")
+Rel(store, plan, "Plans with")
+Rel(store, imp, "Writes with")
+Rel(imp, ls, "transact")
+@enduml

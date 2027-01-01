@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Review run history
+Person(runner, "Runner", "Looks back and deletes")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "History list, bests and results")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Summaries and points")
+}
+Rel(runner, app, "Opens history in")
+Rel(app, idb, "Reads summaries, then points from")
+@enduml

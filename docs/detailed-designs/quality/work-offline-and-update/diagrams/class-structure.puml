@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Work offline and update
+class OfflineDownloader {
+  +status: Signal<OfflineStatus>
+  +start(): Promise<void>
+  +pause(): void
+}
+class OfflineStatus {
+  +state: OfflineState
+  +bytesLeft: number
+}
+class CourseAssetStore {
+  +missing(): Promise<AssetFile[]>
+  +adopt(oldVersion): Promise<void>
+}
+class AppUpdates {
+  +offered: Signal<boolean>
+  +apply(): Promise<void>
+}
+interface RunActivity {
+  +active: Signal<boolean>
+}
+class AssetManifest {
+  +version: string
+}
+OfflineDownloader --> CourseAssetStore
+OfflineDownloader --> OfflineStatus
+CourseAssetStore --> AssetManifest
+AppUpdates --> RunActivity
+OfflineDownloader --> RunActivity
+@enduml

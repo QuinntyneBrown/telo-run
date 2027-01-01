@@ -1,0 +1,35 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Structure the workspace
+Container_Boundary(b_run, "run application") {
+  Component(cfg, "app.config.ts", "TypeScript", "Binds interfaces")
+  Component(pages, "Pages", "Angular components", "Lazy routes")
+}
+Container_Boundary(b_components, "components library") {
+  Component(comp, "components", "Library", "Views and tokens")
+}
+Container_Boundary(b_api, "api library") {
+  Component(api, "api", "Library", "Interfaces")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(dom, "domain", "Library", "Pure rules")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(inf, "infrastructure", "Library", "Browser services")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(c1, "library-imports.check.mjs", "Node.js", "Allowed imports")
+  Component(c2, "components.check.mjs", "Node.js", "Folders, BEM, tokens")
+  Component(c3, "clean-checkout.check.mjs", "Node.js", "Documented commands")
+}
+Rel(cfg, inf, "Binds")
+Rel(cfg, api, "To tokens of")
+Rel(pages, comp, "Use")
+Rel(comp, api, "Uses types of")
+Rel(inf, api, "Implements")
+Rel(api, dom, "Uses types of")
+Rel(c1, dom, "Checks imports of")
+Rel(c2, comp, "Checks")
+Rel(c3, pages, "Opens the app and its")
+@enduml

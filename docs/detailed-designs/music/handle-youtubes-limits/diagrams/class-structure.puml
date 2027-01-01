@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Handle YouTube's limits
+enum PlayerFailure {
+  unavailable
+  cannotPlay
+  unreachable
+  needsPress
+}
+class FailureRound {
+  -failed: Set<string>
+  +fail(entry, listSize): 'tryNext' | 'stop'
+  +played(): void
+}
+class PlayerFailureRule <<function>> {
+  +playerFailure(code | timeout): PlayerFailure
+}
+class YouTubeConsent {
+  +accepted: Signal<boolean>
+  +ask(): Promise<boolean>
+  +withdraw(): void
+}
+class YouTubePlayer {
+  +play(entry): Promise<void>
+  +close(): void
+}
+class MusicController
+MusicController --> YouTubeConsent
+MusicController --> FailureRound
+MusicController --> YouTubePlayer
+YouTubePlayer ..> PlayerFailureRule
+PlayerFailureRule --> PlayerFailure
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Fit every screen
+Container_Boundary(b_run, "run application") {
+  Component(page, "RunPage", "Angular component", "Fills the areas")
+  Component(keys, "Shortcuts", "Service", "One list of keys")
+  Component(stack, "PanelStack", "Service", "One open panel, focus back")
+  Component(help, "HelpPage", "Angular component", "Shows the list")
+}
+Container_Boundary(b_components, "components library") {
+  Component(lay, "RunLayout", "Angular component", "Areas for each class")
+  Component(tok, "tokens.scss", "SCSS", "Sizes")
+  Component(ctl, "Controls", "Angular components", "Large targets")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(fs, "BrowserFullScreen", "Service", "Enter and leave")
+}
+Rel(page, lay, "Arranges with")
+Rel(lay, tok, "Sizes from")
+Rel(ctl, tok, "Size from")
+Rel(lay, ctl, "Places")
+Rel(page, keys, "Registers")
+Rel(keys, stack, "Closes panels through")
+Rel(help, keys, "Lists")
+Rel(page, fs, "Uses")
+@enduml

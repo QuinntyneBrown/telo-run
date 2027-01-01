@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Keep height and weight
+Person(runner, "Runner", "Enters height and weight")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Forms, rules and weight log")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Profile and weights")
+}
+Rel(runner, app, "Enters body values in")
+Rel(app, idb, "Stores values in")
+@enduml

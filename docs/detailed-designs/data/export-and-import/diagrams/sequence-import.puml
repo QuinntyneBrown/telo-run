@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — A file is merged
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "DataPage" as page
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "readExport" as rd
+  participant "planImport" as plan
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "Importer" as imp
+  database "LocalStore" as dbs
+end box
+r -> page : Choose file
+page -> rd : readExport(files)
+alt refused
+  rd --> page : Reason and place (AC4)
+  page --> r : Nothing was changed
+else ok
+  rd --> page : 42 runs, 18 weights (AC2)
+  page --> r : Merge or replace
+  r -> page : Merge
+  page -> plan : planImport(data, stored, merge)
+  plan --> page : 40 new, 2 the same, 1 weight clash
+  page --> r : Keep mine or use the file's (AC3)
+  r -> page : Keep mine
+  page -> imp : run(plan)
+  imp -> dbs : transact(all areas)
+  alt works
+    dbs --> page : Saved
+  else fails part way
+    dbs --> page : All undone (AC5)
+  end
+end
+@enduml

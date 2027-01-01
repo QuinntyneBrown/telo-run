@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Protect the browser
+Person(runner, "Runner", "Uses the app")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Boundary checks")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Compare headers and code")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Stored data, checked when read")
+}
+System_Ext(host, "Static host", "Sends headers")
+Rel(runner, app, "Uses")
+Rel(host, app, "Serves with headers", "HTTPS")
+Rel(app, idb, "Checks records from")
+Rel(checks, host, "Check headers for")
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Chart progress
+class Series {
+  +name: string
+  +unit: string
+  +marker: Marker
+  +points: SeriesPoint[]
+}
+class SeriesPoint {
+  +bucket: Bucket
+  +value: number | null
+  +simulated: boolean
+}
+class Bucket {
+  +from: LocalDate
+  +to: LocalDate
+  +label: string
+}
+class SeriesRules <<functions>> {
+  +progressSeries(runs, range, metric, today): Series
+  +chartSentence(series): string
+  +axisTicks(min, max, pixels): Tick[]
+}
+class ChartCard {
+  +series: Input<Series[]>
+  +asTable: Signal<boolean>
+}
+Series "1" *-- "*" SeriesPoint
+SeriesPoint *-- Bucket
+SeriesRules --> Series
+ChartCard --> Series
+@enduml

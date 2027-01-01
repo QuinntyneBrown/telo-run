@@ -26,7 +26,7 @@ Local terms:
   to the chosen view within 6 seconds.
 - **`ViewButtons`** (`components`) — "Follow", "Eyes" and "Wide", one press each. The choice is stored.
 - **`MotionPolicy`** (`api`) — says whether motion is reduced
-  (include every runner).
+  ([include every runner](../../quality/include-every-runner/README.md)).
 
 | View | Place | Looks at |
 | --- | --- | --- |

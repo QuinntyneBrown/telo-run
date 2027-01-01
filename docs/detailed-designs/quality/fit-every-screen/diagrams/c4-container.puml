@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Fit every screen
+Person(runner, "Runner", "Touches or types while running")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Layouts, tokens and shortcuts")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Letter shortcuts on or off")
+}
+System_Ext(device, "Tablet system", "Size, orientation and full screen")
+Rel(runner, app, "Controls")
+Rel(device, app, "Tells its size to")
+Rel(app, idb, "Stores the setting in")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Play music in a run
+Person(runner, "Runner", "Chooses, plays and skips")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Music controller, bar and panel")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Mode, repeat, volume and playlist")
+}
+System_Ext(youtube, "YouTube", "Player script and frame")
+Rel(runner, app, "Controls music in")
+Rel(app, youtube, "Plays through", "IFrame API")
+Rel(app, idb, "Stores choices in")
+@enduml

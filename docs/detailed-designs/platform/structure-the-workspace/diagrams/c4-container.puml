@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Structure the workspace
+Person(builder, "Builder", "Clones, starts and builds")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Application and six libraries")
+  Container(dist, "Static build", "HTML, CSS, JavaScript, GLB", "Static files")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Structure, imports and clean checkout")
+}
+System_Ext(host, "Static host", "HTTPS and fallback rule")
+Rel(builder, app, "Starts with npm start")
+Rel(app, dist, "Built into")
+Rel(dist, host, "Served by")
+Rel(checks, app, "Check")
+@enduml

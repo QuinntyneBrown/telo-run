@@ -1,0 +1,31 @@
+@startuml
+title UML sequence behaviour — Places change quickly
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — domain library" #ECFDF3
+  participant "RunEngine" as engine
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RaceAnnouncer" as ra
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "LiveAnnouncer" as ann
+end box
+actor Runner as r
+engine -> ra : passed, place 3
+ra -> ann : say("Third of 8", polite, place)
+ann --> r : "Third of 8"
+engine -> ra : passed by, place 4 (2 s later)
+ra -> ann : say("Fourth of 8", polite, place)
+ann -> ann : Wait for 10 seconds
+engine -> ra : passed, place 3 (4 s later)
+ra -> ann : say("Third of 8", polite, place)
+ann -> ann : Replace the one that waits
+opt error that needs an action
+  ra -> ann : say("…", now)
+  ann --> r : At once
+end
+@enduml

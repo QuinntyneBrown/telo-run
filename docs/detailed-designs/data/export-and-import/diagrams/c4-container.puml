@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Export and import
+Person(runner, "Runner", "Saves, moves and chooses files")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Export, checks, plan and import")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "All personal data")
+}
+System_Ext(files, "Runner's files", "JSON files")
+Rel(runner, app, "Exports and imports in")
+Rel(app, idb, "Reads, then writes in one transaction")
+Rel(app, files, "Downloads and opens")
+@enduml

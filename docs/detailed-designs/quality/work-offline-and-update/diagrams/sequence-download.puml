@@ -1,0 +1,38 @@
+@startuml
+title UML sequence behaviour — The course is stored for later
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "App start" as app
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "OfflineDownloader" as dl
+  participant "CourseAssetStore" as store
+end box
+box "Browser" #F2F4F7
+  database "Course cache" as dbc
+end box
+box "Outside the app" #FEF3F2
+  participant "Static host" as host
+end box
+actor Runner as r
+app -> dl : First screen shown, 3 quiet seconds
+alt save-data is on
+  dl --> r : Settings offer "Download" (AC3)
+else
+  dl -> store : missing()
+  loop each missing file
+    dl -> host : GET
+    alt arrives
+      host --> store : Bytes, hash checked
+      store -> dbc : put
+    else breaks off
+      dl --> r : Settings: "12 MB left", Continue
+    end
+  end
+  dl --> r : "Ready offline" (AC2)
+end
+@enduml

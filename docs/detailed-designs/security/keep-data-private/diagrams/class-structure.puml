@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Keep data private
+interface AppLog {
+  +error(event: LogEvent, fact?: LogFact): void
+  +recent(): Promise<LogEntry[]>
+  +clear(): Promise<void>
+}
+class DeviceLog {
+  -limit: 200
+}
+class LogEntry {
+  +at: string
+  +event: LogEvent
+  +fact: LogFact
+}
+class LogFact {
+  +area: StoreArea
+  +code: string
+  +count: number
+  +screen: string
+  +file: string
+}
+enum LogEvent {
+  storeFailed
+  sceneFailed
+  musicFailed
+  bandFrameRejected
+  unexpectedError
+}
+AppLog <|.. DeviceLog
+DeviceLog "1" *-- "0..200" LogEntry
+LogEntry --> LogEvent
+LogEntry --> LogFact
+@enduml

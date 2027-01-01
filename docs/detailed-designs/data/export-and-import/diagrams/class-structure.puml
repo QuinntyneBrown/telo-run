@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Export and import
+class ExportData {
+  +version: 1
+  +profile: Profile
+  +weights: WeightEntry[]
+  +runs: ExportedRun[]
+  +playlist: PlaylistEntry[]
+  +settings: Settings
+}
+class ImportCheck {
+  +kind: 'ok' | 'refused'
+  +counts: Counts
+  +reason: RefusedReason
+  +detail: string
+}
+class ImportPlan {
+  +mode: 'merge' | 'replace'
+  +newRuns: number
+  +sameRuns: number
+  +weightClashes: LocalDate[]
+}
+class ExportFunctions <<functions>> {
+  +exportData(records): ExportData
+  +readExport(files): ImportCheck
+  +planImport(data, stored, mode): ImportPlan
+}
+class Importer {
+  +run(plan, data, clashes): Promise<SaveResult>
+}
+interface LocalStore
+ExportFunctions --> ExportData
+ExportFunctions --> ImportCheck
+ExportFunctions --> ImportPlan
+Importer --> LocalStore
+Importer ..> ImportPlan
+@enduml

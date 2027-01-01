@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — The runner deletes everything
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "DeleteAllPanel" as panel
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "DataEraser" as er
+  database "IndexedDbStore" as dbs
+end box
+box "Frontend — run application" #E0F2FE
+  participant "AppReset" as reset
+end box
+r -> panel : Open
+panel --> r : What goes, "Export first" (AC1)
+r -> panel : Tick, then "Delete all my data"
+panel -> er : erase()
+er -> dbs : Empty all areas in one transaction
+alt done
+  er -> dbs : Delete database, forget devices
+  er --> panel : done
+  panel -> reset : reset()
+  reset --> r : Home, as for a new runner (AC2)
+else partly
+  er --> panel : Left: runs
+  panel --> r : "Your runs are still here. Try again" (AC3)
+end
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Follow weight over time
+Container_Boundary(b_run, "run application") {
+  Component(page, "ProgressPage", "Angular component", "Hosts the card")
+  Component(hide, "HideWeight", "Service", "Removes weight everywhere")
+  Component(store, "BodyStore", "Signal store", "Log and goal")
+}
+Container_Boundary(b_components, "components library") {
+  Component(card, "WeightCard", "Angular component", "Chart, trend, change")
+  Component(goal, "GoalForm", "Angular component", "Set or remove")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(trend, "weightTrend", "Function", "7-day average")
+  Component(sum, "weightSummary", "Function", "Change and goal")
+  Component(words, "kindWords", "Constants", "Every sentence")
+}
+Rel(page, hide, "Asks")
+Rel(page, card, "Shows")
+Rel(card, store, "Reads")
+Rel(card, trend, "Draws")
+Rel(card, sum, "Shows")
+Rel(sum, words, "Words with")
+Rel(goal, store, "Saves through")
+@enduml

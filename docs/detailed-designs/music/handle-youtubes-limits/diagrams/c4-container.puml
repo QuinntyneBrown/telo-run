@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Handle YouTube's limits
+Person(runner, "Runner", "Accepts, retries or skips")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Notice, player adapter and messages")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Consent and entry marks")
+}
+System_Ext(youtube, "YouTube", "Script, frame and errors")
+Rel(runner, app, "Answers the notice in")
+Rel(app, youtube, "Loads after consent", "HTTPS")
+Rel(youtube, app, "Reports playback and errors to")
+Rel(app, idb, "Stores the answer in")
+@enduml

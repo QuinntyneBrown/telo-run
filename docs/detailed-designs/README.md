@@ -92,7 +92,62 @@ YouTube, within its terms.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
+| [Play music in a run](music/play-music-in-a-run/README.md) | `L2-068` `L2-071` | [13 scenarios](music/play-music-in-a-run/acceptance-tests.md) |
 | [Manage the playlist](music/manage-the-playlist/README.md) | `L2-069` `L2-070` | [12 scenarios](music/manage-the-playlist/acceptance-tests.md) |
+| [Handle YouTube's limits](music/handle-youtubes-limits/README.md) | `L2-072` `L2-073` | [11 scenarios](music/handle-youtubes-limits/acceptance-tests.md) |
+
+### Progress
+
+Body, history and charts.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Keep height and weight](progress/keep-height-and-weight/README.md) | `L2-074` `L2-075` | [11 scenarios](progress/keep-height-and-weight/acceptance-tests.md) |
+| [Follow weight over time](progress/follow-weight/README.md) | `L2-076` `L2-077` | [9 scenarios](progress/follow-weight/acceptance-tests.md) |
+| [Review run history](progress/review-run-history/README.md) | `L2-078` `L2-080` | [9 scenarios](progress/review-run-history/acceptance-tests.md) |
+| [Chart progress](progress/chart-progress/README.md) | `L2-079` `L2-081` | [11 scenarios](progress/chart-progress/acceptance-tests.md) |
+
+### Data
+
+Storage on the device, export, import and delete.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Store on the device](data/store-on-the-device/README.md) | `L2-082` `L2-086` | [8 scenarios](data/store-on-the-device/acceptance-tests.md) |
+| [Export and import](data/export-and-import/README.md) | `L2-083` `L2-084` | [11 scenarios](data/export-and-import/acceptance-tests.md) |
+| [Delete all data](data/delete-all-data/README.md) | `L2-085` | [4 scenarios](data/delete-all-data/acceptance-tests.md) |
+
+### Security
+
+Privacy, browser protections and untrusted input.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Keep data private](security/keep-data-private/README.md) | `L2-087` `L2-088` `L2-091` | [9 scenarios](security/keep-data-private/acceptance-tests.md) |
+| [Protect the browser](security/protect-the-browser/README.md) | `L2-089` `L2-090` | [8 scenarios](security/protect-the-browser/acceptance-tests.md) |
+
+### Quality
+
+Speed, long runs, offline use, screens, accessibility and failures.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Load and respond fast](quality/load-and-respond-fast/README.md) | `L2-092` | [4 scenarios](quality/load-and-respond-fast/acceptance-tests.md) |
+| [Last a two-hour run](quality/last-a-two-hour-run/README.md) | `L2-093` | [5 scenarios](quality/last-a-two-hour-run/acceptance-tests.md) |
+| [Work offline and update](quality/work-offline-and-update/README.md) | `L2-096` `L2-097` | [8 scenarios](quality/work-offline-and-update/acceptance-tests.md) |
+| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` | [17 scenarios](quality/fit-every-screen/acceptance-tests.md) |
+| [Include every runner](quality/include-every-runner/README.md) | `L2-101` `L2-102` `L2-103` `L2-104` | [19 scenarios](quality/include-every-runner/acceptance-tests.md) |
+| [Explain and contain failures](quality/explain-and-contain-failures/README.md) | `L2-105` `L2-106` | [8 scenarios](quality/explain-and-contain-failures/acceptance-tests.md) |
+
+### Platform
+
+Workspace, tests and hardware checks.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Structure the workspace](platform/structure-the-workspace/README.md) | `L2-107` `L2-108` | [8 scenarios](platform/structure-the-workspace/acceptance-tests.md) |
+| [Test without hardware](platform/test-without-hardware/README.md) | `L2-109` | [5 scenarios](platform/test-without-hardware/acceptance-tests.md) |
+| [Track hardware checks](platform/track-hardware-checks/README.md) | `L2-110` `L2-111` | [7 scenarios](platform/track-hardware-checks/acceptance-tests.md) |
 
 ## Coverage of L2 requirements
 
@@ -167,50 +222,50 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-065](../specs/L2.md#l2-065-webgpu-with-webgl2-fallback) | WebGPU with WebGL2 fallback | L1-016 | [Render and fall back](course/render-and-fall-back/README.md) | [4](course/render-and-fall-back/acceptance-tests.md#l2-065-webgpu-with-webgl2-fallback) | Playwright, Unit |
 | [L2-066](../specs/L2.md#l2-066-simple-view-without-3d) | Simple view without 3D | L1-016 | [Render and fall back](course/render-and-fall-back/README.md) | [3](course/render-and-fall-back/acceptance-tests.md#l2-066-simple-view-without-3d) | Playwright |
 | [L2-067](../specs/L2.md#l2-067-60-fps-with-quality-tiers) | 60 fps with quality tiers | L1-016 | [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) | [7](course/hold-60-frames-a-second/acceptance-tests.md#l2-067-60-fps-with-quality-tiers) | Unit, Build check, Hardware |
-| [L2-068](../specs/L2.md#l2-068-video-audio-or-none) | Video, audio or none | L1-017 | Not written yet | 0 | |
+| [L2-068](../specs/L2.md#l2-068-video-audio-or-none) | Video, audio or none | L1-017 | [Play music in a run](music/play-music-in-a-run/README.md) | [7](music/play-music-in-a-run/acceptance-tests.md#l2-068-video-audio-or-none) | Playwright |
 | [L2-069](../specs/L2.md#l2-069-managing-the-playlist) | Managing the playlist | L1-017 | [Manage the playlist](music/manage-the-playlist/README.md) | [7](music/manage-the-playlist/acceptance-tests.md#l2-069-managing-the-playlist) | Playwright, Unit |
 | [L2-070](../specs/L2.md#l2-070-accepting-youtube-links) | Accepting YouTube links | L1-017 | [Manage the playlist](music/manage-the-playlist/README.md) | [5](music/manage-the-playlist/acceptance-tests.md#l2-070-accepting-youtube-links) | Playwright, Unit |
-| [L2-071](../specs/L2.md#l2-071-music-within-one-or-two-taps) | Music within one or two taps | L1-017 | Not written yet | 0 | |
-| [L2-072](../specs/L2.md#l2-072-when-youtube-cannot-play) | When YouTube cannot play | L1-017 | Not written yet | 0 | |
-| [L2-073](../specs/L2.md#l2-073-youtubes-terms) | YouTube's terms | L1-017 | Not written yet | 0 | |
-| [L2-074](../specs/L2.md#l2-074-height-and-weight-on-first-use) | Height and weight on first use | L1-018 | Not written yet | 0 | |
-| [L2-075](../specs/L2.md#l2-075-weight-over-time) | Weight over time | L1-018 | Not written yet | 0 | |
-| [L2-076](../specs/L2.md#l2-076-goal-trend-and-total-change) | Goal, trend and total change | L1-018 | Not written yet | 0 | |
-| [L2-077](../specs/L2.md#l2-077-kind-words-no-medical-claims) | Kind words, no medical claims | L1-018 | Not written yet | 0 | |
-| [L2-078](../specs/L2.md#l2-078-run-history) | Run history | L1-019 | Not written yet | 0 | |
-| [L2-079](../specs/L2.md#l2-079-performance-over-time) | Performance over time | L1-019 | Not written yet | 0 | |
-| [L2-080](../specs/L2.md#l2-080-best-efforts-and-race-results) | Best efforts and race results | L1-019 | Not written yet | 0 | |
-| [L2-081](../specs/L2.md#l2-081-charts-everyone-can-read) | Charts everyone can read | L1-019 | Not written yet | 0 | |
-| [L2-082](../specs/L2.md#l2-082-stored-on-the-device) | Stored on the device | L1-020 | Not written yet | 0 | |
-| [L2-083](../specs/L2.md#l2-083-export) | Export | L1-020 | Not written yet | 0 | |
-| [L2-084](../specs/L2.md#l2-084-import) | Import | L1-020 | Not written yet | 0 | |
-| [L2-085](../specs/L2.md#l2-085-delete) | Delete | L1-020 | Not written yet | 0 | |
-| [L2-086](../specs/L2.md#l2-086-when-storage-is-full) | When storage is full | L1-020 | Not written yet | 0 | |
-| [L2-087](../specs/L2.md#l2-087-no-account-and-no-backend) | No account and no backend | L1-021 | Not written yet | 0 | |
-| [L2-088](../specs/L2.md#l2-088-no-analytics-no-other-parties) | No analytics, no other parties | L1-021 | Not written yet | 0 | |
-| [L2-089](../specs/L2.md#l2-089-browser-protections) | Browser protections | L1-021 | Not written yet | 0 | |
-| [L2-090](../specs/L2.md#l2-090-untrusted-input) | Untrusted input | L1-021 | Not written yet | 0 | |
-| [L2-091](../specs/L2.md#l2-091-privacy-page-and-logs) | Privacy page and logs | L1-021 | Not written yet | 0 | |
-| [L2-092](../specs/L2.md#l2-092-loading-and-response) | Loading and response | L1-022 | Not written yet | 0 | |
-| [L2-093](../specs/L2.md#l2-093-a-two-hour-run) | A two-hour run | L1-022 | Not written yet | 0 | |
+| [L2-071](../specs/L2.md#l2-071-music-within-one-or-two-taps) | Music within one or two taps | L1-017 | [Play music in a run](music/play-music-in-a-run/README.md) | [6](music/play-music-in-a-run/acceptance-tests.md#l2-071-music-within-one-or-two-taps) | Playwright |
+| [L2-072](../specs/L2.md#l2-072-when-youtube-cannot-play) | When YouTube cannot play | L1-017 | [Handle YouTube's limits](music/handle-youtubes-limits/README.md) | [6](music/handle-youtubes-limits/acceptance-tests.md#l2-072-when-youtube-cannot-play) | Playwright |
+| [L2-073](../specs/L2.md#l2-073-youtubes-terms) | YouTube's terms | L1-017 | [Handle YouTube's limits](music/handle-youtubes-limits/README.md) | [5](music/handle-youtubes-limits/acceptance-tests.md#l2-073-youtubes-terms) | Playwright, Review |
+| [L2-074](../specs/L2.md#l2-074-height-and-weight-on-first-use) | Height and weight on first use | L1-018 | [Keep height and weight](progress/keep-height-and-weight/README.md) | [6](progress/keep-height-and-weight/acceptance-tests.md#l2-074-height-and-weight-on-first-use) | Playwright |
+| [L2-075](../specs/L2.md#l2-075-weight-over-time) | Weight over time | L1-018 | [Keep height and weight](progress/keep-height-and-weight/README.md) | [5](progress/keep-height-and-weight/acceptance-tests.md#l2-075-weight-over-time) | Playwright, Unit |
+| [L2-076](../specs/L2.md#l2-076-goal-trend-and-total-change) | Goal, trend and total change | L1-018 | [Follow weight over time](progress/follow-weight/README.md) | [5](progress/follow-weight/acceptance-tests.md#l2-076-goal-trend-and-total-change) | Playwright, Unit |
+| [L2-077](../specs/L2.md#l2-077-kind-words-no-medical-claims) | Kind words, no medical claims | L1-018 | [Follow weight over time](progress/follow-weight/README.md) | [4](progress/follow-weight/acceptance-tests.md#l2-077-kind-words-no-medical-claims) | Playwright, Review |
+| [L2-078](../specs/L2.md#l2-078-run-history) | Run history | L1-019 | [Review run history](progress/review-run-history/README.md) | [5](progress/review-run-history/acceptance-tests.md#l2-078-run-history) | Playwright, Unit |
+| [L2-079](../specs/L2.md#l2-079-performance-over-time) | Performance over time | L1-019 | [Chart progress](progress/chart-progress/README.md) | [7](progress/chart-progress/acceptance-tests.md#l2-079-performance-over-time) | Playwright, Unit |
+| [L2-080](../specs/L2.md#l2-080-best-efforts-and-race-results) | Best efforts and race results | L1-019 | [Review run history](progress/review-run-history/README.md) | [4](progress/review-run-history/acceptance-tests.md#l2-080-best-efforts-and-race-results) | Playwright, Unit |
+| [L2-081](../specs/L2.md#l2-081-charts-everyone-can-read) | Charts everyone can read | L1-019 | [Chart progress](progress/chart-progress/README.md) | [4](progress/chart-progress/acceptance-tests.md#l2-081-charts-everyone-can-read) | Playwright |
+| [L2-082](../specs/L2.md#l2-082-stored-on-the-device) | Stored on the device | L1-020 | [Store on the device](data/store-on-the-device/README.md) | [5](data/store-on-the-device/acceptance-tests.md#l2-082-stored-on-the-device) | Playwright, Unit |
+| [L2-083](../specs/L2.md#l2-083-export) | Export | L1-020 | [Export and import](data/export-and-import/README.md) | [5](data/export-and-import/acceptance-tests.md#l2-083-export) | Playwright, Unit |
+| [L2-084](../specs/L2.md#l2-084-import) | Import | L1-020 | [Export and import](data/export-and-import/README.md) | [6](data/export-and-import/acceptance-tests.md#l2-084-import) | Playwright, Unit |
+| [L2-085](../specs/L2.md#l2-085-delete) | Delete | L1-020 | [Delete all data](data/delete-all-data/README.md) | [4](data/delete-all-data/acceptance-tests.md#l2-085-delete) | Playwright |
+| [L2-086](../specs/L2.md#l2-086-when-storage-is-full) | When storage is full | L1-020 | [Store on the device](data/store-on-the-device/README.md) | [3](data/store-on-the-device/acceptance-tests.md#l2-086-when-storage-is-full) | Playwright, Unit |
+| [L2-087](../specs/L2.md#l2-087-no-account-and-no-backend) | No account and no backend | L1-021 | [Keep data private](security/keep-data-private/README.md) | [3](security/keep-data-private/acceptance-tests.md#l2-087-no-account-and-no-backend) | Playwright, Build check |
+| [L2-088](../specs/L2.md#l2-088-no-analytics-no-other-parties) | No analytics, no other parties | L1-021 | [Keep data private](security/keep-data-private/README.md) | [3](security/keep-data-private/acceptance-tests.md#l2-088-no-analytics-no-other-parties) | Playwright, Build check |
+| [L2-089](../specs/L2.md#l2-089-browser-protections) | Browser protections | L1-021 | [Protect the browser](security/protect-the-browser/README.md) | [4](security/protect-the-browser/acceptance-tests.md#l2-089-browser-protections) | Playwright, Build check |
+| [L2-090](../specs/L2.md#l2-090-untrusted-input) | Untrusted input | L1-021 | [Protect the browser](security/protect-the-browser/README.md) | [4](security/protect-the-browser/acceptance-tests.md#l2-090-untrusted-input) | Playwright, Unit |
+| [L2-091](../specs/L2.md#l2-091-privacy-page-and-logs) | Privacy page and logs | L1-021 | [Keep data private](security/keep-data-private/README.md) | [3](security/keep-data-private/acceptance-tests.md#l2-091-privacy-page-and-logs) | Playwright, Review |
+| [L2-092](../specs/L2.md#l2-092-loading-and-response) | Loading and response | L1-022 | [Load and respond fast](quality/load-and-respond-fast/README.md) | [4](quality/load-and-respond-fast/acceptance-tests.md#l2-092-loading-and-response) | Playwright, Build check |
+| [L2-093](../specs/L2.md#l2-093-a-two-hour-run) | A two-hour run | L1-022 | [Last a two-hour run](quality/last-a-two-hour-run/README.md) | [5](quality/last-a-two-hour-run/acceptance-tests.md#l2-093-a-two-hour-run) | Playwright, Build check |
 | [L2-094](../specs/L2.md#l2-094-accurate-time) | Accurate time | L1-022 | [Keep the run clock true](run/keep-the-run-clock-true/README.md) | [4](run/keep-the-run-clock-true/acceptance-tests.md#l2-094-accurate-time) | Playwright, Unit |
 | [L2-095](../specs/L2.md#l2-095-screen-stays-on) | Screen stays on | L1-022 | [Keep the run clock true](run/keep-the-run-clock-true/README.md) | [3](run/keep-the-run-clock-true/acceptance-tests.md#l2-095-screen-stays-on) | Playwright, Unit, Hardware |
-| [L2-096](../specs/L2.md#l2-096-offline-after-the-first-load) | Offline after the first load | L1-023 | Not written yet | 0 | |
-| [L2-097](../specs/L2.md#l2-097-app-updates) | App updates | L1-023 | Not written yet | 0 | |
-| [L2-098](../specs/L2.md#l2-098-layout-at-every-width) | Layout at every width | L1-024 | Not written yet | 0 | |
-| [L2-099](../specs/L2.md#l2-099-readable-and-usable-at-running-pace) | Readable and usable at running pace | L1-024 | Not written yet | 0 | |
-| [L2-100](../specs/L2.md#l2-100-touch-and-keyboard) | Touch and keyboard | L1-024 | Not written yet | 0 | |
-| [L2-101](../specs/L2.md#l2-101-wcag-22-aa) | WCAG 2.2 AA | L1-025 | Not written yet | 0 | |
-| [L2-102](../specs/L2.md#l2-102-contrast-and-colour) | Contrast and colour | L1-025 | Not written yet | 0 | |
-| [L2-103](../specs/L2.md#l2-103-focus-and-screen-readers) | Focus and screen readers | L1-025 | Not written yet | 0 | |
-| [L2-104](../specs/L2.md#l2-104-reduced-motion) | Reduced motion | L1-025 | Not written yet | 0 | |
-| [L2-105](../specs/L2.md#l2-105-clear-messages) | Clear messages | L1-026 | Not written yet | 0 | |
-| [L2-106](../specs/L2.md#l2-106-one-failure-never-ends-a-run) | One failure never ends a run | L1-026 | Not written yet | 0 | |
-| [L2-107](../specs/L2.md#l2-107-angular-workspace-and-code-style) | Angular workspace and code style | L1-027 | Not written yet | 0 | |
-| [L2-108](../specs/L2.md#l2-108-from-a-clean-checkout) | From a clean checkout | L1-027 | Not written yet | 0 | |
-| [L2-109](../specs/L2.md#l2-109-automated-tests) | Automated tests | L1-027 | Not written yet | 0 | |
-| [L2-110](../specs/L2.md#l2-110-the-hardware-checklist) | The hardware checklist | L1-028 | Not written yet | 0 | |
-| [L2-111](../specs/L2.md#l2-111-never-wait-for-hardware) | Never wait for hardware | L1-028 | Not written yet | 0 | |
+| [L2-096](../specs/L2.md#l2-096-offline-after-the-first-load) | Offline after the first load | L1-023 | [Work offline and update](quality/work-offline-and-update/README.md) | [5](quality/work-offline-and-update/acceptance-tests.md#l2-096-offline-after-the-first-load) | Playwright, Build check |
+| [L2-097](../specs/L2.md#l2-097-app-updates) | App updates | L1-023 | [Work offline and update](quality/work-offline-and-update/README.md) | [3](quality/work-offline-and-update/acceptance-tests.md#l2-097-app-updates) | Playwright |
+| [L2-098](../specs/L2.md#l2-098-layout-at-every-width) | Layout at every width | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [5](quality/fit-every-screen/acceptance-tests.md#l2-098-layout-at-every-width) | Playwright |
+| [L2-099](../specs/L2.md#l2-099-readable-and-usable-at-running-pace) | Readable and usable at running pace | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [7](quality/fit-every-screen/acceptance-tests.md#l2-099-readable-and-usable-at-running-pace) | Playwright, Review, Hardware |
+| [L2-100](../specs/L2.md#l2-100-touch-and-keyboard) | Touch and keyboard | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [5](quality/fit-every-screen/acceptance-tests.md#l2-100-touch-and-keyboard) | Playwright |
+| [L2-101](../specs/L2.md#l2-101-wcag-22-aa) | WCAG 2.2 AA | L1-025 | [Include every runner](quality/include-every-runner/README.md) | [5](quality/include-every-runner/acceptance-tests.md#l2-101-wcag-22-aa) | Playwright, Review |
+| [L2-102](../specs/L2.md#l2-102-contrast-and-colour) | Contrast and colour | L1-025 | [Include every runner](quality/include-every-runner/README.md) | [4](quality/include-every-runner/acceptance-tests.md#l2-102-contrast-and-colour) | Playwright, Review |
+| [L2-103](../specs/L2.md#l2-103-focus-and-screen-readers) | Focus and screen readers | L1-025 | [Include every runner](quality/include-every-runner/README.md) | [5](quality/include-every-runner/acceptance-tests.md#l2-103-focus-and-screen-readers) | Playwright, Review |
+| [L2-104](../specs/L2.md#l2-104-reduced-motion) | Reduced motion | L1-025 | [Include every runner](quality/include-every-runner/README.md) | [5](quality/include-every-runner/acceptance-tests.md#l2-104-reduced-motion) | Playwright, Review |
+| [L2-105](../specs/L2.md#l2-105-clear-messages) | Clear messages | L1-026 | [Explain and contain failures](quality/explain-and-contain-failures/README.md) | [4](quality/explain-and-contain-failures/acceptance-tests.md#l2-105-clear-messages) | Playwright, Review |
+| [L2-106](../specs/L2.md#l2-106-one-failure-never-ends-a-run) | One failure never ends a run | L1-026 | [Explain and contain failures](quality/explain-and-contain-failures/README.md) | [4](quality/explain-and-contain-failures/acceptance-tests.md#l2-106-one-failure-never-ends-a-run) | Playwright, Unit |
+| [L2-107](../specs/L2.md#l2-107-angular-workspace-and-code-style) | Angular workspace and code style | L1-027 | [Structure the workspace](platform/structure-the-workspace/README.md) | [5](platform/structure-the-workspace/acceptance-tests.md#l2-107-angular-workspace-and-code-style) | Build check |
+| [L2-108](../specs/L2.md#l2-108-from-a-clean-checkout) | From a clean checkout | L1-027 | [Structure the workspace](platform/structure-the-workspace/README.md) | [3](platform/structure-the-workspace/acceptance-tests.md#l2-108-from-a-clean-checkout) | Build check, Review |
+| [L2-109](../specs/L2.md#l2-109-automated-tests) | Automated tests | L1-027 | [Test without hardware](platform/test-without-hardware/README.md) | [5](platform/test-without-hardware/acceptance-tests.md#l2-109-automated-tests) | Build check |
+| [L2-110](../specs/L2.md#l2-110-the-hardware-checklist) | The hardware checklist | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [4](platform/track-hardware-checks/acceptance-tests.md#l2-110-the-hardware-checklist) | Build check, Review, Hardware |
+| [L2-111](../specs/L2.md#l2-111-never-wait-for-hardware) | Never wait for hardware | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [3](platform/track-hardware-checks/acceptance-tests.md#l2-111-never-wait-for-hardware) | Build check, Review |
 
 ## Coverage of L1 requirements
 
@@ -232,18 +287,18 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L1-014](../specs/L1.md#l1-014-the-courses-look) | The course's look | [Draw the place](course/draw-the-place/README.md), [Move the camera](course/move-the-camera/README.md) |
 | [L1-015](../specs/L1.md#l1-015-runners-on-the-course) | Runners on the course | [Animate the runners](course/animate-the-runners/README.md) |
 | [L1-016](../specs/L1.md#l1-016-course-production-loading-and-drawing) | Course production, loading and drawing | [Build and load the assets](course/build-and-load-the-assets/README.md), [Render and fall back](course/render-and-fall-back/README.md), [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) |
-| [L1-017](../specs/L1.md#l1-017-music) | Music | [Manage the playlist](music/manage-the-playlist/README.md) |
-| [L1-018](../specs/L1.md#l1-018-height-weight-and-weight-loss) | Height, weight and weight loss | Not written yet |
-| [L1-019](../specs/L1.md#l1-019-running-performance-over-time) | Running performance over time | Not written yet |
-| [L1-020](../specs/L1.md#l1-020-the-runners-data) | The runner's data | Not written yet |
-| [L1-021](../specs/L1.md#l1-021-security-and-privacy) | Security and privacy | Not written yet |
-| [L1-022](../specs/L1.md#l1-022-speed-and-long-run-stability) | Speed and long-run stability | [Keep the run clock true](run/keep-the-run-clock-true/README.md) |
-| [L1-023](../specs/L1.md#l1-023-offline-use) | Offline use | Not written yet |
-| [L1-024](../specs/L1.md#l1-024-any-screen-at-running-pace) | Any screen, at running pace | Not written yet |
-| [L1-025](../specs/L1.md#l1-025-accessibility) | Accessibility | Not written yet |
-| [L1-026](../specs/L1.md#l1-026-error-handling) | Error handling | Not written yet |
-| [L1-027](../specs/L1.md#l1-027-platform-tests-and-delivery) | Platform, tests and delivery | Not written yet |
-| [L1-028](../specs/L1.md#l1-028-hardware-checks) | Hardware checks | Not written yet |
+| [L1-017](../specs/L1.md#l1-017-music) | Music | [Play music in a run](music/play-music-in-a-run/README.md), [Manage the playlist](music/manage-the-playlist/README.md), [Handle YouTube's limits](music/handle-youtubes-limits/README.md) |
+| [L1-018](../specs/L1.md#l1-018-height-weight-and-weight-loss) | Height, weight and weight loss | [Keep height and weight](progress/keep-height-and-weight/README.md), [Follow weight over time](progress/follow-weight/README.md) |
+| [L1-019](../specs/L1.md#l1-019-running-performance-over-time) | Running performance over time | [Review run history](progress/review-run-history/README.md), [Chart progress](progress/chart-progress/README.md) |
+| [L1-020](../specs/L1.md#l1-020-the-runners-data) | The runner's data | [Store on the device](data/store-on-the-device/README.md), [Export and import](data/export-and-import/README.md), [Delete all data](data/delete-all-data/README.md) |
+| [L1-021](../specs/L1.md#l1-021-security-and-privacy) | Security and privacy | [Keep data private](security/keep-data-private/README.md), [Protect the browser](security/protect-the-browser/README.md) |
+| [L1-022](../specs/L1.md#l1-022-speed-and-long-run-stability) | Speed and long-run stability | [Load and respond fast](quality/load-and-respond-fast/README.md), [Last a two-hour run](quality/last-a-two-hour-run/README.md), [Keep the run clock true](run/keep-the-run-clock-true/README.md) |
+| [L1-023](../specs/L1.md#l1-023-offline-use) | Offline use | [Work offline and update](quality/work-offline-and-update/README.md) |
+| [L1-024](../specs/L1.md#l1-024-any-screen-at-running-pace) | Any screen, at running pace | [Fit every screen](quality/fit-every-screen/README.md) |
+| [L1-025](../specs/L1.md#l1-025-accessibility) | Accessibility | [Include every runner](quality/include-every-runner/README.md) |
+| [L1-026](../specs/L1.md#l1-026-error-handling) | Error handling | [Explain and contain failures](quality/explain-and-contain-failures/README.md) |
+| [L1-027](../specs/L1.md#l1-027-platform-tests-and-delivery) | Platform, tests and delivery | [Structure the workspace](platform/structure-the-workspace/README.md), [Test without hardware](platform/test-without-hardware/README.md) |
+| [L1-028](../specs/L1.md#l1-028-hardware-checks) | Hardware checks | [Track hardware checks](platform/track-hardware-checks/README.md) |
 
 ## Rendering the diagrams
 

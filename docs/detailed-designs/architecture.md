@@ -210,7 +210,7 @@ what to do (L2-105).
 - **Rendering.** Text reaches the page only through Angular interpolation. `innerHTML`,
   `bypassSecurityTrust…` and address building from raw text are lint errors.
 - **Network.** The app calls its own origin. YouTube's addresses are added only after consent
-  (L2-073, L2-088). The policy in protect the browser
+  (L2-073, L2-088). The policy in [protect the browser](security/protect-the-browser/README.md)
   enforces it.
 - **Bluetooth writes.** `FitProCommandGate` passes only listed frames to one characteristic. No
   firmware-update service is ever requested (L2-017).
@@ -221,13 +221,13 @@ what to do (L2-105).
 
 | Budget | Value | Design |
 | --- | --- | --- |
-| First screen, compressed | 250 kB of JavaScript and 250 kB of other files | Load and respond fast |
+| First screen, compressed | 250 kB of JavaScript and 250 kB of other files | [Load and respond fast](quality/load-and-respond-fast/README.md) |
 | First view of the course | 8 MB, within 10 s at 25 Mbps | [Build and load the assets](course/build-and-load-the-assets/README.md) |
 | All course and runner files | 30 MB | [Build and load the assets](course/build-and-load-the-assets/README.md) |
 | Data before the first run | 39 MB | [Meet the tenfold measures](journey/meet-the-tenfold-measures/README.md) |
-| Response to a press | 200 ms | Load and respond fast |
+| Response to a press | 200 ms | [Load and respond fast](quality/load-and-respond-fast/README.md) |
 | Frame rate | 60 fps on the reference tablet | [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) |
-| Memory growth in two hours | 50 MB | Last a two-hour run |
+| Memory growth in two hours | 50 MB | [Last a two-hour run](quality/last-a-two-hour-run/README.md) |
 
 ## Routes
 

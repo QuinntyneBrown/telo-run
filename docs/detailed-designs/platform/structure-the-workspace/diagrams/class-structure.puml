@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Structure the workspace
+class ImportRule {
+  +library: string
+  +mayImport: string[]
+  +forbidden: string[]
+}
+class ComponentFolder {
+  +ts: string
+  +html: string
+  +scss: string
+  +block: BemName
+}
+class CheckResult {
+  +file: string
+  +rule: string
+  +reason: string
+}
+class DecisionRecord {
+  +number: number
+  +title: string
+  +status: 'Proposed' | 'Accepted' | 'Superseded'
+}
+class HostRules {
+  +headers: HeaderSet
+  +fallback: '/index.html'
+  +cache: CacheRule[]
+}
+ImportRule ..> CheckResult : broken rule
+ComponentFolder ..> CheckResult : broken rule
+@enduml

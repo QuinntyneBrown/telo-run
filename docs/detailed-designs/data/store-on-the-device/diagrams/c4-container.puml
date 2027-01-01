@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Store on the device
+Person(runner, "Runner", "Owns the data")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Repositories, validators and migrations")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "All personal data")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Course files, removed first")
+}
+Rel(runner, app, "Enters data in")
+Rel(app, idb, "Reads and writes")
+Rel(app, cache, "Removes when space runs out")
+@enduml

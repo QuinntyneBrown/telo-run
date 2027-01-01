@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Include every runner
+Container_Boundary(b_run, "run application") {
+  Component(ra, "RaceAnnouncer", "Service", "What to say in a run")
+  Component(title, "PageTitle", "Service", "Titles and headings")
+}
+Container_Boundary(b_components, "components library") {
+  Component(desc, "CourseDescription", "Angular component", "Text of the race")
+  Component(focus, "FocusKeeper", "Directive", "Focus in and back")
+  Component(tok, "Colour tokens", "SCSS", "Pairs with contrast")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(ann, "LiveAnnouncer", "Service", "Two live regions")
+  Component(mot, "DeviceMotionPolicy", "Service", "Setting and device")
+}
+Container_Boundary(b_world, "world library") {
+  Component(cam, "CameraRig", "Three.js", "Steady when reduced")
+}
+Rel(ra, ann, "Speaks through")
+Rel(desc, ra, "Shares text with")
+Rel(focus, title, "Falls back to the heading of")
+Rel(cam, mot, "Reads")
+Rel(desc, tok, "Coloured by")
+@enduml

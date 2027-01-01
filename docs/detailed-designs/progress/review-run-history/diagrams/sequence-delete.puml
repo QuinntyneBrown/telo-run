@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — A run is deleted and brought back
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "HistoryPage" as page
+  participant "HistoryStore" as store
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "bestEfforts" as be
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+end box
+r -> page : Delete "4 December, 5 km"
+page -> store : remove(id)
+store -> repo : remove(id)
+alt removed
+  repo --> store : Removed run
+  store -> be : Remaining summaries
+  store --> r : Row gone, bests follow, Undo
+  opt Undo within 8 s
+    r -> store : undo()
+    store -> repo : restore(run)
+    store --> r : Row and bests are back
+  end
+else fails
+  repo --> store : Error
+  store --> r : Row stays, "Could not delete. Try again"
+end
+@enduml

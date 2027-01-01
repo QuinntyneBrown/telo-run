@@ -49,7 +49,7 @@ The sizes of parts are targets to work to, not measurements.
 2. A section is requested when the runner is 700 m from it. At 20 km/h that leaves 126 seconds.
 3. A section 300 m behind is released, unless the next lap begins within 700 m.
 4. The remaining files come in the background for offline use
-   (work offline and update).
+   ([work offline and update](../../quality/work-offline-and-update/README.md)).
 
 ### Interfaces and data
 

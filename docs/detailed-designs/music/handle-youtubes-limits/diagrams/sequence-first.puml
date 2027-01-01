@@ -1,0 +1,43 @@
+@startuml
+title UML sequence behaviour — The first choice of music asks, then a video fails
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "MusicController" as ctl
+  participant "YouTubeConsent" as cons
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "FailureRound" as round
+end box
+box "Frontend — music library" #FDF2FA
+  participant "YouTubePlayer" as yt
+end box
+box "Outside the app" #FEF3F2
+  participant "YouTube" as you
+end box
+r -> ctl : YouTube video
+ctl -> cons : accepted?
+cons -> r : Notice with links (L2-073 AC1)
+alt not now
+  r -> cons : Not now
+  cons --> ctl : Mode stays none
+else continue
+  r -> cons : Continue
+  ctl -> yt : play(entry 1)
+  yt -> you : Script, then frame
+  alt error 150
+    you --> yt : 150
+    yt --> ctl : unavailable
+    ctl -> round : fail(entry 1)
+    round --> ctl : tryNext
+    ctl -> yt : play(entry 2) (L2-072 AC1)
+  else nothing for 10 s
+    yt --> ctl : unreachable
+    ctl --> r : "YouTube cannot be reached. Your run is not affected."
+  end
+end
+@enduml

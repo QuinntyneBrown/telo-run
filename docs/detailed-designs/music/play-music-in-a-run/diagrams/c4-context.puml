@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Play music in a run
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(youtube, "YouTube", "IFrame player API and embedded player")
+Rel(runner, telo, "Runs to music in")
+Rel(telo, youtube, "Plays entries through")
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Work offline and update
+Container_Boundary(b_components, "components library") {
+  Component(card, "OfflineCard", "Angular component", "State and download")
+  Component(offer, "UpdateOffer", "Angular component", "One action")
+}
+Container_Boundary(b_run, "run application") {
+  Component(upd, "AppUpdates", "Service", "Offers and applies")
+  Component(act, "RunActivity", "Service", "Is a run in progress")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(dl, "OfflineDownloader", "Service", "Missing files, one by one")
+  Component(store, "CourseAssetStore", "Service", "Course cache")
+}
+Container_Boundary(b_browser, "browser") {
+  Component(sw, "Service worker", "Angular service worker", "Shell of a version")
+  ComponentDb(cache, "Course cache", "Cache Storage", "Files of a version")
+}
+Rel(card, dl, "Starts and follows")
+Rel(dl, store, "Asks what is missing")
+Rel(store, cache, "Writes")
+Rel(upd, sw, "Listens and activates")
+Rel(upd, act, "Waits for")
+Rel(offer, upd, "Applies through")
+Rel(dl, act, "Gives way to")
+@enduml

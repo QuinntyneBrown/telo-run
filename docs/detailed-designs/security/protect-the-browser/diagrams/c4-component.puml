@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Protect the browser
+Container_Boundary(b_domain, "domain library") {
+  Component(dec, "Frame decoders", "Functions", "Bluetooth bytes")
+  Component(vid, "videoIdFrom", "Function", "Links")
+  Component(exp, "readExport", "Function", "Imported files")
+  Component(val, "validators", "Functions", "Stored records")
+  Component(txt, "plainText", "Function", "Names")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(band, "Band drivers", "Classes", "Receive frames and names")
+  Component(repo, "Repositories", "Classes", "Read records")
+}
+Container_Boundary(b_run, "run application") {
+  Component(ui, "Pages", "Angular components", "Show text by interpolation")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(hdr, "headers.json", "JSON", "Every header")
+  Component(chk, "headers.check.mjs", "Node.js", "Compares")
+}
+Rel(band, dec, "Decode with")
+Rel(band, txt, "Clean names with")
+Rel(repo, val, "Check with")
+Rel(ui, vid, "Reads links with")
+Rel(ui, exp, "Reads files with")
+Rel(chk, hdr, "Checks")
+@enduml

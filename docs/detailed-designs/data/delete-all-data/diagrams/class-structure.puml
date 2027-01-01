@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Delete all data
+class DataEraser {
+  +erase(): Promise<EraseResult>
+}
+class EraseResult {
+  +kind: 'done' | 'partly'
+  +left: StoreArea[]
+}
+class AppReset {
+  +reset(): Promise<void>
+}
+class DeleteAllPanel {
+  +blockedByRun: Input<boolean>
+  +confirmed: Output<void>
+}
+class IndexedDbStore
+class WebBluetoothConnector
+DeleteAllPanel ..> DataEraser
+DataEraser --> EraseResult
+DataEraser --> IndexedDbStore
+DataEraser --> WebBluetoothConnector
+AppReset ..> DataEraser : after done
+@enduml

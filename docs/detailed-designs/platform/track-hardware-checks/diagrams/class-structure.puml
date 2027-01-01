@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Track hardware checks
+class HardwareCheck {
+  +id: string
+  +requirement: string
+  +needs: 'band' | 'monitor' | 'tablet' | 'people'
+  +whileRunning: boolean
+  +steps: string[]
+  +expected: string
+  +state: CheckState
+}
+class CheckState {
+  +kind: 'notVerified' | 'confirmed' | 'failed'
+  +date: string | null
+}
+class Interpretation {
+  +id: string
+  +meaning: string
+  +source: string
+}
+class Capture {
+  +frame: string
+  +bandShowed: string
+}
+HardwareCheck *-- CheckState
+Interpretation ..> HardwareCheck : confirmed by
+Capture ..> Interpretation : supports or corrects
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — The runner adds a weight twice in a day
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "WeightForm" as wf
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "bodyRules" as rules
+end box
+box "Frontend — run application" #E0F2FE
+  participant "BodyStore" as store
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "WeightRepository" as wr
+end box
+r -> wf : 70,3 and Save
+wf -> rules : readNumber("70,3"), checkWeight(70.3)
+alt outside the range
+  rules --> wf : 25 to 300 kg, text kept (L2-074 AC2)
+else valid
+  rules --> wf : 70.3
+  wf -> store : addWeight(today, 70.3)
+  store -> wr : put(date, kg)
+  wr --> store : Replaced 70.8
+  store --> r : "Replaced today's 70.8 kg", Undo
+  opt Undo within 8 s
+    r -> store : undo()
+    store -> wr : put(date, 70.8)
+  end
+end
+@enduml

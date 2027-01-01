@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Load and respond fast
+class Budgets {
+  +firstScreenScriptBytes: 256000
+  +firstScreenOtherBytes: 256000
+  +largestContentMs: 2500
+  +layoutShift: 0.1
+  +secondVisitMs: 1000
+  +interactionMs: 200
+}
+class FirstScreenReport {
+  +scripts: FileSize[]
+  +others: FileSize[]
+}
+class LoadReport {
+  +largestContentMs: number
+  +layoutShift: number
+  +secondVisitMs: number
+}
+class InteractionTimer {
+  +percentile(p, name?): number
+}
+class IdleWork <<function>> {
+  +idleWork(pieces): Promise<void>
+}
+FirstScreenReport ..> Budgets
+LoadReport ..> Budgets
+InteractionTimer ..> Budgets
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+title UML sequence behaviour — A clean checkout is started
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Builder as b
+box "Build tools" #F2F4F7
+  participant "clean-checkout.check.mjs" as chk
+  participant "npm" as npm
+end box
+box "Frontend — run application" #E0F2FE
+  participant "Dev server" as app
+end box
+b -> chk : npm run check -- clean-checkout
+chk -> chk : Copy tracked files to an empty folder
+chk -> chk : Read commands from README.md
+chk -> npm : npm ci
+alt Node.js version is wrong
+  npm --> chk : Version needed
+  chk --> b : Fails with the version
+else
+  npm --> chk : Installed
+  chk -> app : npm start
+  app --> chk : Answers at the documented address
+  chk --> b : Home opened, no Blender, band or account
+end
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Include every runner
+Person(runner, "Runner", "May use a screen reader, keyboard or reduced motion")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Announcer, focus, motion and contrast")
+  Container(world, "World module", "Three.js, loaded on demand", "Camera that follows the motion setting")
+  Container(docs, "Evidence documents", "Markdown and JSON", "Results for each criterion")
+}
+System_Ext(device, "Tablet system", "System settings")
+Rel(runner, app, "Uses")
+Rel(device, app, "Gives settings to")
+Rel(app, world, "Gives the motion policy to")
+Rel(docs, app, "Records reviews of")
+@enduml

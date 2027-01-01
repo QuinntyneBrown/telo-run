@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Delete all data
+Container_Boundary(b_components, "components library") {
+  Component(panel, "DeleteAllPanel", "Angular component", "What goes, export, confirm")
+}
+Container_Boundary(b_run, "run application") {
+  Component(page, "DataPage", "Angular component", "Hosts the panel")
+  Component(reset, "AppReset", "Service", "Clears memory and opens Home")
+  Component(session, "RunSession", "Service", "Is a run in progress")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(er, "DataEraser", "Service", "Empties, deletes, forgets")
+  Component(ls, "IndexedDbStore", "Class", "The database")
+  Component(dev, "WebBluetoothConnector", "Service", "Forgets devices")
+}
+Rel(page, panel, "Shows")
+Rel(panel, er, "Erases with")
+Rel(page, session, "Asks")
+Rel(er, ls, "Empties and deletes")
+Rel(er, dev, "Forgets through")
+Rel(panel, reset, "Then calls")
+@enduml

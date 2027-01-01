@@ -1,0 +1,28 @@
+@startuml
+title UML sequence behaviour — A press during a heavy moment
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "SpeedControl" as speed
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "idleWork" as idle
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseWorld" as scene
+end box
+idle -> idle : Section work, piece of 50 ms or less
+r -> speed : Press +0.1
+speed --> r : 10.1 painted (at most 200 ms)
+speed -> session : setSpeed(10.1)
+session -> session : Engine and readers
+idle -> idle : Next piece
+session -> scene : show(frame)
+@enduml

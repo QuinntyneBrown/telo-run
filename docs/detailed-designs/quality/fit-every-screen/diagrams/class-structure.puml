@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Fit every screen
+class Shortcut {
+  +key: string
+  +label: string
+  +when: 'run' | 'anywhere'
+  +isLetter: boolean
+  +act(): void
+}
+class Shortcuts {
+  +list: Shortcut[]
+  +lettersOn: Signal<boolean>
+  +handle(event): void
+}
+class PanelStack {
+  +open(panel, opener): void
+  +closeTop(): boolean
+}
+interface FullScreen {
+  +available: boolean
+  +active: Signal<boolean>
+  +enter(): Promise<void>
+  +leave(): Promise<void>
+}
+class BrowserFullScreen
+class RunLayout
+Shortcuts "1" *-- "*" Shortcut
+Shortcuts --> PanelStack
+FullScreen <|.. BrowserFullScreen
+RunLayout ..> PanelStack : one panel area
+@enduml

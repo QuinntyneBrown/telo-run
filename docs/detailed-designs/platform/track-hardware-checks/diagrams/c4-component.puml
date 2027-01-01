@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Track hardware checks
+Container_Boundary(b_docs, "docs") {
+  Component(list, "hardware-checks.md", "Markdown", "Checks and interpretations")
+  Component(l2, "L2.md", "Markdown", "Hardware marks")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(chk, "hardware-checks.check.mjs", "Node.js", "Compares")
+  Component(scr, "scrubCapture", "Node.js", "Removes personal data")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(facts, "FITPRO_FACTS", "Constants", "One place for each byte")
+  Component(cap, "captures", "JSON", "Scrubbed frames")
+  Component(spec, "fitpro-captures.spec.ts", "Vitest", "Frames as test cases")
+}
+Rel(chk, list, "Reads")
+Rel(chk, l2, "Reads")
+Rel(chk, facts, "Reads")
+Rel(scr, cap, "Writes")
+Rel(spec, cap, "Reads")
+Rel(spec, facts, "Tests")
+@enduml

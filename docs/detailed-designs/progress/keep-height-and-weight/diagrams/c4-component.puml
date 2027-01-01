@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Keep height and weight
+Container_Boundary(b_components, "components library") {
+  Component(pf, "ProfileForm", "Angular component", "Height, weight, optional more")
+  Component(wf, "WeightForm", "Angular component", "One number and a date")
+  Component(wl, "WeightLog", "Angular component", "Edit, delete, undo")
+}
+Container_Boundary(b_run, "run application") {
+  Component(store, "BodyStore", "Signal store", "Profile and weights")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(rules, "bodyRules", "Functions", "Ranges and reading")
+  Component(wfor, "weightFor", "Function", "Weight for a day")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(pr, "ProfileRepository", "LocalStore client", "One record")
+  Component(wr, "WeightRepository", "LocalStore client", "One weight a day")
+}
+Rel(pf, rules, "Checks with")
+Rel(wf, rules, "Checks with")
+Rel(pf, store, "Saves through")
+Rel(wf, store, "Saves through")
+Rel(wl, store, "Shows and changes")
+Rel(store, pr, "Reads and writes")
+Rel(store, wr, "Reads and writes")
+Rel(store, wfor, "Finds weight with")
+@enduml

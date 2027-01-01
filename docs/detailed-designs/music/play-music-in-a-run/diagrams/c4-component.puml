@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Play music in a run
+Container_Boundary(b_components, "components library") {
+  Component(bar, "MusicBar", "Angular component", "One-press controls")
+  Component(panel, "MusicPanel", "Angular component", "Two-press controls")
+}
+Container_Boundary(b_run, "run application") {
+  Component(ctl, "MusicController", "Service", "Mode, entry, repeat, volume")
+  Component(host, "PlayerHost", "Angular component", "Holds the one frame")
+  Component(store, "PlaylistStore", "Signal store", "Entries")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(next, "nextEntry", "Function", "What plays next")
+}
+Container_Boundary(b_api, "api library") {
+  Component(player, "MusicPlayer", "Interface", "Play, pause, volume")
+}
+Container_Boundary(b_music, "music library") {
+  Component(yt, "YouTubePlayer", "IFrame API adapter", "The only YouTube code")
+}
+Rel(bar, ctl, "Sends actions to")
+Rel(panel, ctl, "Sends actions to")
+Rel(ctl, next, "Asks")
+Rel(ctl, store, "Reads entries from")
+Rel(ctl, player, "Commands")
+Rel(yt, player, "Implements")
+Rel(yt, host, "Puts its frame in")
+@enduml

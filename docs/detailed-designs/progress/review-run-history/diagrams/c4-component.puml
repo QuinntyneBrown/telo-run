@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Review run history
+Container_Boundary(b_run, "run application") {
+  Component(page, "HistoryPage", "Angular component", "Three headings")
+  Component(store, "HistoryStore", "Signal store", "Loads, deletes, restores")
+}
+Container_Boundary(b_components, "components library") {
+  Component(list, "HistoryList", "Angular component", "Rows in view")
+  Component(best, "BestEfforts", "Angular component", "Six bests with dates")
+  Component(races, "RaceResults", "Angular component", "Level, place, time")
+  Component(undo, "UndoMessage", "Angular component", "Eight seconds")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(be, "bestEfforts", "Function", "Best of all runs")
+  Component(bs, "bestStretch", "Function", "Best of one run")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "RunRepository", "LocalStore client", "Runs and points")
+}
+Rel(page, store, "Reads")
+Rel(page, list, "Shows")
+Rel(page, best, "Shows")
+Rel(page, races, "Shows")
+Rel(store, repo, "Loads, removes, restores with")
+Rel(store, be, "Works out with")
+Rel(be, bs, "Uses values from")
+Rel(list, undo, "Shows after a deletion")
+@enduml

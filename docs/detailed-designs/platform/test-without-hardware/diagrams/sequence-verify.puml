@@ -1,0 +1,31 @@
+@startuml
+title UML sequence behaviour — A change is verified before a push
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Builder as b
+box "Build tools" #F2F4F7
+  participant "verify.mjs" as ver
+  participant "test-rules and traces" as rul
+end box
+box "Test support" #F2F4F7
+  participant "Vitest" as unit
+  participant "Playwright" as e2e
+end box
+b -> ver : npm run verify
+ver -> ver : Clean tree? Print the commit
+ver -> ver : Lint, types, format
+ver -> unit : Unit tests and coverage
+ver -> rul : Rules and traces
+ver -> ver : Production build and its checks
+ver -> e2e : Browser tests, no network
+alt all pass
+  e2e --> ver : Passed
+  ver --> b : Commit and results
+else any fails
+  e2e --> ver : Trace and picture
+  ver --> b : Stops, names the step
+end
+@enduml

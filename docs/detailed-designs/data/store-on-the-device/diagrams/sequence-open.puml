@@ -1,0 +1,39 @@
+@startuml
+title UML sequence behaviour — The app opens its data
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "App start" as app
+  participant "StorageHealth" as health
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "openStore" as open
+  participant "IndexedDbStore" as idbs
+  participant "MemoryStore" as mem
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "migrations" as mig
+end box
+app -> open : openStore()
+open -> idbs : open("telo-run")
+alt blocked
+  idbs --> open : Error
+  open -> mem : Create
+  open --> health : memory, blocked (AC5)
+else newer version
+  idbs --> open : Version 3, app knows 2
+  open --> health : newerData, nothing written (AC4)
+else older version
+  open -> mig : Apply 1 to 2 in one transaction
+  alt works
+    mig --> open : New form
+    open --> health : device
+  else fails
+    mig --> open : Transaction undone
+    open --> health : migrationFailed, old data kept (AC3)
+  end
+end
+@enduml

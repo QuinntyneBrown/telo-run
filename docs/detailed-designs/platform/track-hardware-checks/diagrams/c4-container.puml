@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Track hardware checks
+Person(builder, "Builder", "Keeps the list, adds captures")
+System_Boundary(telo, "Telo Run") {
+  Container(docs, "Evidence documents", "Markdown and JSON", "Hardware checks and requirements")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Compares them")
+  Container(app, "Telo Run app", "Angular, TypeScript", "Interpretations in one place")
+}
+System_Ext(band, "Fitness band", "Used only by the owner")
+Rel(builder, docs, "Updates")
+Rel(checks, docs, "Reads")
+Rel(checks, app, "Compares interpretations in")
+Rel(app, band, "Will be confirmed with")
+@enduml

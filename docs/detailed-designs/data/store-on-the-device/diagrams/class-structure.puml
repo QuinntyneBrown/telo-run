@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Store on the device
+interface LocalStore {
+  +status: StoreStatus
+  +read(area, key): Promise<T | undefined>
+  +list(area, range): Promise<T[]>
+  +transact(areas, work): Promise<SaveResult>
+}
+class IndexedDbStore
+class MemoryStore
+interface RunRepository
+interface WeightRepository
+interface PlaylistRepository
+interface SettingsRepository
+class StoredRunRepository
+class Validators <<functions>> {
+  +check(area, record): Checked<T>
+}
+class Migration {
+  +from: number
+  +to: number
+  +apply(data): data
+}
+class StoreStatus {
+  +mode: 'device' | 'memory'
+  +persistent: boolean | null
+  +trouble: Trouble
+  +setAside: number
+}
+LocalStore <|.. IndexedDbStore
+LocalStore <|.. MemoryStore
+RunRepository <|.. StoredRunRepository
+StoredRunRepository --> LocalStore
+StoredRunRepository ..> Validators
+WeightRepository ..> LocalStore
+PlaylistRepository ..> LocalStore
+SettingsRepository ..> LocalStore
+IndexedDbStore ..> Migration
+LocalStore --> StoreStatus
+@enduml

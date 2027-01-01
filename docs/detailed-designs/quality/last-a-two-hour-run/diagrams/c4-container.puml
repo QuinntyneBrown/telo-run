@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Last a two-hour run
+Person(runner, "Runner", "Runs for two hours")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Session and owners of resources")
+  Container(world, "World module", "Three.js, loaded on demand", "Scene and its graphics memory")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Points and draft")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Soak test")
+}
+Rel(runner, app, "Runs in")
+Rel(app, world, "Sends frames to")
+Rel(app, idb, "Saves each 5 seconds to")
+Rel(checks, app, "Runs for two hours")
+@enduml

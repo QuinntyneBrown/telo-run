@@ -1,0 +1,30 @@
+@startuml
+title UML sequence behaviour — Keys during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "Shortcuts" as keys
+  participant "PanelStack" as stack
+  participant "RunSession" as session
+end box
+r -> keys : P
+alt a text field has focus
+  keys --> r : The letter is typed (AC4)
+else letters are off
+  keys --> r : Nothing
+else
+  keys -> session : pause() or resume() (AC2)
+  session --> r : Paused
+end
+r -> keys : Escape
+keys -> stack : closeTop()
+alt a panel is open
+  stack --> r : Closed, focus back at its button (AC3)
+else none is open
+  stack --> r : Nothing happens
+end
+@enduml

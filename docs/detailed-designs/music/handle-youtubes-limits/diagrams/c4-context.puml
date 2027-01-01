@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Handle YouTube's limits
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(youtube, "YouTube", "IFrame player API and embedded player")
+Rel(runner, telo, "Accepts the notice and plays music in")
+Rel(telo, youtube, "Loads the player from")
+@enduml

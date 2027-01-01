@@ -1,0 +1,30 @@
+@startuml
+title UML sequence behaviour — The runner leaves a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunPage" as page
+  participant "RunSession" as session
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "Resources" as res
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseWorld" as world
+end box
+r -> page : Leave the results
+page -> world : close()
+world -> res : releaseAll()
+res -> res : Geometry, textures, device
+page -> session : close()
+session -> res : releaseAll()
+res -> res : Heartbeat, timers, wake lock, band listeners
+opt one release throws
+  res -> res : Log and go on
+end
+page --> r : Home
+@enduml

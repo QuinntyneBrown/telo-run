@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Explain and contain failures
+Person(runner, "Runner", "Reads what happened and what to do")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Guard, messages and error page")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Last 200 errors")
+}
+Rel(runner, app, "Goes on running in")
+Rel(app, idb, "Logs to")
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Explain and contain failures
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Calls its readers")
+  Component(guard, "guard", "Function", "Catches, logs, switches off")
+  Component(msgs, "Messages", "Service", "One for each key")
+  Component(handler, "AppErrorHandler", "ErrorHandler", "Anything uncaught")
+  Component(epage, "ErrorPage", "Angular component", "Reload or Home")
+  Component(logp, "LogPage", "Angular component", "Read, copy, clear")
+}
+Container_Boundary(b_components, "components library") {
+  Component(area, "MessageArea", "Angular component", "One message in a run")
+  Component(form, "FormErrors", "Directive", "Errors at fields")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(text, "failureText", "Constants", "Three sentences each")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(log, "DeviceLog", "Service", "200 entries")
+}
+Rel(session, guard, "Calls readers through")
+Rel(guard, msgs, "Reports to")
+Rel(guard, log, "Logs to")
+Rel(handler, log, "Logs to")
+Rel(handler, epage, "Opens outside a run")
+Rel(msgs, text, "Words with")
+Rel(area, msgs, "Shows")
+Rel(logp, log, "Reads")
+Rel(form, text, "Words with")
+@enduml

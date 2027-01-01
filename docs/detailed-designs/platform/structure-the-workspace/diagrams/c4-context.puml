@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Structure the workspace
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(host, "Static host", "Serves the published files over HTTPS")
+System_Ext(github, "GitHub", "Repository and its checks")
+Rel(runner, telo, "Starts locally or opens")
+Rel(telo, host, "Is published to")
+Rel(telo, github, "Is checked out from")
+@enduml

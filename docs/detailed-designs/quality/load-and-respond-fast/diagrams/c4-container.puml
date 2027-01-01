@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Load and respond fast
+Person(runner, "Runner", "Opens the app and presses")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "First bundle and lazy parts")
+  Container(sw, "Service worker", "Angular service worker", "Serves later visits")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Sizes and timings")
+}
+System_Ext(host, "Static host", "Compressed files")
+Rel(runner, app, "Opens")
+Rel(app, host, "Downloads the first screen from", "HTTPS")
+Rel(sw, app, "Serves files to")
+Rel(checks, app, "Measures")
+@enduml

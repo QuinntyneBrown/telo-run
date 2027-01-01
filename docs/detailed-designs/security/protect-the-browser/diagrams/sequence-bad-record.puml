@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — A damaged record is set aside
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "HistoryPage" as page
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+  database "LocalStore" as dbs
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "validators" as val
+end box
+page -> repo : summaries()
+repo -> dbs : list(runs)
+dbs --> repo : 12 records
+loop each record
+  repo -> val : check(runs, record)
+  alt sound
+    val --> repo : value
+  else damaged
+    val --> repo : reason
+    repo -> repo : Set aside and count
+  end
+end
+repo --> page : 11 runs, 1 set aside
+page --> page : "1 run could not be read"
+@enduml

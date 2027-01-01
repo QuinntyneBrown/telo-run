@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Follow weight over time
+Person(runner, "Runner", "Sets a goal and reads the trend")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Trend, summary and wording")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Weights, goal and the hide setting")
+}
+Rel(runner, app, "Follows weight in")
+Rel(app, idb, "Reads the log and goal from")
+@enduml

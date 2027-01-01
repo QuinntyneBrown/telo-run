@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Load and respond fast
+Container_Boundary(b_run, "run application") {
+  Component(home, "HomePage", "Angular component", "First bundle")
+  Component(routes, "Lazy routes", "Router", "Everything else")
+  Component(run, "RunPage", "Angular component", "Loaded when idle")
+}
+Container_Boundary(b_components, "components library") {
+  Component(speed, "SpeedControl and PauseButton", "Angular components", "Answer first")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(idle, "idleWork", "Function", "Pieces of 50 ms")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(size, "first-screen.check.mjs", "Node.js", "Sizes")
+  Component(load, "load-speed.check.mjs", "Node.js, Playwright", "Timings")
+  Component(bud, "budgets.json", "JSON", "Limits")
+}
+Rel(routes, home, "Loads first")
+Rel(routes, run, "Loads when idle")
+Rel(run, speed, "Shows")
+Rel(run, idle, "Gives long work to")
+Rel(size, bud, "Compares with")
+Rel(load, bud, "Compares with")
+Rel(size, home, "Measures")
+Rel(load, home, "Measures")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Delete all data
+Person(runner, "Runner", "Decides to delete")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Panel, eraser and reset")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Emptied and deleted")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Left in place")
+}
+Rel(runner, app, "Confirms twice in")
+Rel(app, idb, "Empties and deletes")
+Rel(app, cache, "Leaves")
+@enduml

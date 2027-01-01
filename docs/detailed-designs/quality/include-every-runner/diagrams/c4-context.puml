@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Include every runner
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(device, "Tablet system", "Screen, sleep, storage and motion settings")
+Rel(runner, telo, "Uses with any ability")
+Rel(telo, device, "Follows motion and contrast settings of")
+@enduml
