@@ -53,6 +53,14 @@ The owner rejected the first runner: smooth joined shapes, balloon shorts, no mu
 - Epic shadows: a long, crisp, moving sun shadow of the whole figure on the path, self-shadow under the arms, chin and shirt, contact shadow under each foot, and light bounced from the ground. Every runner in the field casts one.
 - Prove it with close renders from behind, the side, the front and the feet, in motion, beside photographs of real runners and Telo Ride's rider. If someone would call it a mannequin or a toy, it is not finished.
 
+## The cameras: fun to watch
+The owner's rule: the runners and the camera angles are mandatory, and the race must look like televised sport. Start from docs/design-rounds/runner-and-cameras.
+- A director picks the shot, so the runner never has to. It cuts or glides between Chase, Side, Front, Duel, Ground, Sky and Finish, and each shot is chosen by what is happening in the race: a rival close ahead is a Duel, a climb or a long view is Sky, the last stretch is Finish.
+- Speed must be felt. Keep shots low and close, let flowers, grass and rocks rush past near the lens, and blur what moves while the runner stays sharp.
+- Every shot is composed. Nobody blocks the runner, no head or foot is cut by accident, and the numbers never cover a runner.
+- Chase is the home shot. The runner can hold any shot in one press, and it stays held.
+- With reduced motion there is one steady Chase, with no cuts.
+
 ## Variety, hills and mountains
 The owner's rule: the run must never feel like the same picture for half an hour.
 - Up hills, down hills, mountains. The route has real climbs and real descents, and mountains stand over it. The runner sees the climb coming, feels the crest open the view, and runs down the other side. Bodies lean, shorten and lengthen their stride with the slope, and the camera shows how steep it is.

@@ -118,6 +118,17 @@ When the brief changes, update this file in the same change.
 | "Epic shadows" | [L2-060](L2.md#l2-060-runner-figures), [L2-055](L2.md#l2-055-light-and-atmosphere) |
 | "Prove it with close renders" | [L2-060](L2.md#l2-060-runner-figures) |
 
+## The cameras: fun to watch
+
+| Brief | Requirements |
+| --- | --- |
+| "the race must look like televised sport" | [L2-059](L2.md#l2-059-cinematic-camera) |
+| "A director picks the shot, so the runner never has to" | [L2-059](L2.md#l2-059-cinematic-camera) |
+| "Speed must be felt" | [L2-059](L2.md#l2-059-cinematic-camera) |
+| "Every shot is composed" | [L2-059](L2.md#l2-059-cinematic-camera) |
+| "Chase is the home shot" | [L2-059](L2.md#l2-059-cinematic-camera) |
+| "With reduced motion there is one steady Chase, with no cuts" | [L2-059](L2.md#l2-059-cinematic-camera), [L2-104](L2.md#l2-104-reduced-motion) |
+
 ## Variety, hills and mountains
 
 | Brief | Requirements |

@@ -82,7 +82,7 @@ The one real place: evidence, data, look, figures, files and frame rate.
 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | `L2-049` `L2-050` `L2-051` | [14 scenarios and 1 failure scenario](course/choose-and-evidence-the-course/acceptance-tests.md) |
 | [Build the course data](course/build-the-course-data/README.md) | `L2-052` `L2-053` | [10 scenarios and 2 failure scenarios](course/build-the-course-data/acceptance-tests.md) |
 | [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` `L2-113` | [26 scenarios and 2 failure scenarios](course/draw-the-place/acceptance-tests.md) |
-| [Move the camera](course/move-the-camera/README.md) | `L2-059` | [4 scenarios and 2 failure scenarios](course/move-the-camera/acceptance-tests.md) |
+| [Move the camera](course/move-the-camera/README.md) | `L2-059` | [7 scenarios and 2 failure scenarios](course/move-the-camera/acceptance-tests.md) |
 | [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [22 scenarios and 3 failure scenarios](course/animate-the-runners/acceptance-tests.md) |
 | [Build and load the assets](course/build-and-load-the-assets/README.md) | `L2-063` `L2-064` | [8 scenarios and 1 failure scenario](course/build-and-load-the-assets/acceptance-tests.md) |
 | [Render and fall back](course/render-and-fall-back/README.md) | `L2-065` `L2-066` | [7 scenarios and 2 failure scenarios](course/render-and-fall-back/acceptance-tests.md) |
@@ -215,7 +215,7 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-056](../specs/L2.md#l2-056-water) | Water | L1-014 | [Draw the place](course/draw-the-place/README.md) | [3](course/draw-the-place/acceptance-tests.md#l2-056-water) | Review |
 | [L2-057](../specs/L2.md#l2-057-vegetation-and-ground) | Vegetation and ground | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-057-vegetation-and-ground) | Build check, Review |
 | [L2-058](../specs/L2.md#l2-058-landmarks-distance-and-life) | Landmarks, distance and life | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-058-landmarks-distance-and-life) | Build check, Review |
-| [L2-059](../specs/L2.md#l2-059-cinematic-camera) | Cinematic camera | L1-014 | [Move the camera](course/move-the-camera/README.md) | [4](course/move-the-camera/acceptance-tests.md#l2-059-cinematic-camera) | Playwright, Unit, Review |
+| [L2-059](../specs/L2.md#l2-059-cinematic-camera) | Cinematic camera | L1-014 | [Move the camera](course/move-the-camera/README.md) | [7](course/move-the-camera/acceptance-tests.md#l2-059-cinematic-camera) | Playwright, Unit, Review |
 | [L2-060](../specs/L2.md#l2-060-runner-figures) | Runner figures | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [11](course/animate-the-runners/acceptance-tests.md#l2-060-runner-figures) | Build check, Playwright, Review |
 | [L2-061](../specs/L2.md#l2-061-walking-jogging-running-and-sprinting) | Walking, jogging, running and sprinting | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [6](course/animate-the-runners/acceptance-tests.md#l2-061-walking-jogging-running-and-sprinting) | Unit, Build check, Review |
 | [L2-062](../specs/L2.md#l2-062-a-varied-field) | A varied field | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [5](course/animate-the-runners/acceptance-tests.md#l2-062-a-varied-field) | Unit, Review |

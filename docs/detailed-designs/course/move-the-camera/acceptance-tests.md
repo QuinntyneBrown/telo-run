@@ -53,6 +53,36 @@ fixtures, mocks and rules they share.
 - **Act:** Run the same race.
 - **Assert:** No composed view is named. In the unit test the camera's height above the path and its field of view never change on level ground.
 
+### L2-059 AC5
+
+> Given a run with no shot held, when a rival is within 3 seconds, a climb or long view begins, or the last 400 m starts, then the camera changes to the shot made for it: Duel, Sky or Finish. Otherwise it shares the time between Chase, Side, Front and Ground, holds each for 6 to 20 seconds, and spends at least half the run in Chase.
+
+- **Proof:** Unit test — `frontend/projects/domain/src/camera/director.spec.ts`
+- **Test:** "the director follows the race"
+- **Arrange:** A recorded 5 km race with two duels, a climb and a finish.
+- **Act:** Ask the director for a shot each second.
+- **Assert:** Duel, Sky and Finish start within 2 seconds of their cause. No shot is shorter than 6 seconds. Chase fills at least half the run.
+
+### L2-059 AC6
+
+> Given any shot, when it is drawn, then the followed runner is not hidden by another runner or scenery for more than 0.5 seconds, head and feet are in the picture except in Front and Duel, and no number covers a runner's body.
+
+- **Proof:** Unit test — `frontend/projects/world/src/camera/framing.spec.ts`; Documented review — `docs/course/review/README.md`
+- **Test:** "nobody blocks the runner"
+- **Arrange:** A lap with a field of 11, in every shot.
+- **Act:** Project heads, feet and the numbers' boxes into the picture each frame.
+- **Assert:** The runner is hidden for at most 0.5 seconds at a time. Head and feet are inside the picture in Chase, Side, Ground, Sky and Finish. No number's box meets a body.
+
+### L2-059 AC7
+
+> Given Side, Front or Ground at running speed, when it is drawn on the high tier, then something near the lens passes through the picture, what moves past is blurred, and the followed runner stays sharp.
+
+- **Proof:** Unit test — `frontend/projects/world/src/camera/framing.spec.ts`; Documented review — `docs/course/review/README.md`
+- **Test:** "speed is felt"
+- **Arrange:** The high tier at 12 km/h, in Side, Front and Ground.
+- **Act:** Draw 10 seconds of each.
+- **Assert:** Scenery within 3 m of the lens crosses the picture at least once every 2 seconds. The runner's movement in the picture is under a tenth of the scenery's. A reviewer agrees on a recording.
+
 ## Failure and recovery
 
 Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
