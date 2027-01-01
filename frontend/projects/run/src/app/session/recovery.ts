@@ -29,7 +29,7 @@ export class Recovery {
     replayRun(engine, changes, runningMs, now, (at) => recorder.note(engine.snapshot(at), none));
     engine.end(now);
     recorder.note(engine.snapshot(now), none);
-    await this.history.keep(recorder, startedAt);
-    await this.unfinished.clear();
+    // A run that could not be stored stays as the unfinished one.
+    if ((await this.history.keep(recorder, startedAt)) !== null) await this.unfinished.clear();
   }
 }

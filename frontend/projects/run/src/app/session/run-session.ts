@@ -103,10 +103,22 @@ export class RunSession implements OnDestroy {
   /** The recording of a run that is over, for its splits. */
   readonly points = signal<readonly RunPoint[]>([]);
 
+  /** The run is over and could not be stored. It is still here, and can be tried again (L2-086). */
+  readonly notStored = signal(false);
+
+  async keep(): Promise<void> {
+    const id = await this.history.keep(this.recorder, this.startedAt);
+    this.notStored.set(id === null);
+    if (id === null) return;
+    this.keptId.set(id ?? '');
+    await this.unfinished.clear();
+  }
+
   /** The same race from the start, at the speed it began with. */
   again(): void {
     this.engine = this.newEngine();
     this.keptId.set('');
+    this.notStored.set(false);
     this.points.set([]);
     this.changes = [];
     this.begin();
@@ -170,12 +182,9 @@ export class RunSession implements OnDestroy {
       this.release();
       if (!this.kept) {
         this.points.set(runPoints(this.recorder.run('', this.startedAt).rows));
-        void this.history
-          .keep(this.recorder, this.startedAt)
-          .then((id) => this.keptId.set(id ?? ''));
+        void this.keep();
       }
       this.kept = true;
-      void this.unfinished.clear();
     }
   }
 

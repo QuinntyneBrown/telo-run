@@ -27,6 +27,12 @@
   <tr-course-line [frame]="session.frame()" />
 
   @if (over()) {
+    @if (session.notStored()) {
+      <div role="alert">
+        <p>This run is not stored yet. Storage may be full. Free some space before you leave.</p>
+        <button trButton="main" type="button" (click)="session.keep()">Try storing again</button>
+      </div>
+    }
     <tr-finish-panel
       [run]="run()"
       [result]="session.result()"

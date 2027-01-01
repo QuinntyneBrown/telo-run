@@ -34,7 +34,7 @@
 | J32: Leave a run without losing it | Going back, closing or a second tab never loses the run. | 3 | 50% |
 | J33: Reconnect or forget a device | Reconnect a remembered device in one press, or forget it. | 1 | 0% |
 | J34: Back up and move data | Export everything, then merge or replace it on another device. | 5 | 55% |
-| J35: Keep data when storage fails | Retry, export or free space when saving is blocked or full. | 2 | 10% |
+| J35: Keep data when storage fails | Retry, export or free space when saving is blocked or full. | 2 | 40% |
 | J36: Run with reduced motion | Follow a steady course without sweeps, and keep all race information. | 1 | 0% |
 | J37: Choose day or night colours | Follow the device or fix a light or dark look. | 1 | 0% |
 | J38: Change the camera view | Switch between follow, eyes and wide; enjoy composed race moments. | 5 | 40% |

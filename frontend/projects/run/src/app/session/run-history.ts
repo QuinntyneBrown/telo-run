@@ -8,11 +8,11 @@ import { RunRepositoryOnStore } from '@telo-run/infrastructure';
 export class RunHistory {
   private readonly store = inject(LOCAL_STORE, { optional: true });
 
-  /** The id of the stored run, or nothing when there was none to store. */
-  async keep(recorder: RunRecorder, startedAt: string): Promise<string | undefined> {
+  /** The id of the stored run, nothing when there was none to store, or null when storing failed. */
+  async keep(recorder: RunRecorder, startedAt: string): Promise<string | null | undefined> {
     if (!this.store || !recorder.moved) return undefined;
     const { run, rows } = recorder.run(crypto.randomUUID(), startedAt);
     const result = await new RunRepositoryOnStore(this.store).save(run, rows);
-    return result.kind === 'saved' ? run.id : undefined;
+    return result.kind === 'saved' ? run.id : null;
   }
 }
