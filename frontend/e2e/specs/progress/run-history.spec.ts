@@ -15,6 +15,7 @@ test('a finished race is listed with its best efforts and survives a reload', as
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.runs.open();
   await expect(app.runs.runs).toHaveCount(1);
   await expect(app.runs.runs).toContainText('5.00 km');
@@ -41,6 +42,7 @@ test('a run in the history opens its results, with speed over the run', async ({
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.runs.open();
   await app.runs.runs.getByRole('link', { name: /^Results/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('5.00 km race');

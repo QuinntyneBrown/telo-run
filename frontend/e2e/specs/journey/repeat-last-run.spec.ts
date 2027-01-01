@@ -16,6 +16,8 @@ test('Home repeats the last race in one press, or races it as a ghost', async ({
   await clock.run({ minutes: 11 });
   await expect(app.run.finishTime).toBeVisible();
 
+  await expect(app.run.raceThis).toBeVisible();
+
   await app.home.open();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('1.61 km race');
   await expect(page.getByRole('main')).toContainText('Against seven simulated runners');
@@ -83,6 +85,7 @@ test('a faster run is named a new best, with sources and heart rate', async ({
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.raceSetup.open();
   await app.raceSetup.startAt('12');
   await expect(app.run.countdown).toBeVisible();
@@ -107,6 +110,7 @@ test('the history names the race and place, and offers a start when empty', asyn
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.runs.open();
   await expect(app.runs.runs).toContainText(/5\.00 km race, \d(st|nd|rd|th) of 8/);
 });

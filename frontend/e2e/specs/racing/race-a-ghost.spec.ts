@@ -20,6 +20,8 @@ test('a finished run is raced from the history and from race setup', async ({
   await clock.run({ minutes: 11 });
   await expect(app.run.finishTime).toBeVisible();
 
+  await expect(app.run.raceThis).toBeVisible();
+
   await app.runs.open();
   await page.getByRole('button', { name: 'Race it' }).click();
   await expect(app.run.countdown).toBeVisible();
@@ -53,6 +55,7 @@ test('a run takes the distance the runner gives, and gives it back', async ({
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.runs.open();
   const correct = async (km: string) => {
     await page.getByRole('button', { name: 'Correct distance' }).click();

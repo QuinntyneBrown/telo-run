@@ -51,6 +51,7 @@ test('runs and progress read in miles when imperial is chosen', async ({ app, cl
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.runs.open();
   await expect(app.runs.runs).toContainText('3.11 mi');
   await expect(app.runs.runs).toContainText('/mi');

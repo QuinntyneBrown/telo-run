@@ -19,6 +19,7 @@ test('continues paused, with no more than 5 seconds missing', async ({ app, cloc
   await page.getByRole('button', { name: 'Resume' }).click();
   await clock.run({ minutes: 31 });
   await expect(app.run.finishTime).toBeVisible();
+  await expect(app.run.raceThis).toBeVisible();
   await app.runs.open();
   await expect(app.runs.runs).toContainText('5.00 km');
   await expect(app.runs.runs).toContainText('30:00');

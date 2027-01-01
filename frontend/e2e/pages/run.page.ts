@@ -22,6 +22,8 @@ export class RunPage {
   readonly standings: Locator;
   readonly result: Locator;
   readonly finishTime: Locator;
+  /** Offered once the run is on the device, so the page may then be left at once. */
+  readonly raceThis: Locator;
   readonly details: Locator;
 
   constructor(private readonly page: Page) {
@@ -47,6 +49,7 @@ export class RunPage {
       .getByTestId('result')
       .or(page.getByRole('heading', { level: 1, name: /^You ran/ }));
     this.finishTime = page.getByTestId('finish-time');
+    this.raceThis = page.getByRole('button', { name: 'Race this run' });
     this.details = page.getByRole('region', { name: 'Details', exact: true });
   }
 
