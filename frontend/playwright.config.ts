@@ -13,6 +13,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,
+  // More browsers than this at once stall each other's storage on disk, for up to 30 seconds.
+  workers: 3,
   reporter: 'list',
   use: {
     ...devices['Desktop Chrome'],
