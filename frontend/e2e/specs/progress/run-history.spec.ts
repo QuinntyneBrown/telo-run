@@ -1,0 +1,31 @@
+// Acceptance Test
+// Traces to: L2-034, L2-080
+// Description: a finished run is stored, listed with its best efforts, and can be deleted with an undo
+import { expect, test } from '../../support/test';
+
+test('a finished race is listed with its best efforts and survives a reload', async ({
+  app,
+  page,
+  clock,
+}) => {
+  await app.runs.open();
+  await expect(app.runs.empty).toBeVisible();
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await expect(app.run.finishTime).toBeVisible();
+  await app.runs.open();
+  await expect(app.runs.runs).toHaveCount(1);
+  await expect(app.runs.runs).toContainText('5.00 km');
+  await expect(app.runs.runs).toContainText('30:00');
+  await expect(app.runs.bests).toContainText('1 km');
+  await expect(app.runs.bests).toContainText('6:00');
+  await expect(app.runs.bests).toContainText('from the speed you set');
+  await page.reload();
+  await expect(app.runs.runs).toHaveCount(1);
+  await app.runs.deleteFirst();
+  await expect(app.runs.runs).toHaveCount(0);
+  await app.runs.undo();
+  await expect(app.runs.runs).toHaveCount(1);
+});

@@ -1,9 +1,10 @@
 import type { OnDestroy } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { MONOTONIC_CLOCK, type Release } from '@telo-run/api';
-import { createField, raceResult, RunEngine, stepSpeed } from '@telo-run/domain';
+import { createField, raceResult, RunEngine, RunRecorder, stepSpeed } from '@telo-run/domain';
 import { BandMonitor } from './band-monitor';
 import { RunEffort } from './run-effort';
+import { RunHistory } from './run-history';
 import { RunStarter } from './run-starter';
 
 const TICK_MS = 500;
@@ -17,7 +18,11 @@ export class RunSession implements OnDestroy {
   private readonly starter = inject(RunStarter);
   private readonly plan = this.requiredPlan();
   private readonly field = createField(this.plan.distanceM, this.plan, this.plan.seed);
+  private readonly history = inject(RunHistory);
   private engine = this.newEngine();
+  private recorder = new RunRecorder();
+  private startedAt = '';
+  private kept = false;
   private release: Release = () => undefined;
 
   private readonly view = signal(this.read());
@@ -69,6 +74,9 @@ export class RunSession implements OnDestroy {
   }
 
   private begin(): void {
+    this.recorder = new RunRecorder();
+    this.startedAt = new Date().toISOString();
+    this.kept = false;
     this.engine.start(this.clock.now());
     this.tick();
   }
@@ -87,7 +95,12 @@ export class RunSession implements OnDestroy {
     const { state, speedKmh, inclinePercent } = view.snapshot;
     if (state === 'running') this.effort.set(speedKmh, inclinePercent);
     else this.effort.rest();
-    if (state === 'finished' || state === 'ended') this.release();
+    if (state !== 'countdown') this.recorder.note(view.snapshot, this.monitor.heartRate());
+    if (state === 'finished' || state === 'ended') {
+      this.release();
+      if (!this.kept) void this.history.keep(this.recorder, this.startedAt);
+      this.kept = true;
+    }
   }
 
   private read() {

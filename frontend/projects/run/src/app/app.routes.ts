@@ -34,6 +34,10 @@ export const routes: Routes = [
     loadComponent: () => import('./music-page/music-page').then((m) => m.MusicPage),
   },
   {
+    path: 'runs',
+    loadComponent: () => import('./runs-page/runs-page').then((m) => m.RunsPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },

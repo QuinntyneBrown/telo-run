@@ -1,0 +1,45 @@
+<main class="runs-page">
+  <nav class="runs-page__links"><a trButton routerLink="/">Home</a></nav>
+  <h1 class="runs-page__title">Your runs</h1>
+
+  @if (removed()) {
+    <p>Run deleted. <button trButton type="button" (click)="undo()">Undo</button></p>
+  }
+  @if (loaded() && runs().length === 0) {
+    <p>No runs yet. Your first one appears here.</p>
+  }
+
+  @if (bests().length) {
+    <section class="runs-page__bests" aria-labelledby="bests-title">
+      <h2 id="bests-title">Best efforts</h2>
+      <p>Distance is worked out from the speed you set.</p>
+      <dl>
+        @for (effort of bests(); track effort.name) {
+          <div class="runs-page__effort">
+            <dt>{{ effort.name }}</dt>
+            <dd>{{ effort.value }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  }
+
+  <ul class="runs-page__list" aria-label="Runs">
+    @for (run of runs(); track run.id) {
+      <li class="runs-page__run">
+        <span>{{ run.date }}</span>
+        <span>{{ run.distance }}</span>
+        <span>{{ run.time }}</span>
+        <span>{{ run.pace }}</span>
+        <button
+          trButton
+          type="button"
+          [attr.aria-label]="'Delete the run of ' + run.date"
+          (click)="remove(run.id)"
+        >
+          Delete
+        </button>
+      </li>
+    }
+  </ul>
+</main>

@@ -6,6 +6,7 @@ import { InformationPage } from '../pages/information.page';
 import { MusicPage } from '../pages/music.page';
 import { NotFoundPage } from '../pages/not-found.page';
 import { RunPage } from '../pages/run.page';
+import { RunsPage } from '../pages/runs.page';
 import { WeightPage } from '../pages/weight.page';
 import { TestBand, TestClock } from './test-hooks';
 
@@ -14,6 +15,7 @@ export interface App {
   run: RunPage;
   band: BandPage;
   data: DataPage;
+  runs: RunsPage;
   music: MusicPage;
   information: InformationPage;
   weight: WeightPage;
@@ -65,6 +67,7 @@ export const test = base.extend<Fixtures>({
       run: new RunPage(page),
       band: new BandPage(page),
       data: new DataPage(page),
+      runs: new RunsPage(page),
       music: new MusicPage(page),
       information: new InformationPage(page),
       weight: new WeightPage(page),
