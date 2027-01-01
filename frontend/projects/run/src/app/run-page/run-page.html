@@ -36,6 +36,17 @@
     @if (showsMusic() && !over()) {
       <tr-run-music data-panel (closed)="closePanels()" />
     }
+    @if (showsSources() && !over()) {
+      <section
+        id="sources"
+        class="run-page__field"
+        aria-label="Where the numbers come from"
+        data-panel
+      >
+        <button trButton type="button" (click)="closePanels()">Close</button>
+        <tr-metric-sources [heartRate]="heartRateDevice()" />
+      </section>
+    }
     @if (showsField() && !over()) {
       <section id="field" class="run-page__field" aria-label="Full field" data-panel>
         <button trButton type="button" (click)="closePanels()">Close</button>
@@ -65,6 +76,10 @@
       (raced)="raceThis($event)"
       (again)="session.again()"
     />
+    <details class="run-page__sources">
+      <summary>Where the numbers come from</summary>
+      <tr-metric-sources [heartRate]="heartRateDevice()" />
+    </details>
   } @else {
     <div class="run-page__panel">
       @if (run().state !== 'countdown') {
@@ -151,6 +166,16 @@
         >
           Music
         </button>
+        @if (run().state !== 'countdown') {
+          <button
+            trButton
+            type="button"
+            [attr.aria-expanded]="showsSources()"
+            (click)="toggle('sources')"
+          >
+            Where the numbers come from
+          </button>
+        }
         @switch (run().state) {
           @case ('countdown') {
             <button trButton type="button" routerLink="/">Cancel start</button>

@@ -13,6 +13,15 @@
 .run-page__stage > h1,
 .run-page__countdown,
 .run-page__message:not(:empty),
+.run-page__sources {
+  padding: var(--space-3);
+
+  summary {
+    min-height: var(--control);
+    cursor: pointer;
+  }
+}
+
 .run-page__field {
   position: relative;
   padding: 0 var(--space-2);

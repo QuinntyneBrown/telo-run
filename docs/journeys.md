@@ -40,7 +40,7 @@
 | J38: Change the camera view | Switch between follow, eyes and wide; enjoy composed race moments. | 5 | 40% |
 | J39: Set the incline | Enter the console incline so later calories include the climb. | 1 | 50% |
 | J40: Switch units | Change between metric and imperial everywhere without altering stored values. | 1 | 45% |
-| J41: Check where numbers come from | Open any metric to learn its device, formula and limits. | 2 | 10% |
+| J41: Check where numbers come from | Open any metric to learn its device, formula and limits. | 2 | 60% |
 | J42: Use a standard heart rate monitor | Connect a chest strap or similar and see it named. | 1 | 35% |
 | J43: Check safety and privacy | Read safety advice and what is stored, sent or shared. | 3 | 55% |
 | J44: Delete all data | Remove everything after an export offer and a second confirmation. | 2 | 55% |

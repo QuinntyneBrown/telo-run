@@ -22,6 +22,7 @@ import {
 import { CourseView } from '../course-view/course-view';
 import { EndQuestion } from '../end-question/end-question';
 import { FinishPanel } from '../finish-panel/finish-panel';
+import { MetricSources } from '../metric-sources/metric-sources';
 import { RunMusic } from '../run-music/run-music';
 import { LastRace } from '../session/last-race';
 import { RunSession } from '../session/run-session';
@@ -42,6 +43,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
     CourseView,
     EndQuestion,
     FinishPanel,
+    MetricSources,
     RouterLink,
     RunMusic,
     RunnerTable,
@@ -76,6 +78,7 @@ export class RunPage {
   protected readonly asking = signal(false);
   protected readonly showsField = signal(false);
   protected readonly showsMusic = signal(false);
+  protected readonly showsSources = signal(false);
   protected readonly noCourse = signal(false);
   /** Each try makes a new scene. */
   protected readonly tries = signal(0);
@@ -108,6 +111,11 @@ export class RunPage {
     const source = heartRate.source === 'simulated' ? 'Simulated' : heartRate.device;
     return { value: `${heartRate.bpm}`, source };
   });
+  protected readonly heartRateDevice = computed(() => {
+    const heartRate = this.session.heartRate();
+    if (heartRate.kind === 'none') return 'none';
+    return heartRate.source === 'simulated' ? 'simulated' : heartRate.device;
+  });
   protected readonly rows = computed(() =>
     this.run().standings.map((standing) => ({ ...standing, value: gapText(standing) })),
   );
@@ -132,8 +140,12 @@ export class RunPage {
     });
   }
 
-  protected toggle(panel: 'music' | 'field'): void {
-    const show = panel === 'music' ? this.showsMusic : this.showsField;
+  protected toggle(panel: 'music' | 'field' | 'sources'): void {
+    const show = {
+      music: this.showsMusic,
+      field: this.showsField,
+      sources: this.showsSources,
+    }[panel];
     if (show()) return this.closePanels();
     this.opener = document.activeElement as HTMLElement | null;
     show.set(true);
@@ -174,9 +186,10 @@ export class RunPage {
   }
 
   protected closePanels(): void {
-    if (!this.showsField() && !this.showsMusic()) return;
+    if (!this.showsField() && !this.showsMusic() && !this.showsSources()) return;
     this.showsField.set(false);
     this.showsMusic.set(false);
+    this.showsSources.set(false);
     this.opener?.focus();
   }
 
