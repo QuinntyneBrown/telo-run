@@ -8,6 +8,7 @@
     >
       {{ message() }}
     </p>
+    <p aria-live="polite" data-spoken data-testid="announcement">{{ spoken() }}</p>
     @if (run().countdown; as digit) {
       <p class="run-page__countdown" data-testid="countdown" aria-hidden="true">{{ digit }}</p>
     }
@@ -17,11 +18,11 @@
       <h1 data-spoken>{{ raceName() }}</h1>
     }
     @if (showsMusic() && !over()) {
-      <tr-run-music (closed)="showsMusic.set(false)" />
+      <tr-run-music data-panel (closed)="closePanels()" />
     }
     @if (showsField() && !over()) {
-      <section id="field" class="run-page__field" aria-label="Full field">
-        <button trButton type="button" (click)="showsField.set(false)">Close</button>
+      <section id="field" class="run-page__field" aria-label="Full field" data-panel>
+        <button trButton type="button" (click)="closePanels()">Close</button>
         <tr-runner-table [rows]="rows()" valueHeading="Gap" />
       </section>
     }
@@ -63,7 +64,7 @@
                 type="button"
                 class="run-page__gap"
                 [attr.aria-expanded]="showsField()"
-                (click)="showsField.set(!showsField())"
+                (click)="toggle('field')"
               >
                 <span class="run-page__value">{{ gap.seconds ?? '—' }}</span>
                 @if (gap.seconds) {
@@ -129,7 +130,7 @@
           trButton
           type="button"
           [attr.aria-expanded]="showsMusic()"
-          (click)="showsMusic.set(!showsMusic())"
+          (click)="toggle('music')"
         >
           Music
         </button>

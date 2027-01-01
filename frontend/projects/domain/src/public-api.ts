@@ -26,6 +26,7 @@ export * from './history/progress-series';
 export * from './history/recorded-run';
 export * from './history/run-recorder';
 export * from './history/splits';
+export * from './run/announcer';
 export * from './metrics/text';
 export * from './metrics/unit-text';
 export * from './music/playback';

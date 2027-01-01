@@ -1,7 +1,17 @@
-import { Component, computed, inject, Injector, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  effect,
+  inject,
+  Injector,
+  signal,
+  untracked,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Button, CourseLine, RunnerTable, SpeedControl } from '@telo-run/components';
 import {
+  Announcer,
   distanceText,
   nextRival,
   paceInUnits,
@@ -92,6 +102,36 @@ export class RunPage {
     this.run().standings.map((standing) => ({ ...standing, value: gapText(standing) })),
   );
 
+  /** What was last said of the race. The numbers themselves are never read out (L2-103). */
+  protected readonly spoken = signal('');
+  private announcer: Announcer | null = null;
+  private opener: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      const { state, runningMs, distanceM } = this.run();
+      const { place, size } = this.place();
+      const miles = this.miles();
+      untracked(() => {
+        // A run started again is spoken of afresh.
+        if (state === 'countdown') this.announcer = null;
+        this.announcer ??= new Announcer(miles ? 1609.344 : 1000, miles ? 'mile' : 'kilometre');
+        const line = this.announcer.next({ state, runningMs, distanceM, place, size });
+        if (line) this.spoken.set(line);
+      });
+    });
+  }
+
+  protected toggle(panel: 'music' | 'field'): void {
+    const show = panel === 'music' ? this.showsMusic : this.showsField;
+    if (show()) return this.closePanels();
+    this.opener = document.activeElement as HTMLElement | null;
+    show.set(true);
+    afterNextRender(() => document.querySelector<HTMLElement>('[data-panel] button')?.focus(), {
+      injector: this.injector,
+    });
+  }
+
   /** The one line that is read aloud as it changes. */
   protected readonly message = computed(() => {
     const { state, countdown } = this.run();
@@ -124,8 +164,10 @@ export class RunPage {
   }
 
   protected closePanels(): void {
+    if (!this.showsField() && !this.showsMusic()) return;
     this.showsField.set(false);
     this.showsMusic.set(false);
+    this.opener?.focus();
   }
 
   protected answer(answer: 'end' | 'back'): void {
