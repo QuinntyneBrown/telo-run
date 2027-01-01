@@ -5,12 +5,13 @@ Every runner stands where the race's numbers say.
    TELO_LOOK=<folder filled by fetch.sh> BLENDER_USER_RESOURCES=$TELO_LOOK/blender-user \
    blender -b --factory-startup -P straight-in.py -- <scene[:shape],scene...|all> <out dir> [samples]
 
-Shapes: tablet (1800x940), wide (2000x840) and tall (900x1130), the space above the line on each screen. Without one, all three are drawn."""
+Shapes: tablet (1800x940), wide (2000x840) and tall (900x1130), the space above the line on each screen, and strip (2400x800)
+for finish and solo above the results page, and for final on a phone held sideways. Without one, every shape of the scene is drawn."""
 import bpy, sys, os, math
 HERE=os.path.dirname(os.path.abspath(__file__)); BUILD=os.path.normpath(HERE+'/../../runner-and-cameras/build')+'/'
 ARG=sys.argv[sys.argv.index('--')+1:]; WANT=ARG[0]; DEST=ARG[1]; SAMPLES=int(ARG[2]) if len(ARG)>2 else 72
 sys.argv=sys.argv[:sys.argv.index('--')+1]+['none',DEST,'1800','1260',str(SAMPLES)]
-SIZE=dict(tablet=(1800,940),wide=(2000,840),tall=(900,1130))
+SIZE=dict(tablet=(1800,940),wide=(2000,840),tall=(900,1130),strip=(2400,800))
 
 def swap(t,a,b):
     assert a in t,'film.py changed: '+a[:60]
@@ -48,10 +49,11 @@ def put(who):
             r.keyframe_insert('location',frame=f); r.keyframe_insert('rotation_euler',frame=f)
 # ---- scenes: who is where, and the camera for each shape: position, target, lens, shift x, shift y, focus, f-stop
 def at(y,o,h): return (px(y,o),y,g(y)+h)
-def S(who,tablet,tall,arch=None):
+def S(who,tablet,tall,arch=None,strip=None):
     wide=tablet[:2]+(tablet[2]*.83,)+tablet[3:]   # the same view, a little wider
-    return dict(who=who,cam=dict(tablet=tablet,wide=wide,tall=tall),arch=arch)
+    return dict(who=who,cam=dict(tablet=tablet,wide=wide,tall=tall,**(dict(strip=strip) if strip else {})),arch=arch)
 Y=14.
+DUEL,DUELT=(at(Y-1.9,.25,1.72),at(Y+7,-.1,1.35),25,-.10,.02,2.0,6.),(at(Y-2.3,.25,1.78),at(Y+7,-.1,1.3),42,0,.03,2.4,6.)
 SCENES=dict(
  # Home: the whole place, and you are already in it. Start brings the camera in behind you.
  home=S({'you':(Y+.6,.1)},(at(Y-4.9,3.3,2.45),at(Y+14,-.4,.6),25,-.02,-.06,6.3,6.),(at(Y-5.6,2.6,2.5),at(Y+14,-2.6,.7),33,.0,-.02,6.5,6.)),
@@ -61,18 +63,35 @@ SCENES=dict(
  passed=S({'you':(Y,.2),'ingrid':(Y-1.9,-.45)},(at(Y+.9,5.0,1.0),at(Y-.55,0,.95),33,-.12,.0,4.9,2.8),(at(Y+1.6,5.4,1.05),at(Y-.5,0,.95),40,0,.0,5.4,2.8)),
  side=S({'you':(Y,.2)},(at(Y+.9,4.7,1.0),at(Y-.1,0,.95),33,-.10,.0,4.6,2.8),(at(Y+1.4,5.0,1.05),at(Y,0,.95),42,0,.0,5.,2.8)),
  front=S({'you':(Y,-.1),'ingrid':(Y-7,.35)},(at(Y+4.2,-.75,.85),at(Y-1,.1,1.0),29,-.12,.01,4.2,4.),(at(Y+4.6,-.6,.9),at(Y-1,.1,1.0),40,0,.0,4.6,4.)),
- duel=S({'you':(Y,.65),'mateo':(Y+7.5,-.45),'amara':(Y+27,.25)},(at(Y-2.3,.3,1.62),at(Y+7,-.1,1.1),25,-.10,.02,2.4,6.),(at(Y-2.9,.3,1.7),at(Y+7,-.1,1.1),38,0,.0,3.,6.)),
+ # Duel is a close shot over your shoulder, cut at the waist on purpose, in every shape.
+ duel=S({'you':(Y,.65),'mateo':(Y+7.5,-.45),'amara':(Y+31,.25)},DUEL,DUELT),
  ground=S({'you':(Y,.3),'mateo':(Y+9,-.7)},(at(Y-2.7,.2,.26),at(Y+3,-.1,1.0),19,-.10,.02,2.8,5.6),(at(Y-3.0,.15,.28),at(Y+3,-.1,1.05),30,0,.0,3.,5.6)),
  sky=S({'you':(Y+6,0),'mateo':(Y+18,-.4),'amara':(Y+38,.3),'ingrid':(Y-1,.4)},(at(Y-9,9.5,9.5),at(Y+16,-1.5,-.5),30,-.05,.0,18,8.),(at(Y-9,8,10.5),at(Y+15,-.5,-.5),32,0,.0,18,8.)),
- # Final stretch: twenty metres to go. The arch stands between you and Mateo, so the finish is always in sight.
- final=S({'you':(Y,.65),'mateo':(Y+2.8,-.85)},(at(Y-5.0,-.25,1.7),at(Y+12,-.3,1.5),27,-.06,.0,5.0,6.),(at(Y-6.0,-.2,1.8),at(Y+12,-.3,1.5),42,0,.0,6.0,6.),arch=Y+20),
+ # Final stretch: eighty metres to go. The camera rises, so the arch stands clear over Mateo's head.
+ # Amara is 7.6 seconds ahead and Mateo 0.9.
+ final=S({'you':(Y,.65),'mateo':(Y+2.8,-.85),'amara':(Y+23.6,.55)},(at(Y-5.6,-.25,2.8),at(Y+12,-.3,1.5),29,-.06,-.095,5.8,6.),(at(Y-6.0,-.2,2.9),at(Y+12,-.3,1.5),42,0,-.065,6.0,6.),arch=Y+80,
+  strip=(at(Y-5.6,-.25,2.8),at(Y+12,-.3,1.5),18.2,-.04,-.06,5.8,6.)),
  # Finish: you have crossed. Mateo is two seconds, 5.7 metres, behind, as the results say.
- finish=S({'you':(Y+1.2,-.15),'mateo':(Y-4.5,-.8)},(at(Y+5.9,-.9,.8),at(Y,0,1.35),25,-.16,.0,4.7,4.),(at(Y+6.4,-.7,.85),at(Y,0,1.35),35,0,.0,5.2,4.),arch=Y),
+ finish=S({'you':(Y+1.2,-.15),'mateo':(Y-4.5,-.8)},(at(Y+5.9,-.9,.8),at(Y,0,1.35),25,-.16,.0,4.7,4.),(at(Y+6.4,-.7,.85),at(Y,0,1.35),35,0,.0,5.2,4.),arch=Y,
+  strip=(at(Y+5.9,-.9,.8),at(Y,0,1.35),15.,-.14,-.015,4.7,4.)),
  ghost=S({'you':(Y,.6),'ghost':(Y+4,-.55),'amara':(Y+11,.1)},(at(Y-3.7,.35,1.4),at(Y+6,-.1,1.0),23,-.10,-.01,3.7,6.),(at(Y-4.3,.3,1.5),at(Y+6,-.1,1.05),36,.0,.0,4.3,6.)),
- solo=S({'you':(Y+9,.05)},(at(Y+5.2,.95,1.35),at(Y+16,-.2,1.05),23,-.10,.02,3.8,5.),(at(Y+4.6,.7,1.45),at(Y+16,-.3,1.05),36,.0,.0,4.4,5.)),
+ solo=S({'you':(Y+9,.05)},(at(Y+5.2,.95,1.35),at(Y+16,-.2,1.05),23,-.10,.02,3.8,5.),(at(Y+4.6,.7,1.45),at(Y+16,-.3,1.05),36,.0,.0,4.4,5.),
+  strip=(at(Y+5.2,.95,1.35),at(Y+16,-.2,1.05),14.5,-.12,-.05,3.8,5.)),
  eyes=S({'mateo':(Y+12,-.35),'amara':(Y+32,.2)},(at(Y,.2,1.6),at(Y+12,-.2,1.15),26,-.08,.0,10,8.),(at(Y,.2,1.6),at(Y+12,-.2,1.15),34,.0,.0,10,8.)),
  wide=S({'you':(Y+8,0),'mateo':(Y+20,-.3),'amara':(Y+40,.2),'ingrid':(Y+1,.3)},(at(Y-7,-9,3.6),at(Y+16,1,.4),30,-.05,.0,17,8.),(at(Y-7,-7,4),at(Y+16,0,.6),38,0,.0,17,8.)),
 )
+# The same cameras when you race your last run, and when you run alone. The ghost is four metres ahead.
+def cast(scene,who): return dict(SCENES[scene],who=who)
+LAST={'you':(Y,.6),'ghost':(Y+4,-.55),'amara':(Y+11,.1)}
+up=lambda who,d: {n:(y+d,o) for n,(y,o) in who.items()}
+SCENES.update({
+ 'count-ghost':cast('count',{'you':(Y,.05),'ghost':(Y+1.7,-.75),'ingrid':(Y+.7,.85),'kenji':(Y+3.1,.35),'amara':(Y+3.9,-.45)}),
+ 'duel-ghost':cast('duel',LAST),'ground-ghost':cast('ground',LAST),
+ 'sky-ghost':cast('sky',dict(up(LAST,6),ingrid=(Y-1,.4))),'wide-ghost':cast('wide',dict(up(LAST,8),ingrid=(Y+1,.3))),
+ 'eyes-ghost':S({'ghost':(Y+4,-.45),'amara':(Y+11,.35)},(at(Y,.2,1.6),at(Y+12,-.2,1.15),24,-.08,-.075,10,8.),(at(Y,.2,1.6),at(Y+12,-.2,1.15),34,.0,.0,10,8.)),
+ 'front-solo':cast('front',{'you':(Y,-.1)}),'ground-solo':cast('ground',{'you':(Y,.3)}),
+ 'sky-solo':cast('sky',{'you':(Y+6,0)}),'wide-solo':cast('wide',{'you':(Y+8,0)}),'eyes-solo':cast('eyes',{}),
+})
 sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',True) for d in pr.devices]; sc.cycles.device='GPU'
 sc.cycles.samples=SAMPLES; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=10; cam.clip_start=.05
 sc.render.use_persistent_data=True; sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.30
@@ -99,7 +118,7 @@ def outline(path):
     im.pixels[:]=px_.ravel(); im.filepath_raw=path; im.file_format='JPEG'; im.save(quality=88); ys,xs=np.where(al>.5)
     print('GHOST',os.path.basename(path),'middle',round(float((xs.min()+xs.max())/2/w),4),'head',round(1-float(ys.max())/h,4),flush=True)
     bpy.data.images.remove(im); bpy.data.images.remove(mk); os.remove(mask)
-jobs=[(n,s) for it in (SCENES if WANT=='all' else WANT.split(',')) for n,_,s1 in [it.partition(':')] for s in ([s1] if s1 else SIZE)]
+jobs=[(n,s) for it in (SCENES if WANT=='all' else WANT.split(',')) for n,_,s1 in [it.partition(':')] for s in ([s1] if s1 else SCENES[n]['cam'])]
 last=None; gate=[]
 import time
 for n,shape in jobs:
@@ -115,5 +134,8 @@ for n,shape in jobs:
     cam.shift_x,cam.shift_y=sx,sy; cam.dof.use_dof=True; cam.dof.focus_distance=fd; cam.dof.aperture_fstop=fs
     sc.render.resolution_x,sc.render.resolution_y=SIZE[shape]; sc.render.resolution_percentage=int(os.environ.get('SCALE','100'))
     sc.frame_set(F); sc.render.filepath=os.path.join(DEST,n+('' if shape=='tablet' else '-'+shape)+'.jpg'); bpy.ops.render.render(write_still=True)
+    if n=='final':
+        from bpy_extras.object_utils import world_to_camera_view as see
+        y=s['arch']; v=see(sc,sc.camera,Vector((px(y,0),y,float(land(np.array([px(y,0)]),np.array([y]))[0])+3.06))); print('ARCH',shape,'middle',round(v.x,4),'top',round(1-v.y,4),flush=True)
     if 'ghost' in s['who']: outline(sc.render.filepath)
     print('SHOT',n,shape,round(time.time()-t0,1),flush=True)
