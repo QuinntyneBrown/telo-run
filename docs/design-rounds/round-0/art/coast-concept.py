@@ -1,5 +1,5 @@
 """Concept art of a coastal path for Telo Run's round 0 designs. The place is invented: the real course is not chosen yet.
-   blender -b -P coast-concept.py -- <view|all> <out dir> [width height samples]"""
+   blender -b -P coast-concept.py -- <view[@WxH],view[@WxH]...> <out dir> [width height samples]"""
 import bpy, sys, math, os
 import numpy as np
 from mathutils import Vector, Matrix
@@ -291,11 +291,83 @@ V['eyes']=(race,lambda:look((px(3.4,.05),4.6,gz(px(4.6,0),4.6)+1.62),(px(14,.6),
 V['wide']=(race,lambda:look((px(-3,-7.5),-4,gz(px(-4,-7.5),-4)+3.9),(px(14,1.5),15,gz(px(14,0),15)+.4),25))
 V['tape']=(lambda:(at(3.4,.05,'you','toeoff'),arch(7.5)),V['finish'][1])
 V['solo']=(lambda:at(3.4,.05,'you','toeoff'),V['race'][1])
-V[VIEW][0](); V[VIEW][1]()
+# ---- the director's shots, and wide strips for TVs, laptops and sideways phones (3.6 to 1)
+def shot(p,t,lens,fd=None,fs=4.):
+    """p and t are (distance along the path, steps aside, height above the path)."""
+    def q(a): return (px(a[0],a[1]),a[0],gz(px(a[0],0),a[0])+a[2])
+    look(q(p),q(t),lens); cam.clip_start=.05
+    if fd: cam.dof.use_dof=True; cam.dof.focus_distance=fd; cam.dof.aperture_fstop=fs
+def cast(you,*others):
+    def go():
+        at(you[0],you[1],'you',you[2])
+        for who,y,off,pose in others: at(y,off,who,pose)
+    return go
+Y=14.
+FIELD3=cast((3.4,.05,'toeoff'),('mateo',15.4,-.35,'flight-'),('amara',35.4,.3,'toeoff'))
+V['race_strip']=(FIELD3,lambda:shot((-4.6,1.25,1.95),(12,-.2,.72),27))
+V['solo_strip']=(cast((3.4,.05,'toeoff')),V['race_strip'][1])
+V['ghost_strip']=(ghostrace,lambda:shot((-4.6,-.1,1.95),(12,.1,.72),27))
+V['start_strip']=(V['start'][0],lambda:shot((-6.,1.2,2.2),(8,0,1.3),24))
+V['tape_strip']=(lambda:(at(3.4,.05,'you','toeoff'),arch(7.5)),lambda:shot((-6.5,-1.2,1.9),(8,.1,1.45),25))
+V['eyes_strip']=(race,lambda:shot((4.6,.05,1.62),(16,.2,1.35),26))
+V['wide_strip']=(race,lambda:look((px(-5,-6.5),-7,gz(px(-7,-6.5),-7)+3.2),(px(14,1.5),15,gz(px(14,0),15)+.7),25))
+# Side: you have just passed Ingrid
+SIDE=cast((Y,.1,'toeoff'),('ingrid',Y-2.3,-.55,'drive'))
+V['side']=(SIDE,lambda:shot((Y-.5,5.0,1.0),(Y-.9,0,.95),40,4.9,2.))
+V['side_strip']=(SIDE,lambda:shot((Y-.3,6.4,1.1),(Y-.7,0,.95),30,6.3,2.))
+V['side_tall']=(SIDE,lambda:shot((Y-.5,7.2,1.15),(Y-1.05,0,1.5),46,7.1,2.))
+# Front: Ingrid is 7 m behind
+FRONT=cast((Y,.15,'toeoff'),('ingrid',Y-7,.85,'drive'))
+V['front']=(FRONT,lambda:shot((Y+5.4,.95,.95),(Y-.4,-.25,.95),38,5.4,2.8))
+V['front_strip']=(FRONT,lambda:shot((Y+6.6,.95,1.0),(Y-.4,-.35,.93),28,6.6,2.8))
+V['front_tall']=(FRONT,lambda:shot((Y+6.,.95,.95),(Y-.6,-.25,1.05),52,6.,2.8))
+# Duel: over your shoulder, Mateo 7.5 m ahead
+DUEL=cast((Y,-.35,'toeoff'),('mateo',Y+7.5,.25,'flight-'),('amara',Y+27,-.2,'toeoff'))
+V['duel']=(DUEL,lambda:shot((Y-2.3,.55,1.55),(Y+7.5,-.25,1.02),27,2.6,5.6))
+V['duel_strip']=(DUEL,lambda:shot((Y-3.1,.75,1.5),(Y+7.5,-.35,1.0),24,3.2,5.6))
+V['duel_tall']=(DUEL,lambda:shot((Y-3.,.6,1.6),(Y+7.5,-.1,1.05),30,3.1,5.6))
+# Ground: a surge, from the height of the grass
+GROUND=cast((Y,-.1,'toeoff'),('mateo',Y+12,-.55,'flight-'),('amara',Y+32,.3,'toeoff'))
+V['ground']=(GROUND,lambda:shot((Y-2.7,.95,.24),(Y+2.5,-.2,1.0),21,2.9,5.6))
+V['ground_strip']=(GROUND,lambda:shot((Y-5.2,.55,.3),(Y+6,-.2,1.1),27,5.3,5.6))
+V['ground_tall']=(GROUND,lambda:shot((Y-3.6,.5,.24),(Y+2.5,0,1.3),27,3.7,5.6))
+# Sky: the long view
+SKY=cast((Y,0,'toeoff'),('mateo',Y+12,-.35,'flight-'),('amara',Y+32,.3,'toeoff'),('ingrid',Y-7,-.3,'drive'))
+V['sky']=(SKY,lambda:look((px(Y,0)-9.5,Y-15,gz(px(Y,0),Y)+9.),(px(Y+14,1.),Y+14,gz(px(Y+14,0),Y+14)+.2),30))
+V['sky_strip']=(SKY,lambda:look((px(Y,0)-9.5,Y-15,gz(px(Y,0),Y)+7.5),(px(Y+14,2.),Y+11,gz(px(Y+14,0),Y+14)-1.3),25))
+V['sky_tall']=(SKY,lambda:look((px(Y,0)-7.5,Y-17,gz(px(Y,0),Y)+9.),(px(Y+14,-.5),Y+14,gz(px(Y+14,0),Y+14)+.2),34))
+# Finish: a long lens from behind. The arch is 150 m on, across the bay, as the numbers say. Mateo is 3 m ahead.
+Z=60.
+FIN=lambda:(at(Z,.35,'you','toeoff'),at(Z+2.8,-.75,'mateo','flight-'),at(Z+22,.1,'amara','toeoff'),arch(Z+150))
+V['final']=(FIN,lambda:shot((Z-13,-.6,1.9),(Z+6,1.9,1.35),52,13,8.))
+V['final_strip']=(FIN,lambda:shot((Z-13,-.6,1.9),(Z+6,2.1,.88),49,13,8.))
+V['final_tall']=(FIN,lambda:shot((Z-13,-.6,1.9),(Z+6,2.5,1.5),62,13,8.))
 sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',True) for d in pr.devices]; sc.cycles.device='GPU'
 sc.render.use_simplify=True; sc.cycles.texture_limit_render='2048'; sc.cycles.samples=S; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=8
 sc.render.resolution_x,sc.render.resolution_y=W,H; sc.view_settings.view_transform='AgX'; 
 try: sc.view_settings.look='AgX - High Contrast'
 except Exception as ex: print(ex)
 sc.view_settings.exposure=.1
-sc.render.image_settings.file_format='PNG'; sc.render.filepath=os.path.join(OUT,VIEW+'.png'); bpy.ops.render.render(write_still=True)
+sc.render.image_settings.file_format='PNG'; sc.render.use_persistent_data=True
+MOVING=('side','ground','front'); PACE=2.9; sc.render.fps=30
+KEEP=set(bpy.data.objects)
+def blur(on):
+    """The runners and the camera move on together, so the place rushes past and they stay sharp."""
+    sc.render.use_motion_blur=on
+    if not on: return
+    sc.render.motion_blur_shutter=.7; sl=math.atan2(float(pathx(np.array(Y+1.))-pathx(np.array(Y-1.))),2); step=Vector((math.sin(sl),math.cos(sl),0))*PACE/30
+    for o in [co]+[o for o in bpy.data.objects if o not in KEEP and o.type=='EMPTY']:
+        b=o.location.copy()
+        for f,k in ((0,-1),(2,1)): o.location=b+step*k; o.keyframe_insert('location',frame=f)
+        a=o.animation_data.action
+        for layer in a.layers:
+            for st in layer.strips:
+                for bag in st.channelbags:
+                    for fc in bag.fcurves:
+                        for kp in fc.keyframe_points: kp.interpolation='LINEAR'
+    sc.frame_set(1)
+for it in VIEW.split(','):
+    n,_,size=it.partition('@'); w,h=(int(q) for q in size.split('x')) if size else (W,H)
+    co.animation_data_clear(); cam.dof.use_dof=False; V[n][0](); V[n][1](); blur(n.split('_')[0] in MOVING)
+    sc.render.resolution_x,sc.render.resolution_y=w,h; sc.render.filepath=os.path.join(OUT,n+'.png'); bpy.ops.render.render(write_still=True); print('SHOT',n,flush=True)
+    for o in [o for o in bpy.data.objects if o not in KEEP]: bpy.data.objects.remove(o)
