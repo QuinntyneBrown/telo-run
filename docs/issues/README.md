@@ -64,3 +64,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [008 — Replay recorded runs, find best efforts and correct distance](008-ghost-replay-best-efforts-and-correction.md)
 - [009 — Work out progress over time](009-progress-series.md)
 - [010 — Drive the FitPro band over Web Bluetooth](010-fitpro-band-driver.md)
+- [011 — Drive a standard heart rate monitor](011-standard-heart-rate-monitor-driver.md)

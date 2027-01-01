@@ -1,10 +1,22 @@
 /// <reference types="web-bluetooth" />
 import { FITPRO_FACTS } from '@telo-run/domain';
 import type { FitProLink } from './fitpro-band';
+import type { MonitorLink } from './heart-rate-monitor-driver';
 
 export type WebBluetooth = Pick<Bluetooth, 'requestDevice'>;
 
 const BATTERY = 'battery_service';
+const HEART_RATE = 'heart_rate';
+
+async function readBattery(server: BluetoothRemoteGATTServer): Promise<number | undefined> {
+  try {
+    const service = await server.getPrimaryService(BATTERY);
+    const level = await service.getCharacteristic('battery_level');
+    return (await level.readValue()).getUint8(0);
+  } catch {
+    return undefined;
+  }
+}
 
 /** The chooser, from the runner's own press. Only these services are ever asked for (L2-017). */
 export async function chooseFitPro(
@@ -49,7 +61,7 @@ class WebBluetoothLink implements FitProLink {
       this.device.removeEventListener('gattserverdisconnected', onLost);
     };
     await notify.startNotifications();
-    return { battery: await this.battery(server) };
+    return { battery: await readBattery(server) };
   }
 
   async write(data: Uint8Array): Promise<void> {
@@ -60,14 +72,42 @@ class WebBluetoothLink implements FitProLink {
     this.release();
     this.device.gatt?.disconnect();
   }
+}
 
-  private async battery(server: BluetoothRemoteGATTServer): Promise<number | undefined> {
-    try {
-      const service = await server.getPrimaryService(BATTERY);
-      const level = await service.getCharacteristic('battery_level');
-      return (await level.readValue()).getUint8(0);
-    } catch {
-      return undefined;
-    }
-  }
+/** The chooser for a standard monitor. It is only read from (L2-017). */
+export async function chooseHeartRateMonitor(bluetooth: WebBluetooth): Promise<MonitorLink | null> {
+  const device = await bluetooth
+    .requestDevice({ filters: [{ services: [HEART_RATE] }], optionalServices: [BATTERY] })
+    .catch(() => null);
+  if (!device) return null;
+  let release: () => void = () => undefined;
+  return {
+    get name() {
+      return device.name;
+    },
+    async connect(onData, onLost) {
+      const gatt = device.gatt;
+      if (!gatt) throw new Error('The device has no GATT server.');
+      release();
+      const server = await gatt.connect();
+      const service = await server.getPrimaryService(HEART_RATE);
+      const measurement = await service.getCharacteristic('heart_rate_measurement');
+      const value = (event: Event) => {
+        const data = (event.target as BluetoothRemoteGATTCharacteristic).value;
+        if (data) onData(new Uint8Array(data.buffer, data.byteOffset, data.byteLength));
+      };
+      measurement.addEventListener('characteristicvaluechanged', value);
+      device.addEventListener('gattserverdisconnected', onLost);
+      release = () => {
+        measurement.removeEventListener('characteristicvaluechanged', value);
+        device.removeEventListener('gattserverdisconnected', onLost);
+      };
+      await measurement.startNotifications();
+      return { battery: await readBattery(server) };
+    },
+    close() {
+      release();
+      device.gatt?.disconnect();
+    },
+  };
 }

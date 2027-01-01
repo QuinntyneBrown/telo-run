@@ -9,7 +9,6 @@ import {
   gate,
   heartRateCommand,
   pieces,
-  retryDelay,
   startUpCommands,
   stepsCommand,
   type BandTotals,
@@ -17,6 +16,7 @@ import {
   type Reading,
 } from '@telo-run/domain';
 import { Subject } from 'rxjs';
+import { Reconnector, within } from './reconnector';
 
 /** One chosen device. The browser's GATT objects stay behind it. */
 export interface FitProLink {
@@ -34,7 +34,6 @@ export interface FitProLink {
 const SECOND = 1000;
 const NO_ANSWER_MS = 15_000;
 const SILENCE_MS = 30_000;
-const OUTSIDE_A_RUN_MS = 120_000;
 
 /** The FitPro band over Web Bluetooth. Every write passes the command gate (L2-017). */
 export class FitProBand implements Band {
@@ -47,7 +46,7 @@ export class FitProBand implements Band {
   private assembler = new FitProAssembler();
   private writing: Promise<void> = Promise.resolve();
   private release: Release = () => undefined;
-  private retry: Release = () => undefined;
+  private readonly reconnector: Reconnector;
   private heardAt = 0;
   private askedAt = 0;
   private startUpSent = false;
@@ -57,8 +56,10 @@ export class FitProBand implements Band {
   constructor(
     private readonly clock: MonotonicClock,
     private readonly choose: () => Promise<FitProLink | null>,
-    private readonly inARun: () => boolean = () => false,
-  ) {}
+    inARun: () => boolean = () => false,
+  ) {
+    this.reconnector = new Reconnector(clock, inARun);
+  }
 
   get name(): string {
     return cleanDeviceName(this.link?.name);
@@ -86,7 +87,7 @@ export class FitProBand implements Band {
   disconnect(): void {
     this.session++;
     this.release();
-    this.retry();
+    this.reconnector.stop();
     const link = this.link;
     if (link && this.state() === 'connected') {
       // A failed "off" does not stop the disconnection.
@@ -100,26 +101,17 @@ export class FitProBand implements Band {
   private open(session: number): Promise<boolean> {
     const link = this.link;
     if (!link) return Promise.resolve(false);
-    return new Promise((done) => {
-      let settled = false;
-      const deadline = this.clock.every(NO_ANSWER_MS, () => finish(false));
-      const finish = (ready: boolean) => {
-        if (settled) return;
-        settled = true;
-        deadline();
-        done(ready);
-      };
-      link
-        .connect(
-          (data) => this.received(data),
-          () => this.lost(session),
-        )
-        .then(({ battery }) => {
-          if (settled || session !== this.session) return finish(false);
-          this.ready(battery);
-          finish(true);
-        })
-        .catch(() => finish(false));
+    let expired = false;
+    return within(this.clock, NO_ANSWER_MS, async () => {
+      const { battery } = await link.connect(
+        (data) => this.received(data),
+        () => this.lost(session),
+      );
+      if (expired || session !== this.session) throw new Error('Too late.');
+      this.ready(battery);
+    }).then((ready) => {
+      expired = !ready;
+      return ready;
     });
   }
 
@@ -165,25 +157,14 @@ export class FitProBand implements Band {
     this.release();
     this.state.set('reconnecting');
     this.battery.set({ kind: 'notReported' });
-    this.schedule(session, 1, this.clock.now());
-  }
-
-  /** Waits 1, 2, 4, 8 and then 15 seconds between attempts; for 2 minutes outside a run (L2-008). */
-  private schedule(session: number, attempt: number, droppedAt: number): void {
-    const wait = retryDelay(attempt);
-    if (!this.inARun() && this.clock.now() + wait - droppedAt > OUTSIDE_A_RUN_MS) {
-      this.state.set('failed');
-      return;
-    }
-    this.retry = this.clock.every(wait, () => {
-      this.retry();
-      void this.open(session).then((ready) => {
-        if (!ready && session === this.session) {
-          this.link?.close();
-          this.schedule(session, attempt + 1, droppedAt);
-        }
-      });
-    });
+    this.reconnector.start(
+      async () => {
+        const ready = await this.open(session);
+        if (!ready) this.link?.close();
+        return ready;
+      },
+      () => this.state.set('failed'),
+    );
   }
 
   /** Writes are cut into pieces and sent one at a time. A refused or failed write keeps the band connected. */
