@@ -105,14 +105,14 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div><span class="ds-callout" aria-hidden="true">1</span></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure"><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div><span class="ds-callout" aria-hidden="true">1</span></figure></div>
         <ol class="ds-anatomy__list">
           <li data-part=".spin"><div><b>Ring</b><small>22 px, open at one side</small></div></li>
         </ol></div>
     </section>
 
-    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
-      <p>There is one.</p>
+    <section class="ds-section" id="variants" data-na="There is one form."><h2><a href="#variants">Variants</a></h2>
+      <p class="ds-na">There is one form.</p>
     </section>
 
     <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
@@ -120,8 +120,9 @@
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col">Working</th></tr></thead><tbody>
-        <tr><th scope="row">In a button</th><td><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></td></tr>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="working">Working</th></tr></thead><tbody>
+        <tr><th scope="row">Next move</th><td><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></td></tr>
+        <tr><th scope="row">Default</th><td><div class="telo"><button type="button" class="btn" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Deleting</button></div></td></tr>
       </tbody></table></div>
     </section>
 
@@ -134,14 +135,14 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></div><div data-theme="dark"><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
       <h3>Role</h3><p>Hidden. The button has <code>aria-busy</code>.</p>
       <h3>Keyboard</h3>
       <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
-        <tr><td><kbd>–</kbd></td><td>It takes no keys: it holds no control of its own</td></tr>
+        <tr><td>–</td><td>It takes no keys: it holds no control of its own</td></tr>
       </tbody></table></div>
       <h3>Focus</h3><p>The button keeps it.</p>
       <h3>Names</h3><p>The word of the button.</p>
@@ -158,8 +159,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></div></div><figcaption>With a word</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Alone in the middle of a page</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></div></div><figcaption>With a word that says what is happening</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true" aria-label="Connecting"><span class="spin"></span></button></div></div></div><figcaption>Alone in its button</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Deleting</button></div></div></div><figcaption>In the button that was pressed</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="stack"><span class="spin" style="margin: 24px auto; display: block"></span></div></div></div></div></div><figcaption>Alone in the middle of a page</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

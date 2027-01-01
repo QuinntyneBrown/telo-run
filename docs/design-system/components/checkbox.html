@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div style="flex: 1 1 100%; min-width: 0"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
         <ol class="ds-anatomy__list">
           <li data-part="input"><div><b>Box</b><small>28 px, drawn by the browser</small></div></li>
           <li data-part=".item__title, .item__main, span"><div><b>Name</b><small>With a second line for the date</small></div></li>
@@ -113,18 +113,22 @@
         </ol></div>
     </section>
 
-    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
-      <p>There is one, a row in a list.</p>
+    <section class="ds-section" id="variants" data-na="There is one form, a row in a list."><h2><a href="#variants">Variants</a></h2>
+      <p class="ds-na">There is one form, a row in a list.</p>
     </section>
 
-    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
-      <p>One size: 68 px high, with a box of 28 px.</p>
+    <section class="ds-section" id="sizes" data-na="There is one size: 68 px high, with a box of 28 px."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">There is one size: 68 px high, with a box of 28 px.</p>
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col">Free</th><th scope="col">Ticked</th><th scope="col">Off</th></tr></thead><tbody>
-        <tr><th scope="row">Past run</th><td><div class="telo" data-wide><label class="check" data-off="false"><input type="checkbox"><span class="item__main"><span class="item__title">Tuesday 22 December</span><span class="item__sub">5.00 km at 5:56 /km</span></span><strong class="num">29:41</strong></label></div></td><td><div class="telo" data-wide><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></td><td><div class="telo" data-wide><label class="check" data-off="true"><input type="checkbox" disabled=""><span class="item__main"><span class="item__title">Saturday 12 December</span><span class="item__sub">Shorter than 5 km</span></span><strong class="num">19:58</strong></label></div></td></tr>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="ticked">Ticked</th><th scope="col" data-state-name="focus">Focus</th><th scope="col" data-state-name="off">Off</th></tr></thead><tbody>
+        <tr><th scope="row">Past run</th><td><div class="telo" data-wide><label class="check" data-off="false"><input type="checkbox"><span class="item__main"><span class="item__title">Tuesday 22 December</span><span class="item__sub">5.00 km at 5:56 /km</span></span><strong class="num">29:41</strong></label></div></td><td><div class="telo" data-wide><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></td><td><div class="telo" data-wide><label class="check" data-off="false"><input type="checkbox" checked="" data-state="focus"><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></td><td><div class="telo" data-wide><label class="check" data-off="true"><input type="checkbox" disabled=""><span class="item__main"><span class="item__title">Saturday 12 December</span><span class="item__sub">Shorter than 5 km</span></span><strong class="num">19:58</strong></label></div></td></tr>
       </tbody></table></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="pointer" data-state-none>Pointer</b>, <b data-state-name="pressed" data-state-none>Pressed</b>: Looks as at rest. The approved design gives it no look of its own.</li>
+      </ul>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -138,7 +142,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -164,8 +168,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></div></div></div><figcaption>Make the whole row press the box</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Use it for a setting that counts at once: take a switch</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Today, your best at 5 km</span><span class="item__sub">5.00 km at 5:48 /km</span></span><strong class="num">29:04</strong></label></div></div></div></div><figcaption>Make the whole row press the box</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Show weight</span></span></label></div></div></div></div><figcaption>Use it for a setting that counts at once: take a switch</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox"><span class="item__main"><span class="item__title">Tuesday 22 December</span><span class="item__sub">5.00 km at 5:56 /km</span></span><strong class="num">29:41</strong></label></div></div></div></div><figcaption>Name the run with its day, distance and time</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><label class="check" data-off="false"><input type="checkbox" checked=""><span class="item__main"><span class="item__title">Run 14</span></span></label></div></div></div></div><figcaption>A number: nobody remembers which run that was</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

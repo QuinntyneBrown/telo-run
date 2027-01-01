@@ -1,7 +1,7 @@
 /* ds.js: behaviour of the design system's own pages. No dependencies. From the extracting-design-systems skill.
    - theme toggle (kept; ?theme= forces). The skill's "t" shortcut is left out: WCAG 2.1.4
    - mocks in frames follow the theme and are drawn to fit
-   - the numbers of an anatomy stand on their parts
+   - the numbers of an anatomy stand beside the picture, with a line to their part
    - [data-token] cells show the resolved value for the current theme
    - [data-contrast="--fg|--bg"] shows the live WCAG ratio and pass/fail
    - .ds-copy buttons copy a token name or value
@@ -110,29 +110,78 @@
   });
   document.querySelectorAll('.ds-frame__view').forEach(function (view) { fit.observe(view); });
 
-  /* Anatomy ---------------------------------------------------------------- */
+  /* Anatomy: the numbers stand beside the picture, never on it, with a line to their part ------------- */
+  var SIZE = 24, GAP = 6;
+  function beside(figure, parts) {
+    var base = figure.getBoundingClientRect();
+    var picture = figure.querySelector('.telo').getBoundingClientRect();
+    var x0 = picture.left - base.left + figure.scrollLeft - figure.clientLeft, y0 = picture.top - base.top - figure.clientTop;
+    var x1 = x0 + picture.width, y1 = y0 + picture.height;
+    var taken = [], lines = '';
+    figure.querySelectorAll('.ds-callout').forEach(function (number, index) {
+      var part = parts(index, picture);
+      number.hidden = !part;
+      if (!part) return;
+      var box = {
+        left: Math.min(x1, Math.max(x0, x0 + part.left)), right: Math.min(x1, Math.max(x0, x0 + part.right)),
+        top: Math.min(y1, Math.max(y0, y0 + part.top)), bottom: Math.min(y1, Math.max(y0, y0 + part.bottom))
+      };
+      var middle = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
+      var best = null;
+      [
+        [x0 - GAP - SIZE, null, [box.left, middle[1]]], [x1 + GAP, null, [box.right, middle[1]]],
+        [null, y0 - GAP - SIZE, [middle[0], box.top]], [null, y1 + GAP, [middle[0], box.bottom]]
+      ].forEach(function (side) {
+        for (var step = 0; step < 24; step++) {
+          var shift = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * (SIZE + 3);
+          var left = side[0] === null ? side[2][0] - SIZE / 2 + shift : side[0];
+          var top = side[1] === null ? side[2][1] - SIZE / 2 + shift : side[1];
+          if (left < 1 || top < 1 || left + SIZE > figure.scrollWidth - 1 || top + SIZE > figure.clientHeight - 1) continue;
+          if (taken.some(function (at) { return Math.abs(at[0] - left) < SIZE + 2 && Math.abs(at[1] - top) < SIZE + 2; })) continue;
+          // The shortest line wins, because it covers least
+          var cost = Math.hypot(left + SIZE / 2 - side[2][0], top + SIZE / 2 - side[2][1]);
+          if (!best || cost < best.cost) best = { cost: cost, left: left, top: top, end: side[2] };
+        }
+      });
+      if (!best) { number.hidden = true; return; }
+      taken.push([best.left, best.top]);
+      number.style.left = best.left + 'px';
+      number.style.top = best.top + 'px';
+      lines += '<line x1="' + (best.left + SIZE / 2) + '" y1="' + (best.top + SIZE / 2) + '" x2="' + best.end[0] + '" y2="' + best.end[1] + '"/><circle cx="' + best.end[0] + '" cy="' + best.end[1] + '" r="3"/>';
+    });
+    var drawing = figure.querySelector('.ds-leaders');
+    if (!drawing) {
+      drawing = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      drawing.setAttribute('class', 'ds-leaders');
+      drawing.setAttribute('aria-hidden', 'true');
+      figure.insertBefore(drawing, figure.querySelector('.ds-callout'));
+    }
+    drawing.innerHTML = lines;
+  }
   function callouts() {
     document.querySelectorAll('.ds-anatomy').forEach(function (anatomy) {
-      var figure = anatomy.querySelector('.ds-anatomy__figure');
-      var base = figure.getBoundingClientRect();
-      var taken = [];
-      anatomy.querySelectorAll('[data-part]').forEach(function (item, index) {
-        var number = figure.querySelectorAll('.ds-callout')[index];
-        var part = figure.querySelector(item.getAttribute('data-part'));
-        if (!number || !part) return;
-        var box = part.getBoundingClientRect();
-        var left = Math.max(0, Math.min(box.left - base.left - 12, base.width - 28));
-        var top = Math.max(0, box.top - base.top - 12);
-        while (taken.some(function (at) { return Math.abs(at[0] - left) < 26 && Math.abs(at[1] - top) < 26; })) left += 27;
-        taken.push([left, top]);
-        number.style.left = left + 'px';
-        number.style.top = top + 'px';
+      var items = anatomy.querySelectorAll('.ds-anatomy__list li');
+      anatomy.querySelectorAll('.ds-anatomy__figure').forEach(function (figure) {
+        if (!figure.offsetParent) return;
+        var shot = figure.querySelector('[data-parts]');
+        var boxes = shot && JSON.parse(shot.dataset.parts);
+        beside(figure, function (index, picture) {
+          if (boxes) {
+            var at = boxes[index];
+            if (at[0] === at[2] || at[1] === at[3]) return null;
+            return { left: at[0] / 100 * picture.width, top: at[1] / 100 * picture.height, right: at[2] / 100 * picture.width, bottom: at[3] / 100 * picture.height };
+          }
+          var part = figure.querySelector(items[index].dataset.part);
+          var box = part && part.getBoundingClientRect();
+          if (!box || !box.width) return null;
+          return { left: box.left - picture.left, top: box.top - picture.top, right: box.right - picture.left, bottom: box.bottom - picture.top };
+        });
       });
     });
   }
   /* What scrolls can be reached with the keyboard, and only while it scrolls */
   function scrollers() {
-    document.querySelectorAll('.ds-anatomy__figure, .ds-example__canvas, .ds-table-wrap, .ds-matrix, pre').forEach(function (part) {
+    document.querySelectorAll('.ds-anatomy__figure, .ds-themes > [data-theme], .ds-example__canvas, .ds-table-wrap, .ds-matrix, pre').forEach(function (part) {
       if (part.scrollWidth > part.clientWidth + 1 || part.scrollHeight > part.clientHeight + 1) part.tabIndex = 0;
       else part.removeAttribute('tabindex');
     });
@@ -140,6 +189,8 @@
   function measure() { callouts(); scrollers(); }
   addEventListener('resize', measure);
   addEventListener('load', measure);
+  // A part that moves in is measured again where it ends
+  addEventListener('animationend', measure, true);
   document.addEventListener('toggle', scrollers, true);
   if (document.fonts) document.fonts.ready.then(measure);
 

@@ -1006,7 +1006,7 @@ button.src {
   padding: 0;
   border-color: transparent;
 }
-.toast :focus-visible {
+.toast :is(:focus-visible, [data-state='focus']) {
   outline-color: var(--color-accent) !important;
   box-shadow: none !important;
 }
@@ -1191,7 +1191,7 @@ button.src {
   fill: transparent;
   cursor: pointer;
 }
-.chart__hit:focus-visible {
+.chart__hit:is(:focus-visible, [data-state='focus']) {
   outline: var(--focus-ring-width) solid var(--color-focus-ring) !important;
   outline-offset: -3px !important;
 }
@@ -2818,7 +2818,7 @@ button.src {
 button.place {
   cursor: pointer;
 }
-button.place:focus-visible {
+button.place:is(:focus-visible, [data-state='focus']) {
   outline-offset: -8px;
 }
 .place__n {

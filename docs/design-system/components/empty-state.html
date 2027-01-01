@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div style="flex: 1 1 100%; min-width: 0"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>After your first run you will see distance, time and pace here, together with your weight if you add it.</p><div class="row"><button type="button" class="btn btn--go">Start a run</button><button type="button" class="btn">Add a weight</button></div></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>After your first run you will see distance, time and pace here, together with your weight if you add it.</p><div class="row"><button type="button" class="btn btn--go">Start a run</button><button type="button" class="btn">Add a weight</button></div></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure></div>
         <ol class="ds-anatomy__list">
           <li data-part=".empty__line"><div><b>Line</b><small>The course line, still empty</small></div></li>
           <li data-part="h2"><div><b>What is missing</b><small></small></div></li>
@@ -114,8 +114,8 @@
         </ol></div>
     </section>
 
-    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
-      <p>There is one. Text and buttons change.</p>
+    <section class="ds-section" id="variants" data-na="There is one form. Only its text and buttons change."><h2><a href="#variants">Variants</a></h2>
+      <p class="ds-na">There is one form. Only its text and buttons change.</p>
     </section>
 
     <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
@@ -123,7 +123,17 @@
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <p>It is a state itself.</p>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">First action</th><td><div class="telo"><button type="button" class="btn btn--go">Start a run</button></div></td><td><div class="telo"><button type="button" class="btn btn--go" data-state="hover">Start a run</button></div></td><td><div class="telo"><button type="button" class="btn btn--go" data-state="active">Start a run</button></div></td><td><div class="telo"><button type="button" class="btn btn--go" data-state="focus">Start a run</button></div></td></tr>
+        <tr><th scope="row">Second action</th><td><div class="telo"><button type="button" class="btn">Add a weight</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="hover">Add a weight</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="active">Add a weight</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="focus">Add a weight</button></div></td></tr>
+      </tbody></table></div>
+      <ul>
+        <li>It is a state of a page itself.</li>
+      </ul>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. It offers only what can be done now.</li>
+      </ul>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -137,7 +147,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>After your first run you will see distance, time and pace here, together with your weight if you add it.</p><div class="row"><button type="button" class="btn btn--go">Start a run</button><button type="button" class="btn">Add a weight</button></div></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>After your first run you will see distance, time and pace here, together with your weight if you add it.</p><div class="row"><button type="button" class="btn btn--go">Start a run</button><button type="button" class="btn">Add a weight</button></div></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -162,8 +172,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Give the one action that fills it</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Show a chart with made-up values</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>After your first run you will see distance, time and pace here, together with your weight if you add it.</p><div class="row"><button type="button" class="btn btn--go">Start a run</button><button type="button" class="btn">Add a weight</button></div></div></div></div></div></div><figcaption>Give the action that fills it</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>After your first run you will see distance, time and pace here, together with your weight if you add it.</p></div></div></div></div></div><figcaption>Leave the runner with nothing to press</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No runs yet</h2><p>Every run you keep is listed here. You can open it, race it again or delete it.</p><div class="row"><button type="button" class="btn btn--go">Start a run</button></div></div></div></div></div></div><figcaption>Say what will stand here</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="empty"><svg class="empty__line" viewBox="0 0 420 64" aria-hidden="true"> <path d="M0 32H420" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path> <circle cx="26" cy="32" r="14" fill="var(--color-accent)"></circle></svg><h2>No data</h2></div></div></div></div></div><figcaption>“No data”: true, and no help</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

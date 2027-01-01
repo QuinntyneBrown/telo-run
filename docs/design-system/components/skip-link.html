@@ -105,25 +105,29 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip to content</a></div><span class="ds-callout" aria-hidden="true">1</span></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure"><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip to content</a></div><span class="ds-callout" aria-hidden="true">1</span></figure></div>
         <ol class="ds-anatomy__list">
           <li data-part=".skip-link"><div><b>Link</b><small>In the top left corner, over everything</small></div></li>
         </ol></div>
     </section>
 
-    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
-      <p>There is one.</p>
+    <section class="ds-section" id="variants" data-na="There is one form."><h2><a href="#variants">Variants</a></h2>
+      <p class="ds-na">There is one form.</p>
     </section>
 
-    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
-      <p>One size.</p>
+    <section class="ds-section" id="sizes" data-na="There is one size."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">There is one size.</p>
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col">With the focus</th></tr></thead><tbody>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
         <tr><th scope="row">Link</th><td><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none" data-state="focus">Skip to content</a></div></td></tr>
-      </tbody></table></div>      <ul>
-        <li>Without the focus it cannot be seen, and screen readers still find it.</li>
+      </tbody></table></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="rest" data-state-none>Rest</b>: Out of sight until it has the focus. Screen readers find it all the same.</li>
+        <li><b data-state-name="pointer" data-state-none>Pointer</b>, <b data-state-name="pressed" data-state-none>Pressed</b>: It is made for the keyboard, and looks as it does with the focus.</li>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. Every page has content to jump to.</li>
       </ul>
     </section>
 
@@ -136,7 +140,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip to content</a></div></div><div data-theme="dark"><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip to content</a></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -161,8 +165,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Make it the first link of the page</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Hide it with <code>display: none</code>: the keyboard could not reach it</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="stack"><a class="skip-link" href="#main" style="position: static; clip-path: none; justify-self: start">Skip to content</a><a class="bar__home" href="../../mocks/pages/home/default.html"><svg width="168" height="30.413793103448278" viewBox="0 0 580 105" role="img" aria-label="Telo Run"> <g transform="scale(1.625)"> <path class="mark__last" fill="currentColor" d="M2.700 20L0 33.300L13.800 33.300L8.300 61L21.700 61L24.300 47.600L29.800 20L16 20z"></path> <path class="mark__you" fill="var(--color-accent)" d="M23 3L64 3L61.300 16.400L47.500 16.400L42 44L28.600 44L34.100 16.400L20.300 16.400z"></path> </g> <g transform="translate(122 0)"> <g transform="skewX(-11.300) translate(20.800 0)"> <path fill="currentColor" d="M0 2h122v18H53v84H35V20H0zM72 66h48v13H72zM141 0h18v104H141z"></path> <path fill="none" stroke="currentColor" stroke-width="18" d="M121.500 79V72A27 23.500 0 1 0 110 91M175 72a27 23.500 0 0 1 54 0a27 23.500 0 0 1-54 0zM266 104V75c0-18 9-26.500 27-26.500M310 40v30c0 17 8 25.500 24.500 25.500S359 87 359 70V40M386 104V74c0-17 8-25.500 24.500-25.500S435 57 435 74v30"></path> </g> </g></svg><span class="sr">, go to Run</span></a></div></div></div></div><figcaption>Make it the first link of the page</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="stack"><a class="bar__home" href="../../mocks/pages/home/default.html"><svg width="168" height="30.413793103448278" viewBox="0 0 580 105" role="img" aria-label="Telo Run"> <g transform="scale(1.625)"> <path class="mark__last" fill="currentColor" d="M2.700 20L0 33.300L13.800 33.300L8.300 61L21.700 61L24.300 47.600L29.800 20L16 20z"></path> <path class="mark__you" fill="var(--color-accent)" d="M23 3L64 3L61.300 16.400L47.500 16.400L42 44L28.600 44L34.100 16.400L20.300 16.400z"></path> </g> <g transform="translate(122 0)"> <g transform="skewX(-11.300) translate(20.800 0)"> <path fill="currentColor" d="M0 2h122v18H53v84H35V20H0zM72 66h48v13H72zM141 0h18v104H141z"></path> <path fill="none" stroke="currentColor" stroke-width="18" d="M121.500 79V72A27 23.500 0 1 0 110 91M175 72a27 23.500 0 0 1 54 0a27 23.500 0 0 1-54 0zM266 104V75c0-18 9-26.500 27-26.500M310 40v30c0 17 8 25.500 24.500 25.500S359 87 359 70V40M386 104V74c0-17 8-25.500 24.500-25.500S435 57 435 74v30"></path> </g> </g></svg><span class="sr">, go to Run</span></a><a class="skip-link" href="#main" style="position: static; clip-path: none; justify-self: start">Skip to content</a></div></div></div></div><figcaption>Put it behind the menu that it should jump over</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip to content</a></div></div></div><figcaption>Say where it goes</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip</a></div></div></div><figcaption>“Skip” alone does not say what</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

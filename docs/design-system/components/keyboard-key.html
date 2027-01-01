@@ -105,14 +105,14 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><kbd>P</kbd></div><span class="ds-callout" aria-hidden="true">1</span></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure"><div class="telo"><kbd>P</kbd></div><span class="ds-callout" aria-hidden="true">1</span></figure></div>
         <ol class="ds-anatomy__list">
           <li data-part="kbd"><div><b>Key</b><small>As it is written on the key</small></div></li>
         </ol></div>
     </section>
 
     <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
-      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>↑</kbd></th><td class="table__text">Console speed up by 0.1</td></tr><tr><th scope="row"><kbd>↓</kbd></th><td class="table__text">Console speed down by 0.1</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td class="table__text">Close the open panel</td></tr><tr><th scope="row"><kbd>Tab</kbd></th><td class="table__text">Move to the next control</td></tr><tr><th scope="row"><kbd>Enter</kbd></th><td class="table__text">Press the chosen control</td></tr></tbody></table></div></div></div></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>↑</kbd></th><td class="table__text">Console speed up by 0.1</td></tr><tr><th scope="row"><kbd>↓</kbd></th><td class="table__text">Console speed down by 0.1</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td class="table__text">Close the open panel</td></tr><tr><th scope="row"><kbd>Tab</kbd></th><td class="table__text">Move to the next control</td></tr><tr><th scope="row"><kbd>Enter</kbd></th><td class="table__text">Press the chosen control</td></tr></tbody></table></div></div></div></div>
         <div class="ds-example__caption"><span>In the list of shortcuts</span></div>
         <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;table class=&quot;table&quot;&gt;
   &lt;caption&gt;During a run. You can turn the letters off in Settings.&lt;/caption&gt;
@@ -159,8 +159,8 @@
       <p>At least 44 by 40 px, with letters of 16 px.</p>
     </section>
 
-    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <p>It has none.</p>
+    <section class="ds-section" id="states" data-na="It is a picture of a key in text, and has no states."><h2><a href="#states">States</a></h2>
+      <p class="ds-na">It is a picture of a key in text, and has no states.</p>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -172,14 +172,14 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><kbd>P</kbd></div></div><div data-theme="dark"><div class="telo"><kbd>P</kbd></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
       <h3>Role</h3><p>The element <code>kbd</code>.</p>
       <h3>Keyboard</h3>
       <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
-        <tr><td><kbd>–</kbd></td><td>It takes no keys: it holds no control of its own</td></tr>
+        <tr><td>–</td><td>It takes no keys: it holds no control of its own</td></tr>
       </tbody></table></div>
       <h3>Focus</h3><p>It never takes the focus.</p>
       <h3>Names</h3><p>The name of the key.</p>
@@ -196,8 +196,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Say that letters can be turned off in Settings</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Write shortcuts on the run screen</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><kbd>P</kbd></div></div></div><figcaption>Write what stands on the key</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><kbd>Press the letter P</kbd></div></div></div><figcaption>Put a sentence into the key</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>↑</kbd></th><td class="table__text">Console speed up by 0.1</td></tr></tbody></table></div></div></div></div><figcaption>Keep shortcuts on the page Safety and help</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><button type="button" class="btn keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span><kbd>P</kbd></button></div></div></div></div><figcaption>Write them on the keys of a run</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

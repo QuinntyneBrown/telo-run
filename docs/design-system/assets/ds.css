@@ -85,7 +85,7 @@ pre code { background: none; padding: 0; }
 /* Anatomy */
 .ds-anatomy { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); margin-block: var(--space-4); }
 @media (min-width: 48rem) { .ds-anatomy { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
-.ds-anatomy__figure { position: relative; padding: var(--space-8) var(--space-8); background: var(--color-bg-surface); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow-x: auto; }
+.ds-anatomy__figure { position: relative; margin: 0; padding: 2.25rem; background: var(--color-bg-surface); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow-x: auto; }
 .ds-callout { position: absolute; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-bg-inverse); color: var(--color-fg-inverse); font: var(--ds-note); display: grid; place-items: center; box-shadow: 0 0 0 2px var(--color-bg-surface); }
 .ds-anatomy__list { counter-reset: part; list-style: none; padding: 0; margin: 0; }
 .ds-anatomy__list li { display: flex; gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border-default); }
@@ -139,7 +139,8 @@ pre code { background: none; padding: 0; }
 .ds-motion-demo[data-run="true"] .dot { translate: 6rem 0; }
 
 /* Do / Don't */
-.ds-dodont { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-block: var(--space-4); }
+.ds-dodont { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-block: var(--space-4); }
+.ds-dodont--wide { grid-template-columns: minmax(0, 1fr); }
 .ds-do, .ds-dont { border-radius: var(--radius-md); border: 1px solid var(--color-border-default); border-top: 4px solid var(--color-success-fg); background: var(--color-bg-surface); overflow: hidden; }
 .ds-dont { border-top-color: var(--color-danger-fg); }
 .ds-do > .ds-example__canvas, .ds-dont > .ds-example__canvas { min-height: 6rem; }
@@ -183,16 +184,31 @@ pre code { background: none; padding: 0; }
 .ds-example .telo, .ds-matrix .telo, .ds-themes .telo, .ds-dodont .telo, .ds-anatomy .telo { background: none; max-width: 100%; }
 .ds-example__canvas > .telo, .ds-dodont .telo { flex: 1 1 100%; min-width: 0; }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.ds-fill { flex: 1 1 100%; min-width: 0; }
+.ds-anatomy .telo:has(> .ds-fill) { width: 100%; }
+.ds-anatomy > div { min-width: 0; }
+.ds-themes > [data-theme] { position: relative; min-width: 0; overflow-x: auto; }
 .ds-stack { display: grid; gap: var(--space-6); }
 .ds-run { --run-margin: 0px; display: block; height: auto; min-height: 0; overflow: visible; }
+.ds-run .place { min-height: var(--run-block); }
 .ds-run .line { position: relative; bottom: auto; }
 .ds-scroll { overflow-x: auto; }
 .ds-example__canvas { min-width: 0; overflow-x: auto; }
 .ds-matrix td .telo { min-width: max-content; }
 .ds-matrix td .telo[data-wide] { min-width: 17rem; }
 .ds-dodont .ds-example__canvas { align-items: start; }
+.ds-do, .ds-dont { min-width: 0; margin: 0; }
 .ds-callout { pointer-events: none; }
-.ds-callout:not([style]) { display: none; }
+.ds-callout:not([style]), .ds-callout[hidden] { display: none; }
+.ds-leaders { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ds-leaders line { stroke: var(--color-bg-inverse); stroke-width: 1.5px; }
+.ds-leaders circle { fill: var(--color-bg-inverse); stroke: var(--color-bg-surface); stroke-width: 1px; }
+
+/* A bad example: something lies over a part */
+.ds-over { position: relative; flex: 1 1 100%; min-width: 0; }
+.ds-over__top { position: absolute; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-bg-surface); box-shadow: var(--shadow-overlay); }
+.ds-over__top > p { font: var(--text-body-sm); }
+.ds-over__top:has(> :is(.dialog, svg, .line__you, .btn)) { padding: 0; background: none; box-shadow: none; }
 
 /* A mock in a window of a fixed size, drawn to fit. Open the mock to use it */
 .ds-frames { display: grid; gap: var(--space-4); align-items: start; margin-block: var(--space-4); }
@@ -204,10 +220,16 @@ pre code { background: none; padding: 0; }
 .ds-shot { position: relative; width: 100%; max-width: calc(var(--w) * 1px); border: 1px solid var(--color-border-default); }
 .ds-shot iframe { position: absolute; left: calc(var(--x) * var(--scale, 1) * -1px); top: calc(var(--y) * var(--scale, 1) * -1px); width: calc(var(--fw) * 1px); height: calc(var(--fh) * 1px); border: 0; transform-origin: 0 0; transform: scale(var(--scale, 1)); }
 .ds-example__canvas > .telo:has(.ds-shot), .ds-anatomy .telo:has(.ds-shot) { width: 100%; }
-.ds-anatomy__figure:has(.ds-shot) { padding: var(--space-4); align-content: center; }
+.ds-to-tablet { display: none; }
+@media (max-width: 47.99rem) { .ds-from-tablet { display: none; } .ds-to-tablet { display: grid; } }
 .ds-frame figcaption { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-border-default); font: var(--text-body-sm); color: var(--color-fg-muted); }
 .ds-frame figcaption a { display: inline-flex; align-items: center; min-height: var(--ds-target); }
 .ds-icons { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
 .ds-icons li { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-2); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); font: var(--text-body-sm); text-align: center; overflow-wrap: anywhere; }
 .ds-section ul.ds-icons { max-width: none; padding: 0; list-style: none; }
 .ds-section .ds-icons li + li { margin-top: 0; }
+/* On a phone the menu is fixed to the foot of the screen. In an example it stays in its place */
+.ds-main .telo .bar { flex-wrap: wrap; }
+.ds-main .telo .bar__nav { position: static; }
+.ds-anatomy .bar__nav { flex-wrap: wrap; }
+@media (max-width: 47.99rem) { .ds-main .telo .bar { padding-inline: 0; } .ds-main .telo .bar__nav { width: 100%; padding: 0; } .ds-main .telo .bar__link { padding-inline: 0; } }

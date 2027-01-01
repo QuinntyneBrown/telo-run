@@ -46,57 +46,59 @@ The mocks load the tokens and components from here and hold no values of their o
 
 ## Components
 
+The states are the ones that the page of the component shows. Each page also says why a state such as Off has no look of its own.
+
 <!-- components:start -->
 
-| Component | Group | Variants and states | Mocks |
-| --- | --- | --- | --: |
-| [Button](components/button.html) | Actions | Default, next move, quiet, problem, delete, icon, full width, 52 and 84 px; hover, pressed, focus, off, busy, chosen | 386 |
-| [Start choice](components/start-choice.html) | Actions | Three speeds; hover, pressed, focus | 6 |
-| [Link](components/link.html) | Actions | In text, in a list; rest, focus | 1 |
-| [One step deeper](components/disclosure.html) | Actions | With and without a second line; closed, open, focus | 149 |
-| [Text field](components/text-field.html) | Inputs | Text, number with unit, date, list; empty, filled, focus, problem | 53 |
-| [Choice group](components/choice-group.html) | Inputs | With and without a second line; chosen, off, focus | 54 |
-| [Checkbox](components/checkbox.html) | Inputs | With detail and value; free, ticked, off, focus | 6 |
-| [Switch](components/switch.html) | Inputs | On, off, focus | 13 |
-| [Speed control](components/speed-control.html) | Inputs | During a run, on the start page, whole speeds; set, no speed, chosen, paused | 167 |
-| [App bar](components/app-bar.html) | Navigation | At the top, at the foot of a phone, page foot; current page, pointer, focus | 256 |
-| [Sub-navigation](components/sub-navigation.html) | Navigation | Current page, focus | 68 |
-| [Skip link](components/skip-link.html) | Navigation | Hidden, focus | 407 |
-| [Page layout](components/page-layout.html) | Layout | Page, narrow page, title, stack, row, split, panel, long text | 407 |
-| [Race page](components/race-setup.html) | Layout | One and two columns; picture, no picture yet | 24 |
-| [Run screen](components/run-frame.html) | Race | Home, countdown, race, paused, finish; phone, sideways, upright, TV | 187 |
-| [Course](components/course-scene.html) | Race | Eight cameras, ghost, simple map, paused, waiting | 231 |
-| [Message during a run](components/run-message.html) | Race | News, with a button, finish | 41 |
-| [Course line](components/course-line.html) | Race | Start, on the way, finish; others on it | 231 |
-| [Your block](components/place-block.html) | Race | Place, distance, as a button, as a result | 176 |
-| [Run figure](components/stat.html) | Race | Main, gap, close to the next runner, small, without signal | 151 |
-| [Countdown](components/countdown.html) | Race | Start, resume; one digit at a time | 13 |
-| [Start](components/start-panel.html) | Race | First run, ready, change, notes over the course | 36 |
-| [Run panel](components/run-panel.html) | Race | Panel, strip; open, scrolls | 42 |
-| [Source of a number](components/question.html) | Race | Over the course, inside a panel | 5 |
-| [The field](components/field-list.html) | Race | Runners, a past run, you | 12 |
-| [Music player](components/player.html) | Race | In the run, on the page; playing, paused, unavailable | 21 |
-| [Result](components/result-header.html) | Race | At the finish, on the result page; with and without a place | 54 |
-| [Figures](components/figures.html) | Data | With source, with unit | 50 |
-| [Source label](components/source-label.html) | Data | Label, button | 182 |
-| [List](components/list.html) | Data | Link rows, rows with buttons, plain | 68 |
-| [Playlist entry](components/playlist-entry.html) | Data | First, middle, last; a button off, unavailable | 9 |
-| [Table](components/table.html) | Data | Result with your row, two columns, with keys | 15 |
-| [Chart](components/chart.html) | Data | Line, points, with tip; as a table | 36 |
-| [Band state](components/connection-state.html) | Data | Not connected, connecting, connected, simulated, lost | 22 |
-| [Steps](components/steps.html) | Data | Numbered | 10 |
-| [Tag](components/tag.html) | Data | Default, simulated | 0 |
-| [Keyboard key](components/keyboard-key.html) | Data | In a table | 1 |
-| [Log](components/log.html) | Data | Filled, scrolls | 4 |
-| [Note](components/note.html) | Feedback | Information, good news, warning, problem; with and without a button | 66 |
-| [Toast](components/toast.html) | Feedback | With action, with Undo, closes | 18 |
-| [Dialog](components/dialog.html) | Feedback | Form, question, delete; default, problem, busy | 57 |
-| [Empty state](components/empty-state.html) | Feedback | With one or two actions | 5 |
-| [Page problem](components/error-page.html) | Feedback | Not found, broken, opening | 6 |
-| [Skeleton](components/skeleton.html) | Feedback | Chart, rows | 9 |
-| [Spinner](components/spinner.html) | Feedback | In a button | 4 |
-| [Progress bar](components/progress-bar.html) | Feedback | Share known, opening | 3 |
-| [Logo](components/logo.html) | Brand | With and without name, moving | 256 |
+| Component | Group | Variants | States shown | Mocks |
+| --- | --- | --- | --- | --: |
+| [Button](components/button.html) | Actions | Default, next move, quiet, problem, delete, icon, full width, 52 and 84 px | Rest, pointer, pressed, focus, off, busy, chosen | 386 |
+| [Start choice](components/start-choice.html) | Actions | Three speeds | Rest, pointer, pressed, focus | 6 |
+| [Link](components/link.html) | Actions | In text, in a list | Rest, focus | 1 |
+| [One step deeper](components/disclosure.html) | Actions | With and without a second line | Rest, open, focus | 149 |
+| [Text field](components/text-field.html) | Inputs | Number with unit, date, text | Rest, empty, focus, problem | 53 |
+| [Choice group](components/choice-group.html) | Inputs | With and without a second line | Rest, chosen, focus, off | 54 |
+| [Checkbox](components/checkbox.html) | Inputs | With detail and value | Rest, ticked, focus, off | 6 |
+| [Switch](components/switch.html) | Inputs | With and without a second line | Rest, switched off, focus | 13 |
+| [Speed control](components/speed-control.html) | Inputs | During a run, on the start page, whole speeds | Rest, pointer, pressed, focus, no speed, running, paused, chosen | 167 |
+| [App bar](components/app-bar.html) | Navigation | At the top, at the foot of a phone, page foot | Rest, current page, pointer, focus | 256 |
+| [Sub-navigation](components/sub-navigation.html) | Navigation | One | Rest, current page, focus | 68 |
+| [Skip link](components/skip-link.html) | Navigation | One | Focus | 407 |
+| [Page layout](components/page-layout.html) | Layout | Page, narrow page, title, stack, row, split, panel, long text | None | 407 |
+| [Race page](components/race-setup.html) | Layout | One and two columns | Closed, distance open, runners open, no speed | 24 |
+| [Run screen](components/run-frame.html) | Race | Race, free run; phone, sideways, upright, TV | Before, countdown, race, paused, finish | 187 |
+| [Course](components/course-scene.html) | Race | Eight cameras, past run, simple map | Rest, pointer, pressed, focus, automatic camera, held camera, past run, paused, simple map | 231 |
+| [Message during a run](components/run-message.html) | Race | News, with a button, finish | Rest, pointer, pressed, focus, with a button, at the finish | 41 |
+| [Course line](components/course-line.html) | Race | One, with others on it | At the start, on the way, run to the end | 231 |
+| [Your block](components/place-block.html) | Race | Place, distance, as a button, as a result | Rest, focus | 176 |
+| [Run figure](components/stat.html) | Race | Main, gap, small | Rest, close, no value, focus | 151 |
+| [Countdown](components/countdown.html) | Race | Start, resume | Rest, pointer, pressed, focus, before a run, after a pause | 13 |
+| [Start](components/start-panel.html) | Race | First run, ready, notes over the course | Rest, pointer, pressed, focus, first run, ready, change open, no course | 36 |
+| [Run panel](components/run-panel.html) | Race | Panel, strip | Rest, pointer, pressed, focus, speed, the whole field, more, camera strip | 42 |
+| [Source of a number](components/question.html) | Race | Over the course, inside a panel | Rest, pointer, pressed, focus, over the course, inside a panel, under the player | 5 |
+| [The field](components/field-list.html) | Race | Runners, a past run, you | Simulated runners, with a past run | 12 |
+| [Music player](components/player.html) | Race | In the run, on the page | Rest, pointer, pressed, focus, in a run, playing, stopped, before you agree, unavailable | 21 |
+| [Result](components/result-header.html) | Race | At the finish, on the result page; with and without a place | Rest, pointer, pressed, focus, at the finish, on the result page, an earlier run | 54 |
+| [Figures](components/figures.html) | Data | With source, with unit | None | 50 |
+| [Source label](components/source-label.html) | Data | Label, button | Rest, focus | 182 |
+| [List](components/list.html) | Data | Link rows, rows with buttons, plain | Rest, focus, pointer, pressed | 68 |
+| [Playlist entry](components/playlist-entry.html) | Data | First, middle, last | Rest, pointer, pressed, focus, off, playlist | 9 |
+| [Table](components/table.html) | Data | Result with your row, two columns, with keys | None | 15 |
+| [Chart](components/chart.html) | Data | Line, points; as a table | Rest, focus, running, weight, with its table | 36 |
+| [Band state](components/connection-state.html) | Data | State, heart rate | Not connected, connecting, connected, simulated, no answer | 22 |
+| [Steps](components/steps.html) | Data | Numbered | None | 10 |
+| [Tag](components/tag.html) | Data | Default, simulated | None | 0 |
+| [Keyboard key](components/keyboard-key.html) | Data | In a table | None | 1 |
+| [Log](components/log.html) | Data | One | Rest, focus | 4 |
+| [Note](components/note.html) | Feedback | Information, good news, warning, problem; with and without a button | Rest, pointer, pressed, focus | 66 |
+| [Toast](components/toast.html) | Feedback | With a next step, with Undo | Rest, pointer, pressed, focus, on the page | 18 |
+| [Dialog](components/dialog.html) | Feedback | Form, question, delete | Rest, pointer, pressed, focus, busy, form, problem, last question | 57 |
+| [Empty state](components/empty-state.html) | Feedback | With one or two actions | Rest, pointer, pressed, focus | 5 |
+| [Page problem](components/error-page.html) | Feedback | Not found, broken, opening | Rest, pointer, pressed, focus, wrong address, broken, opening | 6 |
+| [Skeleton](components/skeleton.html) | Feedback | Chart, rows | Loading, loaded | 9 |
+| [Spinner](components/spinner.html) | Feedback | In a button | Working | 4 |
+| [Progress bar](components/progress-bar.html) | Feedback | With and without a known share | Share known, opening | 3 |
+| [Logo](components/logo.html) | Brand | With and without name | Still, opening | 256 |
 
 <!-- components:end -->
 
@@ -192,14 +194,16 @@ On 1 January 2027, with Chromium 161 on macOS:
 | `check_contrast.py`: 35 pairs by day and at night | 70 passed, 0 failed |
 | `check_mocks.py`, after the mocks moved to these files | 48 screens, 407 mocks, 0 errors, 0 warnings |
 | All 407 mocks before and after the move, by day and at night at 360 × 800, 768 × 1024 and 1280 × 800, and in five more views | The same, but for rounding in the browser of at most 7 of 255 levels |
-| `npm run mocks:compare`: 2,442 pictures against the approved design | 2,429 have zero differing pixels. 13 have another fingerprint than the pinned one, and 23 had before the move. The row above shows that the move did not cause it, and the [mocks](../mocks/README.md#the-pinned-reference) explain the rounding behind such differences |
+| `npm run mocks:compare`: 2,442 pictures against the approved design | Between 2,425 and 2,430 have zero differing pixels, so the command reports a failure. The other 12 to 17 have another fingerprint than the pinned one. Which ones changes from run to run, and 23 had before the move. The row above shows that the move did not cause it, and the [mocks](../mocks/README.md#the-pinned-reference) explain the rounding behind such differences |
 | Every page by day and at night at 360 and 1280 px | No sideways scrolling, no problem found by axe (WCAG 2.2 AA), every shown contrast passes |
-| Screenshots of the index, Colour and several components by day at 1280 px and at night at 360 px | Looked at and corrected |
+| Every component page: two pairs of do and don't with examples, both themes side by side, every state named above or the reason why it has no look, and no marker on a picture at 360 and 1280 px | 236 tests passed |
+| Screenshots of the index, Colour, Button, Text field, Dialog and Run screen, each by day and at night at 360 and 1280 px | Looked at and corrected |
+| Screenshots of parts of all 47 components: do and don't by day at 1280 px, anatomy by day at 360 px, states and themes at night at 1280 px | Looked at and corrected |
 
 ## Update
 
 Change `tokens.css` or `components.css`, and the words of the pages in [tools/design-system/content/](../../tools/design-system/content/).
-The pages are written by a script that cuts every example out of a mock, so never edit them by hand. Then run this from the repository root:
+The pages are written by a script that cuts the examples out of the mocks, so never edit them by hand. A bad example is such a part with one mistake made on purpose. Then run this from the repository root:
 
 ```sh
 python3 .agents/skills/extracting-design-systems/scripts/tokens_to_json.py docs/design-system/tokens/tokens.css

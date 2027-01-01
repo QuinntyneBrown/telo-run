@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-shot" style="--w: 807; --h: 112"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="notifications/run-messages/info, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div><span class="ds-callout" aria-hidden="true" style="left: 1%; top: 11%">1</span><span class="ds-callout" aria-hidden="true" style="left: 4%; top: 38%">2</span><span class="ds-callout" aria-hidden="true" style="left: 85%; top: 20%">3</span></div></div></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 807; --h: 112" data-parts="[[1.5,10.7,98,85.7],[4.2,37.5,82.8,58.9],[84.5,19.6,95.2,76.8]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="notifications/run-messages/info, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 304; --h: 175" data-parts="[[2.6,4.6,94.7,91.1],[7.4,9.7,90,46.7],[7.4,53.9,30.2,85.9]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="notifications/run-messages/info, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Ground</b><small>In the corner of the course, away from the runners</small></div></li>
           <li><div><b>Words</b><small>One sentence</small></div></li>
@@ -132,8 +132,14 @@
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-frames"><figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="With a button at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>With a button. 1280 × 800. <a href="../../mocks/notifications/run-messages/info.html">Open<span class="sr"> notifications/run-messages/info</span></a></figcaption></figure>
-        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/finish/default.html" title="At the finish at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>At the finish. 1280 × 800. <a href="../../mocks/pages/finish/default.html">Open<span class="sr"> pages/finish/default</span></a></figcaption></figure></div>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Its button</th><td><div class="telo"><div class="run ds-run"><button type="button" class="btn">Got it</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="hover">Got it</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="active">Got it</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="focus">Got it</button></div></div></td></tr>
+      </tbody></table></div>      <div class="ds-frames"><figure class="ds-frame" data-state-name="with a button" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="With a button at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>With a button. 1280 × 800. <a href="../../mocks/notifications/run-messages/info.html">Open<span class="sr"> notifications/run-messages/info</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="at the finish" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/finish/default.html" title="At the finish at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>At the finish. 1280 × 800. <a href="../../mocks/pages/finish/default.html">Open<span class="sr"> pages/finish/default</span></a></figcaption></figure></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. A message without anything to do has no button.</li>
+      </ul>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -148,7 +154,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 304; --h: 175"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="notifications/run-messages/info, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 304; --h: 175"><div class="ds-frame__view"><iframe data-mock="../../mocks/notifications/run-messages/info.html" title="notifications/run-messages/info, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -174,8 +180,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Show one at a time</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Put news in a dialog during a run</figcaption></figure></div>
+      <div class="ds-dodont ds-dodont--wide"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="run__say run__say--act" style="position: static; max-width: 100%"><span>You passed Mateo</span></div></div></div></div></div><figcaption>One fact, and one message at a time</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="stack"><div class="run ds-run"><div class="run__say run__say--act" style="position: static; max-width: 100%"><span>You passed Mateo</span></div></div><div class="run ds-run"><div class="run__say run__say--act" style="position: static; max-width: 100%"><span>Half way</span></div></div></div></div></div></div><figcaption>Two at once: the runner reads neither</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="run__say run__say--act" style="position: static; max-width: 100%"><span>Slow the belt at the console, then walk for a while</span></div></div></div></div></div><figcaption>Name the console when the belt is meant</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="run__say run__say--act" style="position: static; max-width: 100%"><span>Slowing down now</span></div></div></div></div></div><figcaption>Let it sound as if the app moves the belt</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

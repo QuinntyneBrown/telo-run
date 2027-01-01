@@ -9,7 +9,10 @@ export const requests = [];
  * A part of a mock, as it is there.
  * @param {string} mock For example "pages/home/default"
  * @param {string} selector The first element that matches
- * @param edit set: attributes to change, on: the part inside that gets them, text: another label, keep: only so many children
+ * @param edit What to change:
+ *   set: attributes, on: the part inside that gets them, all: every such part, text: another label, keep: only so many children,
+ *   drop: parts to leave out, swap: other contents by selector, each: other words for the parts in order,
+ *   into: what to add at the end of a part, copy: further parts like one, with these words
  */
 export function from(mock, selector, edit) {
   requests.push({ mock, selector, edit });
@@ -18,6 +21,9 @@ export function from(mock, selector, edit) {
 /** The same part in a state that only a pointer or a keyboard brings. */
 export const state = (mock, selector, name, edit = {}) =>
   from(mock, selector, { ...edit, set: { ...edit.set, 'data-state': name } });
+
+/** A bad example for which a part is covered. where: the style that places the cover. */
+export const over = (under, html, where) => `<div class="ds-over">${under}<div class="ds-over__top" style="${where}">${html}</div></div>`;
 
 const sizes = { phone: [360, 800, 3], tablet: [768, 1024, 4], laptop: [1280, 800, 5], sideways: [667, 375, 6], tv: [1920, 1080, 6] };
 
@@ -43,6 +49,14 @@ export function shot(mock, selector, size = 'laptop') {
   shots.push({ mock, selector, width, height, code: requests.length - 1 });
   return `⟦shot ${shots.length - 1}⟧`;
 }
+/** The same window as it is on a phone. */
+export const onPhone = (figure) => {
+  const { mock, selector } = shots[figure.match(/⟦shot (\d+)⟧/)[1]];
+  return shot(mock, selector, 'phone');
+};
 /** Small parts of a run need the run's own sizes around them. */
 export const run = (html) => `<div class="run ds-run">${html}</div>`;
-export const wide = (html) => `<div style="flex: 1 1 100%; min-width: 0">${html}</div>`;
+/** A part that takes the width it gets. */
+export const page = (html) => `<div class="ds-fill">${html}</div>`;
+/** Marks a section that does not apply, with the reason. */
+export const na = (reason) => ({ na: reason });

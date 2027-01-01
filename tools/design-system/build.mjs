@@ -8,9 +8,10 @@ import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import { components } from './content/components.mjs';
 import { classNotes } from './content/classes.mjs';
+import { wideExamples } from './content/do-dont.mjs';
 import { foundations } from './content/foundations.mjs';
 import { patterns } from './content/patterns.mjs';
-import { escape, requests, shots } from './content/parts.mjs';
+import { escape, onPhone, requests, shots } from './content/parts.mjs';
 import { colourTokens, rulesFor, readRules, readTokens } from './styles.mjs';
 
 const docs = new URL('../../docs/', import.meta.url);
@@ -53,15 +54,40 @@ const pairs = JSON.parse(await read('tokens/contrast-pairs.json', system)).pairs
 // Examples ------------------------------------------------------------------------------------------------------------
 /** Runs in the browser: cuts one part out of a mock, for the page and as tidy code. */
 function cut({ html, selector, number, edit }) {
-  const part = new DOMParser().parseFromString(html, 'text/html').querySelector(selector);
+  let part = new DOMParser().parseFromString(html, 'text/html').querySelector(selector);
   if (!part) return null;
   const all = (root) => [root, ...root.querySelectorAll('*')];
   const drop = ['data-go', 'data-escape', 'autofocus', 'data-chart', 'data-still-class', 'data-still-label'];
   for (const element of all(part)) for (const name of drop) element.removeAttribute(name);
   if (edit?.text) part.textContent = edit.text;
-  for (const [name, value] of Object.entries(edit?.set ?? {}))
-    (edit.on ? part.querySelector(edit.on) : part).setAttribute(name, value);
+  // The selector of an edit must match, so that an example never shows something else than its words say.
+  const inside = (name) => {
+    const found = name === ':scope' ? [part] : [...part.querySelectorAll(name)];
+    if (!found.length) throw new Error(`${selector} has no ${name} to edit`);
+    return found;
+  };
+  const parse = (html) => new DOMParser().parseFromString(html, 'text/html').body.childNodes;
+  for (const name of edit?.drop ?? []) inside(name).forEach((element) => element.remove());
   if (edit?.keep) [...part.children].slice(edit.keep).forEach((child) => child.remove());
+  for (const [name, html] of Object.entries(edit?.swap ?? {})) inside(name)[0].innerHTML = html;
+  for (const [name, html] of Object.entries(edit?.into ?? {})) inside(name)[0].append(...parse(html));
+  for (const [name, words] of Object.entries(edit?.each ?? {}))
+    inside(name).forEach((element, index) => {
+      const input = element.querySelector('input');
+      if (index >= words.length) element.remove();
+      else element.replaceChildren(...(input ? [input] : []), words[index]);
+    });
+  for (const [name, words] of Object.entries(edit?.copy ?? {})) {
+    const model = inside(name)[0];
+    for (const word of words) {
+      const copy = model.cloneNode(true);
+      (copy.querySelector('dt, span') ?? copy).textContent = word;
+      model.parentElement.append(copy);
+    }
+  }
+  const targets = edit?.on ? inside(edit.on) : [part];
+  for (const element of edit?.all ? targets : targets.slice(0, 1))
+    for (const [name, value] of Object.entries(edit?.set ?? {})) element.setAttribute(name, value);
 
   const inline = new Set(['A', 'B', 'SMALL', 'SPAN', 'STRONG', 'SUP', 'SVG', 'I', 'INPUT', 'KBD', 'CODE']);
   const attributes = (element) =>
@@ -118,9 +144,17 @@ function cut({ html, selector, number, edit }) {
     copy.innerHTML = title.innerHTML;
     for (const { name, value } of title.attributes) copy.setAttribute(name, value);
     copy.classList.add('ds-h1');
-    title.replaceWith(copy);
+    if (title === part) part = copy;
+    else title.replaceWith(copy);
   }
   return { html: part.outerHTML.replace(/>\s+</g, '> <').replace(/[ \n]+/g, ' '), code: tidy };
+}
+
+// A wide part is too small on a phone, so its anatomy and its two themes show it as it is on one.
+for (const item of components) {
+  if (!item.anatomy.figure.startsWith('⟦shot')) continue;
+  item.anatomy.phone = onPhone(item.anatomy.figure);
+  item.themed ??= onPhone(item.anatomy.figure);
 }
 
 const browser = await chromium.launch();
@@ -135,10 +169,12 @@ for (const [number, { mock, selector, edit }] of requests.entries()) {
 }
 // Windows onto a part: where the part is on a screen of that size, and where the numbered pieces are in it.
 const anatomies = new Map(
-  components.flatMap(({ anatomy }) => {
-    const number = anatomy.figure.match(/⟦shot (\d+)⟧/)?.[1];
-    return number ? [[Number(number), anatomy.parts.map(([selector]) => selector)]] : [];
-  }),
+  components.flatMap(({ anatomy }) =>
+    [anatomy.figure, anatomy.phone ?? ''].flatMap((figure) => {
+      const number = figure.match(/⟦shot (\d+)⟧/)?.[1];
+      return number ? [[Number(number), anatomy.parts.map(([selector]) => selector)]] : [];
+    }),
+  ),
 );
 await Promise.all(
   Array.from({ length: 4 }, async (_, lane) => {
@@ -164,7 +200,8 @@ await Promise.all(
             parts: parts.map((name) => {
               const found = part.matches(name) ? part : part.querySelector(name);
               const box = found?.getBoundingClientRect();
-              return box && [Math.max(0, Math.round(((box.left - left) / (right - left)) * 100)), Math.max(0, Math.round(((box.top - top) / (bottom - top)) * 100))];
+              const share = (value, from, to) => Math.round(Math.min(1, Math.max(0, (value - from) / (to - from))) * 1000) / 10;
+              return box && [share(box.left, left, right), share(box.top, top, bottom), share(box.right, left, right), share(box.bottom, top, bottom)];
             }),
           };
         },
@@ -176,19 +213,15 @@ await Promise.all(
   }),
 );
 await browser.close();
-const view = ({ mock, width, height, box }) => {
-  const used = [];
-  const numbers = box.parts.map(([x, y], index) => {
-    while (used.some(([a, b]) => Math.abs(a - x) < 4 && Math.abs(b - y) < 10)) x += 5;
-    used.push([x, y]);
-    return `<span class="ds-callout" aria-hidden="true" style="left: ${x}%; top: ${y}%">${index + 1}</span>`;
-  });
-  return `<div class="ds-shot" style="--w: ${box.width}; --h: ${box.height}"><div class="ds-frame__view"><iframe data-mock="../../mocks/${mock}.html" title="${escape(mock)}, a part" loading="lazy" tabindex="-1" inert style="--fw: ${width}; --fh: ${height}; --x: ${box.left}; --y: ${box.top}"></iframe></div>${numbers.join('')}</div>`;
-};
+// ds.js puts the numbers of an anatomy beside the picture, with a line to the part: where each part is stands in data-parts.
+const view = ({ mock, width, height, box }) =>
+  `<div class="ds-shot" style="--w: ${box.width}; --h: ${box.height}"${box.parts.length ? ` data-parts="${escape(JSON.stringify(box.parts))}"` : ''}><div class="ds-frame__view"><iframe data-mock="../../mocks/${mock}.html" title="${escape(mock)}, a part" loading="lazy" tabindex="-1" inert style="--fw: ${width}; --fh: ${height}; --x: ${box.left}; --y: ${box.top}"></iframe></div></div>`;
 const fill = (html) =>
   html
     .replace(/⟦shot (\d+)⟧/g, (_, number) => view(shots[number]))
     .replace(/⟦(\d+)⟧/g, (_, number) => cuts[number].html)
+    // The same part a second time on a page, with ids and names of its own
+    .replace(/⟦again (\d+)⟧/g, (_, number) => cuts[number].html.replaceAll(`-x${number}`, `-x${number}-night`))
     .replace(/⟦code (\d+)⟧/g, (_, number) => escape(cuts[number].code));
 
 // Pieces of a page ----------------------------------------------------------------------------------------------------
@@ -328,14 +361,40 @@ function example({ caption, body, flush }) {
 }
 const list = (items) => `      <ul>\n${items.map((item) => `        <li>${item}</li>`).join('\n')}\n      </ul>`;
 const matrix = ({ columns, rows, wide }) =>
-  `      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th>${columns.map((column) => `<th scope="col">${column}</th>`).join('')}</tr></thead><tbody>\n${rows
+  `      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th>${columns.map((column) => `<th scope="col" data-state-name="${column.toLowerCase()}">${column}</th>`).join('')}</tr></thead><tbody>\n${rows
     .map(
       ([name, ...cells]) =>
         `        <tr><th scope="row">${name}</th>${cells.map((cell) => `<td>${cell ? `<div class="telo"${wide ? ' data-wide' : ''}>${cell}</div>` : '<span class="sr">None</span>–'}</td>`).join('')}</tr>`,
     )
     .join('\n')}\n      </tbody></table></div>`;
+const named = (html = '') =>
+  html.replace(/<figure class="ds-frame"(?=[^>]*>(?:(?!<figure)[\s\S])*?<figcaption>([^.<]+)\. )/g, (all, name) => `${all} data-state-name="${name.toLowerCase()}"`);
+const without = (absent = {}) =>
+  Object.keys(absent).length
+    ? `\n      <h3>Without a look of their own</h3>\n${list(
+        Object.entries(absent).map(
+          ([names, reason]) =>
+            `${names.split(', ').map((name) => `<b data-state-name="${name}" data-state-none>${name[0].toUpperCase()}${name.slice(1)}</b>`).join(', ')}: ${reason}`,
+        ),
+      )}`
+    : '';
+const stateSection = ({ na, matrices = [], frames = '', notes, absent }) =>
+  na
+    ? ['states', 'States', '', na]
+    : ['states', 'States', `${matrices.map(matrix).join('\n')}${named(frames)}${notes ? `\n${list(notes)}` : ''}${without(absent)}`];
+/** The states with an example, for the README. */
+const stateNames = (html) => {
+  const names = [...new Set([...html.matchAll(/data-state-name="([^"]+)"(?! data-state-none)/g)].map((match) => match[1]))].join(', ');
+  return names ? names[0].toUpperCase() + names.slice(1) : 'None';
+};
 const both = (html) =>
-  `      <div class="ds-themes"><div data-theme="light"><div class="telo">${html}</div></div><div data-theme="dark"><div class="telo">${html}</div></div></div>`;
+  `      <div class="ds-themes"><div data-theme="light"><div class="telo">${html}</div></div><div data-theme="dark"><div class="telo">${html.replace(/⟦(\d+)⟧/g, '⟦again $1⟧')}</div></div></div>`;
+const text = (id, name, value, draw) => (value.na ? [id, name, '', value.na] : [id, name, typeof value === 'string' ? `      <p>${value}</p>` : draw(value)]);
+const canvas = (body) => `<div class="ds-example__canvas"><div class="telo"><div class="ds-row">${body}</div></div></div>`;
+// A bad example is only a picture: nobody can reach what is in it with the keyboard.
+const pair = ([right, why, mistake, instead]) =>
+  `<figure class="ds-do">${canvas(right)}<figcaption>${why}</figcaption></figure>
+        <figure class="ds-dont">${canvas(mistake).replace('<div', '<div inert')}<figcaption>${instead}</figcaption></figure>`;
 
 for (const item of components) {
   const own = item.element ? rules.filter((rule) => rule.selector === item.element) : rulesFor(rules, item.blocks);
@@ -356,30 +415,29 @@ for (const item of components) {
   };
   const byScreen = Map.groupBy(users, ([, mock]) => mock.screen);
   const a11y = item.accessibility;
-  const sizes = item.sizes;
+  const states = stateSection(item.states);
+  const shot = item.anatomy.figure.startsWith('⟦shot');
+  const figure = (body, where = '') =>
+    `<figure class="ds-anatomy__figure${where}"><div class="telo">${body}</div>${item.anatomy.parts.map((_, index) => `<span class="ds-callout" aria-hidden="true">${index + 1}</span>`).join('')}</figure>`;
   const sections = [
     ['overview', 'Overview', `      <p>${item.overview}</p>`],
     [
       'anatomy',
       'Anatomy',
-      `      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo">${item.anatomy.figure}</div>${item.anatomy.figure.startsWith('⟦shot') ? '' : item.anatomy.parts.map((_, index) => `<span class="ds-callout" aria-hidden="true">${index + 1}</span>`).join('')}</figure>
-        <ol class="ds-anatomy__list">\n${item.anatomy.parts.map(([part, name, note]) => `          <li${item.anatomy.figure.startsWith('⟦shot') ? '' : ` data-part="${escape(part.replace(/\bh1\b/, 'h2.ds-h1'))}"`}><div><b>${name}</b><small>${note}</small></div></li>`).join('\n')}\n        </ol></div>`,
+      `      <div class="ds-anatomy"><div>${shot ? `${figure(item.anatomy.figure, ' ds-from-tablet')}${figure(item.anatomy.phone, ' ds-to-tablet')}` : figure(item.anatomy.figure)}</div>
+        <ol class="ds-anatomy__list">\n${item.anatomy.parts.map(([part, name, note]) => `          <li${shot ? '' : ` data-part="${escape(part.replace(/\bh1\b/, 'h2.ds-h1'))}"`}><div><b>${name}</b><small>${note}</small></div></li>`).join('\n')}\n        </ol></div>`,
     ],
-    typeof item.variants === 'string'
-      ? ['variants', 'Variants', `      <p>${item.variants}</p>`]
-      : ['variants', 'Variants', item.variants.map(example).join('\n')],
-    typeof sizes === 'string' ? ['sizes', 'Sizes', `      <p>${sizes}</p>`] : ['sizes', 'Sizes', list(sizes)],
-    typeof item.states === 'string'
-      ? ['states', 'States', `      <p>${item.states}</p>`]
-      : ['states', 'States', `${item.states.matrix ? matrix(item.states.matrix) : ''}${item.states.frames ?? ''}${item.states.notes ? list(item.states.notes) : ''}`],
+    text('variants', 'Variants', item.variants, (all) => all.map(example).join('\n')),
+    text('sizes', 'Sizes', item.sizes, list),
+    states,
     ['responsive', 'Responsive', `${list(item.responsive.rules)}\n${item.responsive.frames ?? ''}`],
-    ['theming', 'Theming', `      <p>${item.theming ?? 'Only its colours change at night. Sizes, shapes and words stay the same.'}</p>\n${item.themed ? both(item.themed) : ''}`],
+    ['theming', 'Theming', `      <p>${item.theming ?? 'Only its colours change at night. Sizes, shapes and words stay the same.'}</p>\n${both(item.themed ?? item.anatomy.figure)}`],
     [
       'accessibility',
       'Accessibility',
       `      <h3>Role</h3><p>${a11y.role}</p>
       <h3>Keyboard</h3>
-${table(['Key', 'Action'], a11y.keys.map(([key, action]) => `<td>${key.split(' ').map((one) => (/^[a-z,]/.test(one) ? one : `<kbd>${one}</kbd>`)).join(' ')}</td><td>${action}</td>`)).replace('class="ds-table"', 'class="ds-table ds-keys"')}
+${table(['Key', 'Action'], a11y.keys.map(([key, action]) => `<td>${key.split(' ').map((one) => (/^[a-z,–]/.test(one) ? one : `<kbd>${one}</kbd>`)).join(' ')}</td><td>${action}</td>`)).replace('class="ds-table"', 'class="ds-table ds-keys"')}
       <h3>Focus</h3><p>${a11y.focus}</p>
       <h3>Names</h3><p>${a11y.names}</p>
       <h3>Contrast</h3>
@@ -391,7 +449,7 @@ ${pairList(a11y.contrast.map(([note, fg, bg, min = 4.5]) => ({ note, fg: `--colo
     [
       'do-dont',
       "Do and don't",
-      `      <div class="ds-dodont">${item.doDont.map(([kind, body, note]) => `<figure class="ds-${kind}">${body ? `<div class="ds-example__canvas"><div class="telo"><div class="ds-row">${body}</div></div></div>` : ''}<figcaption>${note}</figcaption></figure>`).join('\n        ')}</div>`,
+      `      <div class="ds-dodont${wideExamples.has(item.id) ? ' ds-dodont--wide' : ''}">${item.doDont.map(pair).join('\n        ')}</div>`,
     ],
     [
       'tokens',
@@ -419,6 +477,7 @@ ${!shown.length ? '' : table(['Class', 'What it is', 'In the mocks'], shown.map(
     ],
   ];
   item.users = users.length;
+  item.shown = stateNames(states[2]);
   pages.set(`components/${item.id}.html`, shell({ title: item.name, lead: item.lead, kicker: `Component · ${item.group}`, sections, at: '../' }));
 }
 // Classes without a style, kept for tests or meaning, and every styled class must be on a page.
@@ -496,7 +555,7 @@ pages.set(
 const readmeRows = {
   foundations: foundations.map((item) => `| [${item.name}](foundations/${item.id}.html) | ${item.lead.replace(/<[^>]+>/g, '')} |`).join('\n'),
   components: components
-    .map((item) => `| [${item.name}](components/${item.id}.html) | ${item.group} | ${item.summary} | ${item.users} |`)
+    .map((item) => `| [${item.name}](components/${item.id}.html) | ${item.group} | ${item.summary} | ${item.shown} | ${item.users} |`)
     .join('\n'),
   open: components
     .filter((item) => item.open)
@@ -506,7 +565,7 @@ const readmeRows = {
 };
 const headers = {
   foundations: '| Page | Covers |\n| --- | --- |',
-  components: '| Component | Group | Variants and states | Mocks |\n| --- | --- | --- | --: |',
+  components: '| Component | Group | Variants | States shown | Mocks |\n| --- | --- | --- | --- | --: |',
   open: '| Component | Still to check |\n| --- | --- |',
   patterns: '| Pattern | Covers |\n| --- | --- |',
 };

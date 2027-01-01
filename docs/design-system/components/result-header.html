@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 588"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="pages/results/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 57"></iframe></div><span class="ds-callout" aria-hidden="true" style="left: 0%; top: 3%">1</span><span class="ds-callout" aria-hidden="true" style="left: 6%; top: 5%">2</span><span class="ds-callout" aria-hidden="true" style="left: 0%; top: 65%">3</span><span class="ds-callout" aria-hidden="true" style="left: 18%; top: 65%">4</span><span class="ds-callout" aria-hidden="true" style="left: 57%; top: 73%">5</span></div></div></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 588" data-parts="[[0,2.7,100,65.3],[0.9,4.8,36,13.4],[0,65.3,15,97.2],[18.4,65.3,53.1,97.2],[56.5,72.6,96,89.9]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="pages/results/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 57"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span><span class="ds-callout" aria-hidden="true">5</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 653" data-parts="[[0,2.5,100,53.2],[2.2,3.7,97.8,13.3],[0,53.2,35.6,72.8],[40,56.9,95.6,69.1],[0,72.8,95.6,97.6]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="pages/results/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 45"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span><span class="ds-callout" aria-hidden="true">5</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Picture</b><small>You at the finish</small></div></li>
           <li><div><b>Belt</b><small>Reminds you to slow down at the console</small></div></li>
@@ -147,9 +147,16 @@
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-frames"><figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/finish/default.html" title="At the finish at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>At the finish. 1280 × 800. <a href="../../mocks/pages/finish/default.html">Open<span class="sr"> pages/finish/default</span></a></figcaption></figure>
-        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="On the result page at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>On the result page. 1280 × 800. <a href="../../mocks/pages/results/default.html">Open<span class="sr"> pages/results/default</span></a></figcaption></figure>
-        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/from-history.html" title="An earlier run at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>An earlier run. 1280 × 800. <a href="../../mocks/pages/results/from-history.html">Open<span class="sr"> pages/results/from-history</span></a></figcaption></figure></div>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Race again</th><td><div class="telo"><button type="button" class="btn btn--go btn--big">Race this run</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="hover">Race this run</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="active">Race this run</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="focus">Race this run</button></div></td></tr>
+        <tr><th scope="row">At the finish</th><td><div class="telo"><div class="run ds-run"><button type="button" class="btn">Details</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="hover">Details</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="active">Details</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="focus">Details</button></div></div></td></tr>
+      </tbody></table></div>      <div class="ds-frames"><figure class="ds-frame" data-state-name="at the finish" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/finish/default.html" title="At the finish at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>At the finish. 1280 × 800. <a href="../../mocks/pages/finish/default.html">Open<span class="sr"> pages/finish/default</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="on the result page" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="On the result page at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>On the result page. 1280 × 800. <a href="../../mocks/pages/results/default.html">Open<span class="sr"> pages/results/default</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="an earlier run" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/from-history.html" title="An earlier run at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>An earlier run. 1280 × 800. <a href="../../mocks/pages/results/from-history.html">Open<span class="sr"> pages/results/from-history</span></a></figcaption></figure></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. Every run can be run again.</li>
+      </ul>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -163,7 +170,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 653"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="pages/results/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 45"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 653"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/default.html" title="pages/results/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 45"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -189,8 +196,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Remind the runner that the belt still moves</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Judge a slow run</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="podium__words"><h2 class="ds-h1">You passed Mateo</h2><p>Two seconds ahead of Mateo, seven behind Amara. Your fastest 5 km: 37 seconds faster than 29:41.</p></div></div></div></div></div><figcaption>Say what went well</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="podium__words"><h2 class="ds-h1">Only second</h2><p>You were seven seconds too slow to win.</p></div></div></div></div></div><figcaption>Judge a run</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><p class="podium__belt" style="position: static">Slow the belt at the console, then walk for a while</p></div></div></div></div><figcaption>Remind the runner that the belt still moves</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><p class="podium__belt" style="position: static">You can step off now</p></div></div></div></div><figcaption>Let it sound as if the belt has stopped</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

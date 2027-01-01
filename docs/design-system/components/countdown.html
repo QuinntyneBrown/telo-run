@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 279"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="pages/countdown/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 521"></iframe></div><span class="ds-callout" aria-hidden="true" style="left: 0%; top: 23%">1</span><span class="ds-callout" aria-hidden="true" style="left: 19%; top: 35%">2</span><span class="ds-callout" aria-hidden="true" style="left: 19%; top: 63%">3</span></div></div></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 279" data-parts="[[0,22.6,16.9,100],[19.3,35,97.6,50.5],[19.3,62.9,97.6,87.6]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="pages/countdown/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 521"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 343" data-parts="[[0,18.4,31.1,100],[33.3,20.7,98.9,39.9],[33.3,42.3,98.9,97.7]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="pages/countdown/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 457"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Number</b><small>26 % of the height of the screen</small></div></li>
           <li><div><b>What to do</b><small>With the speed you entered</small></div></li>
@@ -153,8 +153,14 @@
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-frames"><figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="Before a run at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Before a run. 1280 × 800. <a href="../../mocks/pages/countdown/default.html">Open<span class="sr"> pages/countdown/default</span></a></figcaption></figure>
-        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/resuming.html" title="After a pause at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>After a pause. 1280 × 800. <a href="../../mocks/pages/countdown/resuming.html">Open<span class="sr"> pages/countdown/resuming</span></a></figcaption></figure></div>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Cancel</th><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__cancel">Cancel start</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__cancel" data-state="hover">Cancel start</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__cancel" data-state="active">Cancel start</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__cancel" data-state="focus">Cancel start</button></div></div></td></tr>
+      </tbody></table></div>      <div class="ds-frames"><figure class="ds-frame" data-state-name="before a run" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="Before a run at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Before a run. 1280 × 800. <a href="../../mocks/pages/countdown/default.html">Open<span class="sr"> pages/countdown/default</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="after a pause" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/resuming.html" title="After a pause at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>After a pause. 1280 × 800. <a href="../../mocks/pages/countdown/resuming.html">Open<span class="sr"> pages/countdown/resuming</span></a></figcaption></figure></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. Starting can be cancelled until the last second.</li>
+      </ul>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -168,7 +174,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 343"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="pages/countdown/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 457"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 343"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/countdown/default.html" title="pages/countdown/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 457"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -193,8 +199,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Keep Cancel in sight</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Say that the belt starts now</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><h2 class="ds-h1">Bring the belt up to 10.4&nbsp;km/h at the console</h2></div></div></div></div><figcaption>Say what to do at the console</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><h2 class="ds-h1">The belt starts now</h2></div></div></div></div><figcaption>Say that the belt starts: the app cannot do that</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="row"><div class="run ds-run"><div class="count"><b>3</b></div></div><div class="run ds-run"><button type="button" class="btn keys__cancel">Cancel start</button></div></div></div></div></div><figcaption>Keep Cancel in sight</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="count"><b>3</b></div></div></div></div></div><figcaption>The number alone: no way back</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

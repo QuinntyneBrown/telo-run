@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-shot" style="--w: 468; --h: 218"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div><span class="ds-callout" aria-hidden="true" style="left: 7%; top: 13%">1</span><span class="ds-callout" aria-hidden="true" style="left: 7%; top: 29%">2</span><span class="ds-callout" aria-hidden="true" style="left: 7%; top: 56%">3</span></div></div></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 468; --h: 218" data-parts="[[6.8,12.8,51,24.8],[6.8,29.4,92.3,51.4],[6.8,56,26.1,85.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 203" data-parts="[[8.9,13.8,66.4,26.6],[8.9,31,91.1,52.3],[8.9,56.7,29.1,84.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Number</b><small>Which one it is</small></div></li>
           <li><div><b>Source</b><small>How it was measured, entered or worked out</small></div></li>
@@ -128,9 +128,15 @@
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-frames"><figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="Over the course at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Over the course. 1280 × 800. <a href="../../mocks/dialogs/source-panel/default.html">Open<span class="sr"> dialogs/source-panel/default</span></a></figcaption></figure>
-        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/calories.html" title="Inside a panel at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Inside a panel. 1280 × 800. <a href="../../mocks/dialogs/source-panel/calories.html">Open<span class="sr"> dialogs/source-panel/calories</span></a></figcaption></figure>
-        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/video.html" title="Under the player at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Under the player. 1280 × 800. <a href="../../mocks/dialogs/source-panel/video.html">Open<span class="sr"> dialogs/source-panel/video</span></a></figcaption></figure></div>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Close</th><td><div class="telo"><div class="run ds-run"><button type="button" class="btn">Close</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="hover">Close</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="active">Close</button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn" data-state="focus">Close</button></div></div></td></tr>
+      </tbody></table></div>      <div class="ds-frames"><figure class="ds-frame" data-state-name="over the course" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="Over the course at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Over the course. 1280 × 800. <a href="../../mocks/dialogs/source-panel/default.html">Open<span class="sr"> dialogs/source-panel/default</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="inside a panel" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/calories.html" title="Inside a panel at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Inside a panel. 1280 × 800. <a href="../../mocks/dialogs/source-panel/calories.html">Open<span class="sr"> dialogs/source-panel/calories</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="under the player" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/video.html" title="Under the player at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Under the player. 1280 × 800. <a href="../../mocks/dialogs/source-panel/video.html">Open<span class="sr"> dialogs/source-panel/video</span></a></figcaption></figure></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. The answer can always be closed.</li>
+      </ul>
     </section>
 
     <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
@@ -144,7 +150,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 203"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 203"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -170,8 +176,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><figcaption>Give the formula or the source of an estimate</figcaption></figure>
-        <figure class="ds-dont"><figcaption>Call an estimate exact</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where pace comes from" style="position: static; width: auto"><h2>Pace: calculated</h2><p>60 minutes ÷ the 10.4 km/h you set = 5:46 for each km.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Show how a number was worked out</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where pace comes from" style="position: static; width: auto"><h2>Pace: calculated</h2><p>This number is exact.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Call a calculated number exact</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where calories comes from" style="position: static; width: auto"><h2>Calories: estimated</h2><p>The ACSM running equation, with your speed, incline and weight. People differ.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Say that it is an estimate, and what it rests on</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where calories comes from" style="position: static; width: auto"><h2>Calories: measured</h2><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Call an estimate a measurement</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>

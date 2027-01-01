@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li><li><a href="../../mocks/pages/privacy/default.html">Telo Run’s privacy page</a></li></ul></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure"><div class="telo"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li><li><a href="../../mocks/pages/privacy/default.html">Telo Run’s privacy page</a></li></ul></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure></div>
         <ol class="ds-anatomy__list">
           <li data-part=".links"><div><b>List</b><small>With a name for screen readers</small></div></li>
           <li data-part="a"><div><b>Link</b><small>A line of 1.5 px under the words, 0.2 em below them</small></div></li>
@@ -120,7 +120,7 @@
   &lt;li&gt;&lt;a href=&quot;https://policies.google.com/privacy&quot;&gt;Google Privacy Policy&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;../../pages/privacy/default.html&quot;&gt;Telo Run’s privacy page&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</code></pre></details></div>
-      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><footer class="foot"><span>Everything stays on this device.</span><a href="../../mocks/pages/safety-and-help/default.html">Safety and help</a><a href="../../mocks/pages/privacy/default.html">Privacy</a></footer></div></div></div></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><footer class="foot"><span>Everything stays on this device.</span><a href="../../mocks/pages/safety-and-help/default.html">Safety and help</a><a href="../../mocks/pages/privacy/default.html">Privacy</a></footer></div></div></div></div>
         <div class="ds-example__caption"><span>In the foot of a page</span></div>
         <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;footer class=&quot;foot&quot;&gt;
   &lt;span&gt;Everything stays on this device.&lt;/span&gt;
@@ -129,15 +129,19 @@
 &lt;/footer&gt;</code></pre></details></div>
     </section>
 
-    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
-      <p>A link takes the size of its text.</p>
+    <section class="ds-section" id="sizes" data-na="It has no size of its own: it takes the size of its text."><h2><a href="#sizes">Sizes</a></h2>
+      <p class="ds-na">It has no size of its own: it takes the size of its text.</p>
     </section>
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
-      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col">Rest</th><th scope="col">Focus</th></tr></thead><tbody>
-        <tr><th scope="row">Link</th><td><div class="telo"><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></div></td><td><div class="telo"><a href="https://www.youtube.com/t/terms" data-state="focus">YouTube Terms of Service</a></div></td></tr>
-      </tbody></table></div>      <ul>
-        <li>The pointer and a visited page change nothing. The design has no look for them.</li>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Link</th><td><div class="telo"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li></ul></div></td><td><div class="telo"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms" data-state="focus">YouTube Terms of Service</a></li></ul></div></td></tr>
+      </tbody></table></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="pointer" data-state-none>Pointer</b>, <b data-state-name="pressed" data-state-none>Pressed</b>: Looks as at rest. The approved design gives it no look of its own.</li>
+        <li><b data-state-name="visited" data-state-none>Visited</b>: Keeps its colour. A page that was read is not worth telling apart here.</li>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. A page that cannot be opened has no link.</li>
       </ul>
     </section>
 
@@ -150,7 +154,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li><li><a href="../../mocks/pages/privacy/default.html">Telo Run’s privacy page</a></li></ul></div></div><div data-theme="dark"><div class="telo"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li><li><a href="../../mocks/pages/privacy/default.html">Telo Run’s privacy page</a></li></ul></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -175,8 +179,10 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></div></div></div><figcaption>The name of the page</figcaption></figure>
-        <figure class="ds-dont"><figcaption>“Click here”</figcaption></figure></div>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li></ul></div></div></div><figcaption>The name of the page</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">Click here</a></li></ul></div></div></div><figcaption>“Click here” does not say where it goes</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li><li><a href="../../mocks/pages/privacy/default.html">Telo Run’s privacy page</a></li></ul></div></div></div><figcaption>A line under every link</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><ul class="links" aria-label="Terms and privacy"><li><a href="https://www.youtube.com/t/terms" style="text-decoration: none">YouTube Terms of Service</a></li><li><a href="https://policies.google.com/privacy" style="text-decoration: none">Google Privacy Policy</a></li><li><a href="../../mocks/pages/privacy/default.html" style="text-decoration: none">Telo Run’s privacy page</a></li></ul></div></div></div><figcaption>A link without its line looks like text</figcaption></figure></div>
     </section>
 
     <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
