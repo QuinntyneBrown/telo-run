@@ -6,7 +6,7 @@ Assets for the first design of Telo Run. The designs are indexed in [designs.md]
 | Folder | Contents | Source and licence |
 | --- | --- | --- |
 | [frames/](frames/) | The main screens, logo, wordmark and design system as pictures | Taken from the Magic Patterns designs. MIT, like the repository |
-| [states/](states/) | Every state of every screen on six sheets, listed in [states.md](states.md) | Taken from the Magic Patterns designs. MIT, like the repository |
+| [states/](states/) | The six state pages as pictures: every state of every screen, and other sizes and night. Listed in [states.md](states.md) | Taken from the Magic Patterns designs. MIT, like the repository |
 | [art/](art/) | 35 still pictures of a coastal path, used behind the designs, and the scripts that draw them | Made for this project with Blender 5.3, as described below. MIT, like the repository |
 | [brand/](brand/) | Logo, wordmark and app icon as SVG | Drawn for this project. MIT, like the repository |
 

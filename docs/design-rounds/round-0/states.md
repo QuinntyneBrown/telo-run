@@ -8,7 +8,7 @@ its states lie side by side, and a picture of them.
 | --- | --- |
 | Page | A whole screen |
 | Dialog | Asks something and holds the focus until answered |
-| Panel | Opens over the course during a run. Numbers, speed and pause stay in view |
+| Panel | Opens over the course during a run, when asked for. Numbers, speed and pause stay in view |
 | Message | Stays on the page until it no longer applies |
 | Run message | One at a time, over the course only |
 | Confirmation | A short note in the corner, often with Undo |
@@ -16,7 +16,7 @@ its states lie side by side, and a picture of them.
 
 ## Home
 
-16 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kdTvAVEX3FFB66D3B4JWV6) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) · [picture](states/before.jpg)
+16 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kdTvAVEX3FFB66D3B4JWV6) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) · [picture](states/home-setup-results.jpg)
 
 Requirements: L2-002, L2-035, L2-074, L2-096, L2-097, L2-112.
 
@@ -41,13 +41,15 @@ Requirements: L2-002, L2-035, L2-074, L2-096, L2-097, L2-112.
 
 ## Race setup
 
-9 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) · [picture](states/before.jpg)
+11 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) · [picture](states/home-setup-results.jpg)
 
 Requirements: L2-010, L2-036, L2-037, L2-041.
 
 | State | Type | What it shows |
 | --- | --- | --- |
-| [default](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Page | Last choices kept: distance, runners and speed |
+| [default](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Page | The last choices in two lines, and Start |
+| [distance](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Page | Distance and console speed, one tap deeper |
+| [runners](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Page | Who you race, how fast they are and how many, one tap deeper |
 | [ghost-chosen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Page | Simulated runners and one past run |
 | [no-ghosts](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Message | No past run is this long yet |
 | [ghost-damaged](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | Message | The run from 17 December cannot be raced |
@@ -59,7 +61,7 @@ Requirements: L2-010, L2-036, L2-037, L2-041.
 
 ## Run
 
-35 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=w2dRx9EUG99DguH5gauvbB) · [picture](states/during.jpg)
+43 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=w2dRx9EUG99DguH5gauvbB) · [picture](states/during-a-run.jpg)
 
 Requirements: L2-010, L2-013, L2-026, L2-027, L2-032, L2-033, L2-034, L2-043, L2-044, L2-045, L2-046, L2-047, L2-066, L2-071, L2-099, L2-112.
 
@@ -67,14 +69,14 @@ Requirements: L2-010, L2-013, L2-026, L2-027, L2-032, L2-033, L2-034, L2-043, L2
 | --- | --- | --- |
 | [race](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Five numbers and the place: your place, pace, distance left, heart rate and the gap to the next runner |
 | [countdown](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Over the course | Bring the belt up to 10.4 km/h at the console |
-| [passed](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | You passed Ingrid |
+| [passed](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | You passed Ingrid. The director’s Side shot |
 | [split](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Third kilometre 5:52, steady |
-| [rival](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Mateo is within reach |
-| [final-stretch](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Final stretch. Mateo is just ahead. |
+| [rival](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Mateo is within reach. The director’s Duel shot, over your shoulder |
+| [final-stretch](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Final stretch. The director’s Finish shot: Mateo 0.9 s ahead, the arch 150 m away |
 | [finish](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Over the course | The tape: 2nd in 29:04, a personal best, then “Slow the belt at the console” |
 | [ghost](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | A past run, dashed and named by date |
 | [lap](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Second lap. You know the way now. |
-| [free](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Distance, pace, speed, time and heart rate |
+| [free](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Distance, time, pace and heart rate, each once |
 | [paused](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Over the course | Stop the belt at the console. Your race holds until you return. |
 | [resuming](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Over the course | Bring the belt up to 10.4 km/h at the console. Countdown again before the race goes on |
 | [recovered](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Over the course | Your run is back. Nothing was lost. Start the belt at the console when you are ready. |
@@ -98,12 +100,20 @@ Requirements: L2-010, L2-013, L2-026, L2-027, L2-032, L2-033, L2-034, L2-043, L2
 | [saves-failing](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Not saving: storage is full. Keep this tab open. |
 | [screen-sleep](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Your screen may sleep. Check the device’s sleep setting. |
 | [match-console](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Run message | Keep this speed the same as your console’s, so your distance is right. |
-| [view-eyes](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Seen through the runner’s eyes |
-| [view-wide](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Seen from the side, further away |
+| [view-eyes](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | My eyes, held: seen through the runner’s eyes |
+| [view-wide](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Wide, held: seen from the hillside |
+| [shot-front](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | The director’s Front shot: you, with Ingrid behind |
+| [shot-ground](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | The director’s Ground shot: low behind you, for surges and sprints |
+| [shot-sky](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | The director’s Sky shot: the path along the coast, with you, Mateo and Amara |
+| [views](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Panel | “Camera”: Automatic, or hold one of eight views |
+| [held-side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Page | Side, held by the runner. A pin replaces the eye until they choose Automatic |
+| [source-heart](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Panel | “Heart rate: simulated”: what the number is and where it comes from |
+| [source-pace](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Panel | “Pace: calculated”: what the number is and where it comes from |
+| [source-calories](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | Panel | “Calories: estimated”: what the number is and where it comes from |
 
 ## Results
 
-15 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) · [picture](states/after.jpg)
+15 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) · [picture](states/home-setup-results.jpg)
 
 Requirements: L2-012, L2-031, L2-048.
 
@@ -112,7 +122,7 @@ Requirements: L2-012, L2-031, L2-048.
 | [race](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Page | Place, one sentence, next step and figures. The field and splits are one tap deeper |
 | [not-finished](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Page | Ended early: saved without a place |
 | [free-run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Page | A free run, without a place |
-| [from-history](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Page | The same page, opened from Runs |
+| [from-history](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Page | The same page, opened from Runs, with the field, the splits and Delete this run |
 | [band-lost](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Message | Your band dropped out twice, for 1:12 in all |
 | [mixed-sources](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Message | Two bands were used |
 | [no-weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Page | No calories, and an offer to add a weight |
@@ -127,7 +137,7 @@ Requirements: L2-012, L2-031, L2-048.
 
 ## Progress
 
-9 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=t1HLLLJiV5wTWo93ZU44L7) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) · [picture](states/after.jpg)
+9 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=t1HLLLJiV5wTWo93ZU44L7) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) · [picture](states/progress-runs-weight.jpg)
 
 Requirements: L2-079, L2-081, L2-112.
 
@@ -145,23 +155,25 @@ Requirements: L2-079, L2-081, L2-112.
 
 ## Runs and bests
 
-7 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) · [picture](states/after.jpg)
+9 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) · [picture](states/progress-runs-weight.jpg)
 
 Requirements: L2-078, L2-080.
 
 | State | Type | What it shows |
 | --- | --- | --- |
-| [default](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Page | Every run and your bests. Races are one tap deeper |
+| [default](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Page | The newest four runs. Older runs and your bests are one tap deeper |
+| [older](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Page | Older runs, added below the newest four |
+| [bests](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Page | Your best times and every race, one tap deeper |
 | [empty](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Empty | “No runs yet” |
 | [deleted](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Confirmation | Run from today deleted |
-| [many](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Page | 1,000 runs, 50 at a time |
+| [many](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Page | 1,000 runs: still the newest four first |
 | [set-aside](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Message | One run could not be read |
 | [loading](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Loading | Shapes where the content will be |
 | [error](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | Message | Your runs could not be read |
 
 ## Weight
 
-16 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=uuFo7AxoK5Ntp4YpYh2Pmp) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) · [picture](states/weight-and-music.jpg)
+16 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=uuFo7AxoK5Ntp4YpYh2Pmp) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) · [picture](states/progress-runs-weight.jpg)
 
 Requirements: L2-075, L2-076, L2-112.
 
@@ -186,14 +198,16 @@ Requirements: L2-075, L2-076, L2-112.
 
 ## Music
 
-19 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=wqVz5btLDZBmGULkzz88Fg) · [picture](states/weight-and-music.jpg)
+21 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=wqVz5btLDZBmGULkzz88Fg) · [picture](states/music-band.jpg)
 
 Requirements: L2-068, L2-069, L2-070, L2-072, L2-073.
 
 | State | Type | What it shows |
 | --- | --- | --- |
-| [audio](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Page | Playing, with the picture hidden |
+| [audio](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Page | Playing, with the picture hidden. The playlist and the way it plays are one tap deeper |
 | [video](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Page | Playing, with the player in view |
+| [playlist](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Page | Order, rename, remove or add a link, one tap deeper |
+| [how](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Page | Audio, video or none, and what follows each entry, one tap deeper |
 | [first-time](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Page | No music chosen yet |
 | [consent](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Dialog | “Play from YouTube?” |
 | [added](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | Confirmation | “Long run mix” added |
@@ -214,7 +228,7 @@ Requirements: L2-068, L2-069, L2-070, L2-072, L2-073.
 
 ## Band
 
-23 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=xzwQQiX9odAyWRBbMx6EpL) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=wqVz5btLDZBmGULkzz88Fg) · [picture](states/band.jpg)
+23 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=xzwQQiX9odAyWRBbMx6EpL) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=wqVz5btLDZBmGULkzz88Fg) · [picture](states/music-band.jpg)
 
 Requirements: L2-005, L2-006, L2-008, L2-009, L2-018, L2-021, L2-022, L2-023, L2-024.
 
@@ -246,13 +260,16 @@ Requirements: L2-005, L2-006, L2-008, L2-009, L2-018, L2-021, L2-022, L2-023, L2
 
 ## Settings
 
-23 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-and-problems.jpg)
+26 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-help-problems.jpg)
 
 Requirements: L2-028, L2-083, L2-084, L2-085, L2-086, L2-096, L2-097, L2-104.
 
 | State | Type | What it shows |
 | --- | --- | --- |
-| [default](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Page | You and your data. The rest is one tap deeper |
+| [default](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Page | Three choices: You, The app and Your data |
+| [you](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Page | Height, weight, units and hiding weight |
+| [app](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Page | Colours, movement, course quality, shortcuts, offline and help |
+| [data](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Page | Export, import and delete |
 | [imperial](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Page | Miles, pounds and feet |
 | [height-weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Dialog | “Height and weight” |
 | [saving](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Dialog | “Height and weight” while saving |
@@ -278,7 +295,7 @@ Requirements: L2-028, L2-083, L2-084, L2-085, L2-086, L2-096, L2-097, L2-104.
 
 ## Safety and help
 
-8 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=gfDqubgiHPDiMQyQK1aR72) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-and-problems.jpg)
+8 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=gfDqubgiHPDiMQyQK1aR72) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-help-problems.jpg)
 
 Requirements: L2-015, L2-031, L2-091, L2-100.
 
@@ -295,7 +312,7 @@ Requirements: L2-015, L2-031, L2-091, L2-100.
 
 ## Privacy
 
-1 state · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g3vXWD5EeNmWw2eQ7RW19r) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-and-problems.jpg)
+1 state · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g3vXWD5EeNmWw2eQ7RW19r) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-help-problems.jpg)
 
 Requirements: L2-088, L2-091.
 
@@ -305,7 +322,7 @@ Requirements: L2-088, L2-091.
 
 ## Problems
 
-6 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=adykHokLYw6BVkLiFnNPMB) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-and-problems.jpg)
+6 states · [screen](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=adykHokLYw6BVkLiFnNPMB) · [all side by side](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) · [picture](states/settings-help-problems.jpg)
 
 Requirements: L2-003, L2-035, L2-082.
 
