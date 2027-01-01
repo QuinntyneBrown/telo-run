@@ -601,6 +601,126 @@
       "page": "https://web.runna.com/survey",
       "collected": "2026-12-31",
       "bytes": 175519
+    },
+    {
+      "file": "onboarding-step-01.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/how-can-we-help-you",
+      "collected": "2026-12-31",
+      "bytes": 38279
+    },
+    {
+      "file": "onboarding-step-02.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/num-of-people-using-runna",
+      "collected": "2026-12-31",
+      "bytes": 38807
+    },
+    {
+      "file": "onboarding-step-03.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/how-are-you-feeling",
+      "collected": "2026-12-31",
+      "bytes": 42247
+    },
+    {
+      "file": "onboarding-step-04.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/ui-previews",
+      "collected": "2026-12-31",
+      "bytes": 42966
+    },
+    {
+      "file": "onboarding-step-05.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/ui-previews",
+      "collected": "2026-12-31",
+      "bytes": 44676
+    },
+    {
+      "file": "onboarding-step-06.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/ui-previews",
+      "collected": "2026-12-31",
+      "bytes": 40451
+    },
+    {
+      "file": "onboarding-step-07.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/have-you-used-a-training-plan",
+      "collected": "2026-12-31",
+      "bytes": 32456
+    },
+    {
+      "file": "onboarding-step-08.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/what-was-tricky-about-your-plan",
+      "collected": "2026-12-31",
+      "bytes": 43451
+    },
+    {
+      "file": "onboarding-step-09.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/rearrange-workouts",
+      "collected": "2026-12-31",
+      "bytes": 45502
+    },
+    {
+      "file": "onboarding-step-10.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/testimonial",
+      "collected": "2026-12-31",
+      "bytes": 42826
+    },
+    {
+      "file": "onboarding-step-11.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/survey/survey-complete",
+      "collected": "2026-12-31",
+      "bytes": 39902
+    },
+    {
+      "file": "onboarding-step-12.jpg",
+      "kind": "Live site capture",
+      "device": "tablet",
+      "width": 1194,
+      "height": 834,
+      "page": "https://web.runna.com/sign-up?redirectUrl=https://web.runna.com/plan",
+      "collected": "2026-12-31",
+      "bytes": 35482
     }
   ]
 }
