@@ -11,6 +11,7 @@ import {
   MathUtils,
   Quaternion,
   SkinnedMesh,
+  Sphere,
   Vector3,
 } from 'three/webgpu';
 import type { HairLook } from './figure-materials';
@@ -56,7 +57,11 @@ export class RunnerFigure {
   private readonly materials: Material[] = [];
   private level: Detail | null = null;
 
-  constructor(file: GLTF) {
+  constructor(
+    file: GLTF,
+    /** From 0 to 1: how many of its layers of hair to grow. */
+    hair = 1,
+  ) {
     this.facts = file.asset.extras as RunnerFacts;
     const figure = clone(file.scene);
     this.pitch.add(figure);
@@ -78,11 +83,14 @@ export class RunnerFigure {
       if (mesh.name === 'hair' || mesh.name === 'beard')
         growHair(
           mesh,
-          mesh.name === 'beard' ? { ...this.facts.hair, layers: 7, lean: 0.35 } : this.facts.hair,
+          mesh.name === 'beard'
+            ? { ...this.facts.hair, layers: Math.ceil(7 * hair), lean: 0.35 }
+            : { ...this.facts.hair, layers: Math.ceil(this.facts.hair.layers * hair) },
         );
       mesh.material = this.dress(mesh.material as MeshStandardMaterial, hue);
-      mesh.frustumCulled = false;
-      mesh.castShadow = !['beard', 'brows', 'lashes', 'eyes', 'teeth'].includes(mesh.name);
+      // The bones move a runner no further from their own middle than this.
+      mesh.boundingSphere = new Sphere(new Vector3(0, 0.9, 0), 1.5);
+      mesh.castShadow = !['hair', 'beard', 'brows', 'lashes', 'eyes', 'teeth'].includes(mesh.name);
       mesh.receiveShadow = true;
     }
     this.back = skeleton?.bones.find((b) => b.name === 'LowerBack');

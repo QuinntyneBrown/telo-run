@@ -1,7 +1,8 @@
 // Makes the fetched CC0 materials small: node pack.mjs <fetched folder> <output folder>
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { join } from 'node:path';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 const need = createRequire(new URL("../blender/package.json", import.meta.url));
 const { NodeIO, Document } = need("@gltf-transform/core");
@@ -61,7 +62,7 @@ for (const old of all.getRoot().listScenes()) {
 all.getRoot().setDefaultScene(scene);
 await all.transform(
   weld(),
-  simplify({ simplifier: MeshoptSimplifier, ratio: 0.14, error: 0.02 }),
+  simplify({ simplifier: MeshoptSimplifier, ratio: 0.065, error: 0.02 }),
   textureCompress({
     encoder: sharp,
     targetFormat: "webp",
@@ -101,4 +102,31 @@ console.log(
     )
     .join(", "),
 );
-await readFile(join(to, "rocks.glb"));
+
+// The mountains: fewer triangles between the same points, sector by sector, with the same edges.
+const facts = JSON.parse(await readFile(join(to, 'place.json'), 'utf8'));
+const { points: count, sectors, cell, step } = facts.far;
+const far = gunzipSync(await readFile(join(to, 'far.bin')));
+const whole = new Uint16Array(far.buffer.slice(far.byteOffset, far.byteOffset + count * 6));
+const corners = new Uint32Array(far.buffer.slice(far.byteOffset + count * 6, far.byteOffset + far.length));
+const places = new Float32Array(count * 3);
+for (let i = 0; i < count; i++)
+  places.set([whole[i] * cell, whole[count * 2 + i] * step, whole[count + i] * cell], i * 3);
+if (corners.length === 0) throw new Error('far.bin has been packed before: run build_place.py first');
+const kept = [];
+let start = 0;
+for (const many of sectors) {
+  const part = corners.slice(start * 3, (start + many) * 3);
+  start += many;
+  kept.push(
+    many === 0
+      ? part
+      : MeshoptSimplifier.simplify(part, places, 3, Math.round(many * 0.22) * 3, 0.004, ['LockBorder'])[0],
+  );
+}
+const fewer = Uint16Array.from(kept.flatMap((part) => [...part]));
+await writeFile(join(to, 'far-index.bin'), gzipSync(Buffer.from(fewer.buffer), { level: 9 }));
+await writeFile(join(to, 'far.bin'), gzipSync(far.subarray(0, count * 6), { level: 9 }));
+facts.far.sectors = kept.map((part) => part.length / 3);
+await writeFile(join(to, 'place.json'), JSON.stringify(facts));
+console.log('far-index.bin', fewer.length / 3, 'triangles of', corners.length / 3);

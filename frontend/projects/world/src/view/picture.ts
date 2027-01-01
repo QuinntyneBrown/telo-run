@@ -48,7 +48,7 @@ export class Picture {
     // Figures are marked in the second picture, so that they neither blur nor smear.
     if (choices.blur) seen.setMRT(mrt({ output, mark: float(0) as unknown as Node }));
     const colour = seen.getTextureNode('output');
-    let made: Node<'vec4'> = colour.min(vec4(14)) as unknown as Node<'vec4'>;
+    let made: Node<'vec4'> = colour.min(vec4(6)) as unknown as Node<'vec4'>;
     if (choices.blur) {
       const mark = seen.getTextureNode('mark');
       const depth = seen.getTextureNode('depth');

@@ -82,7 +82,7 @@ export class GroundLayer {
       ].map(([x, z]) => quarter(cells, hollow, x!, z!));
     const full = quarters(false);
     const open = quarters(true);
-    for (let cell = first; cell * cells < 4200; cell *= 2) {
+    for (let cell = first; cell === first || (cell * cells) / 4 < 1750; cell *= 2) {
       const origin = new Vector3();
       const material = this.material(shape, cell, cells, origin);
       const meshes = (cell === first ? full : open).map((geometry) => {

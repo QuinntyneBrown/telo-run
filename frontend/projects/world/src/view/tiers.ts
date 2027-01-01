@@ -15,49 +15,59 @@ export interface TierFacts {
   readonly bloom: boolean;
   /** Runners drawn in full before the simpler figures take over. */
   readonly close: number;
+  /** Metres from the camera at which the plainest figure takes over. */
+  readonly middle: number;
+  /** Share of the layers of hair. */
+  readonly hair: number;
   readonly samples: number;
 }
 
 export const TIER_FACTS: Record<Tier, TierFacts> = {
   low: {
     pixels: 1,
-    meadow: 0.22,
-    trees: 0.5,
-    stones: 0.35,
-    ground: 48,
-    shadows: { size: 1024, maps: 2, far: 60 },
+    meadow: 0.055,
+    trees: 0.2,
+    stones: 0.08,
+    ground: 24,
+    shadows: { size: 1536, maps: 1, far: 20 },
     blur: false,
     bloom: false,
     close: 1,
+    middle: 5,
+    hair: 0.2,
     samples: 0,
   },
   medium: {
     pixels: 1,
-    meadow: 0.5,
-    trees: 0.7,
-    stones: 0.6,
-    ground: 64,
-    shadows: { size: 1536, maps: 2, far: 90 },
+    meadow: 0.3,
+    trees: 0.55,
+    stones: 0.29,
+    ground: 48,
+    shadows: { size: 1536, maps: 2, far: 70 },
     blur: true,
     bloom: true,
     close: 2,
+    middle: 20,
+    hair: 0.4,
     samples: 4,
   },
   high: {
     pixels: 1.5,
-    meadow: 0.8,
-    trees: 0.9,
-    stones: 0.85,
-    ground: 96,
-    shadows: { size: 2048, maps: 3, far: 130 },
+    meadow: 0.48,
+    trees: 0.7,
+    stones: 0.8,
+    ground: 64,
+    shadows: { size: 2048, maps: 3, far: 120 },
     blur: true,
     bloom: true,
     close: 3,
+    middle: 26,
+    hair: 0.45,
     samples: 4,
   },
   ultra: {
     pixels: 2,
-    meadow: 1,
+    meadow: 0.9,
     trees: 1,
     stones: 1,
     ground: 96,
@@ -65,6 +75,8 @@ export const TIER_FACTS: Record<Tier, TierFacts> = {
     blur: true,
     bloom: true,
     close: 4,
+    middle: 36,
+    hair: 1,
     samples: 4,
   },
 };

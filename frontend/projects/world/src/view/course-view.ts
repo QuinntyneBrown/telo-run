@@ -1,9 +1,17 @@
 // The picture of a race at one moment: the place, the runners where they are, and the camera for a shot. Nothing in here keeps
 // time. Whoever calls draw() says what second it is, so a frozen moment always gives the same picture.
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { cameraPosition, float, fog, mrt, positionWorld } from 'three/tsl';
-import type { Bone, Material, MeshStandardMaterial, Node, Object3D, Sphere } from 'three/webgpu';
+import { cameraPosition, float, fog, mrt, positionWorld, vec3 } from 'three/tsl';
+import type {
+  Bone,
+  Material,
+  MeshStandardMaterial,
+  MeshStandardNodeMaterial,
+  Node,
+  Object3D,
+} from 'three/webgpu';
 import {
   AgXToneMapping,
   Color,
@@ -14,6 +22,7 @@ import {
   PerspectiveCamera,
   PMREMGenerator,
   Scene,
+  Sphere,
   Vector3,
   WebGPURenderer,
 } from 'three/webgpu';
@@ -21,6 +30,7 @@ import type { CameraWish, Point, Shot } from '../camera/shots';
 import { clearWish } from '../camera/clear-view';
 import { shotWish } from '../camera/shots';
 import { loadRunner } from '../figure/runner-files';
+import type { RunnerFacts } from '../figure/runner-figure';
 import { RunnerFigure } from '../figure/runner-figure';
 import { Air } from '../place/air';
 import { CoursePath } from '../place/course-path';
@@ -47,6 +57,8 @@ export interface RunnerNow {
   /** Metres along the path, and metres right of its middle. */
   readonly metres: number;
   readonly lateral: number;
+  /** An earlier run of yours: light falls through them. */
+  readonly ghost?: boolean;
 }
 
 export interface Moment {
@@ -103,16 +115,22 @@ export class CourseView {
     const stones = new GLTFLoader()
       .setMeshoptDecoder(MeshoptDecoder)
       .loadAsync(`${choices.assets}/place/rocks.glb`);
-    const [files, rocks, ...people] = await Promise.all([
+    const loading = Promise.all([
       loadPlace(`${choices.assets}/place`),
       stones,
       ...choices.people.map((name) => loadRunner(`${choices.assets}/runners/${name}.glb`)),
       renderer.init(),
     ]);
-    const figures = people
-      .filter((p): p is Exclude<typeof p, void | WebGPURenderer> => !!p && 'scene' in p)
-      .map((p) => new RunnerFigure(p));
-    return new CourseView(host, renderer, files, rocks, figures, facts);
+    const [files, rocks, ...people] = await loading.catch((error: unknown) => {
+      renderer.dispose();
+      throw error;
+    });
+    const cast = new Map(
+      people
+        .filter((p): p is GLTF => !!p && 'scene' in p)
+        .map((p) => [(p.asset.extras as RunnerFacts).name, p]),
+    );
+    return new CourseView(host, renderer, files, rocks, cast, facts);
   }
 
   private readonly scene = new Scene();
@@ -131,7 +149,7 @@ export class CourseView {
     readonly renderer: WebGPURenderer,
     readonly files: PlaceFiles,
     rocks: Awaited<ReturnType<GLTFLoader['loadAsync']>>,
-    figures: readonly RunnerFigure[],
+    private readonly cast: ReadonlyMap<string, GLTF>,
     readonly tier: TierFacts,
   ) {
     const { scene } = this;
@@ -168,31 +186,47 @@ export class CourseView {
     scene.environment = around.fromScene(air.surroundings(), 0.02).texture;
     scene.environmentIntensity = 0.62;
     scene.background = new Color(0x000000);
-    for (const figure of figures) {
-      const feet: Bone[] = [];
-      figure.object.traverse((o: Object3D) => {
-        if ((o as Bone).isBone && /^(Left|Right)(Foot|ToeBase)$/.test(o.name)) feet.push(o as Bone);
-        if (tier.blur && o instanceof Mesh)
-          (o.material as Material & { mrtNode: unknown }).mrtNode = mrt({
-            mark: float(1) as unknown as Node,
-          });
-        // Light thrown back by the pale path and the meadow lifts faces that run away from the sun.
-        if (o instanceof Mesh)
-          Object.assign(o.material as MeshStandardMaterial, {
-            envMap: scene.environment,
-            envMapIntensity: 1.25,
-          });
-      });
-      figure.object.visible = false;
-      scene.add(figure.object);
-      this.people.set(figure.facts.name, { figure, feet });
-    }
     this.picture = new Picture(renderer, scene, this.camera, tier);
     host.append(renderer.domElement);
     renderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
     this.watcher = new ResizeObserver(() => this.fit());
     this.watcher.observe(host);
     this.fit();
+  }
+
+  /** Dresses a figure for a runner the first time they are seen. */
+  private join(runner: RunnerNow): Person | null {
+    const file = this.cast.get(runner.person);
+    if (!file) return null;
+    const figure = new RunnerFigure(file, this.tier.hair);
+    const feet: Bone[] = [];
+    figure.object.traverse((o: Object3D) => {
+      if ((o as Bone).isBone && /^(Left|Right)(Foot|ToeBase)$/.test(o.name)) feet.push(o as Bone);
+      if (this.tier.blur && o instanceof Mesh)
+        (o.material as Material & { mrtNode: unknown }).mrtNode = mrt({
+          mark: float(1) as unknown as Node,
+        });
+      // Light thrown back by the pale path and the meadow lifts faces that run away from the sun.
+      if (o instanceof Mesh)
+        Object.assign(o.material as MeshStandardMaterial, {
+          envMap: this.scene.environment,
+          envMapIntensity: 1.25,
+        });
+    });
+    figure.object.visible = false;
+    this.scene.add(figure.object);
+    if (runner.ghost)
+      figure.object.traverse((o) => {
+        if (!(o instanceof Mesh)) return;
+        o.castShadow = false;
+        const light = o.material as MeshStandardNodeMaterial;
+        light.transparent = true;
+        light.opacityNode = float(0.42);
+        light.emissiveNode = vec3(0.05, 0.2, 0.32);
+      });
+    const person = { figure, feet };
+    this.people.set(runner.id, person);
+    return person;
   }
 
   private share = 1;
@@ -219,6 +253,8 @@ export class CourseView {
   /** Forgets the last shot, so that the next picture stands alone. */
   cut(): void {
     this.shot = null;
+    this.from = null;
+    this.last = null;
     this.picture.cut();
   }
 
@@ -227,23 +263,24 @@ export class CourseView {
     if (!you) return;
     this.renderer.info.reset();
     this.look(moment, you);
-    this.place(moment, you);
     const { position } = this.camera;
     this.camera.updateMatrixWorld();
     this.frustum.setFromProjectionMatrix(
       this.seenFrom.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse),
       this.camera.coordinateSystem,
     );
+    this.place(moment, you);
     this.ground.update(position, this.sees);
     this.meadow.update(position, this.files, this.sees);
     this.trees.update(position, this.sees);
-    this.stones.update(position, 120);
+    this.stones.update(position, this.tier.stones < 0.3 ? 30 : 120);
     this.meadow.time.value = this.trees.time.value = this.water.time.value = moment.seconds;
     this.picture.draw(moment.passed);
   }
 
   private look(moment: Moment, you: RunnerNow): void {
-    const height = this.people.get(you.person)?.figure.facts.height ?? 1.75;
+    const height =
+      (this.cast.get(you.person)?.asset.extras as RunnerFacts | undefined)?.height ?? 1.75;
     const ahead = moment.runners
       .filter((r) => r.id !== you.id && r.metres > you.metres)
       .sort((a, b) => a.metres - b.metres)[0];
@@ -331,19 +368,25 @@ export class CourseView {
         };
       })
       .sort((a, b) => a.away - b.away);
-    byDistance.forEach(({ r, at, away }, i) => {
-      const person = this.people.get(r.person);
-      if (!person || shown.has(r.person)) return;
-      shown.add(r.person);
+    let rank = 0;
+    byDistance.forEach(({ r, at, away }) => {
+      const person = this.people.get(r.id) ?? this.join(r);
+      if (!person) return;
+      shown.add(r.id);
       const { figure } = person;
       const ground = this.files.heightAt(at.x, at.z);
       figure.object.position.set(at.x, ground, at.z);
       figure.object.rotation.y = at.heading;
       figure.object.updateMatrixWorld();
+      // Someone outside the picture still throws a shadow into it, but nobody sees their face.
+      const seen = this.sees(body.set(spot.set(at.x, ground + 0.9, at.z), 1.1));
+      if (seen) rank++;
+      const close =
+        r.id === you.id ? away < 12.5 : seen && !r.ghost && rank <= this.tier.close && away < 12.5;
       figure.show(
-        r.id === you.id || (i < this.tier.close && away < 14)
+        close
           ? 'close'
-          : away < 34
+          : seen && away < Math.max(this.tier.middle, r.id === you.id ? 20 : 0)
             ? 'middle'
             : 'distant',
       );
@@ -364,7 +407,7 @@ export class CourseView {
           });
         }
     });
-    for (const [name, { figure }] of this.people) figure.object.visible = shown.has(name);
+    for (const [id, { figure }] of this.people) figure.object.visible = shown.has(id);
     this.ground.setFeet(steps);
   }
 
@@ -380,6 +423,7 @@ export class CourseView {
 
 const target = new Vector3();
 const spot = new Vector3();
+const body = new Sphere();
 const offset = (
   w: CameraWish,
   [x, y, z]: Point,

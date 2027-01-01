@@ -67,7 +67,7 @@ export class Air {
     const near = dot(d, this.towards).clamp(0, 1);
     // Morning: rose and gold low down, strongest towards the sun.
     const low = exp(d.y.max(0).mul(-5.5));
-    const warm = mix(vec3(1.02, 0.86, 0.86), vec3(1.22, 0.92, 0.66), near.pow(2));
+    const warm = mix(vec3(1.14, 0.85, 0.85), vec3(1.22, 0.92, 0.66), near.pow(2));
     return light.mul(mix(vec3(0.82, 0.95, 1.12), warm, low)).mul(this.skyLight) as unknown as Vec3;
   }
 

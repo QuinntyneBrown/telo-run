@@ -215,6 +215,7 @@ export async function loadPlace(folder: string): Promise<PlaceFiles> {
     plantBytes,
     treeBytes,
     farBytes,
+    indexBytes,
     photo,
     landPhoto,
     horizon,
@@ -228,6 +229,7 @@ export async function loadPlace(folder: string): Promise<PlaceFiles> {
     unpack(`${folder}/plants.bin`),
     unpack(`${folder}/trees.bin`),
     unpack(`${folder}/far.bin`),
+    unpack(`${folder}/far-index.bin`),
     picture(`${folder}/ground.webp`, { srgb: true }),
     picture(`${folder}/land.webp`, { srgb: true }),
     picture(`${folder}/horizon.webp`),
@@ -298,7 +300,7 @@ export async function loadPlace(folder: string): Promise<PlaceFiles> {
       ],
       i * 3,
     );
-  const index = new Uint32Array(farBytes.slice(f.points * 6).buffer);
+  const index = Uint32Array.from(new Uint16Array(indexBytes.slice().buffer));
 
   return {
     facts,

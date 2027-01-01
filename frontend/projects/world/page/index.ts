@@ -6,7 +6,8 @@ import { Director } from '../src/camera/director';
 import { CourseView } from '../src/view/course-view';
 import type { Tier } from '../src/view/tiers';
 import { TIERS } from '../src/view/tiers';
-import { demoRace, PEOPLE } from './demo-race';
+import { PEOPLE } from '../src/race/cast';
+import { demoRace } from '../src/testing/demo-race';
 
 const ask = new URLSearchParams(location.search);
 const number = (name: string, usual: number): number =>
@@ -20,16 +21,32 @@ const tier: Tier = pick('tier', TIERS, 'high');
 const frozen = ask.has('frozen');
 const still = ask.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Opens the world. When a file is missing or the device cannot draw it, says so and waits for another try. */
+async function open(): Promise<CourseView> {
+  for (;;)
+    try {
+      return await CourseView.open(document.getElementById('world')!, {
+        tier,
+        people: PEOPLE,
+        assets: '/assets',
+        webgl: ask.has('webgl'),
+      });
+    } catch {
+      const message = document.getElementById('message')!;
+      message.hidden = false;
+      await new Promise((done) => {
+        message.querySelector('button')!.addEventListener('click', done, { once: true });
+      });
+      message.hidden = true;
+    }
+}
+
 const began = performance.now();
-const view = await CourseView.open(document.getElementById('world')!, {
-  tier,
-  people: PEOPLE,
-  assets: '/assets',
-  webgl: ask.has('webgl'),
-});
+const view = await open();
 const race = demoRace(seed, start, view.path.length);
 const director = new Director(seed, { still });
 
+let drawn: Shot = 'chase';
 /** One moment of the race, `passed` seconds after the one before. */
 function draw(seconds: number, passed: number, shot?: Shot): void {
   const runners = race(seconds);
@@ -45,12 +62,13 @@ function draw(seconds: number, passed: number, shot?: Shot): void {
     remaining: view.path.length - you.metres,
     surging: false,
   });
+  drawn = shot ?? held ?? choice.shot;
   view.draw({
     seconds,
     passed,
     runners,
     you: you.id,
-    shot: shot ?? held ?? choice.shot,
+    shot: drawn,
     glide: choice.move === 'glide',
     still,
   });
@@ -59,6 +77,7 @@ function draw(seconds: number, passed: number, shot?: Shot): void {
 let seconds = number('time', 10);
 const world = {
   seconds: () => seconds,
+  shot: () => drawn,
   /** Draws one moment and keeps it. A second picture just before it gives the blur of a moving camera. */
   freeze(at: number, shot?: Shot, step = 1 / 60): void {
     seconds = at;
@@ -85,15 +104,17 @@ const world = {
     ).device?.queue.onSubmittedWorkDone();
     await new Promise(requestAnimationFrame);
   },
-  /** Draws as fast as the graphics chip can and waits for it, without the screen's own beat. */
-  async measure(frames: number, shot?: Shot): Promise<number[]> {
-    const device = (view.renderer.backend as unknown as { device?: GPUDevice }).device;
+  /** Milliseconds a picture takes when the chip is never idle and the screen's own beat does not count: one per eight pictures. */
+  async measure(groups: number, shot?: Shot): Promise<number[]> {
     const times: number[] = [];
-    for (let i = 0; i < frames; i++) {
+    await world.settled();
+    for (let g = 0; g < groups; g++) {
       const t = performance.now();
-      this.step(1 / 60, shot);
-      await device?.queue.onSubmittedWorkDone();
-      times.push(performance.now() - t);
+      for (let i = 0; i < 8; i++) world.step(1 / 60, shot);
+      await (
+        view.renderer.backend as unknown as { device?: GPUDevice }
+      ).device?.queue.onSubmittedWorkDone();
+      times.push((performance.now() - t) / 8);
     }
     return times;
   },

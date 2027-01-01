@@ -66,44 +66,46 @@ const RINGS: readonly Ring[] = [
   {
     side: 4,
     from: 0,
-    to: 10,
-    tufts: 1350,
+    to: 7,
+    tufts: 1000,
     blades: 6,
     parts: 2,
-    width: 0.0085,
+    width: 0.01,
     lift: 1,
-    heads: 620,
-    pool: 24,
+    heads: 560,
+    pool: 16,
   },
   {
-    side: 12,
-    from: 10,
-    to: 38,
-    tufts: 4600,
+    side: 14,
+    from: 7,
+    to: 36,
+    tufts: 7200,
     blades: 0,
     parts: 1,
-    width: 0.5,
-    lift: 1.2,
-    heads: 2600,
-    pool: 26,
+    width: 0.58,
+    lift: 1.22,
+    heads: 2000,
+    pool: 20,
   },
   {
-    side: 42,
-    from: 38,
-    to: 175,
-    tufts: 8200,
+    side: 50,
+    from: 36,
+    to: 150,
+    tufts: 4800,
     blades: 0,
     parts: 1,
-    width: 1.3,
-    lift: 1.35,
-    heads: 6500,
-    pool: 26,
+    width: 1.9,
+    lift: 1.45,
+    heads: 2400,
+    pool: 20,
   },
 ];
 
 export class MeadowLayer {
   readonly object = new Group();
   readonly time = uniform(0);
+  /** Metres beyond which a slow device draws no flowers. */
+  private readonly bloomsTo: number;
   private readonly squares: {
     ring: Ring;
     meshes: { mesh: Mesh; corner: Vector2 }[];
@@ -116,6 +118,7 @@ export class MeadowLayer {
     share = 1,
   ) {
     this.object.name = 'meadow';
+    this.bloomsTo = share < 0.3 ? 30 : Infinity;
     const petals = flowerPicture();
     const painted = bladePicture();
     this.squares = RINGS.map((ring, n) => {
@@ -210,7 +213,7 @@ export class MeadowLayer {
     const shade = picture ? picture.r.mul(0.9).add(0.5) : float(1);
     // Far cards start in the colour of the ground, or they lie on it like dark logs.
     const colour = dry
-      .mul(mix(float(ring.blades ? 0.3 : 0.66), float(ring.blades ? 1.32 : 1.25), up.pow(0.85)))
+      .mul(mix(float(ring.blades ? 0.3 : 0.92), float(ring.blades ? 1.32 : 1.5), up.pow(0.85)))
       .mul(shade)
       .toVar() as unknown as Vec3;
     if (picture) {
@@ -219,7 +222,7 @@ export class MeadowLayer {
     }
     m.colorNode = colour;
     m.roughnessNode = float(0.62);
-    m.specularIntensity = 0.28;
+    m.specularIntensity = 0;
     const slope = vec3(marks.x.negate(), 1, marks.y);
     m.normalNode = transformNormalToView(
       varying(slope.add(vec3(cos(blade.x.add(tuft.z)), 0, sin(blade.x.add(tuft.z))).mul(0.45))),
@@ -319,6 +322,25 @@ export class MeadowLayer {
     return m;
   }
 
+  /** Whether any drift of flowers reaches a square. The few that stand alone show only close by. */
+  private blooms(
+    { growth, ground, metresFromPath }: PlaceFiles,
+    x: number,
+    z: number,
+    half: number,
+  ): boolean {
+    const step = Math.max(half / 4, 2);
+    for (let i = -half; i <= half; i += step)
+      for (let j = -half; j <= half; j += step) {
+        const c = Math.round(x + i - ground.west);
+        const r = Math.round(-z - j - ground.south);
+        if (c < 0 || r < 0 || c >= ground.wide || r >= ground.deep) continue;
+        if (growth.rose[r * ground.wide + c]! > 60 || metresFromPath(x + i, z + j) < 11)
+          return true;
+      }
+    return false;
+  }
+
   update(camera: Vector3, files: PlaceFiles, sees: (sphere: Sphere) => boolean): void {
     for (const { ring, meshes, flowers } of this.squares) {
       let used = 0;
@@ -336,7 +358,12 @@ export class MeadowLayer {
           if (away - half > ring.to || away + half < ring.from || !files.ground.has(x, -z))
             continue;
           if (!sees(sphere.set(centre.set(x, files.heightAt(x, z) + 0.2, z), half + 0.6))) continue;
-          open.push({ x, z, away, rose: true });
+          open.push({
+            x,
+            z,
+            away,
+            rose: ring.from === 0 || (ring.from < this.bloomsTo && this.blooms(files, x, z, half)),
+          });
         }
       open.sort((a, b) => a.away - b.away);
       for (const place of open) {
@@ -347,7 +374,7 @@ export class MeadowLayer {
         grass.corner.set(place.x - side / 2, place.z - side / 2);
         bloom.corner.copy(grass.corner);
         grass.mesh.visible = true;
-        bloom.mesh.visible = true;
+        bloom.mesh.visible = place.rose;
       }
       for (let i = used; i < meshes.length; i++) {
         meshes[i]!.mesh.visible = false;

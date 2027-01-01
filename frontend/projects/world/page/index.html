@@ -11,6 +11,12 @@
       background: #9fb3c8;
       overflow: hidden;
     }
+    #message {
+      position: fixed;
+      inset: 40% 0 auto;
+      text-align: center;
+      font: 1.25rem system-ui;
+    }
     canvas {
       display: block;
     }
@@ -18,5 +24,9 @@
   <script type="module" src="/index.js"></script>
   <body>
     <div id="world" style="position: fixed; inset: 0"></div>
+    <div id="message" role="alert" hidden>
+      <p>The course could not be drawn.</p>
+      <button type="button">Try again</button>
+    </div>
   </body>
 </html>

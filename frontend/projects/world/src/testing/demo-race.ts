@@ -1,8 +1,8 @@
 // Eight runners at their own steady speeds. The seed sets who is where, so a race can be shown again.
-import type { RunnerNow } from '../src/view/course-view';
-import { seeded } from '../src/place/seeded';
+import type { RunnerNow } from '../view/course-view';
+import { PEOPLE } from '../race/cast';
+import { seeded } from '../place/seeded';
 
-export const PEOPLE = ['you', 'mateo', 'ingrid', 'kenji', 'amara', 'rosa', 'omar', 'finn'];
 const SPEEDS = [3.2, 3.02, 3.34, 2.9, 3.1, 2.95, 3.28, 3.45];
 /** Metres ahead of you and right of the path's middle when the clock shows nothing. */
 const STARTS: readonly (readonly [number, number])[] = [

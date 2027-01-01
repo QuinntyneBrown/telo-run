@@ -71,6 +71,8 @@ def cut(human, bones, name, keep, outside, ease, relax, surface, finer=1):
     on_arm = lambda v: sum(w for g, w in v[layer].items() if g in arms)
     drop = [f for f in bm.faces if not keep(f.calc_center_median(), sum(on_arm(v) for v in f.verts) / len(f.verts))]
     bmesh.ops.delete(bm, geom=drop, context="FACES")
+    # The body has very small faces on the chest. Cloth made of them puckers there.
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.009)
     for _ in range(finer):
         bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True, smooth=0.6)
     _slice(bm, lambda v: outside(v.co, on_arm(v)))

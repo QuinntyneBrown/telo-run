@@ -109,6 +109,45 @@ def vertex_normals(points, tris):
     return total / np.maximum(np.linalg.norm(total, axis=1, keepdims=True), 1e-12)
 
 
+def _mixed(human):
+    """Where every point stands with all the shapes applied, and where it stood before."""
+    keys = human.data.shape_keys.key_blocks
+    size = len(human.data.vertices) * 3
+    basis = np.empty(size)
+    keys[0].data.foreach_get("co", basis)
+    mix = basis.copy()
+    for block in keys[1:]:
+        shape = np.empty(size)
+        block.data.foreach_get("co", shape)
+        mix += block.value * (shape - basis)
+    return mix.reshape(-1, 3), basis.reshape(-1, 3)
+
+
+def calm_chest(human, reach=0.065, rounds=150):
+    """Runners wear a sports bra or a lined top: the cloth must lie on a smooth chest."""
+    mix, basis = _mixed(human)
+    group = human.vertex_groups["body"].index
+    body = np.array([any(g.group == group for g in v.groups) for v in human.data.vertices])
+    tall = mix[body, 2].max()
+    edges = np.array([e.vertices for e in human.data.edges])
+    degree = np.maximum(np.bincount(edges.reshape(-1), minlength=len(mix)), 1)[:, None]
+    soft = np.zeros(len(mix))
+    for side in (-1, 1):
+        chest = body & (mix[:, 0] * side > 0.045) & (mix[:, 0] * side < 0.16) & (mix[:, 2] > 0.66 * tall) & (mix[:, 2] < 0.80 * tall)
+        tip = np.flatnonzero(chest)[np.argmin(mix[chest, 1])]
+        away = np.linalg.norm(mix - mix[tip], axis=1) / reach
+        soft = np.maximum(soft, np.clip(1.25 - away, 0, 1) * body)
+    now = mix.copy()
+    for _ in range(rounds):
+        total = np.zeros_like(now)
+        np.add.at(total, edges[:, 0], now[edges[:, 1]])
+        np.add.at(total, edges[:, 1], now[edges[:, 0]])
+        now += (total / degree - now) * soft[:, None] * 0.5
+    key = human.shape_key_add(name="calm chest", from_mix=False)
+    key.data.foreach_set("co", (basis + now - mix).reshape(-1))
+    key.value = 1.0
+
+
 def evaluated(obj, bones, modifiers=("MASK",), levels=0):
     """An object as a Part in the rest pose, with only the named kinds of modifier applied."""
     seen = {m: (m.show_viewport, getattr(m, "levels", None)) for m in obj.modifiers}
@@ -162,6 +201,7 @@ def build(look):
     ancestry = ("asian", "caucasian", "african")[int(np.argmax(race))]
     load_targets(human, ancestry, look.get("face", {}), look.get("effort", 1.0))
     curl_fingers(human)
+    calm_chest(human)
     rig = HumanService.add_builtin_rig(human, "cmu_mb")
     bones = [b.name for b in rig.data.bones]
     add = lambda path, kind: HumanService.add_mhclo_asset(path, human, asset_type=kind, subdiv_levels=0, material_type="MAKESKIN")
@@ -180,17 +220,9 @@ def build(look):
         asset = look["hair"]["tail"]["asset"]
         parts["tail"] = evaluated(add(ASSETS + f"hair/{asset}/{asset}.mhclo", "Hair"), bones)
     joints = {}
+    mix, _ = _mixed(human)
     for name in ("joint-l-eye", "joint-head", "joint-head-2", "joint-jaw", "joint-mouth"):
         group = human.vertex_groups[name].index
-        keys = human.data.shape_keys
-        mix = np.zeros((len(human.data.vertices), 3))
-        basis = np.empty(mix.size)
-        keys.key_blocks[0].data.foreach_get("co", basis)
-        mix += basis.reshape(-1, 3)
-        for block in keys.key_blocks[1:]:
-            shape = np.empty(mix.size)
-            block.data.foreach_get("co", shape)
-            mix += block.value * (shape - basis).reshape(-1, 3)
         inside = [v.index for v in human.data.vertices if any(g.group == group for g in v.groups)]
         joints[name] = mix[inside].mean(0)
     joints["lips"] = np.array([0, parts["teeth"].points[:, 1].min(), parts["teeth"].points[:, 2].mean()])

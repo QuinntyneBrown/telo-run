@@ -41,9 +41,9 @@ export class StonesLayer {
     const shapes: Mesh[] = [];
     scans.scene.updateMatrixWorld(true);
     scans.scene.traverse((o) => {
-      if (o instanceof Mesh && shapes.length < 7) shapes.push(o);
+      if (o instanceof Mesh && shapes.length < (share < 0.3 ? 2 : 4)) shapes.push(o);
     });
-    const pebbles = [3, 4, 5].map(pebble);
+    const pebbles = (share < 0.3 ? [3] : [3, 4, 5]).map(pebble);
     const next = seeded(41);
     const size = new Vector3();
     /** Stones are drawn in stretches, so that those behind the camera cost nothing. */

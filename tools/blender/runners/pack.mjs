@@ -37,16 +37,27 @@ const pictures = [
   { pattern: /^teeth$/, resize: [256, 256], quality: 82 },
   { pattern: /_eye$/, resize: [512, 512], quality: 84 },
 ];
-/** Triangles of the figures for further away. */
-const TRIANGLES = { middle: 9000, distant: 2600 };
+/** Most triangles of the parts that hold more than anyone sees, and of the whole figures for further away. */
+const TRIANGLES = {
+  middle: 5500,
+  distant: 2400,
+  skin: 13000,
+  top: 9000,
+  bottom: 4500,
+  shoes: 5500,
+  teeth: 1400,
+  hair: 3400,
+  beard: 3000,
+};
 
-/** Takes triangles from the further figures, across the seams of their pictures too, so that no hole opens at a seam. */
+/** Takes triangles away, across the seams of the pictures too, so that no hole opens at a seam. */
 function fewer() {
   return (document) => {
     for (const mesh of document.getRoot().listMeshes()) {
       const want = TRIANGLES[mesh.getName()];
       for (const part of want ? mesh.listPrimitives() : []) {
         const index = new Uint32Array(part.getIndices().getArray());
+        if (index.length <= want * 3) continue;
         const points = new Float32Array(
           part.getAttribute("POSITION").getArray(),
         );

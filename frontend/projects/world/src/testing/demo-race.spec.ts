@@ -1,4 +1,5 @@
-import { demoRace, PEOPLE } from './demo-race';
+import { PEOPLE } from '../race/cast';
+import { demoRace } from './demo-race';
 
 describe('the race of the standalone page', () => {
   it('has eight different people at their own speeds', () => {
