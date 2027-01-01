@@ -4,6 +4,9 @@ The look every runner and every shot has to reach or beat. Made with Blender 5.3
 runners are realistic and the race is fast and fun to watch. The place is the invented coast of
 [round 0](../round-0/README.md), not the course.
 
+**The owner approved these runners on 2026-12-31.** Build the app's runners from this study, and do not replace them
+with another look. Improve them from here.
+
 ## In motion
 
 ![Side, Chase, Front and Ground in motion](runners.gif)
