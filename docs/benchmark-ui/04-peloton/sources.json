@@ -513,6 +513,65 @@
       "bytes": 151309,
       "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/4I5Rg67CGiV6mfAfQkLdOo/898dd7c875797b4eedf7e9525eb7385c/1800x1200__1_.jpg",
       "alt": "Peloton Tread with Garmin Connect app and watch"
+    },
+    {
+      "file": "tread-page-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1024,
+      "height": 853,
+      "page": "https://www.onepeloton.com/tread",
+      "collected": "2026-12-31",
+      "bytes": 56949,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,q_auto:good,w_1024/https://images.ctfassets.net/7vk8puwnesgc/rQD4N6M7SgOrDpLjXXFIz/97d399fdc96272dbada45934f7e9b0e8/CLP-PLP_Flex_Desktop_.jpg"
+    },
+    {
+      "file": "tread-page-15.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 576,
+      "height": 474,
+      "page": "https://www.onepeloton.com/tread",
+      "collected": "2026-12-31",
+      "bytes": 57918,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,h_474,q_auto:good,w_576/https://images.ctfassets.net/7vk8puwnesgc/5gX4IOugFQExjQXZWbAB8w/05ec68c3a02e3f757fc75c0b4624688a/4up_RunningWays_Scenic_Desktop_US-CA.jpg",
+      "alt": "4up RunningWays Scenic Desktop US-CA"
+    },
+    {
+      "file": "tread-page-16.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 576,
+      "height": 474,
+      "page": "https://www.onepeloton.com/tread",
+      "collected": "2026-12-31",
+      "bytes": 27380,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,h_474,q_auto:good,w_576/https://images.ctfassets.net/7vk8puwnesgc/60dusDLbpP4gX4oZ3RRNiI/6218d34ca152efbdf644504714d2b5ef/4up_RunningWays_Entertainment_Desktop_US.jpg",
+      "alt": "4up RunningWays Entertainment Desktop US"
+    },
+    {
+      "file": "tread-page-17.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 576,
+      "height": 474,
+      "page": "https://www.onepeloton.com/tread",
+      "collected": "2026-12-31",
+      "bytes": 39981,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,h_474,q_auto:good,w_576/https://images.ctfassets.net/7vk8puwnesgc/2ayLZXDNxLxGyAJ35JrFjh/d128c35f173ddf2f71cc69a65c96dad7/4up_RunningWays_HeartRateZone_Desktop_US.jpg",
+      "alt": "4up RunningWays HeartRateZone Desktop US"
+    },
+    {
+      "file": "tread-page-18.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 576,
+      "height": 474,
+      "page": "https://www.onepeloton.com/tread",
+      "collected": "2026-12-31",
+      "bytes": 22048,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,h_474,q_auto:good,w_576/https://images.ctfassets.net/7vk8puwnesgc/51kRc6H0REMUf0q9BgFVLH/8c69e236281d7be440286f90653fe759/4up_RunningWays_ReRuns_Desktop_US.jpg",
+      "alt": "4up RunningWays ReRuns Desktop US"
     }
   ]
 }

@@ -582,6 +582,138 @@
       "collected": "2026-12-31",
       "bytes": 76065,
       "time": 5.0
+    },
+    {
+      "file": "help-health-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/tracking-your-wellness/view-your-health-metrics-sleep-steps-vitals",
+      "collected": "2026-12-31",
+      "bytes": 137094,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2Fb595552fe929582d2dab9580d41dce43384e43a145e7d31f32c3e04fd0d33272_ac83ddab.webp&w=1920&q=75",
+      "alt": "My Day dashboard displaying summary cards for self-evaluation, sleep duration, vitals metrics, daily steps, and cardio fitness."
+    },
+    {
+      "file": "help-health-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/tracking-your-wellness/view-your-health-metrics-sleep-steps-vitals",
+      "collected": "2026-12-31",
+      "bytes": 128137,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2F7d9e11d60e39daa8c4985790129d2f2418c2f420b17c1efdb306d36e5f5f18bc_66674fc9.webp&w=1920&q=75",
+      "alt": "Health tab interface displaying daily wellbeing status, overnight vitals cards with trend graphs, and the Beyond Vitals section header."
+    },
+    {
+      "file": "help-hr-zones-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 499,
+      "height": 1080,
+      "page": "https://docs.gentler.app/customizing-your-training-metrics/understand-your-heart-rate-zones",
+      "collected": "2026-12-31",
+      "bytes": 93729,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2Fdccab208d129413749f33cc64a0705a40c3ec937de074c3b27fd4fad21379f60_d12a4d7e.webp&w=1920&q=75",
+      "alt": "Documentation image"
+    },
+    {
+      "file": "help-exertion-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 499,
+      "height": 1080,
+      "page": "https://docs.gentler.app/reviewing-your-activities/how-to-log-perceived-exertion-for-a-workout",
+      "collected": "2026-12-31",
+      "bytes": 40708,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2F139d88844c258ab303d3e129e0ea2234bd2c43af4376b022947024d4038b3bea_a50cbcef.webp&w=1920&q=75",
+      "alt": "Documentation image"
+    },
+    {
+      "file": "help-share-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/reviewing-your-activities/how-to-share-your-workout-summary",
+      "collected": "2026-12-31",
+      "bytes": 127287,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2F6dd1715e7c1d46bf01cae6e5ec28c6a917e4334ddf6ad8819948a31c28841410_0f0bb966.webp&w=1920&q=75",
+      "alt": "Transparent workout summary preview displaying heart rate metrics, a Customize button, and bottom sharing options"
+    },
+    {
+      "file": "help-past-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/reviewing-your-activities/how-to-find-your-past-activities",
+      "collected": "2026-12-31",
+      "bytes": 140697,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2Ff2395ca2df3634c7e34d7e7bcb581056faa492f26bff71c0ba62bdb9acbdca22_c2f95200.webp&w=1920&q=75",
+      "alt": "Timeline section displaying past daily entries with sleep ratings, vitals, and logged outdoor walk and strength training activities"
+    },
+    {
+      "file": "help-widgets-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/using-gentler-streak-widgets/overview-of-available-gentler-streak-widgets",
+      "collected": "2026-12-31",
+      "bytes": 109392,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2F671ec9b796763b89fd0df249c712895d097df170c31dacde986d3f9ef511cd76_68d14f84.webp&w=1920&q=75",
+      "alt": "Activity Status widget gallery selection in Gentler Streak showing different widget sizes and an Add Widget button"
+    },
+    {
+      "file": "help-widgets-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/using-gentler-streak-widgets/overview-of-available-gentler-streak-widgets",
+      "collected": "2026-12-31",
+      "bytes": 89059,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2F2d5d5c53556279d858c543b352430033192a75a724f7b0da88587a5f4aab3ee1_1c591070.webp&w=1920&q=75",
+      "alt": "Go Gentler widget preview card showing an Outdoor Run workout with moderate intensity and a Start Workout button"
+    },
+    {
+      "file": "help-widgets-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/using-gentler-streak-widgets/overview-of-available-gentler-streak-widgets",
+      "collected": "2026-12-31",
+      "bytes": 100102,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2Ff148042e8790ae1b171db36cd30329f0fb8b89fb5531d64d71448024f600635a_64bb8a96.webp&w=1920&q=75",
+      "alt": "Gentler Streak Various Health Metrics widget gallery screen displaying small and large health overview options"
+    },
+    {
+      "file": "help-widgets-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/using-gentler-streak-widgets/overview-of-available-gentler-streak-widgets",
+      "collected": "2026-12-31",
+      "bytes": 91076,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2Fe5ae2d96b42db7623bf2e94f779793abf9f4b511af1b81e6e741287ef271768b_f67cd0d1.webp&w=1920&q=75",
+      "alt": "Gentler Streak Period widget preview card displaying cycle phase, cycle day, and readiness info"
+    },
+    {
+      "file": "help-widgets-05.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 946,
+      "height": 2048,
+      "page": "https://docs.gentler.app/using-gentler-streak-widgets/overview-of-available-gentler-streak-widgets",
+      "collected": "2026-12-31",
+      "bytes": 116114,
+      "image": "https://docs.gentler.app/_next/image?url=https%3A%2F%2Fotegsqwqycxxjehewzxi.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fpublished-media%2F76e35685-6ce7-4ae6-b49d-d67b2685de1f%2Fmedia%2F3c37913fa453545abb608a51ec1418e18165ca92e09cc1357dfaac44f98b0614_355b49ef.webp&w=1920&q=75",
+      "alt": "How I Feel widget preview card displaying a green smiling character with current mood and energy description"
     }
   ]
 }

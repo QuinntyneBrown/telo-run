@@ -779,6 +779,65 @@
       "bytes": 39870,
       "image": "https://content-cdn.zwift.com/support/EN/Cycling/Resources/Images/Cycling%20-%20Garage%20Close.png",
       "alt": "Select Close"
+    },
+    {
+      "file": "how-it-works-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 2048,
+      "height": 737,
+      "page": "https://www.zwift.com/ca/how-it-works",
+      "collected": "2026-12-31",
+      "bytes": 205827,
+      "image": "https://images.prismic.io/zwift-web/Zkun0Col0Zci9TDI_devices_02.png?auto=format,compress%3Fauto%3Dcompress,format&w=2880"
+    },
+    {
+      "file": "climb-portal-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 447,
+      "page": "https://support.zwift.com/en_us/climb-portal-rk0Y6pd_3",
+      "collected": "2026-12-31",
+      "bytes": 54408,
+      "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Cycling/Resources/Images/1.64%20Cycling%20-%20Explore%20Routes%20Climb%20Portal.png",
+      "alt": "Select the Climb Portal Route"
+    },
+    {
+      "file": "climb-portal-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 767,
+      "height": 447,
+      "page": "https://support.zwift.com/en_us/climb-portal-rk0Y6pd_3",
+      "collected": "2026-12-31",
+      "bytes": 52917,
+      "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Cycling/Resources/Images/1.64%20Cycling%20-%20Home%20Screen%20Climb%20Portal.png",
+      "alt": "Select Climb Portal Tile"
+    },
+    {
+      "file": "climb-portal-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 449,
+      "page": "https://support.zwift.com/en_us/climb-portal-rk0Y6pd_3",
+      "collected": "2026-12-31",
+      "bytes": 62694,
+      "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Cycling/Resources/Images/Cycling%20-%20Climb%20Portal%20Intersection.png",
+      "alt": "Select Climb Portal at Intersection"
+    },
+    {
+      "file": "climb-portal-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 768,
+      "height": 447,
+      "page": "https://support.zwift.com/en_us/climb-portal-rk0Y6pd_3",
+      "collected": "2026-12-31",
+      "bytes": 50602,
+      "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Cycling/Resources/Images/1.64%20Cycling%20-%20Climb%20Portal%20Elevation.png",
+      "alt": "Select Climb Difficulty"
     }
   ]
 }

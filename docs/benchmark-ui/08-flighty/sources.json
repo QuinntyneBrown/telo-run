@@ -586,6 +586,72 @@
       "page": "https://flighty.com/",
       "collected": "2026-12-31",
       "bytes": 149321
+    },
+    {
+      "file": "passport-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 972,
+      "height": 1914,
+      "page": "https://flighty.com/passport",
+      "collected": "2026-12-31",
+      "bytes": 272867,
+      "image": "https://framerusercontent.com/images/jPU5M1HHuMHfsrs2F0l3IP7xKE.png?width=972&height=1914"
+    },
+    {
+      "file": "passport-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 999,
+      "height": 1790,
+      "page": "https://flighty.com/passport",
+      "collected": "2026-12-31",
+      "bytes": 191022,
+      "image": "https://framerusercontent.com/images/rEA9jgvJNbk8OhfWKa5H8f5QYow.png?width=999&height=1790"
+    },
+    {
+      "file": "passport-05.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 786,
+      "height": 1372,
+      "page": "https://flighty.com/passport",
+      "collected": "2026-12-31",
+      "bytes": 105748,
+      "image": "https://framerusercontent.com/images/1T9Q9N3Uwnrmw6ZYPEhoOeHCW3o.webp?width=786&height=1372"
+    },
+    {
+      "file": "passport-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 786,
+      "height": 1372,
+      "page": "https://flighty.com/passport",
+      "collected": "2026-12-31",
+      "bytes": 124065,
+      "image": "https://framerusercontent.com/images/EU3fZoNdQrwl7RYqFoD8TPrtNFo.png?width=786&height=1372"
+    },
+    {
+      "file": "passport-07.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 714,
+      "height": 1246,
+      "page": "https://flighty.com/passport",
+      "collected": "2026-12-31",
+      "bytes": 119506,
+      "image": "https://framerusercontent.com/images/tAC3oPChMo8W5YjXNmEpeptXOU.webp?width=714&height=1246"
+    },
+    {
+      "file": "pricing-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 994,
+      "height": 620,
+      "page": "https://flighty.com/pricing",
+      "collected": "2026-12-31",
+      "bytes": 93045,
+      "image": "https://framerusercontent.com/images/cREGWes3i2uU6b3l6CGLE0jOiE.png?width=994&height=620"
     }
   ]
 }

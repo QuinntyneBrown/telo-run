@@ -721,6 +721,61 @@
       "page": "https://web.runna.com/sign-up?redirectUrl=https://web.runna.com/plan",
       "collected": "2026-12-31",
       "bytes": 35482
+    },
+    {
+      "file": "help-workout-insights-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 498,
+      "height": 231,
+      "page": "https://support.runna.com/en/articles/10494265-what-are-workout-insights",
+      "collected": "2026-12-31",
+      "bytes": 14864,
+      "image": "https://downloads.intercomcdn.com/i/o/v24uehtx/1368494552/e6a7dc3991c79b3cc80d2574a703/image.png"
+    },
+    {
+      "file": "help-workout-insights-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 576,
+      "height": 1012,
+      "page": "https://support.runna.com/en/articles/10494265-what-are-workout-insights",
+      "collected": "2026-12-31",
+      "bytes": 128287,
+      "image": "https://downloads.intercomcdn.com/i/o/v24uehtx/1917137924/84edb446f8d361dea89516646956/image.png"
+    },
+    {
+      "file": "help-runna-score-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 778,
+      "height": 304,
+      "page": "https://support.runna.com/en/articles/7895279-what-is-my-runna-score",
+      "collected": "2026-12-31",
+      "bytes": 21249,
+      "image": "https://downloads.intercomcdn.com/i/o/740326467/8624d4a6752f105eadf86e3b/Screenshot+2023-05-12+at+10.52.41.png"
+    },
+    {
+      "file": "help-runna-score-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 780,
+      "height": 296,
+      "page": "https://support.runna.com/en/articles/7895279-what-is-my-runna-score",
+      "collected": "2026-12-31",
+      "bytes": 20879,
+      "image": "https://downloads.intercomcdn.com/i/o/740326568/729a3927a1b936f4ee7c7bc8/Screenshot+2023-05-12+at+10.56.07.png"
+    },
+    {
+      "file": "help-realign-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 724,
+      "height": 1158,
+      "page": "https://support.runna.com/en/articles/10026375-how-to-use-the-plan-realignment-feature",
+      "collected": "2026-12-31",
+      "bytes": 86170,
+      "image": "https://downloads.intercomcdn.com/i/o/v24uehtx/1933567241/aef7e1750c9d79bc3880c957075f/Screenshot+2026-01-12+at+1_33_39%E2%80%AFpm.png"
     }
   ]
 }
