@@ -101,6 +101,8 @@ export class RunSession implements OnDestroy {
     this.save();
   }
 
+  readonly notSaving = inject(UnfinishedRun).failing;
+
   /** Set once a finished or ended run is stored, so that it can be raced. */
   readonly keptId = signal('');
   /** The recording of a run that is over, for its splits. */

@@ -115,3 +115,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [059 — Show the live course behind the run](059-show-the-live-course-in-the-run.md)
 - [060 — Choose the simple view and the course quality](060-choose-simple-view-and-quality.md)
 - [061 — Use the approved navigation](061-approved-navigation.md)
+- [062 — Say when a run cannot be saved as it goes](062-say-when-a-run-cannot-be-saved.md)

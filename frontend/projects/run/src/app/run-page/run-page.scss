@@ -57,6 +57,14 @@ tr-run-music {
   gap: var(--space-2);
 }
 
+.run-page__warning {
+  position: relative;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--ground);
+  font-weight: var(--weight-strong);
+}
+
 .run-page__field {
   display: grid;
   justify-items: end;

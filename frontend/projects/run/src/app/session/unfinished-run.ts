@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { LOCAL_STORE } from '@telo-run/api';
 import type { SpeedChange } from '@telo-run/domain';
 import type { RunPlan } from './run-starter';
@@ -28,6 +28,8 @@ export class UnfinishedRun {
     return whole ? saved : null;
   }
 
+  /** The last save did not work, so a reload now would lose the run (L2-086). */
+  readonly failing = signal(false);
   private latest: SavedRun | null = null;
   private writing: Promise<void> | null = null;
 
@@ -47,7 +49,10 @@ export class UnfinishedRun {
       this.latest = null;
       await this.store
         ?.transact(['settings'], (writer) => writer.put('settings', key, run))
-        .catch(() => undefined);
+        .then(
+          (result) => this.failing.set(result.kind !== 'saved'),
+          () => this.failing.set(true),
+        );
     }
     this.writing = null;
   }

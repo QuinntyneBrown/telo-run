@@ -5,6 +5,11 @@
         <tr-course-view [frame]="session.frameNow" (failed)="noCourse.set(true)" />
       }
     }
+    @if (session.notSaving() && !over()) {
+      <p class="run-page__warning" role="alert">
+        This run cannot be saved as you go. Storage may be full.
+      </p>
+    }
     @if (noCourse() && !over()) {
       <div class="run-page__no-course">
         <p>The course cannot be drawn on this device. Your run is not affected.</p>
