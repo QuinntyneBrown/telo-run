@@ -1,6 +1,6 @@
 // The rules of L2-107, as functions over files. Each breach names the file, the rule and the reason.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative as nativeRelative } from 'node:path';
 
 /** Which library may import which (docs/detailed-designs/architecture.md). The linter reads the same table. */
 export const mayImport = {
@@ -12,6 +12,8 @@ export const mayImport = {
   world: ['api', 'domain'],
 };
 
+/** Paths are reported with forward slashes on every system, so a check reads the same on Windows. */
+const relative = (from, to) => nativeRelative(from, to).replaceAll('\\', '/');
 const breach = (file, rule, reason) => ({ file, rule, reason });
 export const describeBreaches = (breaches) =>
   breaches.map(({ file, rule, reason }) => `${file}: ${rule}: ${reason}`).join('\n');
