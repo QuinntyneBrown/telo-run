@@ -69,7 +69,10 @@ it with.
 | <img src="05-rouvy/video-teaser-010s0.jpg" alt="ROUVY riders drawn over mountain road film" width="420"> | <img src="03-ifit/app-store-ipad-05.jpg" alt="iFIT trainer filmed running in mountains" width="420"> |
 
 - **Zwift's runner** is the direct rival. It is a game figure: flat cloth, simple hair and little
-  shadow. This picture is from an older version, so check the current one before claiming a win.
+  shadow. This picture is from an older version, and no current one was found on Zwift's
+  site. Compare with the [current app](https://www.zwift.com/run) before claiming a win. Zwift's
+  [running video](https://www.zwift.com/video/how-to-collection/what-you-need-to-run-on-zwift) plays
+  from YouTube, so it is linked and not copied.
 - **ROUVY's riders** have better cloth and shape, but their light does not quite match the road.
 - **iFIT's trainer** is a real person. That is the standard for body, cloth and light.
 
