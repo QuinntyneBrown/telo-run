@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 468; --h: 218" data-parts="[[6.8,12.8,51,24.8],[6.8,29.4,92.3,51.4],[6.8,56,26.1,85.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 203" data-parts="[[8.9,13.8,66.4,26.6],[8.9,31,91.1,52.3],[8.9,56.7,29.1,84.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 468; --h: 218" data-parts="[[6.8,12.8,50,24.8],[6.8,29.4,92.3,51.4],[6.8,56,26.1,85.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 203" data-parts="[[8.9,13.8,65,26.6],[8.9,31,91.1,52.3],[8.9,56.7,29.1,84.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Number</b><small>Which one it is</small></div></li>
           <li><div><b>Source</b><small>How it was measured, entered or worked out</small></div></li>
@@ -117,8 +117,8 @@
       <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 468; --h: 218"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/source-panel/default.html" title="dialogs/source-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div></div>
         <div class="ds-example__caption"><span>Over the course</span></div>
         <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;section class=&quot;ask&quot; aria-label=&quot;Where pace comes from&quot;&gt;
-  &lt;h2&gt;Pace: calculated&lt;/h2&gt;
-  &lt;p&gt;60 minutes ÷ the 10.4 km/h you set = 5:46 for each km.&lt;/p&gt;
+  &lt;h2&gt;Pace: estimated&lt;/h2&gt;
+  &lt;p&gt;From the steps your band counted in the last 20 seconds and your stride.&lt;/p&gt;
   &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Close&lt;/button&gt;
 &lt;/section&gt;</code></pre></details></div>
     </section>
@@ -176,9 +176,9 @@
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where pace comes from" style="position: static; width: auto"><h2>Pace: calculated</h2><p>60 minutes ÷ the 10.4 km/h you set = 5:46 for each km.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Show how a number was worked out</figcaption></figure>
-        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where pace comes from" style="position: static; width: auto"><h2>Pace: calculated</h2><p>This number is exact.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Call a calculated number exact</figcaption></figure>
-        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where calories comes from" style="position: static; width: auto"><h2>Calories: estimated</h2><p>The ACSM running equation, with your speed, incline and weight. People differ.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Say that it is an estimate, and what it rests on</figcaption></figure>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where pace comes from" style="position: static; width: auto"><h2>Pace: estimated</h2><p>From the steps your band counted in the last 20 seconds and your stride.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Show how a number was worked out</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where pace comes from" style="position: static; width: auto"><h2>Pace: estimated</h2><p>This number is exact.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Call a calculated number exact</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where calories comes from" style="position: static; width: auto"><h2>Calories: estimated</h2><p>The ACSM running equation, with the speed your steps give and your weight. People differ.</p><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Say that it is an estimate, and what it rests on</figcaption></figure>
         <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><section class="ask" aria-label="Where calories comes from" style="position: static; width: auto"><h2>Calories: measured</h2><button type="button" class="btn">Close</button></section></div></div></div></div><figcaption>Call an estimate a measurement</figcaption></figure></div>
     </section>
 
@@ -271,7 +271,7 @@
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 5 of the 407 mocks:</p>
+      <p>In 5 of the 404 mocks:</p>
       <ul>
         <li><a href="../../mocks/dialogs/source-panel/default.html">Where a number comes from</a>, 5 states</li>
       </ul>

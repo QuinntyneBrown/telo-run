@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run keys · Telo Run design system</title>
+<meta name="description" content="The few things that can be pressed while running: Pause, Music and More.">
+<link rel="icon" href="../../design-rounds/approved/brand/logo-small.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../../mocks/assets/pictures.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand"><a href="../index.html">Telo Run</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Night</button></div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Colour</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Icons</a></li>
+      <li><a href="../foundations/theming.html">Themes</a></li>
+      <li><a href="../foundations/responsive.html">Screens</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Words</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/start-choice.html">Start choice</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/disclosure.html">One step deeper</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/choice-group.html">Choice group</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
+      <li><a href="../components/app-bar.html">App bar</a></li>
+      <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/page-layout.html">Page layout</a></li>
+      <li><a href="../components/race-setup.html">Race page</a></li>
+      <li><a href="../components/run-frame.html">Run screen</a></li>
+      <li><a href="../components/course-scene.html">Course</a></li>
+      <li><a href="../components/run-message.html">Message during a run</a></li>
+      <li><a href="../components/course-line.html">Course line</a></li>
+      <li><a href="../components/place-block.html">Your block</a></li>
+      <li><a href="../components/stat.html">Run figure</a></li>
+      <li><a href="../components/countdown.html">Countdown</a></li>
+      <li><a href="../components/start-panel.html">Start</a></li>
+      <li><a href="../components/run-panel.html">Run panel</a></li>
+      <li><a href="../components/question.html">Source of a number</a></li>
+      <li><a href="../components/field-list.html">The field</a></li>
+      <li><a href="../components/player.html">Music player</a></li>
+      <li><a href="../components/result-header.html">Result</a></li>
+      <li><a href="../components/figures.html">Figures</a></li>
+      <li><a href="../components/source-label.html">Source label</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/playlist-entry.html">Playlist entry</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/chart.html">Chart</a></li>
+      <li><a href="../components/connection-state.html">Band state</a></li>
+      <li><a href="../components/steps.html">Steps</a></li>
+      <li><a href="../components/tag.html">Tag</a></li>
+      <li><a href="../components/keyboard-key.html">Keyboard key</a></li>
+      <li><a href="../components/log.html">Log</a></li>
+      <li><a href="../components/note.html">Note</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Page problem</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/logo.html">Logo</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/run-screen.html">The run</a></li>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and waiting</a></li>
+      <li><a href="../patterns/empty-error.html">Empty and broken</a></li>
+      <li><a href="../patterns/navigation.html">Getting around</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and panels</a></li>
+      <li><a href="../patterns/data.html">Lists, tables and charts</a></li>
+      <li><a href="../patterns/notifications.html">Messages</a></li>
+      <li><a href="../patterns/content-tone.html">Words and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Inputs</p>
+      <h1>Run keys</h1>
+      <p class="ds-lead">The few things that can be pressed while running: Pause, Music and More.</p>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Your steps move you, so no key sets a speed. The keys hold only what the app itself can do.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1034; --h: 96" data-parts="[[1.5,16.7,19,88.3],[84.4,16.7,98.5,88.3]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 231; --y: 704"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 86" data-parts="[[4.4,18.6,60,86],[62.2,18.6,95.6,86]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 714"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure></div>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Pause or Resume</b><small>The biggest key. Pink only when it is the next move</small></div></li>
+          <li><div><b>Music and More</b><small>Each opens a panel beside the race</small></div></li>
+        </ol></div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 1034; --h: 96"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/paused.html" title="pages/run/paused, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 231; --y: 704"></iframe></div></div></div></div></div>
+        <div class="ds-example__caption"><span>Paused</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;keys&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn--go keys__pause&quot;&gt;
+    &lt;svg class=&quot;lucide lucide-play&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;span&gt;Resume run&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;
+    &lt;svg class=&quot;lucide lucide-flag&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    End run
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre></details></div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <ul>
+        <li>During a run the keys are at least 64 px high and grow with the height of the screen.</li>
+        <li>58 px high on a phone.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Pause</th><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__pause" data-state="hover"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__pause" data-state="active"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn keys__pause" data-state="focus"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span></button></div></div></td></tr>
+        <tr><th scope="row">Resume</th><td><div class="telo"><div class="run ds-run"><button type="button" class="btn btn--go keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Resume run</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn btn--go keys__pause" data-state="hover"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Resume run</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn btn--go keys__pause" data-state="active"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Resume run</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="btn btn--go keys__pause" data-state="focus"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Resume run</span></button></div></div></td></tr>
+      </tbody></table></div>      <div class="ds-frames"><figure class="ds-frame" data-state-name="running" style="--w: 768; --h: 1024; --span: 4"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="Running at 768 × 1024" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Running. 768 × 1024. <a href="../../mocks/pages/run/default.html">Open<span class="sr"> pages/run/default</span></a></figcaption></figure>
+        <figure class="ds-frame" data-state-name="paused" style="--w: 768; --h: 1024; --span: 4"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/paused.html" title="Paused at 768 × 1024" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Paused. 768 × 1024. <a href="../../mocks/pages/run/paused.html">Open<span class="sr"> pages/run/paused</span></a></figcaption></figure></div>
+      <h3>Without a look of their own</h3>
+      <ul>
+        <li><b data-state-name="off" data-state-none>Off</b>: Never off. The runner must be able to pause at any moment.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+      <ul>
+        <li>All keys share one row at every size.</li>
+      </ul>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 360; --h: 800; --span: 3"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default at 360 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>360 × 800. <a href="../../mocks/pages/run/default.html">Open<span class="sr"> pages/run/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 768; --h: 1024; --span: 4"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default at 768 × 1024" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>768 × 1024. <a href="../../mocks/pages/run/default.html">Open<span class="sr"> pages/run/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>1280 × 800. <a href="../../mocks/pages/run/default.html">Open<span class="sr"> pages/run/default</span></a></figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 86"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 714"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 86"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 714"></iframe></div></div></div></div></div>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role</h3><p>Buttons.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves to the next one. The focus ring shows where you are</td></tr>
+        <tr><td><kbd>Enter</kbd> <kbd>/</kbd> <kbd>Space</kbd></td><td>Presses it</td></tr>
+        <tr><td><kbd>P</kbd></td><td>Pauses or resumes, when letters are on in Settings</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3><p>The ring of 3 px stands 3 px off the edge: ink by day, white at night.</p>
+      <h3>Names</h3><p>“Pause run”, “Music” and “More about this run”.</p>
+      <h3>Contrast</h3>
+      <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Pause</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Resume</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div><div class="ds-pair"><i class="ds-pair__mark"></i><span>Edge of the control</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Pause</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Resume</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div><div class="ds-pair"><i class="ds-pair__mark"></i><span>Edge of the control</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div></div></div></div>
+      <h3>Movement</h3><p>As a button.</p>
+      <h3>Touch</h3><p>64 px during a run, and at least 56 px on a phone.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Name what the app does: “Pause run”. Never a word about the treadmill.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont ds-dodont--wide"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><button type="button" class="btn keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span></button></div></div></div></div><figcaption>Pause the run: that is what the app can do</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><button type="button" class="btn keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Stop the belt</span></button></div></div></div></div><figcaption>Write Stop or Slow down on a key: the app cannot do that</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="keys"><button type="button" class="btn keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span></button><div class="keys__group"><button type="button" class="btn btn--icon" aria-label="Music"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music" aria-hidden="true"> <path d="M9 18V5l12-2v13"></path> <circle cx="6" cy="18" r="3"></circle> <circle cx="18" cy="16" r="3"></circle></svg></button><button type="button" class="btn btn--icon" aria-label="More about this run"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis" aria-hidden="true"> <circle cx="12" cy="12" r="1"></circle> <circle cx="19" cy="12" r="1"></circle> <circle cx="5" cy="12" r="1"></circle></svg></button></div></div></div></div></div></div><figcaption>Three keys: all that is needed while running</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><label>Speed <input type="range" min="1" max="20" value="10" style="width: 100%"></label></div></div></div></div><figcaption>A control for speed: the steps of the runner are the speed</figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Sets, Token, By day, At night"><table class="ds-table"><thead><tr><th scope="col">Sets</th><th scope="col">Token</th><th scope="col">By day</th><th scope="col">At night</th></tr></thead><tbody>
+        <tr><td>font-weight</td><td><code>--font-weight-heading</code></td><td colspan="2"><span data-token="--font-weight-heading"></span></td></tr>
+        <tr><td>padding, padding-inline</td><td><code>--space-1</code></td><td colspan="2"><span data-token="--space-1"></span></td></tr>
+        <tr><td>gap</td><td><code>--space-2</code></td><td colspan="2"><span data-token="--space-2"></span></td></tr>
+        <tr><td>padding-inline, padding-bottom</td><td><code>--space-3</code></td><td colspan="2"><span data-token="--space-3"></span></td></tr>
+        <tr><td>min-width, min-height</td><td><code>--target-run-phone</code></td><td colspan="2"><span data-token="--target-run-phone"></span></td></tr>
+        <tr><td>min-width, min-height</td><td><code>--target-run</code></td><td colspan="2"><span data-token="--target-run"></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td></tr>
+        <tr><td>background</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-on-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <p>The examples above hold the markup. These are all its classes.</p>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
+        <tr><td><code>.keys</code></td><td>The keys of a run</td><td>146</td></tr>
+        <tr><td><code>.keys__group</code></td><td>Keys that belong together</td><td>124</td></tr>
+        <tr><td><code>.keys__pause</code></td><td>Pause, Resume or the next move</td><td>133</td></tr>
+        <tr><td><code>.keys__cancel</code></td><td>Cancel during the countdown. Without a style</td><td>13</td></tr>
+      </tbody></table></div>
+      <details class="ds-example__code"><summary>All its styles, 36 rules</summary><pre><code>.keys {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.run .keys .btn {
+  min-height: max(64px, 8.6vh);
+}
+.keys__group {
+  display: flex;
+  gap: var(--space-2);
+}
+.run .keys__pause {
+  min-width: clamp(130px, 13vw, 260px);
+  border-color: transparent;
+  background: var(--color-bg-inverse);
+  color: var(--color-fg-inverse);
+  font-size: max(20px, 2.7vh);
+  font-weight: var(--font-weight-heading);
+}
+.run .band--done .keys__pause {
+  min-width: clamp(160px, 32vw, 620px);
+}
+.run .btn--go.keys__pause {
+  background: var(--color-accent);
+  color: var(--color-fg-on-accent);
+}
+.run :is(.keys, .run__scene, .sheet__head, .sheet__body) .btn svg {
+  width: max(26px, 3.4vh);
+  height: max(26px, 3.4vh);
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .keys {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .keys__group {
+    flex: 1 1 auto;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .keys__group .btn {
+    flex: 1;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run .keys__pause {
+    flex: 2;
+  }
+}
+@media (max-width: 767px) {
+  .keys {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}
+@media (max-width: 767px) {
+  .run .keys .btn {
+    min-height: 58px;
+  }
+}
+@media (max-width: 767px) {
+  .run .keys .keys__pause {
+    flex: 1;
+    min-width: 100px;
+    padding: var(--space-1);
+    font-size: 18px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .keys__pause svg {
+    display: none;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .keys {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .keys__group {
+    gap: var(--space-2);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .keys .btn {
+    min-width: var(--target-run-phone);
+    min-height: var(--target-run-phone);
+    padding-inline: var(--space-1);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .keys .keys__pause {
+    flex: 0 0 auto;
+    min-width: 92px;
+    padding-inline: var(--space-3);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .band--done .keys .btn {
+    min-width: 0;
+    padding-inline: clamp(6px, 1.4vw, 14px);
+  }
+}
+.band--race &gt; .keys,
+.band--race &gt; .glance {
+  grid-area: keys;
+}
+.band--race &gt; .keys {
+  padding-bottom: 1.4vh;
+}
+@media (min-width: 1920px) {
+  .band--race &gt; .keys {
+    padding-bottom: 4vh;
+  }
+}
+@media (max-width: 767px), (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .band--race &gt; :is(.nums, .keys) {
+    margin: 0;
+    padding-inline: var(--run-margin);
+  }
+}
+@media (max-width: 767px), (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .band--race &gt; .keys {
+    padding-bottom: var(--space-3);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .band--race &gt; :is(.nums, .keys) {
+    padding-inline: 0;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .band--race &gt; .keys {
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 700px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .keys .keys__pause {
+    min-width: 80px;
+    padding-inline: 6px;
+  }
+}
+.run .keys &gt; .btn {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .run--paused .keys &gt; .btn svg {
+    display: none;
+  }
+}
+@media (min-width: 1920px) {
+  .band,
+  .band--race &gt; .keys {
+    padding-bottom: 5vh;
+  }
+}
+@media (max-width: 359px) {
+  .band--race &gt; .keys {
+    padding-inline: var(--space-1);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .keys .keys__pause {
+    min-width: 80px;
+    padding-inline: 6px;
+  }
+}
+@media (min-width: 1920px) {
+  .band--race &gt; .keys,
+  .band--count .band__body {
+    padding-bottom: 5vh;
+  }
+}
+@media (max-width: 700px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .band--race .keys__pause {
+    flex: 1 1 88px;
+    min-width: 88px;
+    padding-inline: 2px;
+  }
+}
+@media (min-width: 576px) and (max-width: 767px) and (min-height: 481px) {
+  .run :is(.btn, .keys .btn) {
+    min-width: var(--target-run);
+    min-height: var(--target-run);
+  }
+}</code></pre></details>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>In 146 of the 404 mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/countdown/countdown-8.html">Countdown</a>, 13 states</li>
+        <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
+        <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
+        <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
+        <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
+        <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/camera-panel/default.html">Camera</a>, 3 states</li>
+        <li><a href="../../mocks/dialogs/source-panel/default.html">Where a number comes from</a>, 5 states</li>
+        <li><a href="../../mocks/dialogs/end-run/end-free.html">End the run?</a>, 7 states</li>
+        <li><a href="../../mocks/dialogs/leave-run/default.html">Leave and end this run?</a>, 1 state</li>
+        <li><a href="../../mocks/notifications/run-messages/overtaken.html">Messages during a run</a>, 21 states</li>
+      </ul>
+      <p>Nothing had to change.</p>
+      <p>Still to check: presses at running pace on a real tablet. a screen reader, real devices and other browsers, as for every component.</p>
+    </section>
+
+    <footer class="ds-footer"><span>Taken from <a href="../../mocks/index.html">the mocks</a> of the approved design</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

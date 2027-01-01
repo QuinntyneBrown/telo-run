@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -105,7 +105,7 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 232; --h: 237" data-parts="[[18.9,20.5,74.2,69.2],[37,75.3,56.1,86.1]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 563"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 144; --h: 154" data-parts="[[18.2,19.7,70.7,63.9],[33.6,71.7,55.3,83.4]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 427"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure></div>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 232; --h: 237" data-parts="[[18.9,20.5,74.2,69.2],[37,75.3,56.1,86.1]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 563"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 144; --h: 154" data-parts="[[18.2,19.7,70.7,63.9],[33.6,71.7,55.3,83.4]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 493"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Place</b><small>19.5 % of the height of the screen</small></div></li>
           <li><div><b>Out of</b><small>How many runners</small></div></li>
@@ -210,9 +210,9 @@
     <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
       <p>The examples above hold the markup. These are all its classes.</p>
       <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
-        <tr><td><code>.place</code></td><td>The block</td><td>176</td></tr>
-        <tr><td><code>.place__n</code></td><td>The place</td><td>153</td></tr>
-        <tr><td><code>.place__of</code></td><td>How many runners</td><td>176</td></tr>
+        <tr><td><code>.place</code></td><td>The block</td><td>171</td></tr>
+        <tr><td><code>.place__n</code></td><td>The place</td><td>150</td></tr>
+        <tr><td><code>.place__of</code></td><td>How many runners</td><td>171</td></tr>
       </tbody></table></div>
       <details class="ds-example__code"><summary>All its styles, 28 rules</summary><pre><code>.place {
   grid-area: place;
@@ -373,11 +373,10 @@ button.place:is(:focus-visible, [data-state='focus']) {
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 176 of the 407 mocks:</p>
+      <p>In 171 of the 404 mocks:</p>
       <ul>
         <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
         <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
-        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
         <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
         <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
         <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>
@@ -389,7 +388,7 @@ button.place:is(:focus-visible, [data-state='focus']) {
         <li><a href="../../mocks/pages/results/details.html">Results</a>, 18 states</li>
         <li><a href="../../mocks/dialogs/first-height-and-weight/default.html">Height and weight, after the first run</a>, 2 states</li>
         <li><a href="../../mocks/dialogs/calories-source/default.html">How calories are estimated</a>, 2 states</li>
-        <li><a href="../../mocks/dialogs/match-console/default.html">What does your console say?</a>, 6 states</li>
+        <li><a href="../../mocks/dialogs/match-console/default.html">How far did you run?</a>, 6 states</li>
         <li><a href="../../mocks/notifications/results-messages/mixed-sources.html">Messages on Results</a>, 10 states</li>
       </ul>
       <p>Nothing had to change.</p>

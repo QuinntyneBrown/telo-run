@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -112,7 +112,7 @@
     </section>
 
     <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
-      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>↑</kbd></th><td class="table__text">Console speed up by 0.1</td></tr><tr><th scope="row"><kbd>↓</kbd></th><td class="table__text">Console speed down by 0.1</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td class="table__text">Close the open panel</td></tr><tr><th scope="row"><kbd>Tab</kbd></th><td class="table__text">Move to the next control</td></tr><tr><th scope="row"><kbd>Enter</kbd></th><td class="table__text">Press the chosen control</td></tr></tbody></table></div></div></div></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td class="table__text">Close the open panel</td></tr><tr><th scope="row"><kbd>Tab</kbd></th><td class="table__text">Move to the next control</td></tr><tr><th scope="row"><kbd>Enter</kbd></th><td class="table__text">Press the chosen control</td></tr></tbody></table></div></div></div></div>
         <div class="ds-example__caption"><span>In the list of shortcuts</span></div>
         <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;table class=&quot;table&quot;&gt;
   &lt;caption&gt;During a run. You can turn the letters off in Settings.&lt;/caption&gt;
@@ -130,14 +130,6 @@
     &lt;tr&gt;
       &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;M&lt;/kbd&gt;&lt;/th&gt;
       &lt;td class=&quot;table__text&quot;&gt;Open music&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;↑&lt;/kbd&gt;&lt;/th&gt;
-      &lt;td class=&quot;table__text&quot;&gt;Console speed up by 0.1&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;↓&lt;/kbd&gt;&lt;/th&gt;
-      &lt;td class=&quot;table__text&quot;&gt;Console speed down by 0.1&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;Esc&lt;/kbd&gt;&lt;/th&gt;
@@ -198,7 +190,7 @@
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
       <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><kbd>P</kbd></div></div></div><figcaption>Write what stands on the key</figcaption></figure>
         <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><kbd>Press the letter P</kbd></div></div></div><figcaption>Put a sentence into the key</figcaption></figure>
-        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>↑</kbd></th><td class="table__text">Console speed up by 0.1</td></tr></tbody></table></div></div></div></div><figcaption>Keep shortcuts on the page Safety and help</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td class="table__text">Close the open panel</td></tr></tbody></table></div></div></div></div><figcaption>Keep shortcuts on the page Safety and help</figcaption></figure>
         <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><button type="button" class="btn keys__pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><span>Pause run</span><kbd>P</kbd></button></div></div></div></div><figcaption>Write them on the keys of a run</figcaption></figure></div>
     </section>
 
@@ -229,7 +221,7 @@
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 1 of the 407 mocks:</p>
+      <p>In 1 of the 404 mocks:</p>
       <ul>
         <li><a href="../../mocks/pages/safety-and-help/shortcuts.html">Safety and help</a>, 1 state</li>
       </ul>

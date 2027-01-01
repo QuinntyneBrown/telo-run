@@ -6,7 +6,7 @@ const form = 'dialogs/add-weight/default';
 const wrong = 'dialogs/add-weight/invalid';
 const race = 'pages/run/default';
 const setup = 'pages/race-setup/distance';
-const say = (edit) => run(from('notifications/run-messages/info', '.run__say', { drop: ['.btn'], ...edit, set: { style: 'position: static; max-width: 100%' } }));
+const say = (edit) => run(from('notifications/run-messages/band-lost', '.run__say', { drop: ['.btn'], ...edit, set: { style: 'position: static; max-width: 100%' } }));
 const ask = (mock, edit) => run(from(mock, '.ask', { ...edit, set: { style: 'position: static; width: auto' } }));
 const words = (text) => `<p>${text}</p>`;
 const card = (html) => `<div class="panel">${html}</div>`;
@@ -16,7 +16,7 @@ const rest = ['tbody tr:nth-child(n+5)'];
 const heart = (edit) => run(from(race, '.nums .stat:last-child', edit));
 
 /** Components whose examples need the whole width, one under the other. */
-export const wideExamples = new Set(['app-bar', 'playlist-entry', 'run-frame', 'run-message', 'run-panel', 'speed-control', 'start-choice', 'start-panel', 'sub-navigation']);
+export const wideExamples = new Set(['app-bar', 'playlist-entry', 'run-frame', 'run-message', 'run-keys', 'run-panel', 'start-choice', 'start-panel', 'sub-navigation']);
 
 /** [what is right, its words, what is wrong, its words] */
 export const doDont = {
@@ -26,14 +26,14 @@ export const doDont = {
   ],
   'start-choice': [
     [run(from('pages/home/empty', '.starts')), 'Start with one press', page(from(form, '.field', { swap: { '.field__label': 'Your speed', '.field__unit': 'km/h' }, on: 'input', set: { value: '', 'aria-label': 'Your speed' } })), 'Ask for a speed in a form before the first run'],
-    [run(from('pages/home/empty', '.starts', { keep: 1 })), 'Give the pace and its speed', run(from('pages/home/empty', '.starts', { keep: 1, drop: ['b', '.sr'] })), 'Only the pace: the runner cannot know what to set on the console'],
+    [run(from('pages/home/empty', '.starts', { keep: 1 })), 'Give a pace everyone knows', run(from('pages/home/empty', '.starts', { keep: 1, swap: { '.btn': '8 km/h' } })), 'A number: it reads as a setting of the treadmill'],
   ],
   link: [
     [from('dialogs/youtube-consent/default', '.links', { keep: 1 }), 'The name of the page', from('dialogs/youtube-consent/default', '.links', { keep: 1, swap: { a: 'Click here' } }), '“Click here” does not say where it goes'],
     [from('dialogs/youtube-consent/default', '.links'), 'A line under every link', from('dialogs/youtube-consent/default', '.links', { on: 'a', all: true, set: { style: 'text-decoration: none' } }), 'A link without its line looks like text'],
   ],
   disclosure: [
-    [page(from('pages/race-setup/default', '.deeper')), 'Say what is set', page(from('pages/race-setup/default', '.deeper', { swap: { '.deeper__btn > span': 'Distance and speed<small>Press to change your distance and speed</small>' } })), 'Explain the row instead: what is set stays unknown'],
+    [page(from('pages/race-setup/default', '.deeper')), 'Say what is set', page(from('pages/race-setup/default', '.deeper', { swap: { '.deeper__btn > span': 'Distance<small>Press to change your distance</small>' } })), 'Explain the row instead: what is set stays unknown'],
     [page(from('pages/band/error', '.note')), 'Tell a problem in sight', page(from('pages/band/default', '.deeper', { swap: { '.deeper__btn > span': 'Band<small>1 problem</small>' } })), 'Hide a problem or the next move in a closed row'],
   ],
   'text-field': [
@@ -52,9 +52,9 @@ export const doDont = {
     [page(from('pages/settings/you', '.toggle')), 'It counts at once', page(`<div class="stack">${from('pages/settings/you', '.toggle')}${from(form, '.btn--go', { text: 'Save' })}</div>`), 'Add a Save button beside it'],
     [page(from('pages/settings/app', '.toggle')), 'Name what is on', page(from('pages/settings/you', '.toggle', { swap: { strong: 'Hide weight' }, drop: ['small'] })), 'Name what is off: on would then mean hidden'],
   ],
-  'speed-control': [
+  'run-keys': [
     [run(from(race, '.keys__pause')), 'Pause the run: that is what the app can do', run(from(race, '.keys__pause', { swap: { span: 'Stop the belt' } })), 'Write Stop or Slow down on a key: the app cannot do that'],
-    [page(from(setup, '.speed')), 'Big steps that are hit while running', page('<input type="range" aria-label="Speed" min="1" max="20" value="10" style="width: 100%">'), 'A slider: too fine for a moving hand'],
+    [run(from(race, '.keys')), 'Three keys: all that is needed while running', page('<label>Speed <input type="range" min="1" max="20" value="10" style="width: 100%"></label>'), 'A control for speed: the steps of the runner are the speed'],
   ],
   'app-bar': [
     [page(from('pages/settings/default', '.bar__nav')), 'Show an icon and a word', page(from('pages/settings/default', '.bar__nav', { on: '.bar__link > span', all: true, set: { class: 'sr' } })), 'Icons alone: a guess at every press'],
@@ -86,7 +86,7 @@ export const doDont = {
   ],
   'run-message': [
     [say({ swap: { span: 'You passed Mateo' } }), 'One fact, and one message at a time', `<div class="stack">${say({ swap: { span: 'You passed Mateo' } })}${say({ swap: { span: 'Half way' } })}</div>`, 'Two at once: the runner reads neither'],
-    [say({ swap: { span: 'Slow the belt at the console, then walk for a while' } }), 'Name the console when the belt is meant', say({ swap: { span: 'Slowing down now' } }), 'Let it sound as if the app moves the belt'],
+    [say({ swap: { span: 'Keep walking for a while to cool down' } }), 'Speak of the runner', say({ swap: { span: 'Slow the belt at the console' } }), 'Speak of the treadmill: the app knows nothing of it'],
   ],
   'course-line': [
     [shot(race, '.line'), 'Keep pink for what you have run', over(shot(race, '.line'), '<span class="line__you" style="position: static; display: block; translate: none"></span>', 'left: 82%; top: 20%'), 'Give another runner a pink dot'],
@@ -101,7 +101,7 @@ export const doDont = {
     [heart(), 'Say when a number is simulated', heart({ drop: ['.src'] }), 'Show a simulated heart rate as if it were measured'],
   ],
   countdown: [
-    [run(from('pages/countdown/default', 'h1')), 'Say what to do at the console', run(from('pages/countdown/default', 'h1', { text: 'The belt starts now' })), 'Say that the belt starts: the app cannot do that'],
+    [run(from('pages/countdown/default', 'h1')), 'Say what moves the runner', run(from('pages/countdown/default', 'h1', { text: 'The belt starts now' })), 'Say that the belt starts: the app cannot do that'],
     [`<div class="row">${run(from('pages/countdown/default', '.count'))}${run(from('pages/countdown/default', '.keys__cancel'))}</div>`, 'Keep Cancel in sight', run(from('pages/countdown/default', '.count')), 'The number alone: no way back'],
   ],
   'start-panel': [
@@ -109,8 +109,8 @@ export const doDont = {
     [run(from('pages/home/default', '.band__sub', { drop: ['.band__link'] })), 'Say that the runners are simulated', run(from('pages/home/default', '.band__sub', { text: '10.4 km/h, seven runners online' })), 'Let them pass for people'],
   ],
   'run-panel': [
-    [shot('dialogs/speed-panel/default', '.run__main'), 'Keep Pause free', over(shot(race, '.run__main'), card('<b>Speed on your console</b>'), 'left: 2%; top: 40%; width: 60%; height: 58%; display: grid'), 'Lay a panel over Pause and your place'],
-    [run(from('dialogs/speed-panel/default', '.sheet__head')), 'A title of a few words, and Close with its word', run(from('dialogs/speed-panel/default', '.sheet__head', { swap: { h2: 'Here you can change the speed that your console shows and set an incline' }, drop: ['.btn span'], on: '.btn', set: { 'aria-label': 'Close' } })), 'A title that must be read twice, and a cross without its word'],
+    [shot('dialogs/more-panel/default', '.run__main'), 'Keep Pause free', over(shot(race, '.run__main'), card('<b>More</b>'), 'left: 2%; top: 40%; width: 60%; height: 58%; display: grid'), 'Lay a panel over Pause and your place'],
+    [run(from('dialogs/more-panel/default', '.sheet__head')), 'A title of a few words, and Close with its word', run(from('dialogs/more-panel/default', '.sheet__head', { swap: { h2: 'Here you can find more numbers about the run that is going on now' }, drop: ['.btn span'], on: '.btn', set: { 'aria-label': 'Close' } })), 'A title that must be read twice, and a cross without its word'],
   ],
   question: [
     [ask('dialogs/source-panel/default'), 'Show how a number was worked out', ask('dialogs/source-panel/default', { swap: { p: 'This number is exact.' } }), 'Call a calculated number exact'],
@@ -126,7 +126,7 @@ export const doDont = {
   ],
   'result-header': [
     [page(from('pages/results/default', '.podium__words')), 'Say what went well', page(from('pages/results/default', '.podium__words', { swap: { h1: 'Only second', p: 'You were seven seconds too slow to win.' } })), 'Judge a run'],
-    [page(from('pages/results/default', '.podium__belt', { set: { style: 'position: static' } })), 'Remind the runner that the belt still moves', page(from('pages/results/default', '.podium__belt', { text: 'You can step off now', set: { style: 'position: static' } })), 'Let it sound as if the belt has stopped'],
+    [page(from('pages/results/default', '.podium__belt', { set: { style: 'position: static' } })), 'Help the runner to cool down', page(from('pages/results/default', '.podium__belt', { text: 'You can stop now', set: { style: 'position: static' } })), 'Tell the runner to stop at once'],
   ],
   figures: [
     [page(`<dl>${from('pages/results/details', '.figure:has(.src)')}</dl>`), 'Show that a number is an estimate', page(`<dl>${from('pages/results/details', '.figure:has(.src)', { drop: ['.src'] })}</dl>`), 'Leave out where it comes from'],

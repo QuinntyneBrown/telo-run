@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -101,11 +101,11 @@
     </header>
 
     <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
-      <p>Every figure is a button: a press says where the number comes from, such as “calculated from the speed you entered”.</p>
+      <p>Every figure is a button: a press says where the number comes from, such as “estimated from your steps and stride”.</p>
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 855; --h: 146" data-parts="[[1.9,11.2,21.7,68.7],[1.9,72.7,11.9,89.1],[1.9,11.2,21.7,89.1]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 410; --y: 576"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 107" data-parts="[[4.4,15.3,28.6,55.5],[4.4,64.9,25.9,85],[4.4,15.3,28.6,85]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 561"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 855; --h: 146" data-parts="[[1.9,11.2,21.7,68.7],[1.9,72.7,16.6,89.1],[1.9,11.2,21.7,89.1]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 410; --y: 576"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 107" data-parts="[[4.4,15.3,28.6,55.5],[4.4,64.9,35.9,85],[4.4,15.3,34.8,85]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 627"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Number</b><small>Narrow digits of equal width, so that they do not jump</small></div></li>
           <li><div><b>Name</b><small>With its unit</small></div></li>
@@ -119,7 +119,7 @@
         <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;nums&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;stat&quot; aria-expanded=&quot;false&quot;&gt;
     &lt;span class=&quot;digit&quot;&gt;5:46&lt;/span&gt;
-    &lt;span class=&quot;stat__name&quot;&gt;Pace /km&lt;span class=&quot;sr&quot;&gt;, calculated&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;stat__name&quot;&gt;Est. pace /km&lt;span class=&quot;sr&quot;&gt;, calculated&lt;/span&gt;&lt;/span&gt;
     &lt;span class=&quot;sr&quot;&gt;. Where this comes from&lt;/span&gt;
   &lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;stat&quot; aria-expanded=&quot;false&quot;&gt;
@@ -183,12 +183,6 @@
     &lt;span class=&quot;sr&quot;&gt;. Where this comes from&lt;/span&gt;
   &lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;stat&quot;&gt;
-    &lt;span&gt;Incline&lt;/span&gt;
-    &lt;span class=&quot;digit&quot;&gt;0.0 %&lt;/span&gt;
-    &lt;span class=&quot;sr&quot;&gt;, entered&lt;/span&gt;
-    &lt;span class=&quot;sr&quot;&gt;. Where this comes from&lt;/span&gt;
-  &lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;stat&quot;&gt;
     &lt;span&gt;Climbed on course&lt;/span&gt;
     &lt;span class=&quot;digit&quot;&gt;31 m&lt;/span&gt;
     &lt;span class=&quot;sr&quot;&gt;, course data&lt;/span&gt;
@@ -225,7 +219,7 @@
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
       <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="close">Close</th><th scope="col" data-state-name="no value">No value</th><th scope="col" data-state-name="focus">Focus</th></tr></thead><tbody>
         <tr><th scope="row">Gap</th><td><div class="telo"><div class="run ds-run"><button type="button" class="stat stat--gap"><span class="digit">4.2<small aria-hidden="true"> s</small><span class="sr">seconds</span></span><span class="stat__name">Mateo ahead <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up stat__open" aria-hidden="true"> <path d="m18 15-6-6-6 6"></path></svg></span><span class="sr">. Open the whole field</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="stat stat--gap stat--close"><span class="digit">0.9<small aria-hidden="true"> s</small><span class="sr">seconds</span></span><span class="stat__name">Mateo ahead <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up stat__open" aria-hidden="true"> <path d="m18 15-6-6-6 6"></path></svg></span><span class="sr">. Open the whole field</span></button></div></div></td><td><span class="sr">None</span>–</td><td><div class="telo"><div class="run ds-run"><button type="button" class="stat stat--gap" data-state="focus"><span class="digit">4.2<small aria-hidden="true"> s</small><span class="sr">seconds</span></span><span class="stat__name">Mateo ahead <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up stat__open" aria-hidden="true"> <path d="m18 15-6-6-6 6"></path></svg></span><span class="sr">. Open the whole field</span></button></div></div></td></tr>
-        <tr><th scope="row">Main figure</th><td><div class="telo"><div class="run ds-run"><button type="button" class="stat" aria-expanded="false"><span class="digit">5:46</span><span class="stat__name">Pace /km <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button></div></div></td><td><span class="sr">None</span>–</td><td><div class="telo"><div class="run ds-run"><button type="button" class="stat" aria-expanded="false"><span class="digit">—</span><span class="stat__name"><span class="beat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true"> <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span class="sr">Heart rate, beats a minute</span></span> <span class="src">not connected</span></span><span class="sr">. Where this comes from</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="stat" aria-expanded="false" data-state="focus"><span class="digit">5:46</span><span class="stat__name">Pace /km <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button></div></div></td></tr>
+        <tr><th scope="row">Main figure</th><td><div class="telo"><div class="run ds-run"><button type="button" class="stat" aria-expanded="false"><span class="digit">5:46</span><span class="stat__name">Est. pace /km <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button></div></div></td><td><span class="sr">None</span>–</td><td><div class="telo"><div class="run ds-run"><button type="button" class="stat" aria-expanded="false"><span class="digit">—</span><span class="stat__name"><span class="beat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true"> <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span class="sr">Heart rate, beats a minute</span></span> <span class="src">not connected</span></span><span class="sr">. Where this comes from</span></button></div></div></td><td><div class="telo"><div class="run ds-run"><button type="button" class="stat" aria-expanded="false" data-state="focus"><span class="digit">5:46</span><span class="stat__name">Est. pace /km <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button></div></div></td></tr>
       </tbody></table></div>
       <ul>
         <li>Close: the next runner is less than a second away.</li>
@@ -250,7 +244,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 107"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 561"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 107"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 561"></iframe></div></div></div></div></div>
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 107"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 627"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 107"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 627"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -261,7 +255,7 @@
         <tr><td><kbd>Enter</kbd> <kbd>/</kbd> <kbd>Space</kbd></td><td>Shows where the number comes from</td></tr>
       </tbody></table></div>
       <h3>Focus</h3><p>The ring of 3 px stands 3 px off the edge: ink by day, white at night.</p>
-      <h3>Names</h3><p>Number, unit, name and source: “5:21 Pace /km, calculated. Where this comes from”.</p>
+      <h3>Names</h3><p>Number, unit, name and source: “5:21 Est. pace /km, estimated. Where this comes from”.</p>
       <h3>Contrast</h3>
       <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Close</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Close</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div></div></div></div>
       <h3>Movement</h3><p>Numbers change without moving.</p>
@@ -313,19 +307,19 @@
     <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
       <p>The examples above hold the markup. These are all its classes.</p>
       <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
-        <tr><td><code>.beat</code></td><td>The heart rate with its sign</td><td>128</td></tr>
-        <tr><td><code>.digit</code></td><td>A number</td><td>151</td></tr>
-        <tr><td><code>.digit--mid</code></td><td>A smaller number</td><td>5</td></tr>
-        <tr><td><code>.glance</code></td><td>The main figures in one line</td><td>39</td></tr>
+        <tr><td><code>.beat</code></td><td>The heart rate with its sign</td><td>123</td></tr>
+        <tr><td><code>.digit</code></td><td>A number</td><td>133</td></tr>
+        <tr><td><code>.digit--mid</code></td><td>A smaller number</td><td>none</td></tr>
+        <tr><td><code>.glance</code></td><td>The main figures in one line</td><td>34</td></tr>
         <tr><td><code>.mini</code></td><td>Small figures side by side</td><td>18</td></tr>
-        <tr><td><code>.nums</code></td><td>The main figures side by side</td><td>138</td></tr>
-        <tr><td><code>.stat</code></td><td>A figure</td><td>138</td></tr>
+        <tr><td><code>.nums</code></td><td>The main figures side by side</td><td>133</td></tr>
+        <tr><td><code>.stat</code></td><td>A figure</td><td>133</td></tr>
         <tr><td><code>.stat--close</code></td><td>The next runner is less than a second away</td><td>12</td></tr>
-        <tr><td><code>.stat--gap</code></td><td>The gap to the next runner</td><td>117</td></tr>
-        <tr><td><code>.stat__name</code></td><td>The name</td><td>138</td></tr>
-        <tr><td><code>.stat__open</code></td><td>The arrow that says more opens</td><td>105</td></tr>
+        <tr><td><code>.stat--gap</code></td><td>The gap to the next runner</td><td>114</td></tr>
+        <tr><td><code>.stat__name</code></td><td>The name</td><td>133</td></tr>
+        <tr><td><code>.stat__open</code></td><td>The arrow that says more opens</td><td>102</td></tr>
       </tbody></table></div>
-      <details class="ds-example__code"><summary>All its styles, 95 rules</summary><pre><code>.digit {
+      <details class="ds-example__code"><summary>All its styles, 90 rules</summary><pre><code>.digit {
   display: block;
   font-size: var(--run-number);
   font-weight: var(--font-weight-number);
@@ -396,14 +390,6 @@
   background: var(--color-bg-inverse);
   color: var(--color-fg-inverse);
 }
-.keys__speed .digit {
-  font-size: 4.9vh;
-  line-height: var(--line-height-flat);
-}
-.keys__speed .digit small {
-  font-size: max(18px, 0.45em);
-  font-weight: var(--font-weight-semibold);
-}
 .telo .glance {
   display: none;
   text-wrap: nowrap;
@@ -444,11 +430,6 @@
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
   .telo .glance {
     display: flex;
-  }
-}
-@media (max-width: 767px) {
-  .keys__speed .digit {
-    font-size: 30px;
   }
 }
 @media (max-width: 767px) {
@@ -526,11 +507,6 @@
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .stat--gap .digit {
     font-size: 48px;
-  }
-}
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .keys__speed .digit {
-    font-size: 30px;
   }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
@@ -746,11 +722,6 @@
     font-size: 24px;
   }
 }
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .keys__speed .digit {
-    font-size: 26px;
-  }
-}
 @media (max-width: 359px) {
   .telo .band--race &gt; .glance {
     gap: 2px;
@@ -828,12 +799,10 @@
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 151 of the 407 mocks:</p>
+      <p>In 133 of the 404 mocks:</p>
       <ul>
-        <li><a href="../../mocks/pages/countdown/countdown-8.html">Countdown</a>, 13 states</li>
         <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
         <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
-        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
         <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
         <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
         <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>

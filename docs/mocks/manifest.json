@@ -16,7 +16,6 @@
         "L2-002",
         "L2-004",
         "L2-005",
-        "L2-010",
         "L2-028",
         "L2-037",
         "L2-041",
@@ -24,7 +23,8 @@
         "L2-092",
         "L2-098",
         "L2-100",
-        "L2-112"
+        "L2-112",
+        "L2-115"
       ],
       "states": [
         "change",
@@ -132,18 +132,21 @@
         "L2-086",
         "L2-096",
         "L2-097",
-        "L2-105"
+        "L2-105",
+        "L2-115"
       ],
       "states": [
         "returning-no-profile",
         "update-ready",
         "band-dropped",
+        "no-band",
         "info",
         "success",
         "warning",
         "miles+returning-no-profile",
         "miles+update-ready",
         "miles+band-dropped",
+        "miles+no-band",
         "miles+info",
         "miles+success",
         "miles+warning"
@@ -160,10 +163,12 @@
         "miles+band-dropped": "run/miles+band-dropped",
         "miles+info": "run/miles+offline",
         "miles+success": "run/miles+profile-saved",
-        "miles+warning": "run/miles+storage-blocked"
+        "miles+warning": "run/miles+storage-blocked",
+        "no-band": "run/no-band",
+        "miles+no-band": "run/miles+no-band"
       },
       "not_applicable": {
-        "danger": "No failure on Home stops a start. A missing course, blocked storage and a lost band are warnings, and Start still works."
+        "danger": "A missing course, blocked storage and a lost band are warnings. A start without a band says what to do in its own state, no-band."
       }
     },
     {
@@ -172,7 +177,6 @@
       "title": "Race setup",
       "route": "/race",
       "requirements": [
-        "L2-010",
         "L2-011",
         "L2-028",
         "L2-036",
@@ -181,7 +185,8 @@
         "L2-041",
         "L2-053",
         "L2-105",
-        "L2-112"
+        "L2-112",
+        "L2-115"
       ],
       "states": [
         "distance",
@@ -190,7 +195,6 @@
         "own-distance",
         "free-run",
         "free-ghosts",
-        "no-speed",
         "default",
         "loading",
         "empty",
@@ -202,7 +206,6 @@
         "miles+own-distance",
         "miles+free-run",
         "miles+free-ghosts",
-        "miles+no-speed",
         "miles+empty",
         "miles+invalid"
       ],
@@ -213,7 +216,6 @@
         "own-distance": "setup/own-distance",
         "free-run": "setup/free-run",
         "free-ghosts": "setup/free-ghosts",
-        "no-speed": "setup/no-speed",
         "default": "setup/default",
         "loading": "setup/loading",
         "empty": "setup/first-time",
@@ -225,7 +227,6 @@
         "miles+own-distance": "setup/miles+own-distance",
         "miles+free-run": "setup/miles+free-run",
         "miles+free-ghosts": "setup/miles+free-ghosts",
-        "miles+no-speed": "setup/miles+no-speed",
         "miles+empty": "setup/miles+first-time",
         "miles+invalid": "setup/miles+own-distance-error"
       },
@@ -266,13 +267,13 @@
       "title": "Countdown",
       "route": "/run",
       "requirements": [
-        "L2-010",
         "L2-015",
         "L2-028",
         "L2-032",
         "L2-033",
         "L2-046",
-        "L2-099"
+        "L2-099",
+        "L2-115"
       ],
       "states": [
         "countdown-8",
@@ -306,7 +307,7 @@
       },
       "not_applicable": {
         "loading": "The countdown starts at once. A course that is still loading gives way to the simple map.",
-        "empty": "There is always a speed to start at.",
+        "empty": "There is always a race to count down to.",
         "error": "Nothing is fetched here, so nothing can fail. A course failure shows in the run."
       }
     },
@@ -503,39 +504,6 @@
       }
     },
     {
-      "id": "speed-panel",
-      "kind": "dialog",
-      "title": "Speed on your console",
-      "opens_from": "run",
-      "requirements": [
-        "L2-010",
-        "L2-011",
-        "L2-013",
-        "L2-015",
-        "L2-027",
-        "L2-028",
-        "L2-099"
-      ],
-      "states": [
-        "default",
-        "ghost",
-        "free",
-        "miles",
-        "miles+free"
-      ],
-      "design": {
-        "default": "race/speed",
-        "ghost": "race/ghost+speed",
-        "free": "race/free+speed",
-        "miles": "race/miles+speed",
-        "miles+free": "race/miles+free+speed"
-      },
-      "not_applicable": {
-        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
-        "invalid": "Only speeds and inclines a treadmill can have are offered."
-      }
-    },
-    {
       "id": "field-panel",
       "kind": "dialog",
       "title": "The whole field",
@@ -586,7 +554,6 @@
       "title": "More about this run",
       "opens_from": "run",
       "requirements": [
-        "L2-013",
         "L2-025",
         "L2-026",
         "L2-027",
@@ -596,7 +563,8 @@
         "L2-033",
         "L2-034",
         "L2-071",
-        "L2-100"
+        "L2-100",
+        "L2-115"
       ],
       "states": [
         "default",
@@ -985,7 +953,7 @@
     {
       "id": "match-console",
       "kind": "dialog",
-      "title": "What does your console say?",
+      "title": "How far did you run?",
       "opens_from": "results",
       "requirements": [
         "L2-012",
@@ -1560,7 +1528,6 @@
       "title": "Settings",
       "route": "/settings",
       "requirements": [
-        "L2-010",
         "L2-028",
         "L2-074",
         "L2-082",
@@ -1570,10 +1537,12 @@
         "L2-097",
         "L2-098",
         "L2-104",
-        "L2-112"
+        "L2-112",
+        "L2-115"
       ],
       "states": [
         "you",
+        "stride",
         "runner",
         "app",
         "data",
@@ -1583,7 +1552,8 @@
         "default",
         "loading",
         "error",
-        "miles"
+        "miles",
+        "miles+stride"
       ],
       "design": {
         "you": "settings/you",
@@ -1596,7 +1566,9 @@
         "default": "settings/default",
         "loading": "settings/loading",
         "error": "settings/error",
-        "miles": "settings/miles"
+        "miles": "settings/miles",
+        "stride": "settings/stride",
+        "miles+stride": "settings/miles+stride"
       },
       "not_applicable": {
         "empty": "Every setting has a value from the start."
@@ -1848,5 +1820,25 @@
         "empty": "Each problem has something to say."
       }
     }
-  ]
+  ],
+  "owner_change": {
+    "date": "2027-01-01",
+    "requirement": "L2-115",
+    "reason": "The owner ruled out every treadmill setting after the design was approved. The speed panel and the state without a speed are withdrawn, and two states are added. Every other screen keeps its state and loses its speed keys, incline and words about the console.",
+    "withdrawn": [
+      "race/speed",
+      "race/ghost+speed",
+      "race/free+speed",
+      "race/miles+speed",
+      "race/miles+free+speed",
+      "setup/no-speed",
+      "setup/miles+no-speed"
+    ],
+    "added": [
+      "settings/stride",
+      "settings/miles+stride",
+      "run/no-band",
+      "run/miles+no-band"
+    ]
+  }
 }

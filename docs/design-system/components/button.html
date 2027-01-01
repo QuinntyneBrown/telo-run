@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -153,7 +153,7 @@
 
     <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
       <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col" data-state-name="rest">Rest</th><th scope="col" data-state-name="pointer">Pointer</th><th scope="col" data-state-name="pressed">Pressed</th><th scope="col" data-state-name="focus">Focus</th><th scope="col" data-state-name="off">Off</th><th scope="col" data-state-name="busy">Busy</th></tr></thead><tbody>
-        <tr><th scope="row">Next move</th><td><div class="telo"><button type="button" class="btn btn--go btn--big">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="hover">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="active">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="focus">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--big btn--full" disabled="">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></td></tr>
+        <tr><th scope="row">Next move</th><td><div class="telo"><button type="button" class="btn btn--go btn--big">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="hover">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="active">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="focus">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" disabled="">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></td></tr>
         <tr><th scope="row">Default</th><td><div class="telo"><button type="button" class="btn">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="hover">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="active">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="focus">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Default video up" disabled=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"> <path d="m5 12 7-7 7 7"></path> <path d="M12 19V5"></path></svg></button></div></td><td><div class="telo"><button type="button" class="btn" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Deleting</button></div></td></tr>
         <tr><th scope="row">Quiet</th><td><div class="telo"><button type="button" class="btn btn--quiet">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="hover">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="active">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="focus">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" disabled="">Change</button></div></td><td><span class="sr">None</span>–</td></tr>
         <tr><th scope="row">Problem</th><td><div class="telo"><button type="button" class="btn btn--bad">Delete all data</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad" data-state="hover">Delete all data</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad" data-state="active">Delete all data</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad" data-state="focus">Delete all data</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad" disabled="">Delete all data</button></div></td><td><span class="sr">None</span>–</td></tr>
@@ -256,16 +256,16 @@
     <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
       <p>The examples above hold the markup. These are all its classes.</p>
       <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
-        <tr><td><code>.btn</code></td><td>The button</td><td>386</td></tr>
+        <tr><td><code>.btn</code></td><td>The button</td><td>383</td></tr>
         <tr><td><code>.btn--bad</code></td><td>Leads to a question about deleting</td><td>15</td></tr>
         <tr><td><code>.btn--bad-solid</code></td><td>Deletes</td><td>1</td></tr>
         <tr><td><code>.btn--big</code></td><td>84 px high</td><td>118</td></tr>
-        <tr><td><code>.btn--full</code></td><td>As wide as its column</td><td>36</td></tr>
-        <tr><td><code>.btn--go</code></td><td>The next move</td><td>194</td></tr>
-        <tr><td><code>.btn--icon</code></td><td>Only an icon</td><td>191</td></tr>
-        <tr><td><code>.btn--quiet</code></td><td>Only underlined words</td><td>114</td></tr>
+        <tr><td><code>.btn--full</code></td><td>As wide as its column</td><td>34</td></tr>
+        <tr><td><code>.btn--go</code></td><td>The next move</td><td>198</td></tr>
+        <tr><td><code>.btn--icon</code></td><td>Only an icon</td><td>186</td></tr>
+        <tr><td><code>.btn--quiet</code></td><td>Only underlined words</td><td>116</td></tr>
       </tbody></table></div>
-      <details class="ds-example__code"><summary>All its styles, 56 rules</summary><pre><code>.btn {
+      <details class="ds-example__code"><summary>All its styles, 54 rules</summary><pre><code>.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -429,10 +429,6 @@
   min-height: max(64px, 8.6vh);
   padding-inline: var(--space-3);
 }
-.run .pad .btn {
-  font-size: max(20px, 2.8vh);
-  font-weight: 740;
-}
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
   .keys__group .btn {
     flex: 1;
@@ -459,11 +455,6 @@
 @media (max-width: 767px) {
   .run .keys .btn {
     min-height: 58px;
-  }
-}
-@media (max-width: 767px) {
-  .keys__group--speed .btn {
-    flex: 1;
   }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
@@ -535,7 +526,7 @@
   }
 }
 @media (min-width: 576px) and (max-width: 767px) and (min-height: 481px) {
-  .run :is(.btn, .keys .btn, .keys .keys__step) {
+  .run :is(.btn, .keys .btn) {
     min-width: var(--target-run);
     min-height: var(--target-run);
   }
@@ -549,18 +540,17 @@
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 386 of the 407 mocks:</p>
+      <p>In 383 of the 404 mocks:</p>
       <ul>
         <li><a href="../../mocks/pages/home/change.html">Home</a>, 16 states</li>
         <li><a href="../../mocks/dialogs/height-and-weight/default.html">Height and weight, from Home</a>, 6 states</li>
         <li><a href="../../mocks/dialogs/recover-run/default.html">Your run is safe</a>, 2 states</li>
-        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 12 states</li>
-        <li><a href="../../mocks/pages/race-setup/distance.html">Race setup</a>, 20 states</li>
+        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 14 states</li>
+        <li><a href="../../mocks/pages/race-setup/distance.html">Race setup</a>, 18 states</li>
         <li><a href="../../mocks/notifications/race-setup-messages/info.html">Messages on Race setup</a>, 4 states</li>
         <li><a href="../../mocks/pages/countdown/countdown-8.html">Countdown</a>, 13 states</li>
         <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
         <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
-        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
         <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
         <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
         <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>
@@ -572,7 +562,7 @@
         <li><a href="../../mocks/pages/results/details.html">Results</a>, 25 states</li>
         <li><a href="../../mocks/dialogs/first-height-and-weight/default.html">Height and weight, after the first run</a>, 2 states</li>
         <li><a href="../../mocks/dialogs/calories-source/default.html">How calories are estimated</a>, 2 states</li>
-        <li><a href="../../mocks/dialogs/match-console/default.html">What does your console say?</a>, 6 states</li>
+        <li><a href="../../mocks/dialogs/match-console/default.html">How far did you run?</a>, 6 states</li>
         <li><a href="../../mocks/notifications/results-messages/mixed-sources.html">Messages on Results</a>, 10 states</li>
         <li><a href="../../mocks/pages/progress/more.html">Progress</a>, 14 states</li>
         <li><a href="../../mocks/pages/runs/older.html">Runs and bests</a>, 10 states</li>
@@ -589,7 +579,7 @@
         <li><a href="../../mocks/pages/band/connecting.html">Heart rate band</a>, 10 states</li>
         <li><a href="../../mocks/dialogs/recording-note/default.html">Add a note to the recording</a>, 1 state</li>
         <li><a href="../../mocks/notifications/band-messages/not-in-list.html">Messages on Heart rate band</a>, 8 states</li>
-        <li><a href="../../mocks/pages/settings/you.html">Settings</a>, 7 states</li>
+        <li><a href="../../mocks/pages/settings/you.html">Settings</a>, 9 states</li>
         <li><a href="../../mocks/dialogs/settings-height-and-weight/default.html">Height and weight, from Settings</a>, 4 states</li>
         <li><a href="../../mocks/dialogs/export-data/default.html">Export your data</a>, 1 state</li>
         <li><a href="../../mocks/dialogs/import-data/default.html">Bring in a file</a>, 4 states</li>

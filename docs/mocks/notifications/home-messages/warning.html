@@ -7,7 +7,7 @@
     <meta name="mock:kind" content="notification" />
     <meta name="mock:screen" content="home-messages" />
     <meta name="mock:state" content="warning" />
-    <meta name="mock:requirements" content="L2-002 L2-008 L2-035 L2-066 L2-074 L2-086 L2-096 L2-097 L2-105" />
+    <meta name="mock:requirements" content="L2-002 L2-008 L2-035 L2-066 L2-074 L2-086 L2-096 L2-097 L2-105 L2-115" />
     <meta name="mock:design" content="run/storage-blocked" />
     <meta name="description" content="Messages on Home, warning: 5 km race. Nothing will be kept." />
     <link rel="stylesheet" href="../../assets/tokens.css" />
@@ -181,13 +181,13 @@
           ><div class="band__ask"
             ><div
               ><h1>5 km race</h1
-              ><p class="band__sub">How fast is your belt, in km/h?<span class="band__link">Band: not connected</span></p></div
+              ><p class="band__sub">Against seven simulated runners. How fast shall they go?<span class="band__link">Band: not connected</span></p></div
             ><div class="band__acts"
-              ><div class="starts" role="group" aria-label="Start at a speed, km/h"
-                ><button type="button" class="btn btn--go">Walk<b class="num">5</b><span class="sr">km/h. Start</span></button
+              ><div class="starts" role="group" aria-label="Start a race at this pace"
+                ><button type="button" class="btn btn--go">Walk</button
                 ><button type="button" class="btn btn--go" data-go="../../pages/countdown/countdown-8.html"
-                  >Jog<b class="num">8</b><span class="sr">km/h. Start</span></button
-                ><button type="button" class="btn btn--go">Run<b class="num">10</b><span class="sr">km/h. Start</span></button></div
+                  >Jog</button
+                ><button type="button" class="btn btn--go">Run</button></div
               ><button type="button" class="btn btn--quiet" data-go="../../pages/home/change-new.html">Change</button></div
             ></div
           ><p class="band__safety"
@@ -209,8 +209,7 @@
               <path d="M12 8v4"></path>
               <path d="M12 16h.01"></path></svg
             ><span
-              >You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on the safety key: it and the
-              console always win.</span
+              >Telo Run follows your steps and is not connected to your treadmill. Clip on its safety key before you run.</span
             ></p
           ></section
         ></main
@@ -231,15 +230,18 @@
             ><li><a href="returning-no-profile.html">returning-no-profile</a></li
             ><li><a href="update-ready.html">update-ready</a></li
             ><li><a href="band-dropped.html">band-dropped</a></li
+            ><li><a href="no-band.html">no-band</a></li
             ><li><a href="info.html">info</a></li
             ><li><a href="success.html">success</a></li
             ><li><a href="warning.html" aria-current="page">warning</a></li
             ><li><a href="miles+returning-no-profile.html">miles+returning-no-profile</a></li
             ><li><a href="miles+update-ready.html">miles+update-ready</a></li
             ><li><a href="miles+band-dropped.html">miles+band-dropped</a></li
+            ><li><a href="miles+no-band.html">miles+no-band</a></li
             ><li><a href="miles+info.html">miles+info</a></li
             ><li><a href="miles+success.html">miles+success</a></li
-            ><li><a href="miles+warning.html">miles+warning</a></li></ul
+            ><li><a href="miles+warning.html">miles+warning</a></li
+            ></ul
           >
         </div></details
       >

@@ -16,7 +16,7 @@ const designScreens = {
   Problems: 'problem',
 };
 
-test('every state of the approved design has exactly one mock', async () => {
+test('every state of the approved design has exactly one mock, but for what the owner changed since', async () => {
   const text = await readDoc('design-rounds/approved/states.md');
   const approved = text
     .split(/^## /m)
@@ -36,7 +36,12 @@ test('every state of the approved design has exactly one mock', async () => {
         : [];
     });
   expect(new Set(approved).size).toBe(407);
-  expect(mocks.map((mock) => mock.design).sort()).toEqual([...new Set(approved)].sort());
+  // The owner ruled out every treadmill setting after the approval (L2-115). The manifest names each state that went or came.
+  const { withdrawn, added } = manifest.owner_change;
+  expect(withdrawn.filter((state) => !approved.includes(state))).toEqual([]);
+  expect(added.filter((state) => approved.includes(state))).toEqual([]);
+  const wanted = [...new Set(approved)].filter((state) => !withdrawn.includes(state)).concat(added);
+  expect(mocks.map((mock) => mock.design).sort()).toEqual(wanted.sort());
 });
 
 test('every requirement that a mock names exists', async () => {

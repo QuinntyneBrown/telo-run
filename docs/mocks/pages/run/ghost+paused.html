@@ -12,7 +12,7 @@
       content="L2-003 L2-011 L2-015 L2-022 L2-024 L2-025 L2-026 L2-027 L2-028 L2-033 L2-043 L2-044 L2-045 L2-059 L2-066 L2-068 L2-071 L2-094 L2-095 L2-098 L2-099 L2-100 L2-106 L2-112 L2-113"
     />
     <meta name="mock:design" content="race/ghost+paused" />
-    <meta name="description" content="Run, ghost, paused: 5 km race, paused. Paused. Stop the belt at the console." />
+    <meta name="description" content="Run, ghost, paused: 5 km race, paused. Paused. Everyone waits for you." />
     <link rel="stylesheet" href="../../assets/tokens.css" />
     <link rel="stylesheet" href="../../assets/ui.css" />
     <link rel="stylesheet" href="../../assets/pictures.css" />
@@ -27,7 +27,7 @@
           role="group"
           aria-label="From behind you. Your last run is just ahead, drawn in white."
           style="--dx: 0.5; --dy: 0.3; --ax: 0.56; --ay: 0.402; --bx: 0.5675; --by: 0.399; --cx: 0.431; --cy: 0.449"
-          ><div class="run__corner"></div><div class="run__say" role="status"><span>Paused. Stop the belt at the console.</span></div
+          ><div class="run__corner"></div><div class="run__say" role="status"><span>Paused. Everyone waits for you.</span></div
           ><span class="ghostname">Your run, 31 Dec</span></div
         ><section class="band band--race" aria-label="Your race"
           ><h1 class="sr">5 km race, paused</h1
@@ -144,7 +144,7 @@
             ><span class="sr">. Open the whole field</span></button
           ><div class="nums"
             ><button type="button" class="stat" aria-expanded="false"
-              ><span class="digit">5:46</span><span class="stat__name">Pace /km <span class="sr">, calculated</span></span
+              ><span class="digit">5:46</span><span class="stat__name">Est. pace /km <span class="sr">, calculated</span></span
               ><span class="sr">. Where this comes from</span></button
             ><button type="button" class="stat" aria-expanded="false"
               ><span class="digit">1.84</span><span class="stat__name">Km left <span class="sr">, calculated</span></span
@@ -226,14 +226,6 @@
                 ></path>
               </svg>
               End run</button
-            ><div class="keys__group keys__group--speed" role="group" aria-label="Speed on your console"
-              ><button type="button" class="btn keys__step" aria-label="0.5 slower">−0.5</button
-              ><button type="button" class="btn keys__step" aria-label="0.1 slower">−0.1</button
-              ><button type="button" class="btn keys__speed" data-go="../../dialogs/speed-panel/ghost.html"
-                ><span class="sr">Console speed </span><span class="digit">10.4 <small>km/h</small></span
-                ><span class="sr">, entered</span><span class="sr">. More speeds and incline</span></button
-              ><button type="button" class="btn keys__step" aria-label="0.1 faster">+0.1</button
-              ><button type="button" class="btn keys__step" aria-label="0.5 faster">+0.5</button></div
             ></div
           ></section
         ></main

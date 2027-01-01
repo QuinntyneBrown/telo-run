@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -101,16 +101,16 @@
     </header>
 
     <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
-      <p>The app opens here. It remembers the last race, so one press is enough. Change opens distance and speed on the same screen.</p>
+      <p>The app opens here. It remembers the last race, so one press is enough. Change opens the distance, who you race and their pace on the same screen.</p>
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 210" data-parts="[[2.4,38.5,53,67.4],[2.4,67.4,53,90.1],[56.1,39.5,88.1,89],[89.1,49,97.6,79.5]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 590"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 324" data-parts="[[4.4,25.1,95.6,36.2],[4.4,36.2,95.6,58.6],[4.4,62.3,67.3,88.3],[70.6,66.7,95.6,84]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 423"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure></div>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 210" data-parts="[[2.4,38.5,53,67.4],[2.4,67.4,53,90.1],[56.1,39.5,88.1,89],[89.1,49,97.6,79.5]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 590"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 299" data-parts="[[4.4,27.2,95.6,39.3],[4.4,39.3,95.6,55.2],[4.4,59.2,67.3,87.3],[70.6,63.9,95.6,82.6]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 448"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>Race</b><small>What Start begins</small></div></li>
-          <li><div><b>Details</b><small>Speed, runners and band</small></div></li>
+          <li><div><b>Details</b><small>Runners and band</small></div></li>
           <li><div><b>Start</b><small>The next move</small></div></li>
-          <li><div><b>Change</b><small>Opens distance and speed below</small></div></li>
+          <li><div><b>Change</b><small>Opens distance, runners and their pace below</small></div></li>
         </ol></div>
     </section>
 
@@ -126,7 +126,7 @@
   &lt;div class=&quot;band__ask&quot;&gt;
     &lt;div&gt;
       &lt;h1&gt;5 km race&lt;/h1&gt;
-      &lt;p class=&quot;band__sub&quot;&gt;10.4 km/h, seven simulated runners&lt;span class=&quot;band__link&quot;&gt;Band: simulated&lt;/span&gt;&lt;/p&gt;
+      &lt;p class=&quot;band__sub&quot;&gt;Against seven simulated runners.&lt;span class=&quot;band__link&quot;&gt;Band: simulated&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class=&quot;band__acts&quot;&gt;
       &lt;button type=&quot;button&quot; class=&quot;btn btn--go btn--big&quot;&gt;Start&lt;/button&gt;
@@ -134,7 +134,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/section&gt;</code></pre></details></div>
-      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 1280; --h: 253"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/empty.html" title="pages/home/empty, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 547"></iframe></div></div></div></div></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 1280; --h: 270"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/empty.html" title="pages/home/empty, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 530"></iframe></div></div></div></div></div>
         <div class="ds-example__caption"><span>First run, with the safety words</span></div>
         <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;section class=&quot;band band--home&quot; aria-label=&quot;Your next run&quot;&gt;
   &lt;div class=&quot;line&quot; role=&quot;img&quot; aria-label=&quot;The course from the side, 5 km with 48 metres of climbing. You are at the start.&quot;&gt;
@@ -145,13 +145,16 @@
   &lt;div class=&quot;band__ask&quot;&gt;
     &lt;div&gt;
       &lt;h1&gt;5 km race&lt;/h1&gt;
-      &lt;p class=&quot;band__sub&quot;&gt;How fast is your belt, in km/h?&lt;span class=&quot;band__link&quot;&gt;Band: not connected&lt;/span&gt;&lt;/p&gt;
+      &lt;p class=&quot;band__sub&quot;&gt;
+        Against seven simulated runners. How fast shall they go?
+        &lt;span class=&quot;band__link&quot;&gt;Band: not connected&lt;/span&gt;
+      &lt;/p&gt;
     &lt;/div&gt;
     &lt;div class=&quot;band__acts&quot;&gt;
-      &lt;div class=&quot;starts&quot; role=&quot;group&quot; aria-label=&quot;Start at a speed, km/h&quot;&gt;
-        &lt;button type=&quot;button&quot; class=&quot;btn btn--go&quot;&gt;Walk&lt;b class=&quot;num&quot;&gt;5&lt;/b&gt;&lt;span class=&quot;sr&quot;&gt;km/h. Start&lt;/span&gt;&lt;/button&gt;
-        &lt;button type=&quot;button&quot; class=&quot;btn btn--go&quot;&gt;Jog&lt;b class=&quot;num&quot;&gt;8&lt;/b&gt;&lt;span class=&quot;sr&quot;&gt;km/h. Start&lt;/span&gt;&lt;/button&gt;
-        &lt;button type=&quot;button&quot; class=&quot;btn btn--go&quot;&gt;Run&lt;b class=&quot;num&quot;&gt;10&lt;/b&gt;&lt;span class=&quot;sr&quot;&gt;km/h. Start&lt;/span&gt;&lt;/button&gt;
+      &lt;div class=&quot;starts&quot; role=&quot;group&quot; aria-label=&quot;Start a race at this pace&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn--go&quot;&gt;Walk&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn--go&quot;&gt;Jog&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn--go&quot;&gt;Run&lt;/button&gt;
       &lt;/div&gt;
       &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet&quot;&gt;Change&lt;/button&gt;
     &lt;/div&gt;
@@ -159,7 +162,7 @@
   &lt;p class=&quot;band__safety&quot;&gt;
     &lt;svg class=&quot;lucide lucide-shield-alert&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
     &lt;span&gt;
-      You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on the safety key: it and the console always win.
+      Telo Run follows your steps and is not connected to your treadmill. Clip on its safety key before you run.
     &lt;/span&gt;
   &lt;/p&gt;
 &lt;/section&gt;</code></pre></details></div>
@@ -194,7 +197,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 324"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 423"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 324"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 423"></iframe></div></div></div></div></div>
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 299"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 448"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 299"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/home/default.html" title="pages/home/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 448"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -214,16 +217,16 @@
 
     <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
       <ul>
-        <li>Name the race, then the speed and the runners.</li>
+        <li>Name the race, then the runners.</li>
         <li>Say when the runners or the band are simulated.</li>
         <li>Show the safety words before a first run.</li>
       </ul>
     </section>
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
-      <div class="ds-dodont ds-dodont--wide"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="band__ask"><div><h2 class="ds-h1">5 km race</h2><p class="band__sub">10.4 km/h, seven simulated runners<span class="band__link">Band: simulated</span></p></div><div class="band__acts"><button type="button" class="btn btn--go btn--big">Start</button><button type="button" class="btn btn--quiet" aria-expanded="false">Change</button></div></div></div></div></div></div><figcaption>Start the last race again with one press</figcaption></figure>
+      <div class="ds-dodont ds-dodont--wide"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><div class="band__ask"><div><h2 class="ds-h1">5 km race</h2><p class="band__sub">Against seven simulated runners.<span class="band__link">Band: simulated</span></p></div><div class="band__acts"><button type="button" class="btn btn--go btn--big">Start</button><button type="button" class="btn btn--quiet" aria-expanded="false">Change</button></div></div></div></div></div></div><figcaption>Start the last race again with one press</figcaption></figure>
         <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-fill"><div class="fields"><div class="field"><label class="field__label" for="field-4-x89">Height</label><div class="field__box"><input id="field-4-x89" type="text" inputmode="decimal" value="176"><span class="field__unit">cm</span></div></div><div class="field"><label class="field__label" for="field-5-x89">Weight</label><div class="field__box"><input id="field-5-x89" type="text" inputmode="decimal" value="78.4"><span class="field__unit">kg</span></div></div></div></div></div></div></div><figcaption>Ask for a profile before the first run</figcaption></figure>
-        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><p class="band__sub">10.4 km/h, seven simulated runners</p></div></div></div></div><figcaption>Say that the runners are simulated</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><p class="band__sub">Against seven simulated runners.</p></div></div></div></div><figcaption>Say that the runners are simulated</figcaption></figure>
         <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><p class="band__sub">10.4 km/h, seven runners online</p></div></div></div></div><figcaption>Let them pass for people</figcaption></figure></div>
     </section>
 
@@ -244,13 +247,13 @@
     <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
       <p>The examples above hold the markup. These are all its classes.</p>
       <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
-        <tr><td><code>.band__acts</code></td><td>Start and Change</td><td>36</td></tr>
-        <tr><td><code>.band__ask</code></td><td>The next race and its buttons</td><td>36</td></tr>
-        <tr><td><code>.band__link</code></td><td>The state of the band</td><td>36</td></tr>
+        <tr><td><code>.band__acts</code></td><td>Start and Change</td><td>38</td></tr>
+        <tr><td><code>.band__ask</code></td><td>The next race and its buttons</td><td>38</td></tr>
+        <tr><td><code>.band__link</code></td><td>The state of the band</td><td>38</td></tr>
         <tr><td><code>.band__safety</code></td><td>The safety words</td><td>6</td></tr>
-        <tr><td><code>.band__sub</code></td><td>Details under the name of the race</td><td>36</td></tr>
-        <tr><td><code>.change</code></td><td>Distance and speed on the start page</td><td>8</td></tr>
-        <tr><td><code>.home__notes</code></td><td>Notes over the course</td><td>14</td></tr>
+        <tr><td><code>.band__sub</code></td><td>Details under the name of the race</td><td>38</td></tr>
+        <tr><td><code>.change</code></td><td>Distance, runners and their pace on the start page</td><td>8</td></tr>
+        <tr><td><code>.home__notes</code></td><td>Notes over the course</td><td>16</td></tr>
       </tbody></table></div>
       <details class="ds-example__code"><summary>All its styles, 33 rules</summary><pre><code>.band__ask {
   display: grid;
@@ -429,12 +432,12 @@
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 36 of the 407 mocks:</p>
+      <p>In 38 of the 404 mocks:</p>
       <ul>
         <li><a href="../../mocks/pages/home/change.html">Home</a>, 16 states</li>
         <li><a href="../../mocks/dialogs/height-and-weight/default.html">Height and weight, from Home</a>, 6 states</li>
         <li><a href="../../mocks/dialogs/recover-run/default.html">Your run is safe</a>, 2 states</li>
-        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 12 states</li>
+        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 14 states</li>
       </ul>
       <p>Nothing had to change.</p>
       <p>Still to check: a screen reader, real devices and other browsers, as for every component.</p>

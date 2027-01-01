@@ -9,7 +9,7 @@
     <meta name="mock:state" content="video" />
     <meta name="mock:requirements" content="L2-024 L2-025 L2-027 L2-029 L2-031" />
     <meta name="mock:design" content="race/video+source-pace" />
-    <meta name="description" content="Where a number comes from, video: 5 km race. Pace: calculated." />
+    <meta name="description" content="Where a number comes from, video: 5 km race. Pace: estimated." />
     <link rel="stylesheet" href="../../assets/tokens.css" />
     <link rel="stylesheet" href="../../assets/ui.css" />
     <link rel="stylesheet" href="../../assets/pictures.css" />
@@ -71,7 +71,7 @@
                 <path d="M21 4v16"></path>
                 <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"></path></svg></button></div
           ><section class="ask" aria-label="Where pace comes from"
-            ><h2>Pace: calculated</h2><p>60 minutes ÷ the 10.4 km/h you set = 5:46 for each km.</p
+            ><h2>Pace: estimated</h2><p>From the steps your band counted in the last 20 seconds and your stride.</p
             ><button type="button" class="btn" data-go="../../pages/run/video.html" autofocus="">Close</button></section
           ><div class="tube" role="group" aria-label="YouTube player: Default video"
             ><div class="tube__pic"
@@ -205,7 +205,7 @@
             ><span class="sr">. Open the whole field</span></button
           ><div class="nums"
             ><button type="button" class="stat" aria-expanded="true" data-go="../../pages/run/video.html"
-              ><span class="digit">5:46</span><span class="stat__name">Pace /km <span class="sr">, calculated</span></span
+              ><span class="digit">5:46</span><span class="stat__name">Est. pace /km <span class="sr">, calculated</span></span
               ><span class="sr">. Where this comes from</span></button
             ><button type="button" class="stat" aria-expanded="false"
               ><span class="digit">1.84</span><span class="stat__name">Km left <span class="sr">, calculated</span></span
@@ -270,14 +270,6 @@
                 <rect x="14" y="3" width="5" height="18" rx="1"></rect>
                 <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg
               ><span>Pause run</span></button
-            ><div class="keys__group keys__group--speed" role="group" aria-label="Speed on your console"
-              ><button type="button" class="btn keys__step" aria-label="0.5 slower">−0.5</button
-              ><button type="button" class="btn keys__step" aria-label="0.1 slower">−0.1</button
-              ><button type="button" class="btn keys__speed" data-go="../../dialogs/speed-panel/default.html"
-                ><span class="sr">Console speed </span><span class="digit">10.4 <small>km/h</small></span
-                ><span class="sr">, entered</span><span class="sr">. More speeds and incline</span></button
-              ><button type="button" class="btn keys__step" aria-label="0.1 faster">+0.1</button
-              ><button type="button" class="btn keys__step" aria-label="0.5 faster">+0.5</button></div
             ><div class="keys__group"
               ><button type="button" class="btn btn--icon" aria-label="Music" data-go="../../dialogs/music-panel/video.html"
                 ><svg

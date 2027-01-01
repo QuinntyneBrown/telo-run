@@ -23,7 +23,7 @@ export const states = {
       {
         columns: [...four, 'Off', 'Busy'],
         rows: [
-          ['Next move', ...look(...go), from('pages/race-setup/no-speed', '.btn[disabled]'), from('pages/band/connecting', '.btn--go')],
+          ['Next move', ...look(...go), off(...go), from('pages/band/connecting', '.btn--go')],
           ['Default', ...look('dialogs/add-weight/default', '.dialog__acts .btn:not(.btn--go)'), from('pages/music/full', '.btn[disabled]'), from('dialogs/delete-data/busy', '[aria-busy]')],
           ['Quiet', ...look('pages/home/empty', '.btn--quiet'), off('pages/home/empty', '.btn--quiet'), ''],
           ['Problem', ...look('pages/settings/data', '.btn--bad'), from('pages/settings/during-run', '.btn--bad'), ''],
@@ -52,7 +52,7 @@ export const states = {
   },
   'start-choice': {
     matrices: [{ columns: four, rows: [['Pace', ...look('pages/home/empty', '.starts', { keep: 1, on: '.btn', around: run })]] }],
-    absent: { off: 'Never off. Without a speed there is nothing else to press.' },
+    absent: { off: 'Never off. There is nothing else to press before a first run.' },
   },
   link: {
     matrices: [{ columns: ['Rest', 'Focus'], rows: [['Link', from('dialogs/youtube-consent/default', '.links', { keep: 1 }), from('dialogs/youtube-consent/default', '.links', { keep: 1, on: 'a', set: { 'data-state': 'focus' } })]] }],
@@ -141,23 +141,18 @@ export const states = {
     notes: ['At rest it is on here.'],
     absent: { 'pointer, pressed': plain, off: 'It can always be used. Off is the word in it, and not a switch that is out of use.' },
   },
-  'speed-control': {
+  'run-keys': {
     matrices: [
       {
         columns: four,
         rows: [
-          ['Step', ...look(band, '.keys__step', inRun)],
-          ['Speed', ...look(band, '.keys__speed', inRun)],
           ['Pause', ...look(band, '.keys__pause', inRun)],
           ['Resume', ...look('pages/run/paused', '.keys__pause', inRun)],
-          ['Whole speed', ...look('dialogs/speed-panel/default', '.pad .btn', inRun)],
         ],
       },
-      { wide: true, columns: ['Rest', 'No speed'], rows: [['Race page', from('pages/race-setup/distance', '.speed'), from('pages/race-setup/no-speed', '.speed')]] },
     ],
-    frames: frames(frame(band, 'tablet', 'Running'), frame('pages/run/paused', 'tablet', 'Paused'), frame('dialogs/speed-panel/default', 'tablet', 'Chosen')),
-    notes: ['Chosen: a whole speed that is set is dark with a pink foot.'],
-    absent: { off: 'Never off. The runner must be able to correct the speed at any moment.' },
+    frames: frames(frame(band, 'tablet', 'Running'), frame('pages/run/paused', 'tablet', 'Paused')),
+    absent: { off: 'Never off. The runner must be able to pause at any moment.' },
   },
   'app-bar': {
     matrices: [
@@ -193,13 +188,13 @@ export const states = {
   },
   'page-layout': { na: 'A layout has no states. Those of a page are on the patterns pages.' },
   'race-setup': {
-    frames: frames(frame('pages/race-setup/default', 'tablet', 'Closed'), frame('pages/race-setup/distance', 'tablet', 'Distance open'), frame('pages/race-setup/runners', 'tablet', 'Runners open'), frame('pages/race-setup/no-speed', 'tablet', 'No speed')),
-    notes: ['No speed: Start is off, and the reason stands under the speed.', 'Until the picture arrives, its place is grey.'],
+    frames: frames(frame('pages/race-setup/default', 'tablet', 'Closed'), frame('pages/race-setup/distance', 'tablet', 'Distance open'), frame('pages/race-setup/runners', 'tablet', 'Runners open')),
+    notes: ['Until the picture arrives, its place is grey.'],
   },
   'run-frame': {
     frames: frames(frame('pages/home/default', 'laptop', 'Before'), frame('pages/countdown/default', 'laptop', 'Countdown'), frame(band, 'laptop', 'Race'), frame('pages/run/paused', 'laptop', 'Paused'), frame('pages/finish/default', 'laptop', 'Finish')),
     notes: ['Paused: the course waits in grey, and Resume is pink.'],
-    absent: { 'rest, pointer, pressed, focus, off': 'The frame itself is not pressed. Its parts are: see <a href="speed-control.html#states">Speed control</a>, <a href="place-block.html#states">Your block</a> and <a href="stat.html#states">Run figure</a>.' },
+    absent: { 'rest, pointer, pressed, focus, off': 'The frame itself is not pressed. Its parts are: see <a href="run-keys.html#states">Run keys</a>, <a href="place-block.html#states">Your block</a> and <a href="stat.html#states">Run figure</a>.' },
   },
   'course-scene': {
     matrices: [{ columns: four, rows: [['Camera', ...look(band, '.run__view', inRun)]] }],
@@ -207,8 +202,8 @@ export const states = {
     absent: { off: 'Never off. With the simple map it brings the course back.' },
   },
   'run-message': {
-    matrices: [{ columns: four, rows: [['Its button', ...look('notifications/run-messages/info', '.run__say .btn', inRun)]] }],
-    frames: frames(frame('notifications/run-messages/info', 'laptop', 'With a button'), frame('pages/finish/default', 'laptop', 'At the finish')),
+    matrices: [{ columns: four, rows: [['Its button', ...look('notifications/run-messages/band-lost', '.run__say .btn', inRun)]] }],
+    frames: frames(frame('notifications/run-messages/band-lost', 'laptop', 'With a button'), frame('pages/finish/default', 'laptop', 'At the finish')),
     absent: { off: 'Never off. A message without anything to do has no button.' },
   },
   'course-line': { frames: frames(frame('pages/home/default', 'laptop', 'At the start'), frame(band, 'laptop', 'On the way'), frame('pages/finish/default', 'laptop', 'Run to the end')) },
@@ -256,8 +251,8 @@ export const states = {
     absent: { off: 'Never off. A run can start without the course, the band or music.' },
   },
   'run-panel': {
-    matrices: [{ columns: four, rows: [['Close', ...look('dialogs/speed-panel/default', '.sheet__head .btn', inRun)]] }],
-    frames: frames(frame('dialogs/speed-panel/default', 'laptop', 'Speed'), frame('dialogs/field-panel/default', 'laptop', 'The whole field'), frame('dialogs/more-panel/default', 'laptop', 'More'), frame('dialogs/camera-panel/default', 'laptop', 'Camera strip')),
+    matrices: [{ columns: four, rows: [['Close', ...look('dialogs/more-panel/default', '.sheet__head .btn', inRun)]] }],
+    frames: frames(frame('dialogs/field-panel/default', 'laptop', 'The whole field'), frame('dialogs/more-panel/default', 'laptop', 'More'), frame('dialogs/camera-panel/default', 'laptop', 'Camera strip')),
     notes: ['More scrolls: a shade at its foot says so.'],
     absent: { off: 'Never off. A panel can always be closed.' },
   },

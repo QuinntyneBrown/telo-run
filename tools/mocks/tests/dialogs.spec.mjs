@@ -2,7 +2,6 @@ import { expect, mocks, test } from './fixtures.mjs';
 
 const dialogs = mocks.filter((mock) => mock.screen.kind === 'dialog');
 const panels = [
-  'speed-panel',
   'field-panel',
   'more-panel',
   'music-panel',
@@ -70,11 +69,11 @@ test('closing a dialog gives the focus back to the button that opened it', async
   page,
 }) => {
   await mock.open('pages/results/details');
-  await mock.button('Does your console show another distance?').click();
+  await mock.button('Did you run another distance?').click();
   await expect(mock.dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await mock.expectAt('pages/results/details');
-  await expect(mock.button('Does your console show another distance?')).toBeFocused();
+  await expect(mock.button('Did you run another distance?')).toBeFocused();
 });
 
 test('a destructive question starts on the safe answer', async ({ mock }) => {

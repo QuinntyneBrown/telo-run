@@ -40,7 +40,7 @@
       <li><a href="../components/choice-group.html">Choice group</a></li>
       <li><a href="../components/checkbox.html">Checkbox</a></li>
       <li><a href="../components/switch.html">Switch</a></li>
-      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/run-keys.html">Run keys</a></li>
       <li><a href="../components/app-bar.html">App bar</a></li>
       <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
       <li><a href="../components/skip-link.html">Skip link</a></li>
@@ -105,13 +105,13 @@
     </section>
 
     <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
-      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 284" data-parts="[[0,5.5,100,22.4],[0,22,16.9,100],[18.3,24.8,31.9,69],[33.3,26.9,97.6,66.9],[19.3,71.8,97.6,100]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 516"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span><span class="ds-callout" aria-hidden="true">5</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 420" data-parts="[[0,3.9,100,15.3],[0,15.1,35.6,44.1],[40,21.5,81.6,42],[0,47,100,64.8],[0,67.6,100,100]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 380"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span><span class="ds-callout" aria-hidden="true">5</span></figure></div>
+      <div class="ds-anatomy"><div><figure class="ds-anatomy__figure ds-from-tablet"><div class="telo"><div class="ds-shot" style="--w: 1280; --h: 284" data-parts="[[0,5.5,100,22.4],[0,22,16.9,100],[18.3,24.8,31.9,69],[33.3,26.9,97.6,66.9],[19.3,71.8,97.6,100]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 516"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span><span class="ds-callout" aria-hidden="true">5</span></figure><figure class="ds-anatomy__figure ds-to-tablet"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 354" data-parts="[[0,4.6,100,18.2],[0,17.9,35.6,52.4],[40,25.5,81.6,49.8],[0,55.8,100,76.8],[0,80.2,100,100]]"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 446"></iframe></div></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span><span class="ds-callout" aria-hidden="true">5</span></figure></div>
         <ol class="ds-anatomy__list">
           <li><div><b>The line</b><small>The course from the side, with you on it</small></div></li>
           <li><div><b>Your block</b><small>Your place, pink, with the foot of the line</small></div></li>
           <li><div><b>Gap</b><small>To the next runner</small></div></li>
           <li><div><b>Figures</b><small>Pace, heart rate and distance left</small></div></li>
-          <li><div><b>Keys</b><small>Pause and speed</small></div></li>
+          <li><div><b>Keys</b><small>Pause, music and more</small></div></li>
         </ol></div>
     </section>
 
@@ -145,7 +145,7 @@
   &lt;div class=&quot;nums&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;stat&quot; aria-expanded=&quot;false&quot;&gt;
       &lt;span class=&quot;digit&quot;&gt;5:46&lt;/span&gt;
-      &lt;span class=&quot;stat__name&quot;&gt;Pace /km&lt;span class=&quot;sr&quot;&gt;, calculated&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;stat__name&quot;&gt;Est. pace /km&lt;span class=&quot;sr&quot;&gt;, calculated&lt;/span&gt;&lt;/span&gt;
       &lt;span class=&quot;sr&quot;&gt;. Where this comes from&lt;/span&gt;
     &lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;stat&quot; aria-expanded=&quot;false&quot;&gt;
@@ -173,18 +173,6 @@
       &lt;svg class=&quot;lucide lucide-pause&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
       &lt;span&gt;Pause run&lt;/span&gt;
     &lt;/button&gt;
-    &lt;div class=&quot;keys__group keys__group--speed&quot; role=&quot;group&quot; aria-label=&quot;Speed on your console&quot;&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.5 slower&quot;&gt;−0.5&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.1 slower&quot;&gt;−0.1&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__speed&quot;&gt;
-        &lt;span class=&quot;sr&quot;&gt;Console speed&lt;/span&gt;
-        &lt;span class=&quot;digit&quot;&gt;10.4&lt;small&gt;km/h&lt;/small&gt;&lt;/span&gt;
-        &lt;span class=&quot;sr&quot;&gt;, entered&lt;/span&gt;
-        &lt;span class=&quot;sr&quot;&gt;. More speeds and incline&lt;/span&gt;
-      &lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.1 faster&quot;&gt;+0.1&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.5 faster&quot;&gt;+0.5&lt;/button&gt;
-    &lt;/div&gt;
     &lt;div class=&quot;keys__group&quot;&gt;
       &lt;button type=&quot;button&quot; class=&quot;btn btn--icon&quot; aria-label=&quot;Music&quot;&gt;
         &lt;svg class=&quot;lucide lucide-music&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
@@ -218,7 +206,7 @@
   &lt;div class=&quot;nums&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;stat&quot; aria-expanded=&quot;false&quot;&gt;
       &lt;span class=&quot;digit&quot;&gt;5:46&lt;/span&gt;
-      &lt;span class=&quot;stat__name&quot;&gt;Pace /km&lt;span class=&quot;sr&quot;&gt;, calculated&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;stat__name&quot;&gt;Est. pace /km&lt;span class=&quot;sr&quot;&gt;, calculated&lt;/span&gt;&lt;/span&gt;
       &lt;span class=&quot;sr&quot;&gt;. Where this comes from&lt;/span&gt;
     &lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;stat&quot; aria-expanded=&quot;false&quot;&gt;
@@ -241,18 +229,6 @@
       &lt;svg class=&quot;lucide lucide-pause&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
       &lt;span&gt;Pause run&lt;/span&gt;
     &lt;/button&gt;
-    &lt;div class=&quot;keys__group keys__group--speed&quot; role=&quot;group&quot; aria-label=&quot;Speed on your console&quot;&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.5 slower&quot;&gt;−0.5&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.1 slower&quot;&gt;−0.1&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__speed&quot;&gt;
-        &lt;span class=&quot;sr&quot;&gt;Console speed&lt;/span&gt;
-        &lt;span class=&quot;digit&quot;&gt;10.4&lt;small&gt;km/h&lt;/small&gt;&lt;/span&gt;
-        &lt;span class=&quot;sr&quot;&gt;, entered&lt;/span&gt;
-        &lt;span class=&quot;sr&quot;&gt;. More speeds and incline&lt;/span&gt;
-      &lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.1 faster&quot;&gt;+0.1&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;btn keys__step&quot; aria-label=&quot;0.5 faster&quot;&gt;+0.5&lt;/button&gt;
-    &lt;/div&gt;
     &lt;div class=&quot;keys__group&quot;&gt;
       &lt;button type=&quot;button&quot; class=&quot;btn btn--icon&quot; aria-label=&quot;Music&quot;&gt;
         &lt;svg class=&quot;lucide lucide-music&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
@@ -284,7 +260,7 @@
       </ul>
       <h3>Without a look of their own</h3>
       <ul>
-        <li><b data-state-name="rest" data-state-none>Rest</b>, <b data-state-name="pointer" data-state-none>Pointer</b>, <b data-state-name="pressed" data-state-none>Pressed</b>, <b data-state-name="focus" data-state-none>Focus</b>, <b data-state-name="off" data-state-none>Off</b>: The frame itself is not pressed. Its parts are: see <a href="speed-control.html#states">Speed control</a>, <a href="place-block.html#states">Your block</a> and <a href="stat.html#states">Run figure</a>.</li>
+        <li><b data-state-name="rest" data-state-none>Rest</b>, <b data-state-name="pointer" data-state-none>Pointer</b>, <b data-state-name="pressed" data-state-none>Pressed</b>, <b data-state-name="focus" data-state-none>Focus</b>, <b data-state-name="off" data-state-none>Off</b>: The frame itself is not pressed. Its parts are: see <a href="run-keys.html#states">Run keys</a>, <a href="place-block.html#states">Your block</a> and <a href="stat.html#states">Run figure</a>.</li>
       </ul>
     </section>
 
@@ -302,7 +278,7 @@
 
     <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
       <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
-      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 420"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 380"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 420"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 380"></iframe></div></div></div></div></div>
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 354"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 446"></iframe></div></div></div></div><div data-theme="dark"><div class="telo"><div class="ds-shot" style="--w: 360; --h: 354"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 360; --fh: 800; --x: 0; --y: 446"></iframe></div></div></div></div></div>
     </section>
 
     <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
@@ -331,7 +307,7 @@
 
     <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
       <div class="ds-dodont ds-dodont--wide"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 1280; --h: 800"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div></div><figcaption>Keep everything that is yours below the line</figcaption></figure>
-        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-over"><div class="ds-shot" style="--w: 1280; --h: 800"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div><div class="ds-over__top" style="left: 34%; top: 22%"><div class="nums" style="font-size: 14px"><button type="button" class="stat" aria-expanded="false"><span class="digit">5:46</span><span class="stat__name">Pace /km <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button><button type="button" class="stat" aria-expanded="false"><span class="digit">1.84</span><span class="stat__name">Km left <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button><button type="button" class="stat" aria-expanded="false"><span class="digit">152</span><span class="stat__name"><span class="beat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true"> <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span class="sr">Heart rate, beats a minute</span></span> <span class="src"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical" aria-hidden="true"> <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path> <path d="M6.453 15h11.094"></path> <path d="M8.5 2h7"></path></svg>simulated</span></span><span class="sr">. Where this comes from</span></button></div></div></div></div></div></div><figcaption>Lay figures over the runners</figcaption></figure>
+        <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-over"><div class="ds-shot" style="--w: 1280; --h: 800"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div><div class="ds-over__top" style="left: 34%; top: 22%"><div class="nums" style="font-size: 14px"><button type="button" class="stat" aria-expanded="false"><span class="digit">5:46</span><span class="stat__name">Est. pace /km <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button><button type="button" class="stat" aria-expanded="false"><span class="digit">1.84</span><span class="stat__name">Km left <span class="sr">, calculated</span></span><span class="sr">. Where this comes from</span></button><button type="button" class="stat" aria-expanded="false"><span class="digit">152</span><span class="stat__name"><span class="beat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true"> <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span class="sr">Heart rate, beats a minute</span></span> <span class="src"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical" aria-hidden="true"> <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path> <path d="M6.453 15h11.094"></path> <path d="M8.5 2h7"></path></svg>simulated</span></span><span class="sr">. Where this comes from</span></button></div></div></div></div></div></div><figcaption>Lay figures over the runners</figcaption></figure>
         <figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 1280; --h: 284"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 516"></iframe></div></div></div></div></div><figcaption>Numbers first, and a word under each</figcaption></figure>
         <figure class="ds-dont"><div inert class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-over"><div class="ds-shot" style="--w: 1280; --h: 284"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/run/default.html" title="pages/run/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 516"></iframe></div></div><div class="ds-over__top" style="left: 18%; top: 22%; right: 4%"><p>You are 4.2 seconds behind Mateo and have 1.84 kilometres left to run.</p></div></div></div></div></div><figcaption>A sentence that must be read while running</figcaption></figure></div>
     </section>
@@ -341,7 +317,6 @@
         <tr><td>border-bottom-color</td><td><code>--color-fixed-dark</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fixed-dark" data-swatch></i><span data-token="--color-fixed-dark"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fixed-dark" data-swatch></i><span data-token="--color-fixed-dark"></span></span></td></tr>
         <tr><td>background-color</td><td><code>--color-scene-paused</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-scene-paused" data-swatch></i><span data-token="--color-scene-paused"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-scene-paused" data-swatch></i><span data-token="--color-scene-paused"></span></span></td></tr>
         <tr><td>font-weight</td><td><code>--font-weight-heading</code></td><td colspan="2"><span data-token="--font-weight-heading"></span></td></tr>
-        <tr><td>font-stretch</td><td><code>--font-stretch-number</code></td><td colspan="2"><span data-token="--font-stretch-number"></span></td></tr>
         <tr><td>line-height</td><td><code>--line-height-flat</code></td><td colspan="2"><span data-token="--line-height-flat"></span></td></tr>
         <tr><td>line-height</td><td><code>--line-height-snug</code></td><td colspan="2"><span data-token="--line-height-snug"></span></td></tr>
         <tr><td>letter-spacing</td><td><code>--letter-spacing-tight</code></td><td colspan="2"><span data-token="--letter-spacing-tight"></span></td></tr>
@@ -366,18 +341,18 @@
     <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
       <p>The examples above hold the markup. These are all its classes.</p>
       <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
-        <tr><td><code>.band</code></td><td>Everything below the line</td><td>187</td></tr>
-        <tr><td><code>.band--home</code></td><td>On the start page</td><td>36</td></tr>
-        <tr><td><code>.band--race</code></td><td>During a run</td><td>138</td></tr>
+        <tr><td><code>.band</code></td><td>Everything below the line</td><td>184</td></tr>
+        <tr><td><code>.band--home</code></td><td>On the start page</td><td>38</td></tr>
+        <tr><td><code>.band--race</code></td><td>During a run</td><td>133</td></tr>
         <tr><td><code>.band__body</code></td><td>Words and keys beside the countdown</td><td>13</td></tr>
-        <tr><td><code>.run</code></td><td>The screen</td><td>187</td></tr>
+        <tr><td><code>.run</code></td><td>The screen</td><td>184</td></tr>
         <tr><td><code>.run--change</code></td><td>While Change is open</td><td>8</td></tr>
         <tr><td><code>.run--paused</code></td><td>While you are paused</td><td>9</td></tr>
-        <tr><td><code>.run__main</code></td><td>The course and everything below it</td><td>187</td></tr>
+        <tr><td><code>.run__main</code></td><td>The course and everything below it</td><td>184</td></tr>
         <tr><td><code>.band--debut</code></td><td>In a first race. Marks the state, without a style</td><td>2</td></tr>
-        <tr><td><code>.band--free</code></td><td>In a free run. Marks the state, without a style</td><td>21</td></tr>
+        <tr><td><code>.band--free</code></td><td>In a free run. Marks the state, without a style</td><td>19</td></tr>
       </tbody></table></div>
-      <details class="ds-example__code"><summary>All its styles, 186 rules</summary><pre><code>.run {
+      <details class="ds-example__code"><summary>All its styles, 172 rules</summary><pre><code>.run {
   --run-number: 12.2vh;
   --run-number-small: 5vh;
   --run-text: max(18px, 2.5vh);
@@ -464,20 +439,6 @@
   background: var(--color-accent);
   color: var(--color-fg-on-accent);
 }
-.run .keys__step {
-  gap: 0;
-  min-width: clamp(64px, 6.2vw, 130px);
-  padding: var(--space-1);
-  font-size: max(20px, 2.8vh);
-  font-weight: 740;
-}
-.run .keys__speed {
-  display: grid;
-  align-content: center;
-  gap: 0;
-  min-width: clamp(140px, 13.5vw, 270px);
-  padding: 2px var(--space-2);
-}
 .run .btn[aria-pressed='true'] {
   border-color: var(--color-fg-default);
   background: var(--color-bg-inverse);
@@ -511,10 +472,6 @@
   min-height: max(64px, 8.6vh);
   padding-inline: var(--space-3);
 }
-.run .pad .btn {
-  font-size: max(20px, 2.8vh);
-  font-weight: 740;
-}
 @media (min-width: 1920px) {
   .run {
     --run-margin: 5vw;
@@ -538,11 +495,6 @@
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
   .run {
     --run-block: 24vw;
-  }
-}
-@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
-  .run .keys__step {
-    min-width: var(--target-run);
   }
 }
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
@@ -612,20 +564,6 @@
   }
 }
 @media (max-width: 767px) {
-  .run .keys .keys__step {
-    padding: 0;
-    font-size: 18px;
-    font-stretch: var(--font-stretch-number);
-  }
-}
-@media (max-width: 767px) {
-  .run .keys__group--speed .keys__speed {
-    flex: 2;
-    min-width: 92px;
-    padding: 2px;
-  }
-}
-@media (max-width: 767px) {
   .run .keys .keys__pause {
     flex: 1;
     min-width: 100px;
@@ -637,12 +575,6 @@
 @media (max-width: 767px) {
   .run {
     --run-block: 128px;
-  }
-}
-@media (max-width: 767px) {
-  .run .band--count .keys__speed {
-    order: -1;
-    grid-column: 1 / -1;
   }
 }
 @media (max-width: 767px) and (max-aspect-ratio: 1/1) {
@@ -682,11 +614,6 @@
   }
 }
 @media (max-width: 359px) {
-  .run .keys__group--speed .keys__speed {
-    min-width: var(--target-run-phone);
-  }
-}
-@media (max-width: 359px) {
   .run {
     --run-block: 104px;
   }
@@ -722,11 +649,6 @@
     flex: 0 0 auto;
     min-width: 92px;
     padding-inline: var(--space-3);
-  }
-}
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .run .keys__group--speed .keys__speed {
-    min-width: 96px;
   }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
@@ -784,11 +706,6 @@
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .run {
     --run-block: 132px;
-  }
-}
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .run .band--count .keys__speed {
-    order: 0;
   }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
@@ -1022,11 +939,6 @@
 @media (max-width: 700px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .run {
     --run-block: 108px;
-  }
-}
-@media (max-width: 700px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .run .keys .keys__speed {
-    min-width: var(--target-run);
   }
 }
 @media (max-width: 700px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
@@ -1271,12 +1183,6 @@
     padding-inline: 6px;
   }
 }
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .run .keys .keys__speed {
-    min-width: var(--target-run-phone);
-    padding-inline: var(--space-1);
-  }
-}
 @media (max-aspect-ratio: 1/1) {
   .run__main &gt; .run__say {
     margin-top: var(--space-1);
@@ -1364,13 +1270,8 @@
     padding-inline: 2px;
   }
 }
-@media (max-width: 639px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .run .band--race .keys__step:is([aria-label^='0.5']) {
-    display: none;
-  }
-}
 @media (min-width: 576px) and (max-width: 767px) and (min-height: 481px) {
-  .run :is(.btn, .keys .btn, .keys .keys__step) {
+  .run :is(.btn, .keys .btn) {
     min-width: var(--target-run);
     min-height: var(--target-run);
   }
@@ -1386,12 +1287,6 @@
     min-height: var(--target-run);
   }
 }
-@media (min-width: 576px) and (min-height: 481px) {
-  .run .pad {
-    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-    gap: var(--space-2);
-  }
-}
 @media (min-width: 768px) and (max-width: 1150px) and (min-aspect-ratio: 1/1) and (min-height: 481px) {
   .band--race {
     row-gap: var(--space-3);
@@ -1400,16 +1295,15 @@
     </section>
 
     <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
-      <p>In 187 of the 407 mocks:</p>
+      <p>In 184 of the 404 mocks:</p>
       <ul>
         <li><a href="../../mocks/pages/home/change.html">Home</a>, 16 states</li>
         <li><a href="../../mocks/dialogs/height-and-weight/default.html">Height and weight, from Home</a>, 6 states</li>
         <li><a href="../../mocks/dialogs/recover-run/default.html">Your run is safe</a>, 2 states</li>
-        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 12 states</li>
+        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 14 states</li>
         <li><a href="../../mocks/pages/countdown/countdown-8.html">Countdown</a>, 13 states</li>
         <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
         <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
-        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
         <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
         <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
         <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>

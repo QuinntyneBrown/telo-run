@@ -52,36 +52,36 @@ The states are the ones that the page of the component shows. Each page also say
 
 | Component | Group | Variants | States shown | Mocks |
 | --- | --- | --- | --- | --: |
-| [Button](components/button.html) | Actions | Default, next move, quiet, problem, delete, icon, full width, 52 and 84 px | Rest, pointer, pressed, focus, off, busy, chosen | 386 |
-| [Start choice](components/start-choice.html) | Actions | Three speeds | Rest, pointer, pressed, focus | 6 |
+| [Button](components/button.html) | Actions | Default, next move, quiet, problem, delete, icon, full width, 52 and 84 px | Rest, pointer, pressed, focus, off, busy, chosen | 383 |
+| [Start choice](components/start-choice.html) | Actions | Three paces | Rest, pointer, pressed, focus | 6 |
 | [Link](components/link.html) | Actions | In text, in a list | Rest, focus | 1 |
 | [One step deeper](components/disclosure.html) | Actions | With and without a second line | Rest, open, focus | 149 |
 | [Text field](components/text-field.html) | Inputs | Number with unit, date, text | Rest, empty, focus, problem | 53 |
-| [Choice group](components/choice-group.html) | Inputs | With and without a second line | Rest, chosen, focus, off | 54 |
+| [Choice group](components/choice-group.html) | Inputs | With and without a second line | Rest, chosen, focus, off | 52 |
 | [Checkbox](components/checkbox.html) | Inputs | With detail and value | Rest, ticked, focus, off | 6 |
 | [Switch](components/switch.html) | Inputs | With and without a second line | Rest, switched off, focus | 13 |
-| [Speed control](components/speed-control.html) | Inputs | During a run, on the start page, whole speeds | Rest, pointer, pressed, focus, no speed, running, paused, chosen | 167 |
-| [App bar](components/app-bar.html) | Navigation | At the top, at the foot of a phone, page foot | Rest, current page, pointer, focus | 256 |
+| [Run keys](components/run-keys.html) | Inputs | Running, paused, finished | Rest, pointer, pressed, focus, running, paused | 146 |
+| [App bar](components/app-bar.html) | Navigation | At the top, at the foot of a phone, page foot | Rest, current page, pointer, focus | 258 |
 | [Sub-navigation](components/sub-navigation.html) | Navigation | One | Rest, current page, focus | 68 |
-| [Skip link](components/skip-link.html) | Navigation | One | Focus | 407 |
-| [Page layout](components/page-layout.html) | Layout | Page, narrow page, title, stack, row, split, panel, long text | None | 407 |
-| [Race page](components/race-setup.html) | Layout | One and two columns | Closed, distance open, runners open, no speed | 24 |
-| [Run screen](components/run-frame.html) | Race | Race, free run; phone, sideways, upright, TV | Before, countdown, race, paused, finish | 187 |
-| [Course](components/course-scene.html) | Race | Eight cameras, past run, simple map | Rest, pointer, pressed, focus, automatic camera, held camera, past run, paused, simple map | 231 |
+| [Skip link](components/skip-link.html) | Navigation | One | Focus | 404 |
+| [Page layout](components/page-layout.html) | Layout | Page, narrow page, title, stack, row, split, panel, long text | None | 404 |
+| [Race page](components/race-setup.html) | Layout | One and two columns | Closed, distance open, runners open | 22 |
+| [Run screen](components/run-frame.html) | Race | Race, free run; phone, sideways, upright, TV | Before, countdown, race, paused, finish | 184 |
+| [Course](components/course-scene.html) | Race | Eight cameras, past run, simple map | Rest, pointer, pressed, focus, automatic camera, held camera, past run, paused, simple map | 228 |
 | [Message during a run](components/run-message.html) | Race | News, with a button, finish | Rest, pointer, pressed, focus, with a button, at the finish | 41 |
-| [Course line](components/course-line.html) | Race | One, with others on it | At the start, on the way, run to the end | 231 |
-| [Your block](components/place-block.html) | Race | Place, distance, as a button, as a result | Rest, focus | 176 |
-| [Run figure](components/stat.html) | Race | Main, gap, small | Rest, close, no value, focus | 151 |
+| [Course line](components/course-line.html) | Race | One, with others on it | At the start, on the way, run to the end | 228 |
+| [Your block](components/place-block.html) | Race | Place, distance, as a button, as a result | Rest, focus | 171 |
+| [Run figure](components/stat.html) | Race | Main, gap, small | Rest, close, no value, focus | 133 |
 | [Countdown](components/countdown.html) | Race | Start, resume | Rest, pointer, pressed, focus, before a run, after a pause | 13 |
-| [Start](components/start-panel.html) | Race | First run, ready, notes over the course | Rest, pointer, pressed, focus, first run, ready, change open, no course | 36 |
-| [Run panel](components/run-panel.html) | Race | Panel, strip | Rest, pointer, pressed, focus, speed, the whole field, more, camera strip | 42 |
+| [Start](components/start-panel.html) | Race | First run, ready, notes over the course | Rest, pointer, pressed, focus, first run, ready, change open, no course | 38 |
+| [Run panel](components/run-panel.html) | Race | Panel, strip | Rest, pointer, pressed, focus, the whole field, more, camera strip | 37 |
 | [Source of a number](components/question.html) | Race | Over the course, inside a panel | Rest, pointer, pressed, focus, over the course, inside a panel, under the player | 5 |
 | [The field](components/field-list.html) | Race | Runners, a past run, you | Simulated runners, with a past run | 12 |
 | [Music player](components/player.html) | Race | In the run, on the page | Rest, pointer, pressed, focus, in a run, playing, stopped, before you agree, unavailable | 21 |
 | [Result](components/result-header.html) | Race | At the finish, on the result page; with and without a place | Rest, pointer, pressed, focus, at the finish, on the result page, an earlier run | 54 |
 | [Figures](components/figures.html) | Data | With source, with unit | None | 50 |
-| [Source label](components/source-label.html) | Data | Label, button | Rest, focus | 182 |
-| [List](components/list.html) | Data | Link rows, rows with buttons, plain | Rest, focus, pointer, pressed | 68 |
+| [Source label](components/source-label.html) | Data | Label, button | Rest, focus | 177 |
+| [List](components/list.html) | Data | Link rows, rows with buttons, plain | Rest, focus, pointer, pressed | 50 |
 | [Playlist entry](components/playlist-entry.html) | Data | First, middle, last | Rest, pointer, pressed, focus, off, playlist | 9 |
 | [Table](components/table.html) | Data | Result with your row, two columns, with keys | None | 15 |
 | [Chart](components/chart.html) | Data | Line, points; as a table | Rest, focus, running, weight, with its table | 36 |
@@ -90,7 +90,7 @@ The states are the ones that the page of the component shows. Each page also say
 | [Tag](components/tag.html) | Data | Default, simulated | None | 0 |
 | [Keyboard key](components/keyboard-key.html) | Data | In a table | None | 1 |
 | [Log](components/log.html) | Data | One | Rest, focus | 4 |
-| [Note](components/note.html) | Feedback | Information, good news, warning, problem; with and without a button | Rest, pointer, pressed, focus | 66 |
+| [Note](components/note.html) | Feedback | Information, good news, warning, problem; with and without a button | Rest, pointer, pressed, focus | 68 |
 | [Toast](components/toast.html) | Feedback | With a next step, with Undo | Rest, pointer, pressed, focus, on the page | 18 |
 | [Dialog](components/dialog.html) | Feedback | Form, question, delete | Rest, pointer, pressed, focus, busy, form, problem, last question | 57 |
 | [Empty state](components/empty-state.html) | Feedback | With one or two actions | Rest, pointer, pressed, focus | 5 |
@@ -98,7 +98,7 @@ The states are the ones that the page of the component shows. Each page also say
 | [Skeleton](components/skeleton.html) | Feedback | Chart, rows | Loading, loaded | 9 |
 | [Spinner](components/spinner.html) | Feedback | In a button | Working | 4 |
 | [Progress bar](components/progress-bar.html) | Feedback | With and without a known share | Share known, opening | 3 |
-| [Logo](components/logo.html) | Brand | With and without name | Still, opening | 256 |
+| [Logo](components/logo.html) | Brand | With and without name | Still, opening | 258 |
 
 <!-- components:end -->
 
@@ -167,7 +167,7 @@ For every component: a screen reader, a person who runs, a real phone, tablet an
 | [Start choice](components/start-choice.html) | Its looks under the pointer and while pressed come from the approved styles: no approved picture shows them |
 | [Text field](components/text-field.html) | The calendar button is hard to see at night: the owner decides; iOS and Android draw their own date picker |
 | [Choice group](components/choice-group.html) | An option that is off comes from the approved styles: no screen shows one |
-| [Speed control](components/speed-control.html) | The key that runs past the edge at 360 px (issue 005); presses at running pace on a real tablet |
+| [Run keys](components/run-keys.html) | Presses at running pace on a real tablet |
 | [App bar](components/app-bar.html) | Its looks under the pointer and while pressed come from the approved styles: no approved picture shows them |
 | [Run screen](components/run-frame.html) | The two faults at 360 px (issue 005); reading from a metre away; a TV that cuts off its edges |
 | [Course](components/course-scene.html) | The live 3D course against the approved pictures, in the issues that build it |

@@ -7,7 +7,7 @@
     <meta name="mock:kind" content="dialog" />
     <meta name="mock:screen" content="more-panel" />
     <meta name="mock:state" content="default" />
-    <meta name="mock:requirements" content="L2-013 L2-025 L2-026 L2-027 L2-028 L2-029 L2-031 L2-033 L2-034 L2-071 L2-100" />
+    <meta name="mock:requirements" content="L2-025 L2-026 L2-027 L2-028 L2-029 L2-031 L2-033 L2-034 L2-071 L2-100 L2-115" />
     <meta name="mock:design" content="race/more" />
     <meta name="description" content="More about this run, default: 5 km race. More about this run." />
     <link rel="stylesheet" href="../../assets/tokens.css" />
@@ -161,9 +161,6 @@
                       <path d="M12 18h.01"></path>
                       <path d="M8 18h.01"></path></svg
                     >estimated</span
-                  ><span class="sr">. Where this comes from</span></button
-                ><button type="button" class="stat"
-                  ><span>Incline</span><span class="digit">0.0 %</span><span class="sr">, entered</span
                   ><span class="sr">. Where this comes from</span></button
                 ><button type="button" class="stat"
                   ><span>Climbed on course</span><span class="digit">31 m</span><span class="sr">, course data</span
@@ -331,7 +328,7 @@
             ><span class="sr">. Open the whole field</span></button
           ><div class="nums"
             ><button type="button" class="stat" aria-expanded="false"
-              ><span class="digit">5:46</span><span class="stat__name">Pace /km <span class="sr">, calculated</span></span
+              ><span class="digit">5:46</span><span class="stat__name">Est. pace /km <span class="sr">, calculated</span></span
               ><span class="sr">. Where this comes from</span></button
             ><button type="button" class="stat" aria-expanded="false"
               ><span class="digit">1.84</span><span class="stat__name">Km left <span class="sr">, calculated</span></span
@@ -383,7 +380,7 @@
             ><div><dt>of 8</dt><dd>3rd</dd></div
             ><div><dt>Mateo ahead</dt><dd>4.2</dd></div
             ><div><dt>Km left</dt><dd>1.84</dd></div
-            ><div><dt>Pace /km</dt><dd>5:46</dd></div
+            ><div><dt>Est. pace /km</dt><dd>5:46</dd></div
             ><div
               ><dt><span class="sr">Heart rate, </span>simulated</dt><dd>152</dd></div
             ></dl
@@ -404,14 +401,6 @@
                 <rect x="14" y="3" width="5" height="18" rx="1"></rect>
                 <rect x="5" y="3" width="5" height="18" rx="1"></rect></svg
               ><span>Pause run</span></button
-            ><div class="keys__group keys__group--speed" role="group" aria-label="Speed on your console"
-              ><button type="button" class="btn keys__step" aria-label="0.5 slower">−0.5</button
-              ><button type="button" class="btn keys__step" aria-label="0.1 slower">−0.1</button
-              ><button type="button" class="btn keys__speed" data-go="../../dialogs/speed-panel/default.html"
-                ><span class="sr">Console speed </span><span class="digit">10.4 <small>km/h</small></span
-                ><span class="sr">, entered</span><span class="sr">. More speeds and incline</span></button
-              ><button type="button" class="btn keys__step" aria-label="0.1 faster">+0.1</button
-              ><button type="button" class="btn keys__step" aria-label="0.5 faster">+0.5</button></div
             ><div class="keys__group"
               ><button type="button" class="btn btn--icon" aria-label="Music" data-go="../../dialogs/music-panel/default.html"
                 ><svg

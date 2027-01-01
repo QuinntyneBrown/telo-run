@@ -7,7 +7,7 @@
     <meta name="mock:kind" content="page" />
     <meta name="mock:screen" content="home" />
     <meta name="mock:state" content="change-ghost" />
-    <meta name="mock:requirements" content="L2-001 L2-002 L2-004 L2-005 L2-010 L2-028 L2-037 L2-041 L2-087 L2-092 L2-098 L2-100 L2-112" />
+    <meta name="mock:requirements" content="L2-001 L2-002 L2-004 L2-005 L2-028 L2-037 L2-041 L2-087 L2-092 L2-098 L2-100 L2-112 L2-115" />
     <meta name="mock:design" content="run/change-ghost" />
     <meta name="description" content="Home, change ghost: 5 km race." />
     <link rel="stylesheet" href="../../assets/tokens.css" />
@@ -159,7 +159,7 @@
           ><div class="band__ask"
             ><div
               ><h1>5 km race</h1
-              ><p class="band__sub">10.4 km/h, against your run of 31 Dec<span class="band__link">Band: simulated</span></p></div
+              ><p class="band__sub">Against your run of 31 Dec<span class="band__link">Band: simulated</span></p></div
             ><div class="band__acts"
               ><button type="button" class="btn btn--go btn--big" data-go="../../pages/countdown/countdown-ghost.html">Start</button
               ><button type="button" class="btn btn--quiet" aria-expanded="true">Close</button></div
@@ -180,74 +180,11 @@
               ><label class="pick__opt"><input type="radio" name="field-2" value="ghost" checked="" />My last run</label
               ><label class="pick__opt"><input type="radio" name="field-2" value="both" />Both</label
               ><label class="pick__opt"><input type="radio" name="field-2" value="none" />Nobody</label></fieldset
-            ><div
-              ><h2>Speed on your console</h2
-              ><div class="speed" role="group" aria-label="Speed on your console"
-                ><button type="button" class="btn speed__btn" aria-label="0.5 slower"
-                  ><svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-minus"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path></svg
-                  >0.5</button
-                ><button type="button" class="btn speed__btn" aria-label="0.1 slower"
-                  ><svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-minus"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path></svg
-                  >0.1</button
-                ><output class="speed__value num" aria-live="polite">10.4<small>km/h</small></output
-                ><button type="button" class="btn speed__btn" aria-label="0.1 faster"
-                  ><svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-plus"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5v14"></path></svg
-                  >0.1</button
-                ><button type="button" class="btn speed__btn" aria-label="0.5 faster"
-                  ><svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-plus"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5v14"></path></svg
-                  >0.5</button
-                ></div
-              ></div
+            ><fieldset class="pick"
+              ><legend class="pick__legend">Their pace</legend
+              ><label class="pick__opt"><input type="radio" name="field-pace" value="walk" />Walk</label
+              ><label class="pick__opt"><input type="radio" name="field-pace" value="steady" checked="" />Jog</label
+              ><label class="pick__opt"><input type="radio" name="field-pace" value="brisk" />Run</label></fieldset
             ><div style="align-self: end"
               ><button type="button" class="btn btn--quiet" data-go="../../pages/race-setup/default.html" style="padding-inline: 0px"
                 >More distances, levels and past runs</button

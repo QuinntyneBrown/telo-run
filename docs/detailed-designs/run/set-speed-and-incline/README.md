@@ -1,5 +1,9 @@
 # Set speed and incline
 
+> **Replaced on 1 January 2027.** The owner ruled out every treadmill setting. The runner's steps move them: see
+> [ADR 0006](../../../adr/0006-steps-move-the-runner.md) and
+> [L2-115](../../../specs/L2.md#l2-115-the-runners-own-steps-move-them). What follows is kept as history.
+
 ## Overview
 
 Telo Run has no link to the treadmill. The runner reads the speed and incline on the console and sets
