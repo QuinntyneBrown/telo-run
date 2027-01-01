@@ -132,7 +132,7 @@ The [issues guide](docs/issues/README.md) explains the viewer and how to add an 
 
 ## Testing
 
-From the repository root, these run every required check of the issues viewer, the course, the mocks and the app:
+From the repository root, these run every required check of the issues viewer, the course, the mocks, the design system and the app:
 
 ```sh
 npm ci
@@ -173,6 +173,7 @@ The [test rules](AGENTS.md#test-rules) apply to every change.
 | [frontend/](frontend/) | The app: an Angular workspace with the application and six libraries in `frontend/projects/` |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [tools/mocks/](tools/mocks/) | Tests of the HTML mocks and their comparison with the design |
+| [tools/design-system/](tools/design-system/) | Builder and tests of the design system's pages |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
 
@@ -194,6 +195,7 @@ The [test rules](AGENTS.md#test-rules) apply to every change.
 - [Agent instructions](AGENTS.md): conventions, issue tracking, definition of done and delivery
 - [Designs](docs/designs.md): link to the Magic Patterns file, which needs an account with access
 - [Mocks](docs/mocks/README.md): every screen and state as HTML. Open `docs/mocks/index.html`
+- [Design system](docs/design-system/README.md): tokens, components and patterns. Open `docs/design-system/index.html`
 
 ## Contributing
 

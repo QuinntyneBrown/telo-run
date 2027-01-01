@@ -1,0 +1,50 @@
+/* Written by tools/design-system/build.mjs. An example on a page draws its h1 as an h2, with these styles of components.css. */
+.telo h2.ds-h1,
+.telo h2,
+.telo h3 {
+  margin: 0;
+  font-weight: var(--font-weight-heading);
+  font-stretch: var(--font-stretch-wide);
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+.telo h2.ds-h1 {
+  font-size: var(--font-size-2xl);
+}
+.telo .band h2.ds-h1 {
+  font-size: clamp(2.5rem, 7.6vh, 5.5rem);
+  line-height: var(--line-height-flat);
+}
+.telo .band--count h2.ds-h1 {
+  font-size: clamp(1.625rem, 5.4vh, 4rem);
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .telo .band--count h2.ds-h1 {
+    font-size: 4.6vw;
+  }
+}
+@media (max-width: 767px) {
+  .telo .band h2.ds-h1 {
+    font-size: 2.25rem;
+  }
+}
+@media (max-width: 767px) {
+  .telo .band--count h2.ds-h1 {
+    font-size: var(--font-size-lg);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .telo .band h2.ds-h1 {
+    font-size: 2rem;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .telo .band--count h2.ds-h1 {
+    font-size: var(--font-size-lg);
+  }
+}
+.telo .done__words h2.ds-h1 {
+  font-size: clamp(1.5rem, 4.6vh, 3.5rem);
+  line-height: 1.08;
+}

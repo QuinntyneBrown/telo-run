@@ -10,6 +10,7 @@
     "test:course": "node --test \"tools/course/tests/*.test.mjs\"",
     "test:e2e": "playwright test -c tools/issues-viewer/playwright.config.mjs",
     "test:mocks": "playwright test -c tools/mocks/playwright.config.mjs",
+    "design-system": "node tools/design-system/build.mjs",
     "test:design-system": "playwright test -c tools/design-system/playwright.config.mjs",
     "mocks:compare": "node tools/mocks/compare.mjs",
     "test:app": "npm --prefix frontend run verify"

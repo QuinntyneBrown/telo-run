@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skip link · Telo Run design system</title>
+<meta name="description" content="Jumps over the menu. It shows when it has the focus.">
+<link rel="icon" href="../../design-rounds/approved/brand/logo-small.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../../mocks/assets/pictures.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand"><a href="../index.html">Telo Run</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Night</button></div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Colour</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Icons</a></li>
+      <li><a href="../foundations/theming.html">Themes</a></li>
+      <li><a href="../foundations/responsive.html">Screens</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Words</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/start-choice.html">Start choice</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/disclosure.html">One step deeper</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/choice-group.html">Choice group</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/app-bar.html">App bar</a></li>
+      <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/page-layout.html">Page layout</a></li>
+      <li><a href="../components/race-setup.html">Race page</a></li>
+      <li><a href="../components/run-frame.html">Run screen</a></li>
+      <li><a href="../components/course-scene.html">Course</a></li>
+      <li><a href="../components/run-message.html">Message during a run</a></li>
+      <li><a href="../components/course-line.html">Course line</a></li>
+      <li><a href="../components/place-block.html">Your block</a></li>
+      <li><a href="../components/stat.html">Run figure</a></li>
+      <li><a href="../components/countdown.html">Countdown</a></li>
+      <li><a href="../components/start-panel.html">Start</a></li>
+      <li><a href="../components/run-panel.html">Run panel</a></li>
+      <li><a href="../components/question.html">Source of a number</a></li>
+      <li><a href="../components/field-list.html">The field</a></li>
+      <li><a href="../components/player.html">Music player</a></li>
+      <li><a href="../components/result-header.html">Result</a></li>
+      <li><a href="../components/figures.html">Figures</a></li>
+      <li><a href="../components/source-label.html">Source label</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/playlist-entry.html">Playlist entry</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/chart.html">Chart</a></li>
+      <li><a href="../components/connection-state.html">Band state</a></li>
+      <li><a href="../components/steps.html">Steps</a></li>
+      <li><a href="../components/tag.html">Tag</a></li>
+      <li><a href="../components/keyboard-key.html">Keyboard key</a></li>
+      <li><a href="../components/log.html">Log</a></li>
+      <li><a href="../components/note.html">Note</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Page problem</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/logo.html">Logo</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/run-screen.html">The run</a></li>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and waiting</a></li>
+      <li><a href="../patterns/empty-error.html">Empty and broken</a></li>
+      <li><a href="../patterns/navigation.html">Getting around</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and panels</a></li>
+      <li><a href="../patterns/data.html">Lists, tables and charts</a></li>
+      <li><a href="../patterns/notifications.html">Messages</a></li>
+      <li><a href="../patterns/content-tone.html">Words and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Navigation</p>
+      <h1>Skip link</h1>
+      <p class="ds-lead">Jumps over the menu. It shows when it has the focus.</p>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>The first stop of the Tab key on every page. This page has one too: press Tab.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none">Skip to content</a></div><span class="ds-callout" aria-hidden="true">1</span></figure>
+        <ol class="ds-anatomy__list">
+          <li data-part=".skip-link"><div><b>Link</b><small>In the top left corner, over everything</small></div></li>
+        </ol></div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <p>There is one.</p>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>One size.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col">With the focus</th></tr></thead><tbody>
+        <tr><th scope="row">Link</th><td><div class="telo"><a class="skip-link" href="#main" style="position: static; clip-path: none" data-state="focus">Skip to content</a></div></td></tr>
+      </tbody></table></div>      <ul>
+        <li>Without the focus it cannot be seen, and screen readers still find it.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+      <ul>
+        <li>The same at every size.</li>
+      </ul>
+
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
+
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role</h3><p>A link to <code>#main</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Shows it, first of all</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Moves to the content</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3><p>The ring lies 6 px inside its edge, because it stands in the corner.</p>
+      <h3>Names</h3><p>Its words.</p>
+      <h3>Contrast</h3>
+      <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div></div></div></div>
+      <h3>Movement</h3><p>Nothing moves.</p>
+      <h3>Touch</h3><p>Made for the keyboard.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>“Skip to content”.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont"><figure class="ds-do"><figcaption>Make it the first link of the page</figcaption></figure>
+        <figure class="ds-dont"><figcaption>Hide it with <code>display: none</code>: the keyboard could not reach it</figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Sets, Token, By day, At night"><table class="ds-table"><thead><tr><th scope="col">Sets</th><th scope="col">Token</th><th scope="col">By day</th><th scope="col">At night</th></tr></thead><tbody>
+        <tr><td>font</td><td><code>--font-family-sans</code></td><td colspan="2"><span data-token="--font-family-sans"></span></td></tr>
+        <tr><td>font</td><td><code>--font-size-md</code></td><td colspan="2"><span data-token="--font-size-md"></span></td></tr>
+        <tr><td>padding</td><td><code>--space-3</code></td><td colspan="2"><span data-token="--space-3"></span></td></tr>
+        <tr><td>padding</td><td><code>--space-4</code></td><td colspan="2"><span data-token="--space-4"></span></td></tr>
+        <tr><td>z-index</td><td><code>--z-skip</code></td><td colspan="2"><span data-token="--z-skip"></span></td></tr>
+        <tr><td>outline</td><td><code>--focus-ring-width</code></td><td colspan="2"><span data-token="--focus-ring-width"></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr>
+        <tr><td>outline</td><td><code>--color-focus-ring</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <p>The examples above hold the markup. These are all its classes.</p>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
+        <tr><td><code>.skip-link</code></td><td>The link</td><td>407</td></tr>
+      </tbody></table></div>
+      <details class="ds-example__code"><summary>All its styles, 2 rules</summary><pre><code>.skip-link {
+  position: absolute;
+  z-index: var(--z-skip);
+  top: 0;
+  left: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-default);
+  font: 650 var(--font-size-md) / 1.2 var(--font-family-sans);
+  clip-path: inset(50%);
+}
+.skip-link:focus {
+  clip-path: none;
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -6px;
+}</code></pre></details>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>In 407 of the 407 mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/home/change.html">Home</a>, 16 states</li>
+        <li><a href="../../mocks/dialogs/height-and-weight/default.html">Height and weight, from Home</a>, 6 states</li>
+        <li><a href="../../mocks/dialogs/recover-run/default.html">Your run is safe</a>, 2 states</li>
+        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 12 states</li>
+        <li><a href="../../mocks/pages/race-setup/distance.html">Race setup</a>, 21 states</li>
+        <li><a href="../../mocks/notifications/race-setup-messages/info.html">Messages on Race setup</a>, 4 states</li>
+        <li><a href="../../mocks/pages/countdown/countdown-8.html">Countdown</a>, 13 states</li>
+        <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
+        <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
+        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
+        <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
+        <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
+        <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/camera-panel/default.html">Camera</a>, 3 states</li>
+        <li><a href="../../mocks/dialogs/source-panel/default.html">Where a number comes from</a>, 5 states</li>
+        <li><a href="../../mocks/dialogs/end-run/end-free.html">End the run?</a>, 7 states</li>
+        <li><a href="../../mocks/dialogs/leave-run/default.html">Leave and end this run?</a>, 1 state</li>
+        <li><a href="../../mocks/notifications/run-messages/overtaken.html">Messages during a run</a>, 21 states</li>
+        <li><a href="../../mocks/pages/results/details.html">Results</a>, 26 states</li>
+        <li><a href="../../mocks/dialogs/first-height-and-weight/default.html">Height and weight, after the first run</a>, 2 states</li>
+        <li><a href="../../mocks/dialogs/calories-source/default.html">How calories are estimated</a>, 2 states</li>
+        <li><a href="../../mocks/dialogs/match-console/default.html">What does your console say?</a>, 6 states</li>
+        <li><a href="../../mocks/notifications/results-messages/mixed-sources.html">Messages on Results</a>, 10 states</li>
+        <li><a href="../../mocks/pages/progress/more.html">Progress</a>, 15 states</li>
+        <li><a href="../../mocks/pages/runs/older.html">Runs and bests</a>, 11 states</li>
+        <li><a href="../../mocks/notifications/runs-messages/success.html">Messages on Runs and bests</a>, 4 states</li>
+        <li><a href="../../mocks/pages/weight/history.html">Weight</a>, 11 states</li>
+        <li><a href="../../mocks/dialogs/add-weight/same-date.html">Add a weight</a>, 8 states</li>
+        <li><a href="../../mocks/dialogs/edit-weight/default.html">Change this weight</a>, 2 states</li>
+        <li><a href="../../mocks/dialogs/goal-weight/default.html">Your goal weight</a>, 4 states</li>
+        <li><a href="../../mocks/notifications/weight-messages/deleted.html">Messages on Weight</a>, 4 states</li>
+        <li><a href="../../mocks/pages/music/video.html">Music</a>, 11 states</li>
+        <li><a href="../../mocks/dialogs/youtube-consent/default.html">Play from YouTube?</a>, 1 state</li>
+        <li><a href="../../mocks/dialogs/rename-entry/default.html">Rename this entry</a>, 2 states</li>
+        <li><a href="../../mocks/notifications/music-messages/removed.html">Messages on Music</a>, 7 states</li>
+        <li><a href="../../mocks/pages/band/connecting.html">Heart rate band</a>, 14 states</li>
+        <li><a href="../../mocks/dialogs/recording-note/default.html">Add a note to the recording</a>, 1 state</li>
+        <li><a href="../../mocks/notifications/band-messages/not-in-list.html">Messages on Heart rate band</a>, 8 states</li>
+        <li><a href="../../mocks/pages/settings/you.html">Settings</a>, 11 states</li>
+        <li><a href="../../mocks/dialogs/settings-height-and-weight/default.html">Height and weight, from Settings</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/export-data/default.html">Export your data</a>, 1 state</li>
+        <li><a href="../../mocks/dialogs/import-data/default.html">Bring in a file</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/delete-data/default.html">Delete everything</a>, 4 states</li>
+        <li><a href="../../mocks/notifications/settings-messages/imported.html">Messages on Settings</a>, 6 states</li>
+        <li><a href="../../mocks/pages/safety-and-help/shortcuts.html">Safety and help</a>, 8 states</li>
+        <li><a href="../../mocks/notifications/help-messages/success.html">Messages on Safety and help</a>, 1 state</li>
+        <li><a href="../../mocks/pages/privacy/default.html">Privacy</a>, 1 state</li>
+        <li><a href="../../mocks/pages/problems/run-elsewhere.html">Problems</a>, 6 states</li>
+      </ul>
+      <p>Nothing had to change.</p>
+      <p>Still to check: a screen reader, real devices and other browsers, as for every component.</p>
+    </section>
+
+    <footer class="ds-footer"><span>Taken from <a href="../../mocks/index.html">the mocks</a> of the approved design</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

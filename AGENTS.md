@@ -93,13 +93,13 @@ There is no CI yet.
 | [docs/estimates/](docs/estimates/README.md) | Effort and completion of each detailed design. The journey estimates are derived from them |
 | [docs/designs.md](docs/designs.md) | The approved design in Magic Patterns: frames, states and checks. Build only from this version |
 | [docs/mocks/](docs/mocks/README.md) | HTML mocks of every screen and state of the approved design, with a gallery, a manifest and the pinned captures |
-| [docs/design-system/](docs/design-system/README.md) | Design system: tokens and components taken from the mocks, which load them |
+| [docs/design-system/](docs/design-system/README.md) | Design system: tokens, components and patterns taken from the mocks, which load them. Open `index.html` |
 | [docs/design-rounds/](docs/design-rounds/) | Brand files and pictures of the [approved version](docs/design-rounds/approved/README.md), the superseded rounds, and the [scoreboard](docs/design-rounds/scoreboard.md) |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [tools/mocks/](tools/mocks/) | Browser tests of the mocks, and their comparison with the approved design |
-| [tools/design-system/](tools/design-system/) | Browser tests of the design system |
+| [tools/design-system/](tools/design-system/) | Builder of the design system's pages, their words, and their browser tests |
 | [package.json](package.json) | Commands for the whole repository. The app has its own in `frontend/` |
 | [frontend/](frontend/) | Angular workspace: the application `run` and the libraries `domain`, `api`, `components`, `infrastructure`, `music` and `world` in `frontend/projects/`, browser tests in `frontend/e2e/`, and rule checks in `frontend/tools/checks/` |
 | [tools/blender/](tools/blender/README.md) | Blender scripts that build the runners' files, their sources and licences |
@@ -135,7 +135,8 @@ Run these from the repository root. The app needs Node.js 24.15 or later, or 22.
 | `npm run issues` | Browse the issues at `http://127.0.0.1:4321`. Needs no install; `PORT` changes the port |
 | `npm run test:course` | Check the course data against its sources, with the evidence behind it |
 | `npm run test:mocks` | Run only the mocks' tests: coverage, keyboard, focus, dialogs, notifications, accessibility and every size |
-| `npm run test:design-system` | Run only the design system's tests: one source for every value, contrast and the exported tokens |
+| `npm run design-system` | Write the pages of the [design system](docs/design-system/README.md#update) again from the mocks and its styles |
+| `npm run test:design-system` | Run only the design system's tests: one source for every value, every page in both themes and sizes, contrast and the exported tokens |
 | `npm run mocks:compare` | Compare the mocks with the pinned captures of the design. See [the mocks](docs/mocks/README.md#checks) |
 | `npm run test:server`, `npm run test:e2e` | Run only the issues viewer's server tests, or only its Playwright tests |
 

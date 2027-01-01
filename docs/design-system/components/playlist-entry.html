@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist entry · Telo Run design system</title>
+<meta name="description" content="One video of your playlist, with everything you can do to it.">
+<link rel="icon" href="../../design-rounds/approved/brand/logo-small.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../../mocks/assets/pictures.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand"><a href="../index.html">Telo Run</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Night</button></div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Colour</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Icons</a></li>
+      <li><a href="../foundations/theming.html">Themes</a></li>
+      <li><a href="../foundations/responsive.html">Screens</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Words</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/start-choice.html">Start choice</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/disclosure.html">One step deeper</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/choice-group.html">Choice group</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/app-bar.html">App bar</a></li>
+      <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/page-layout.html">Page layout</a></li>
+      <li><a href="../components/race-setup.html">Race page</a></li>
+      <li><a href="../components/run-frame.html">Run screen</a></li>
+      <li><a href="../components/course-scene.html">Course</a></li>
+      <li><a href="../components/run-message.html">Message during a run</a></li>
+      <li><a href="../components/course-line.html">Course line</a></li>
+      <li><a href="../components/place-block.html">Your block</a></li>
+      <li><a href="../components/stat.html">Run figure</a></li>
+      <li><a href="../components/countdown.html">Countdown</a></li>
+      <li><a href="../components/start-panel.html">Start</a></li>
+      <li><a href="../components/run-panel.html">Run panel</a></li>
+      <li><a href="../components/question.html">Source of a number</a></li>
+      <li><a href="../components/field-list.html">The field</a></li>
+      <li><a href="../components/player.html">Music player</a></li>
+      <li><a href="../components/result-header.html">Result</a></li>
+      <li><a href="../components/figures.html">Figures</a></li>
+      <li><a href="../components/source-label.html">Source label</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/playlist-entry.html">Playlist entry</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/chart.html">Chart</a></li>
+      <li><a href="../components/connection-state.html">Band state</a></li>
+      <li><a href="../components/steps.html">Steps</a></li>
+      <li><a href="../components/tag.html">Tag</a></li>
+      <li><a href="../components/keyboard-key.html">Keyboard key</a></li>
+      <li><a href="../components/log.html">Log</a></li>
+      <li><a href="../components/note.html">Note</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Page problem</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/logo.html">Logo</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/run-screen.html">The run</a></li>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and waiting</a></li>
+      <li><a href="../patterns/empty-error.html">Empty and broken</a></li>
+      <li><a href="../patterns/navigation.html">Getting around</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and panels</a></li>
+      <li><a href="../patterns/data.html">Lists, tables and charts</a></li>
+      <li><a href="../patterns/notifications.html">Messages</a></li>
+      <li><a href="../patterns/content-tone.html">Words and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data</p>
+      <h1>Playlist entry</h1>
+      <p class="ds-lead">One video of your playlist, with everything you can do to it.</p>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Order is changed with buttons and not by dragging, so it works with one finger and with the keyboard.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div style="flex: 1 1 100%; min-width: 0"><ul><li class="track"><button type="button" class="btn btn--icon" aria-label="Play Default video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><span class="item__main"><span class="item__title">Default video</span></span><span class="track__acts"><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Default video up" disabled=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"> <path d="m5 12 7-7 7 7"></path> <path d="M12 19V5"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Default video down"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"> <path d="M12 5v14"></path> <path d="m19 12-7 7-7-7"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Rename Default video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path> <path d="m15 5 4 4"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Remove Default video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true"> <path d="M10 11v6"></path> <path d="M14 11v6"></path> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path> <path d="M3 6h18"></path> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></span></li></ul></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure>
+        <ol class="ds-anatomy__list">
+          <li data-part=".btn"><div><b>Play</b><small></small></div></li>
+          <li data-part=".item__main"><div><b>Name</b><small>Yours, if you gave one</small></div></li>
+          <li data-part=".track__acts"><div><b>Buttons</b><small>Up, down, rename, remove</small></div></li>
+        </ol></div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><ul><li class="track"><button type="button" class="btn btn--icon" aria-label="Play Default video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><span class="item__main"><span class="item__title">Default video</span></span><span class="track__acts"><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Default video up" disabled=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"> <path d="m5 12 7-7 7 7"></path> <path d="M12 19V5"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Default video down"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"> <path d="M12 5v14"></path> <path d="m19 12-7 7-7-7"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Rename Default video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path> <path d="m15 5 4 4"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Remove Default video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true"> <path d="M10 11v6"></path> <path d="M14 11v6"></path> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path> <path d="M3 6h18"></path> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></span></li></ul></div></div></div></div>
+        <div class="ds-example__caption"><span>First: it cannot go up</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;li class=&quot;track&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn--icon&quot; aria-label=&quot;Play Default video&quot;&gt;
+    &lt;svg class=&quot;lucide lucide-play&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class=&quot;item__main&quot;&gt;&lt;span class=&quot;item__title&quot;&gt;Default video&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;track__acts&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Move Default video up&quot; disabled&gt;
+      &lt;svg class=&quot;lucide lucide-arrow-up&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Move Default video down&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-arrow-down&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Rename Default video&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-pencil&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Remove Default video&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-trash2 lucide-trash-2&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/span&gt;
+&lt;/li&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><ul><li class="track"><button type="button" class="btn btn--icon" aria-label="Play Long run mix"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><span class="item__main"><span class="item__title">Long run mix</span></span><span class="track__acts"><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Long run mix up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"> <path d="m5 12 7-7 7 7"></path> <path d="M12 19V5"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Long run mix down" disabled=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"> <path d="M12 5v14"></path> <path d="m19 12-7 7-7-7"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Rename Long run mix"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path> <path d="m15 5 4 4"></path></svg></button><button type="button" class="btn btn--quiet btn--icon" aria-label="Remove Long run mix"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true"> <path d="M10 11v6"></path> <path d="M14 11v6"></path> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path> <path d="M3 6h18"></path> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></span></li></ul></div></div></div></div>
+        <div class="ds-example__caption"><span>Last: it cannot go down</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;li class=&quot;track&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn--icon&quot; aria-label=&quot;Play Long run mix&quot;&gt;
+    &lt;svg class=&quot;lucide lucide-play&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class=&quot;item__main&quot;&gt;&lt;span class=&quot;item__title&quot;&gt;Long run mix&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;track__acts&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Move Long run mix up&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-arrow-up&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Move Long run mix down&quot; disabled&gt;
+      &lt;svg class=&quot;lucide lucide-arrow-down&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Rename Long run mix&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-pencil&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Remove Long run mix&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-trash2 lucide-trash-2&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/span&gt;
+&lt;/li&gt;</code></pre></details></div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>At least 76 px high.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/music/playlist.html" title="Playlist at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Playlist. 1280 × 800. <a href="../../mocks/pages/music/playlist.html">Open<span class="sr"> pages/music/playlist</span></a></figcaption></figure></div>      <ul>
+        <li>A button that cannot work here is off and stays in its place.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+      <ul>
+        <li>Below 576 px the buttons go under the name, at the right.</li>
+      </ul>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 360; --h: 800; --span: 3"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/music/playlist.html" title="pages/music/playlist at 360 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>360 × 800. <a href="../../mocks/pages/music/playlist.html">Open<span class="sr"> pages/music/playlist</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 768; --h: 1024; --span: 4"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/music/playlist.html" title="pages/music/playlist at 768 × 1024" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>768 × 1024. <a href="../../mocks/pages/music/playlist.html">Open<span class="sr"> pages/music/playlist</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/music/playlist.html" title="pages/music/playlist at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>1280 × 800. <a href="../../mocks/pages/music/playlist.html">Open<span class="sr"> pages/music/playlist</span></a></figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
+
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role</h3><p>An <code>li</code> with buttons.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves to the next one. The focus ring shows where you are</td></tr>
+        <tr><td><kbd>Enter</kbd> <kbd>/</kbd> <kbd>Space</kbd></td><td>Presses it</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3><p>The ring of 3 px stands 3 px off the edge: ink by day, white at night.</p>
+      <h3>Names</h3><p>Each button names the video: “Move Default video down”.</p>
+      <h3>Contrast</h3>
+      <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">A button that is off</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">A button that is off</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div></div></div></div>
+      <h3>Movement</h3><p>Nothing moves.</p>
+      <h3>Touch</h3><p>52 px each.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Without a name of yours: “Video 2”.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont"><figure class="ds-do"><figcaption>Offer Undo after removing</figcaption></figure>
+        <figure class="ds-dont"><figcaption>Ask before removing: Undo is enough</figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Sets, Token, By day, At night"><table class="ds-table"><thead><tr><th scope="col">Sets</th><th scope="col">Token</th><th scope="col">By day</th><th scope="col">At night</th></tr></thead><tbody>
+        <tr><td>gap</td><td><code>--space-1</code></td><td colspan="2"><span data-token="--space-1"></span></td></tr>
+        <tr><td>gap</td><td><code>--space-3</code></td><td colspan="2"><span data-token="--space-3"></span></td></tr>
+        <tr><td>box-shadow</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <p>The examples above hold the markup. These are all its classes.</p>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
+        <tr><td><code>.track</code></td><td>The entry</td><td>9</td></tr>
+        <tr><td><code>.track--on</code></td><td>It plays now</td><td>none</td></tr>
+        <tr><td><code>.track__acts</code></td><td>Its buttons</td><td>9</td></tr>
+      </tbody></table></div>
+      <details class="ds-example__code"><summary>All its styles, 4 rules</summary><pre><code>.track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 76px;
+  padding: 10px 0;
+}
+.track--on {
+  box-shadow: inset 6px 0 0 var(--color-accent);
+  padding-left: 18px;
+}
+.track__acts {
+  display: flex;
+  gap: var(--space-1);
+}
+@media (max-width: 575px) {
+  .track__acts {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}</code></pre></details>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>In 9 of the 407 mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/music/playlist.html">Music</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/rename-entry/default.html">Rename this entry</a>, 2 states</li>
+        <li><a href="../../mocks/notifications/music-messages/removed.html">Messages on Music</a>, 3 states</li>
+      </ul>
+      <p>Changed or left open: <code>track--on</code>, a pink edge for the entry that plays, has a style in the approved design and is in no mock.</p>
+      <p>Still to check: the look of the entry that plays: no screen shows it. a screen reader, real devices and other browsers, as for every component.</p>
+    </section>
+
+    <footer class="ds-footer"><span>Taken from <a href="../../mocks/index.html">the mocks</a> of the approved design</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button · Telo Run design system</title>
+<meta name="description" content="Does something. One button on a screen is pink: your next move.">
+<link rel="icon" href="../../design-rounds/approved/brand/logo-small.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../../mocks/assets/pictures.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand"><a href="../index.html">Telo Run</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Night</button></div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Colour</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Icons</a></li>
+      <li><a href="../foundations/theming.html">Themes</a></li>
+      <li><a href="../foundations/responsive.html">Screens</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Words</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/start-choice.html">Start choice</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/disclosure.html">One step deeper</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/choice-group.html">Choice group</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/app-bar.html">App bar</a></li>
+      <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/page-layout.html">Page layout</a></li>
+      <li><a href="../components/race-setup.html">Race page</a></li>
+      <li><a href="../components/run-frame.html">Run screen</a></li>
+      <li><a href="../components/course-scene.html">Course</a></li>
+      <li><a href="../components/run-message.html">Message during a run</a></li>
+      <li><a href="../components/course-line.html">Course line</a></li>
+      <li><a href="../components/place-block.html">Your block</a></li>
+      <li><a href="../components/stat.html">Run figure</a></li>
+      <li><a href="../components/countdown.html">Countdown</a></li>
+      <li><a href="../components/start-panel.html">Start</a></li>
+      <li><a href="../components/run-panel.html">Run panel</a></li>
+      <li><a href="../components/question.html">Source of a number</a></li>
+      <li><a href="../components/field-list.html">The field</a></li>
+      <li><a href="../components/player.html">Music player</a></li>
+      <li><a href="../components/result-header.html">Result</a></li>
+      <li><a href="../components/figures.html">Figures</a></li>
+      <li><a href="../components/source-label.html">Source label</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/playlist-entry.html">Playlist entry</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/chart.html">Chart</a></li>
+      <li><a href="../components/connection-state.html">Band state</a></li>
+      <li><a href="../components/steps.html">Steps</a></li>
+      <li><a href="../components/tag.html">Tag</a></li>
+      <li><a href="../components/keyboard-key.html">Keyboard key</a></li>
+      <li><a href="../components/log.html">Log</a></li>
+      <li><a href="../components/note.html">Note</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Page problem</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/logo.html">Logo</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/run-screen.html">The run</a></li>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and waiting</a></li>
+      <li><a href="../patterns/empty-error.html">Empty and broken</a></li>
+      <li><a href="../patterns/navigation.html">Getting around</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and panels</a></li>
+      <li><a href="../patterns/data.html">Lists, tables and charts</a></li>
+      <li><a href="../patterns/notifications.html">Messages</a></li>
+      <li><a href="../patterns/content-tone.html">Words and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Actions</p>
+      <h1>Button</h1>
+      <p class="ds-lead">Does something. One button on a screen is pink: your next move.</p>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>A button acts at once. To go to another page, use a link, which may look the same. Write on it what happens.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><button type="button" class="btn btn--go btn--big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"> <rect x="14" y="3" width="5" height="18" rx="1"></rect> <rect x="5" y="3" width="5" height="18" rx="1"></rect> </svg> Pause music</button></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span></figure>
+        <ol class="ds-anatomy__list">
+          <li data-part=".btn"><div><b>Ground</b><small>At least 52 px high, corners of 12 px, an edge of 2 px</small></div></li>
+          <li data-part="svg"><div><b>Icon</b><small>Before the words, and hidden from screen readers</small></div></li>
+          <li data-part=".btn"><div><b>Words</b><small>A verb, in weight 650. Long words wrap</small></div></li>
+        </ol></div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--go btn--big" style="justify-self: start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"> <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path> </svg> Play from YouTube</button></div></div></div>
+        <div class="ds-example__caption"><span>Next move: pink. One on a screen</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn--go btn--big&quot; style=&quot;justify-self: start&quot;&gt;
+  &lt;svg class=&quot;lucide lucide-play&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  Play from YouTube
+&lt;/button&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn">No music</button></div></div></div>
+        <div class="ds-example__caption"><span>Default: for every other action</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;No music&lt;/button&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--quiet">Change</button></div></div></div>
+        <div class="ds-example__caption"><span>Quiet: for what most people leave alone</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn--quiet&quot;&gt;Change&lt;/button&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--quiet btn--icon" aria-label="Close"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"> <path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></svg></button></div></div></div>
+        <div class="ds-example__caption"><span>Icon only: always with a name for screen readers</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn--quiet btn--icon&quot; aria-label=&quot;Close&quot;&gt;
+  &lt;svg class=&quot;lucide lucide-x&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--bad">Delete all data</button></div></div></div>
+        <div class="ds-example__caption"><span>The step that leads to a question about deleting</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn--bad&quot;&gt;Delete all data&lt;/button&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--bad-solid">Delete all 26 runs and 41 weights</button></div></div></div>
+        <div class="ds-example__caption"><span>The press that deletes, only inside that question</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn--bad-solid&quot;&gt;Delete all 26 runs and 41 weights&lt;/button&gt;</code></pre></details></div>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><button type="button" class="btn btn--go btn--big btn--full">Start</button></div></div></div></div>
+        <div class="ds-example__caption"><span>Full width: Start on the race page</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn--go btn--big btn--full&quot;&gt;Start&lt;/button&gt;</code></pre></details></div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <ul>
+        <li>52 px high on pages and in dialogs.</li>
+        <li>84 px for the next move of a page (<code>btn--big</code>).</li>
+        <li>64 px during a run, and 56 px on a screen narrower than 768 px. The run sets it, not a class.</li>
+        <li>44 px inside a note or a toast.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-matrix" role="group" aria-label="States"><table><thead><tr><th scope="col"><span class="sr">Variant</span></th><th scope="col">Rest</th><th scope="col">Pointer</th><th scope="col">Pressed</th><th scope="col">Focus</th></tr></thead><tbody>
+        <tr><th scope="row">Next move</th><td><div class="telo"><button type="button" class="btn btn--go btn--big">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="hover">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="active">Start</button></div></td><td><div class="telo"><button type="button" class="btn btn--go btn--big" data-state="focus">Start</button></div></td></tr>
+        <tr><th scope="row">Default</th><td><div class="telo"><button type="button" class="btn" data-state="">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="hover">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="active">Cancel</button></div></td><td><div class="telo"><button type="button" class="btn" data-state="focus">Cancel</button></div></td></tr>
+        <tr><th scope="row">Quiet</th><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="hover">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="active">Change</button></div></td><td><div class="telo"><button type="button" class="btn btn--quiet" data-state="focus">Change</button></div></td></tr>
+        <tr><th scope="row">Delete</th><td><div class="telo"><button type="button" class="btn btn--bad-solid" data-state="">Delete all 26 runs and 41 weights</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad-solid" data-state="hover">Delete all 26 runs and 41 weights</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad-solid" data-state="active">Delete all 26 runs and 41 weights</button></div></td><td><div class="telo"><button type="button" class="btn btn--bad-solid" data-state="focus">Delete all 26 runs and 41 weights</button></div></td></tr>
+      </tbody></table></div><div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--quiet btn--icon" aria-label="Move Default video up" disabled=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"> <path d="m5 12 7-7 7 7"></path> <path d="M12 19V5"></path></svg></button></div></div></div><div class="ds-example__caption"><span>Off: a dashed edge and quiet words, with the reason beside it</span></div></div>
+<div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><button type="button" class="btn btn--go" aria-busy="true" aria-disabled="true"><span class="spin" aria-hidden="true"></span>Connecting</button></div></div></div><div class="ds-example__caption"><span>Busy: the word says what is happening, and a second press does nothing</span></div></div>
+<div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="run ds-run"><button type="button" class="btn" aria-pressed="true">Automatic</button></div></div></div></div><div class="ds-example__caption"><span>Chosen, during a run: dark with a pink foot</span></div></div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+      <ul>
+        <li>Below 576 px the buttons of a dialog stand under each other, at full width.</li>
+        <li>During a run they grow with the height of the screen, so they can be read and hit from a metre away.</li>
+      </ul>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 360; --h: 800; --span: 3"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/add-weight/default.html" title="dialogs/add-weight/default at 360 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>360 × 800. <a href="../../mocks/dialogs/add-weight/default.html">Open<span class="sr"> dialogs/add-weight/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/add-weight/default.html" title="dialogs/add-weight/default at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>1280 × 800. <a href="../../mocks/dialogs/add-weight/default.html">Open<span class="sr"> dialogs/add-weight/default</span></a></figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>The next move is the same pink with ink words by day and at night. The others take their ground from the page.</p>
+      <div class="ds-themes"><div data-theme="light"><div class="telo"><button type="button" class="btn btn--go btn--big">Start</button> <button type="button" class="btn">Cancel</button></div></div><div data-theme="dark"><div class="telo"><button type="button" class="btn btn--go btn--big">Start</button> <button type="button" class="btn">Cancel</button></div></div></div>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role</h3><p>A <code>button</code> with <code>type="button"</code>, or a link that goes somewhere. A choice has <code>aria-pressed</code>, and a button that opens something has <code>aria-expanded</code>.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves to the next one. The focus ring shows where you are</td></tr>
+        <tr><td><kbd>Enter</kbd> <kbd>/</kbd> <kbd>Space</kbd></td><td>Presses it</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3><p>The ring of 3 px stands 3 px off the edge: ink by day, white at night.</p>
+      <h3>Names</h3><p>The words are the name. A button with only an icon has <code>aria-label</code>, with what it acts on: “Remove Default video”. A busy one has <code>aria-busy</code> and <code>aria-disabled</code>, so it keeps the focus.</p>
+      <h3>Contrast</h3>
+      <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Next move</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Under the pointer</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent-hover" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Default</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Off</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Delete</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid" data-min="4.5"></span></div><div class="ds-pair"><i class="ds-pair__mark"></i><span>Edge of the control</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Next move</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Under the pointer</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent-hover" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Default</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Off</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Delete</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-danger|--color-danger-solid" data-min="4.5"></span></div><div class="ds-pair"><i class="ds-pair__mark"></i><span>Edge of the control</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div></div></div></div>
+      <h3>Movement</h3><p>Its ground changes in 120 ms and it sinks by 1 px when pressed. With reduced motion both happen at once.</p>
+      <h3>Touch</h3><p>Never smaller than 44 px, and 56 px or more during a run.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Start with a verb: “Save weight”, “Delete everything”.</li>
+        <li>Say what happens, not “OK” or “Yes”.</li>
+        <li>Use sentence case without a full stop.</li>
+        <li>A busy button says what it does: “Connecting”.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="dialog__acts"><button type="button" class="btn btn--go">Save weight</button><button type="button" class="btn">Cancel</button></div></div></div></div><figcaption>One pink button, named after what it does</figcaption></figure>
+        <figure class="ds-dont"><figcaption>Two pink buttons side by side: nobody knows which is next</figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Sets, Token, By day, At night"><table class="ds-table"><thead><tr><th scope="col">Sets</th><th scope="col">Token</th><th scope="col">By day</th><th scope="col">At night</th></tr></thead><tbody>
+        <tr><td>font-size</td><td><code>--font-size-xl</code></td><td colspan="2"><span data-token="--font-size-xl"></span></td></tr>
+        <tr><td>font-weight</td><td><code>--font-weight-strong</code></td><td colspan="2"><span data-token="--font-weight-strong"></span></td></tr>
+        <tr><td>font-weight</td><td><code>--font-weight-number</code></td><td colspan="2"><span data-token="--font-weight-number"></span></td></tr>
+        <tr><td>font-stretch</td><td><code>--font-stretch-wide</code></td><td colspan="2"><span data-token="--font-stretch-wide"></span></td></tr>
+        <tr><td>font-stretch</td><td><code>--font-stretch-number</code></td><td colspan="2"><span data-token="--font-stretch-number"></span></td></tr>
+        <tr><td>line-height</td><td><code>--line-height-snug</code></td><td colspan="2"><span data-token="--line-height-snug"></span></td></tr>
+        <tr><td>padding, padding-inline</td><td><code>--space-1</code></td><td colspan="2"><span data-token="--space-1"></span></td></tr>
+        <tr><td>padding</td><td><code>--space-2</code></td><td colspan="2"><span data-token="--space-2"></span></td></tr>
+        <tr><td>gap, padding-inline</td><td><code>--space-3</code></td><td colspan="2"><span data-token="--space-3"></span></td></tr>
+        <tr><td>padding, padding-inline</td><td><code>--space-4</code></td><td colspan="2"><span data-token="--space-4"></span></td></tr>
+        <tr><td>border-radius</td><td><code>--radius-md</code></td><td colspan="2"><span data-token="--radius-md"></span></td></tr>
+        <tr><td>border</td><td><code>--border-width-control</code></td><td colspan="2"><span data-token="--border-width-control"></span></td></tr>
+        <tr><td>transition</td><td><code>--duration-fast</code></td><td colspan="2"><span data-token="--duration-fast"></span></td></tr>
+        <tr><td>min-height, min-width</td><td><code>--target-min</code></td><td colspan="2"><span data-token="--target-min"></span></td></tr>
+        <tr><td>min-width, min-height</td><td><code>--target-run-phone</code></td><td colspan="2"><span data-token="--target-run-phone"></span></td></tr>
+        <tr><td>min-width, min-height</td><td><code>--target-run</code></td><td colspan="2"><span data-token="--target-run"></span></td></tr>
+        <tr><td>min-height</td><td><code>--control-height-md</code></td><td colspan="2"><span data-token="--control-height-md"></span></td></tr>
+        <tr><td>min-height</td><td><code>--control-height-lg</code></td><td colspan="2"><span data-token="--control-height-lg"></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-surface-sunken</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td></tr>
+        <tr><td>color, background, border-color</td><td><code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td></tr>
+        <tr><td>border, border-color</td><td><code>--color-border-strong</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td></tr>
+        <tr><td>background, box-shadow</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+        <tr><td>background</td><td><code>--color-accent-hover</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-hover" data-swatch></i><span data-token="--color-accent-hover"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-hover" data-swatch></i><span data-token="--color-accent-hover"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-on-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-danger-fg</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-fg" data-swatch></i><span data-token="--color-danger-fg"></span></span></td></tr>
+        <tr><td>border-color</td><td><code>--color-danger-border</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-border" data-swatch></i><span data-token="--color-danger-border"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-border" data-swatch></i><span data-token="--color-danger-border"></span></span></td></tr>
+        <tr><td>background</td><td><code>--color-danger-solid</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-danger-solid" data-swatch></i><span data-token="--color-danger-solid"></span></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-on-danger</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-danger" data-swatch></i><span data-token="--color-fg-on-danger"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-danger" data-swatch></i><span data-token="--color-fg-on-danger"></span></span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <p>The examples above hold the markup. These are all its classes.</p>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
+        <tr><td><code>.btn</code></td><td>The button</td><td>386</td></tr>
+        <tr><td><code>.btn--bad</code></td><td>Leads to a question about deleting</td><td>15</td></tr>
+        <tr><td><code>.btn--bad-solid</code></td><td>Deletes</td><td>1</td></tr>
+        <tr><td><code>.btn--big</code></td><td>84 px high</td><td>118</td></tr>
+        <tr><td><code>.btn--full</code></td><td>As wide as its column</td><td>36</td></tr>
+        <tr><td><code>.btn--go</code></td><td>The next move</td><td>194</td></tr>
+        <tr><td><code>.btn--icon</code></td><td>Only an icon</td><td>191</td></tr>
+        <tr><td><code>.btn--quiet</code></td><td>Only underlined words</td><td>114</td></tr>
+      </tbody></table></div>
+      <details class="ds-example__code"><summary>All its styles, 56 rules</summary><pre><code>.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: var(--control-height-md);
+  padding: 10px 22px;
+  border: var(--border-width-control) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-default);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-snug);
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--duration-fast), transform var(--duration-fast);
+}
+.telo a.btn {
+  text-decoration: none;
+}
+.btn:is(:hover, [data-state='hover']) {
+  background: var(--color-bg-surface-sunken);
+}
+.btn:is(:active, [data-state='active']) {
+  transform: translateY(1px);
+}
+.btn--go {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-fg-on-accent);
+}
+.btn--go:is(:hover, [data-state='hover']) {
+  background: var(--color-accent-hover);
+}
+.btn--big {
+  min-height: var(--control-height-lg);
+  padding: 14px 36px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-number);
+  font-stretch: var(--font-stretch-wide);
+}
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.telo a.btn--quiet {
+  text-decoration: underline;
+}
+.btn--bad {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-fg);
+}
+.btn--bad-solid {
+  border-color: transparent;
+  background: var(--color-danger-solid);
+  color: var(--color-fg-on-danger);
+}
+.btn--bad-solid:is(:hover, [data-state='hover']) {
+  background: var(--color-fg-default);
+}
+.btn--icon {
+  min-width: 52px;
+  padding: 0;
+}
+.btn--full {
+  width: 100%;
+}
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  background: transparent;
+  color: var(--color-fg-muted);
+  cursor: not-allowed;
+}
+.note__acts .btn {
+  min-height: var(--target-min);
+  padding: 6px var(--space-4);
+}
+.toast .btn {
+  min-height: var(--target-min);
+  padding: 6px 14px;
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+.toast .btn--icon {
+  min-width: var(--target-min);
+  padding: 0;
+  border-color: transparent;
+}
+.dialog__acts .btn {
+  flex: 1 1 auto;
+}
+.run .band__acts &gt; .btn--go {
+  min-width: clamp(220px, 32vw, 620px);
+  min-height: max(84px, 13vh);
+}
+.run .band__acts &gt; .btn--big {
+  font-size: max(30px, 5.4vh);
+}
+.run .starts .btn {
+  flex-direction: column;
+  gap: 2px;
+  min-height: max(92px, 14.5vh);
+  padding: var(--space-2) var(--space-1);
+  font-size: max(18px, 2.6vh);
+}
+.starts .btn b {
+  font-size: max(40px, 6.6vh);
+  font-weight: var(--font-weight-number);
+  font-stretch: var(--font-stretch-number);
+  line-height: 0.95;
+}
+.run .btn {
+  min-width: var(--target-run);
+  min-height: var(--target-run);
+  padding: 6px var(--space-4);
+  font-size: var(--run-text);
+}
+.run .btn--quiet {
+  background: transparent;
+}
+.run .keys .btn {
+  min-height: max(64px, 8.6vh);
+}
+.run .btn--go.keys__pause {
+  background: var(--color-accent);
+  color: var(--color-fg-on-accent);
+}
+.run .btn[aria-pressed='true'] {
+  border-color: var(--color-fg-default);
+  background: var(--color-bg-inverse);
+  color: var(--color-fg-inverse);
+  box-shadow: inset 0 -7px 0 var(--color-accent);
+}
+.run .btn--icon {
+  min-width: max(64px, 8.6vh);
+  min-height: max(64px, 8.6vh);
+}
+.run :is(.keys, .run__scene, .sheet__head, .sheet__body) .btn svg {
+  width: max(26px, 3.4vh);
+  height: max(26px, 3.4vh);
+}
+.sheet .ask .btn {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+}
+.run .sheet__head .btn {
+  flex: none;
+  padding-inline: var(--space-4) 20px;
+  white-space: nowrap;
+}
+.run .sheet--strip .sheet__head .btn {
+  padding-inline: 0;
+}
+.run .shots .btn {
+  flex: 1 0 auto;
+  min-height: max(64px, 8.6vh);
+  padding-inline: var(--space-3);
+}
+.run .pad .btn {
+  font-size: max(20px, 2.8vh);
+  font-weight: 740;
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .keys__group .btn {
+    flex: 1;
+  }
+}
+@media (max-width: 767px) {
+  .run .band__acts &gt; .btn--go {
+    min-width: 0;
+    min-height: 84px;
+  }
+}
+@media (max-width: 767px) {
+  .starts .btn b {
+    font-size: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .run .btn {
+    min-width: var(--target-run-phone);
+    min-height: var(--target-run-phone);
+    padding: var(--space-1) 10px;
+  }
+}
+@media (max-width: 767px) {
+  .run .keys .btn {
+    min-height: 58px;
+  }
+}
+@media (max-width: 767px) {
+  .keys__group--speed .btn {
+    flex: 1;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .keys .btn {
+    min-width: var(--target-run-phone);
+    min-height: var(--target-run-phone);
+    padding-inline: var(--space-1);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__say .btn {
+    min-height: var(--target-run-phone);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .sheet--strip .btn {
+    min-width: 0;
+    min-height: var(--target-run-phone);
+    padding-inline: clamp(5px, 1.1vw, 10px);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .sheet--strip .sheet__head .btn {
+    min-width: var(--target-run-phone);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .band__acts &gt; .btn--go {
+    min-width: 220px;
+    min-height: 72px;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .starts .btn {
+    min-height: 72px;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .starts .btn b {
+    font-size: 34px;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .band--done .keys .btn {
+    min-width: 0;
+    padding-inline: clamp(6px, 1.4vw, 14px);
+  }
+}
+.run .keys &gt; .btn {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .run--paused .keys &gt; .btn svg {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run--change .band__acts &gt; .btn--go {
+    min-width: 260px;
+  }
+}
+.run .sheet--strip .btn {
+  min-width: var(--target-run-phone);
+}
+@media (min-width: 576px) and (min-height: 481px) {
+  .run .sheet--strip .btn,
+  .run .sheet--strip .sheet__head .btn {
+    min-width: var(--target-run);
+  }
+}
+@media (min-width: 576px) and (max-width: 767px) and (min-height: 481px) {
+  .run :is(.btn, .keys .btn, .keys .keys__step) {
+    min-width: var(--target-run);
+    min-height: var(--target-run);
+  }
+}
+@media (max-width: 767px) {
+  .podium__acts,
+  .podium__acts .btn {
+    width: 100%;
+  }
+}</code></pre></details>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>In 386 of the 407 mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/home/change.html">Home</a>, 16 states</li>
+        <li><a href="../../mocks/dialogs/height-and-weight/default.html">Height and weight, from Home</a>, 6 states</li>
+        <li><a href="../../mocks/dialogs/recover-run/default.html">Your run is safe</a>, 2 states</li>
+        <li><a href="../../mocks/notifications/home-messages/returning-no-profile.html">Messages on Home</a>, 12 states</li>
+        <li><a href="../../mocks/pages/race-setup/distance.html">Race setup</a>, 20 states</li>
+        <li><a href="../../mocks/notifications/race-setup-messages/info.html">Messages on Race setup</a>, 4 states</li>
+        <li><a href="../../mocks/pages/countdown/countdown-8.html">Countdown</a>, 13 states</li>
+        <li><a href="../../mocks/pages/run/leading.html">Run</a>, 53 states</li>
+        <li><a href="../../mocks/pages/finish/finish-first.html">Finish</a>, 10 states</li>
+        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
+        <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
+        <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
+        <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/camera-panel/default.html">Camera</a>, 3 states</li>
+        <li><a href="../../mocks/dialogs/source-panel/default.html">Where a number comes from</a>, 5 states</li>
+        <li><a href="../../mocks/dialogs/end-run/end-free.html">End the run?</a>, 7 states</li>
+        <li><a href="../../mocks/dialogs/leave-run/default.html">Leave and end this run?</a>, 1 state</li>
+        <li><a href="../../mocks/notifications/run-messages/overtaken.html">Messages during a run</a>, 21 states</li>
+        <li><a href="../../mocks/pages/results/details.html">Results</a>, 25 states</li>
+        <li><a href="../../mocks/dialogs/first-height-and-weight/default.html">Height and weight, after the first run</a>, 2 states</li>
+        <li><a href="../../mocks/dialogs/calories-source/default.html">How calories are estimated</a>, 2 states</li>
+        <li><a href="../../mocks/dialogs/match-console/default.html">What does your console say?</a>, 6 states</li>
+        <li><a href="../../mocks/notifications/results-messages/mixed-sources.html">Messages on Results</a>, 10 states</li>
+        <li><a href="../../mocks/pages/progress/more.html">Progress</a>, 14 states</li>
+        <li><a href="../../mocks/pages/runs/older.html">Runs and bests</a>, 10 states</li>
+        <li><a href="../../mocks/notifications/runs-messages/success.html">Messages on Runs and bests</a>, 4 states</li>
+        <li><a href="../../mocks/pages/weight/history.html">Weight</a>, 10 states</li>
+        <li><a href="../../mocks/dialogs/add-weight/same-date.html">Add a weight</a>, 8 states</li>
+        <li><a href="../../mocks/dialogs/edit-weight/default.html">Change this weight</a>, 2 states</li>
+        <li><a href="../../mocks/dialogs/goal-weight/default.html">Your goal weight</a>, 4 states</li>
+        <li><a href="../../mocks/notifications/weight-messages/deleted.html">Messages on Weight</a>, 4 states</li>
+        <li><a href="../../mocks/pages/music/video.html">Music</a>, 10 states</li>
+        <li><a href="../../mocks/dialogs/youtube-consent/default.html">Play from YouTube?</a>, 1 state</li>
+        <li><a href="../../mocks/dialogs/rename-entry/default.html">Rename this entry</a>, 2 states</li>
+        <li><a href="../../mocks/notifications/music-messages/removed.html">Messages on Music</a>, 7 states</li>
+        <li><a href="../../mocks/pages/band/connecting.html">Heart rate band</a>, 10 states</li>
+        <li><a href="../../mocks/dialogs/recording-note/default.html">Add a note to the recording</a>, 1 state</li>
+        <li><a href="../../mocks/notifications/band-messages/not-in-list.html">Messages on Heart rate band</a>, 8 states</li>
+        <li><a href="../../mocks/pages/settings/you.html">Settings</a>, 7 states</li>
+        <li><a href="../../mocks/dialogs/settings-height-and-weight/default.html">Height and weight, from Settings</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/export-data/default.html">Export your data</a>, 1 state</li>
+        <li><a href="../../mocks/dialogs/import-data/default.html">Bring in a file</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/delete-data/default.html">Delete everything</a>, 4 states</li>
+        <li><a href="../../mocks/notifications/settings-messages/imported.html">Messages on Settings</a>, 6 states</li>
+        <li><a href="../../mocks/pages/safety-and-help/log.html">Safety and help</a>, 2 states</li>
+        <li><a href="../../mocks/notifications/help-messages/success.html">Messages on Safety and help</a>, 1 state</li>
+        <li><a href="../../mocks/pages/privacy/default.html">Privacy</a>, 1 state</li>
+        <li><a href="../../mocks/pages/problems/run-elsewhere.html">Problems</a>, 5 states</li>
+      </ul>
+      <p>Changed or left open: weights 740 and 650 and paddings of 10, 14 and 22 px are off the scales, and kept because the design is locked.</p>
+      <p>Still to check: its looks under the pointer and while pressed come from the approved styles: no approved picture shows them. a screen reader, real devices and other browsers, as for every component.</p>
+    </section>
+
+    <footer class="ds-footer"><span>Taken from <a href="../../mocks/index.html">the mocks</a> of the approved design</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

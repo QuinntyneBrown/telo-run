@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table · Telo Run design system</title>
+<meta name="description" content="Numbers to compare, such as the result of a race or the values of a chart.">
+<link rel="icon" href="../../design-rounds/approved/brand/logo-small.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../../mocks/assets/pictures.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand"><a href="../index.html">Telo Run</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Night</button></div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Colour</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Icons</a></li>
+      <li><a href="../foundations/theming.html">Themes</a></li>
+      <li><a href="../foundations/responsive.html">Screens</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Words</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/start-choice.html">Start choice</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/disclosure.html">One step deeper</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/choice-group.html">Choice group</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/app-bar.html">App bar</a></li>
+      <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/page-layout.html">Page layout</a></li>
+      <li><a href="../components/race-setup.html">Race page</a></li>
+      <li><a href="../components/run-frame.html">Run screen</a></li>
+      <li><a href="../components/course-scene.html">Course</a></li>
+      <li><a href="../components/run-message.html">Message during a run</a></li>
+      <li><a href="../components/course-line.html">Course line</a></li>
+      <li><a href="../components/place-block.html">Your block</a></li>
+      <li><a href="../components/stat.html">Run figure</a></li>
+      <li><a href="../components/countdown.html">Countdown</a></li>
+      <li><a href="../components/start-panel.html">Start</a></li>
+      <li><a href="../components/run-panel.html">Run panel</a></li>
+      <li><a href="../components/question.html">Source of a number</a></li>
+      <li><a href="../components/field-list.html">The field</a></li>
+      <li><a href="../components/player.html">Music player</a></li>
+      <li><a href="../components/result-header.html">Result</a></li>
+      <li><a href="../components/figures.html">Figures</a></li>
+      <li><a href="../components/source-label.html">Source label</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/playlist-entry.html">Playlist entry</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/chart.html">Chart</a></li>
+      <li><a href="../components/connection-state.html">Band state</a></li>
+      <li><a href="../components/steps.html">Steps</a></li>
+      <li><a href="../components/tag.html">Tag</a></li>
+      <li><a href="../components/keyboard-key.html">Keyboard key</a></li>
+      <li><a href="../components/log.html">Log</a></li>
+      <li><a href="../components/note.html">Note</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Page problem</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/logo.html">Logo</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/run-screen.html">The run</a></li>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and waiting</a></li>
+      <li><a href="../patterns/empty-error.html">Empty and broken</a></li>
+      <li><a href="../patterns/navigation.html">Getting around</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and panels</a></li>
+      <li><a href="../patterns/data.html">Lists, tables and charts</a></li>
+      <li><a href="../patterns/notifications.html">Messages</a></li>
+      <li><a href="../patterns/content-tone.html">Words and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data</p>
+      <h1>Table</h1>
+      <p class="ds-lead">Numbers to compare, such as the result of a race or the values of a chart.</p>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Numbers stand at the right with digits of equal width. Your row has a pink edge.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div style="flex: 1 1 100%; min-width: 0"><table class="table"><thead><tr><th scope="col">Runner</th><th scope="col">Time</th><th scope="col" class="table__extra">Gap to you</th></tr></thead><tbody><tr class=""><th scope="row">1. Amara Osei</th><td>28:57</td><td class="table__extra">0:07 ahead</td></tr><tr class="table__you"><th scope="row">2. You</th><td>29:04</td><td class="table__extra">—</td></tr><tr class=""><th scope="row">3. Mateo Silva</th><td>29:06</td><td class="table__extra">0:02 behind</td></tr><tr class=""><th scope="row">4. Ingrid Dahl</th><td>29:52<span class="item__sub"> projected</span></td><td class="table__extra">0:48 behind</td></tr><tr class=""><th scope="row">5. Kenji Mori</th><td>30:20<span class="item__sub"> projected</span></td><td class="table__extra">1:16 behind</td></tr><tr class=""><th scope="row">6. Leila Haddad</th><td>31:06<span class="item__sub"> projected</span></td><td class="table__extra">2:02 behind</td></tr><tr class=""><th scope="row">7. Tomas Novak</th><td>31:48<span class="item__sub"> projected</span></td><td class="table__extra">2:44 behind</td></tr><tr class=""><th scope="row">8. Priya Nair</th><td>32:40<span class="item__sub"> projected</span></td><td class="table__extra">3:36 behind</td></tr></tbody></table></div></div><span class="ds-callout" aria-hidden="true">1</span><span class="ds-callout" aria-hidden="true">2</span><span class="ds-callout" aria-hidden="true">3</span><span class="ds-callout" aria-hidden="true">4</span></figure>
+        <ol class="ds-anatomy__list">
+          <li data-part="thead"><div><b>Heads</b><small>In quiet words of 16 px</small></div></li>
+          <li data-part="tbody th"><div><b>Name of the row</b><small>At the left</small></div></li>
+          <li data-part=".table__you"><div><b>You</b><small>A pink edge, a pink ground and bold words</small></div></li>
+          <li data-part=".table__extra"><div><b>Extra column</b><small>Left out on a phone</small></div></li>
+        </ol></div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div style="flex: 1 1 100%; min-width: 0"><table class="table"><caption>During a run. You can turn the letters off in Settings.</caption><thead><tr><th scope="col">Key</th><th scope="col" class="table__text">What it does</th></tr></thead><tbody><tr><th scope="row"><kbd>P</kbd></th><td class="table__text">Pause or resume the run</td></tr><tr><th scope="row"><kbd>M</kbd></th><td class="table__text">Open music</td></tr><tr><th scope="row"><kbd>↑</kbd></th><td class="table__text">Console speed up by 0.1</td></tr><tr><th scope="row"><kbd>↓</kbd></th><td class="table__text">Console speed down by 0.1</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td class="table__text">Close the open panel</td></tr><tr><th scope="row"><kbd>Tab</kbd></th><td class="table__text">Move to the next control</td></tr><tr><th scope="row"><kbd>Enter</kbd></th><td class="table__text">Press the chosen control</td></tr></tbody></table></div></div></div></div>
+        <div class="ds-example__caption"><span>With words in the last column</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;table class=&quot;table&quot;&gt;
+  &lt;caption&gt;During a run. You can turn the letters off in Settings.&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Key&lt;/th&gt;
+      &lt;th scope=&quot;col&quot; class=&quot;table__text&quot;&gt;What it does&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;P&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Pause or resume the run&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;M&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Open music&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;↑&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Console speed up by 0.1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;↓&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Console speed down by 0.1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;Esc&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Close the open panel&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;Tab&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Move to the next control&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;&lt;kbd&gt;Enter&lt;/kbd&gt;&lt;/th&gt;
+      &lt;td class=&quot;table__text&quot;&gt;Press the chosen control&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details></div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <p>One size.</p>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>It has none. It cannot be sorted or chosen from.</p>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+      <ul>
+        <li>Below 576 px the extra columns go and the cells come closer. What they held is also said elsewhere.</li>
+      </ul>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 360; --h: 800; --span: 3"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/details.html" title="pages/results/details at 360 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>360 × 800. <a href="../../mocks/pages/results/details.html">Open<span class="sr"> pages/results/details</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 768; --h: 1024; --span: 4"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/details.html" title="pages/results/details at 768 × 1024" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>768 × 1024. <a href="../../mocks/pages/results/details.html">Open<span class="sr"> pages/results/details</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/pages/results/details.html" title="pages/results/details at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>1280 × 800. <a href="../../mocks/pages/results/details.html">Open<span class="sr"> pages/results/details</span></a></figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
+
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role</h3><p>A native <code>table</code> with <code>th scope</code>, and a <code>caption</code> where no title stands above it.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>–</kbd></td><td>It takes no keys: it holds no control of its own</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3><p>Links inside take it.</p>
+      <h3>Names</h3><p>The caption or the title.</p>
+      <h3>Contrast</h3>
+      <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Heads</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><i class="ds-pair__mark"></i><span>Edge of your row</span><span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-canvas" data-min="3"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Heads</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><i class="ds-pair__mark"></i><span>Edge of your row</span><span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-canvas" data-min="3"></span></div></div></div></div>
+      <h3>Movement</h3><p>Nothing moves.</p>
+      <h3>Touch</h3><p>Links in a cell are 44 px high.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>Short heads with units.</li>
+        <li>A dash where there is no value.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont"><figure class="ds-do"><figcaption>Give every chart a table with the same values</figcaption></figure>
+        <figure class="ds-dont"><figcaption>Make a table scroll sideways on a phone: drop a column</figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Sets, Token, By day, At night"><table class="ds-table"><thead><tr><th scope="col">Sets</th><th scope="col">Token</th><th scope="col">By day</th><th scope="col">At night</th></tr></thead><tbody>
+        <tr><td>font-size</td><td><code>--font-size-sm</code></td><td colspan="2"><span data-token="--font-size-sm"></span></td></tr>
+        <tr><td>font-weight</td><td><code>--font-weight-medium</code></td><td colspan="2"><span data-token="--font-weight-medium"></span></td></tr>
+        <tr><td>font-weight</td><td><code>--font-weight-strong</code></td><td colspan="2"><span data-token="--font-weight-strong"></span></td></tr>
+        <tr><td>font-weight</td><td><code>--font-weight-bold</code></td><td colspan="2"><span data-token="--font-weight-bold"></span></td></tr>
+        <tr><td>padding-bottom</td><td><code>--space-2</code></td><td colspan="2"><span data-token="--space-2"></span></td></tr>
+        <tr><td>padding</td><td><code>--space-3</code></td><td colspan="2"><span data-token="--space-3"></span></td></tr>
+        <tr><td>border-bottom</td><td><code>--border-width-hairline</code></td><td colspan="2"><span data-token="--border-width-hairline"></span></td></tr>
+        <tr><td>min-width, min-height</td><td><code>--target-min</code></td><td colspan="2"><span data-token="--target-min"></span></td></tr>
+        <tr><td>color</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr>
+        <tr><td>border-bottom</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+        <tr><td>background, box-shadow</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <p>The examples above hold the markup. These are all its classes.</p>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
+        <tr><td><code>.table</code></td><td>The table</td><td>15</td></tr>
+        <tr><td><code>.table__extra</code></td><td>A column that a phone leaves out</td><td>10</td></tr>
+        <tr><td><code>.table__text</code></td><td>Words, at the left</td><td>1</td></tr>
+        <tr><td><code>.table__you</code></td><td>Your row</td><td>10</td></tr>
+      </tbody></table></div>
+      <details class="ds-example__code"><summary>All its styles, 11 rules</summary><pre><code>.telo .table a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table caption {
+  padding-bottom: var(--space-2);
+  text-align: left;
+  font-weight: var(--font-weight-strong);
+}
+.table th,
+.table td {
+  padding: var(--space-3) 10px;
+  border-bottom: var(--border-width-hairline) solid var(--color-border-default);
+  text-align: right;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.table :is(th, td):first-child,
+.table .table__text {
+  text-align: left;
+}
+.table thead th {
+  color: var(--color-fg-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+.table tbody th {
+  font-weight: var(--font-weight-medium);
+}
+.table__you {
+  background: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  box-shadow: inset 6px 0 0 var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+@media (max-width: 575px) {
+  .table__extra {
+    display: none;
+  }
+}
+@media (max-width: 575px) {
+  .table th,
+  .table td {
+    padding-inline: 6px;
+  }
+}
+.telo :is(.links, .foot, .table) a {
+  text-decoration-line: underline;
+}</code></pre></details>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>In 15 of the 407 mocks:</p>
+      <ul>
+        <li><a href="../../mocks/pages/results/details.html">Results</a>, 8 states</li>
+        <li><a href="../../mocks/notifications/results-messages/success.html">Messages on Results</a>, 2 states</li>
+        <li><a href="../../mocks/pages/progress/table.html">Progress</a>, 2 states</li>
+        <li><a href="../../mocks/pages/runs/bests.html">Runs and bests</a>, 2 states</li>
+        <li><a href="../../mocks/pages/safety-and-help/shortcuts.html">Safety and help</a>, 1 state</li>
+      </ul>
+      <p>Nothing had to change.</p>
+      <p>Still to check: a screen reader, real devices and other browsers, as for every component.</p>
+    </section>
+
+    <footer class="ds-footer"><span>Taken from <a href="../../mocks/index.html">the mocks</a> of the approved design</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

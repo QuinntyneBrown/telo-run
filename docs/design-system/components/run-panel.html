@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run panel · Telo Run design system</title>
+<meta name="description" content="Details over a part of the course, while the race goes on.">
+<link rel="icon" href="../../design-rounds/approved/brand/logo-small.svg">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../../mocks/assets/pictures.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand"><a href="../index.html">Telo Run</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Night</button></div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Colour</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Icons</a></li>
+      <li><a href="../foundations/theming.html">Themes</a></li>
+      <li><a href="../foundations/responsive.html">Screens</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Words</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/start-choice.html">Start choice</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/disclosure.html">One step deeper</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/choice-group.html">Choice group</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/speed-control.html">Speed control</a></li>
+      <li><a href="../components/app-bar.html">App bar</a></li>
+      <li><a href="../components/sub-navigation.html">Sub-navigation</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/page-layout.html">Page layout</a></li>
+      <li><a href="../components/race-setup.html">Race page</a></li>
+      <li><a href="../components/run-frame.html">Run screen</a></li>
+      <li><a href="../components/course-scene.html">Course</a></li>
+      <li><a href="../components/run-message.html">Message during a run</a></li>
+      <li><a href="../components/course-line.html">Course line</a></li>
+      <li><a href="../components/place-block.html">Your block</a></li>
+      <li><a href="../components/stat.html">Run figure</a></li>
+      <li><a href="../components/countdown.html">Countdown</a></li>
+      <li><a href="../components/start-panel.html">Start</a></li>
+      <li><a href="../components/run-panel.html">Run panel</a></li>
+      <li><a href="../components/question.html">Source of a number</a></li>
+      <li><a href="../components/field-list.html">The field</a></li>
+      <li><a href="../components/player.html">Music player</a></li>
+      <li><a href="../components/result-header.html">Result</a></li>
+      <li><a href="../components/figures.html">Figures</a></li>
+      <li><a href="../components/source-label.html">Source label</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/playlist-entry.html">Playlist entry</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/chart.html">Chart</a></li>
+      <li><a href="../components/connection-state.html">Band state</a></li>
+      <li><a href="../components/steps.html">Steps</a></li>
+      <li><a href="../components/tag.html">Tag</a></li>
+      <li><a href="../components/keyboard-key.html">Keyboard key</a></li>
+      <li><a href="../components/log.html">Log</a></li>
+      <li><a href="../components/note.html">Note</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Page problem</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/logo.html">Logo</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/run-screen.html">The run</a></li>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback.html">Feedback and waiting</a></li>
+      <li><a href="../patterns/empty-error.html">Empty and broken</a></li>
+      <li><a href="../patterns/navigation.html">Getting around</a></li>
+      <li><a href="../patterns/dialogs.html">Dialogs and panels</a></li>
+      <li><a href="../patterns/data.html">Lists, tables and charts</a></li>
+      <li><a href="../patterns/notifications.html">Messages</a></li>
+      <li><a href="../patterns/content-tone.html">Words and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Race</p>
+      <h1>Run panel</h1>
+      <p class="ds-lead">Details over a part of the course, while the race goes on.</p>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Opens with one press and closes with one press. The race goes on, and your place stays in sight on a wide screen.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy"><figure class="ds-anatomy__figure"><div class="telo"><div class="ds-shot" style="--w: 630; --h: 478"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/speed-panel/default.html" title="dialogs/speed-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div><span class="ds-callout" aria-hidden="true" style="left: 5%; top: 8%">1</span><span class="ds-callout" aria-hidden="true" style="left: 75%; top: 4%">2</span><span class="ds-callout" aria-hidden="true" style="left: 2%; top: 18%">3</span></div></div></figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Title</b><small>What it is about</small></div></li>
+          <li><div><b>Close</b><small>With its word, and the focus on it</small></div></li>
+          <li><div><b>Details</b><small>Scrolls inside. A shade at the foot says that there is more</small></div></li>
+        </ol></div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example"><div class="ds-example__canvas"><div class="telo"><div class="ds-row"><div class="ds-shot" style="--w: 1280; --h: 113"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/camera-panel/default.html" title="dialogs/camera-panel/default, a part" loading="lazy" tabindex="-1" inert style="--fw: 1280; --fh: 800; --x: 0; --y: 0"></iframe></div></div></div></div></div>
+        <div class="ds-example__caption"><span>Strip: one row of cameras</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;section class=&quot;sheet sheet--strip&quot; aria-label=&quot;Camera&quot;&gt;
+  &lt;div class=&quot;sheet__head&quot;&gt;
+    &lt;h2&gt;Camera&lt;/h2&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn--icon&quot;&gt;
+      &lt;svg class=&quot;lucide lucide-x&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+      &lt;span class=&quot;sr&quot;&gt;Close&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sheet__body&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Camera, details&quot;&gt;
+    &lt;div class=&quot;shots&quot; role=&quot;group&quot; aria-label=&quot;Camera&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;true&quot;&gt;Automatic&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Chase&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Side&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Front&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Duel&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Ground&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Sky&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;My eyes&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; aria-pressed=&quot;false&quot;&gt;Wide&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></details></div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <ul>
+        <li>47 % of the width and at most 760 px.</li>
+        <li>Full width on an upright screen.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/speed-panel/default.html" title="Speed at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Speed. 1280 × 800. <a href="../../mocks/dialogs/speed-panel/default.html">Open<span class="sr"> dialogs/speed-panel/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/field-panel/default.html" title="The whole field at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>The whole field. 1280 × 800. <a href="../../mocks/dialogs/field-panel/default.html">Open<span class="sr"> dialogs/field-panel/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/more-panel/default.html" title="More at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>More. 1280 × 800. <a href="../../mocks/dialogs/more-panel/default.html">Open<span class="sr"> dialogs/more-panel/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/camera-panel/default.html" title="Camera strip at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>Camera strip. 1280 × 800. <a href="../../mocks/dialogs/camera-panel/default.html">Open<span class="sr"> dialogs/camera-panel/default</span></a></figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+      <ul>
+        <li>On an upright screen it covers the figures, and one short line above the keys takes their place.</li>
+        <li>Pause and the speed stay free at every size.</li>
+      </ul>
+      <div class="ds-frames"><figure class="ds-frame" style="--w: 360; --h: 800; --span: 3"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/speed-panel/default.html" title="dialogs/speed-panel/default at 360 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>360 × 800. <a href="../../mocks/dialogs/speed-panel/default.html">Open<span class="sr"> dialogs/speed-panel/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 768; --h: 1024; --span: 4"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/speed-panel/default.html" title="dialogs/speed-panel/default at 768 × 1024" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>768 × 1024. <a href="../../mocks/dialogs/speed-panel/default.html">Open<span class="sr"> dialogs/speed-panel/default</span></a></figcaption></figure>
+        <figure class="ds-frame" style="--w: 1280; --h: 800; --span: 5"><div class="ds-frame__view"><iframe data-mock="../../mocks/dialogs/speed-panel/default.html" title="dialogs/speed-panel/default at 1280 × 800" loading="lazy" tabindex="-1" inert></iframe></div><figcaption>1280 × 800. <a href="../../mocks/dialogs/speed-panel/default.html">Open<span class="sr"> dialogs/speed-panel/default</span></a></figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Only its colours change at night. Sizes, shapes and words stay the same.</p>
+
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role</h3><p>A <code>section</code> with a name. It does not hold the focus, because the keys outside must stay within reach.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Key, Action"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves to the next one. The focus ring shows where you are</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Closes it</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Scroll its details when they have the focus</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3><p>It starts on Close. After closing it goes back to what opened the panel.</p>
+      <h3>Names</h3><p>The title is its name.</p>
+      <h3>Contrast</h3>
+      <div class="ds-themes"><div data-theme="light"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Chosen</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div></div></div><div data-theme="dark"><div class="ds-stack" style="gap: var(--space-2)"><div class="ds-pair"><span class="ds-pair__words">Words</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span class="ds-pair__words">Chosen</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div></div></div></div>
+      <h3>Movement</h3><p>It rises in 220 ms, and is there at once with reduced motion.</p>
+      <h3>Touch</h3><p>As the keys during a run.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul>
+        <li>A title of a few words.</li>
+        <li>End with where the numbers come from.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont"><figure class="ds-do"><figcaption>Keep Pause free</figcaption></figure>
+        <figure class="ds-dont"><figcaption>Open a panel without a press</figcaption></figure></div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Sets, Token, By day, At night"><table class="ds-table"><thead><tr><th scope="col">Sets</th><th scope="col">Token</th><th scope="col">By day</th><th scope="col">At night</th></tr></thead><tbody>
+        <tr><td>border-bottom-color</td><td><code>--color-fixed-dark</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fixed-dark" data-swatch></i><span data-token="--color-fixed-dark"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fixed-dark" data-swatch></i><span data-token="--color-fixed-dark"></span></span></td></tr>
+        <tr><td>--sheet-shade</td><td><code>--color-player-line</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-player-line" data-swatch></i><span data-token="--color-player-line"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-player-line" data-swatch></i><span data-token="--color-player-line"></span></span></td></tr>
+        <tr><td>--sheet-shade</td><td><code>--color-scroll-shade</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-scroll-shade" data-swatch></i><span data-token="--color-scroll-shade"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-scroll-shade" data-swatch></i><span data-token="--color-scroll-shade"></span></span></td></tr>
+        <tr><td>padding</td><td><code>--space-1</code></td><td colspan="2"><span data-token="--space-1"></span></td></tr>
+        <tr><td>padding, gap</td><td><code>--space-2</code></td><td colspan="2"><span data-token="--space-2"></span></td></tr>
+        <tr><td>margin-top, padding-inline</td><td><code>--space-3</code></td><td colspan="2"><span data-token="--space-3"></span></td></tr>
+        <tr><td>gap, padding-inline, padding</td><td><code>--space-4</code></td><td colspan="2"><span data-token="--space-4"></span></td></tr>
+        <tr><td>border-radius</td><td><code>--radius-md</code></td><td colspan="2"><span data-token="--radius-md"></span></td></tr>
+        <tr><td>border-bottom</td><td><code>--border-width-hairline</code></td><td colspan="2"><span data-token="--border-width-hairline"></span></td></tr>
+        <tr><td>z-index</td><td><code>--z-panel</code></td><td colspan="2"><span data-token="--z-panel"></span></td></tr>
+        <tr><td>animation</td><td><code>--duration-base</code></td><td colspan="2"><span data-token="--duration-base"></span></td></tr>
+        <tr><td>animation</td><td><code>--ease-standard</code></td><td colspan="2"><span data-token="--ease-standard"></span></td></tr>
+        <tr><td>min-height, min-width</td><td><code>--target-run-phone</code></td><td colspan="2"><span data-token="--target-run-phone"></span></td></tr>
+        <tr><td>min-width</td><td><code>--target-run</code></td><td colspan="2"><span data-token="--target-run"></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-canvas</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-canvas" data-swatch></i><span data-token="--color-bg-canvas"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-canvas" data-swatch></i><span data-token="--color-bg-canvas"></span></span></td></tr>
+        <tr><td>background</td><td><code>--color-bg-surface-sunken</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface-sunken" data-swatch></i><span data-token="--color-bg-surface-sunken"></span></span></td></tr>
+        <tr><td>border-bottom</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <p>The examples above hold the markup. These are all its classes.</p>
+      <div class="ds-table-wrap" role="group" aria-label="Table: Class, What it is, In the mocks"><table class="ds-table"><thead><tr><th scope="col">Class</th><th scope="col">What it is</th><th scope="col">In the mocks</th></tr></thead><tbody>
+        <tr><td><code>.sheet</code></td><td>The panel</td><td>42</td></tr>
+        <tr><td><code>.sheet--strip</code></td><td>One row</td><td>3</td></tr>
+        <tr><td><code>.sheet__body</code></td><td>The details</td><td>42</td></tr>
+        <tr><td><code>.sheet__cols</code></td><td>Parts of the details</td><td>9</td></tr>
+        <tr><td><code>.sheet__foot</code></td><td>Where the numbers come from</td><td>12</td></tr>
+        <tr><td><code>.sheet__head</code></td><td>Title and Close</td><td>42</td></tr>
+        <tr><td><code>.shots</code></td><td>The cameras</td><td>3</td></tr>
+      </tbody></table></div>
+      <details class="ds-example__code"><summary>All its styles, 83 rules</summary><pre><code>.run :is(.keys, .run__scene, .sheet__head, .sheet__body) .btn svg {
+  width: max(26px, 3.4vh);
+  height: max(26px, 3.4vh);
+}
+.sheet .ask {
+  position: static;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2em 20px;
+  width: auto;
+  max-height: none;
+  background: var(--color-bg-surface-sunken);
+}
+.sheet .ask .btn {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+}
+.sheet {
+  grid-row: 1 / 2;
+  position: absolute;
+  z-index: var(--z-panel);
+  top: 12px;
+  left: 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(47%, 760px);
+  max-height: calc(100% - 24px - min(6vh, 72px));
+  border-radius: var(--radius-md);
+  background: var(--color-bg-canvas);
+  font-size: var(--run-text);
+  overflow: hidden;
+  animation: rise var(--duration-base) var(--ease-standard);
+}
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-1) 20px;
+}
+.run .sheet__head .btn {
+  flex: none;
+  padding-inline: var(--space-4) 20px;
+  white-space: nowrap;
+}
+.run .sheet--strip .sheet__head .btn {
+  padding-inline: 0;
+}
+.telo .sheet__head h2 {
+  font-size: max(22px, 3.1vh);
+}
+.sheet__body {
+  overflow: auto;
+  padding: var(--space-1) 20px var(--space-4);
+}
+.sheet__cols {
+  display: grid;
+  gap: 14px;
+}
+.sheet__foot {
+  margin-top: var(--space-3);
+}
+.sheet--strip {
+  grid-template: auto / auto minmax(0, 1fr);
+  width: auto;
+  right: 12px;
+}
+.sheet--strip .sheet__head {
+  order: 2;
+  padding: var(--space-2);
+}
+.sheet--strip .sheet__head h2 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.sheet--strip {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sheet--strip .sheet__body {
+  padding: var(--space-2) 0 var(--space-2) var(--space-2);
+  overflow: auto hidden;
+}
+.shots {
+  display: flex;
+  gap: var(--space-2);
+}
+.run .shots .btn {
+  flex: 1 0 auto;
+  min-height: max(64px, 8.6vh);
+  padding-inline: var(--space-3);
+}
+@media (min-width: 1920px) {
+  .run__say,
+  .ask,
+  .sheet {
+    left: 5vw;
+    top: 5vh;
+  }
+}
+@media (min-width: 1920px) {
+  .sheet {
+    max-height: calc(100% - 5vh - 72px - 12px);
+  }
+}
+@media (min-width: 1920px) {
+  .sheet--strip {
+    right: 5vw;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) .nums {
+    visibility: hidden;
+    margin-bottom: calc(-1.3 * var(--run-text) - 1.4vh);
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    grid-row: 2 / 3;
+    inset: 4px 0 calc(18.8vh + 20px + 1.3 * var(--run-text) + 1.4vh);
+    width: auto;
+    max-height: none;
+    border-bottom: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: 0;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .sheet--strip {
+    width: auto;
+  }
+}
+@media (max-width: 767px) {
+  .sheet--strip {
+    inset: 8px 8px auto;
+    width: auto;
+  }
+}
+@media (max-width: 767px) {
+  .sheet--strip .shots {
+    width: max-content;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) {
+    grid-template-rows: minmax(0, 1fr) 62vh;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene {
+    --py: 0.78;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .band {
+    align-content: end;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) .nums {
+    display: none;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    grid-row: 2 / 3;
+    inset: 4px 0 178px;
+    width: auto;
+    max-height: none;
+    border-bottom: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: 0;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .sheet__head {
+    padding-left: var(--run-margin);
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .sheet__body {
+    padding-inline: var(--run-margin);
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .telo .sheet__head h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene {
+    --py: 0.68;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) {
+    grid-template-rows: minmax(0, 1fr) 66vh;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .sheet {
+    inset: 6px auto auto 6px;
+    width: 47%;
+    max-height: calc(100% - 30px);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet--strip) .nums {
+    visibility: hidden;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .sheet--strip {
+    grid-row: 2 / 3;
+    inset: 13px 0 64px;
+    width: auto;
+    max-height: none;
+    border-radius: 0;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .sheet--strip .sheet__head,
+  .sheet--strip .sheet__body {
+    padding-block: 5px;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .sheet--strip .sheet__head {
+    padding-right: 6px;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .sheet--strip .btn {
+    min-width: 0;
+    min-height: var(--target-run-phone);
+    padding-inline: clamp(5px, 1.1vw, 10px);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run .sheet--strip .sheet__head .btn {
+    min-width: var(--target-run-phone);
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene--ghost &gt; .ghostname {
+    margin-top: calc(var(--ph) * 0.29 + var(--space-3));
+    translate: -50% 0;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene--ghost &gt; .ghostname::after {
+    left: 50%;
+    top: -12px;
+    translate: -50% 0;
+    border: 9px solid transparent;
+    border-bottom-color: var(--color-fixed-dark);
+    border-top: 0;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene:is(.run__scene--duel, .run__scene--ground, .run__scene--eyes, .run__scene--sky, .run__scene--wide) &gt; .ghostname {
+    display: none;
+  }
+}
+.sheet__body {
+  background:
+  linear-gradient(var(--color-bg-canvas), var(--color-bg-canvas)) bottom / 100% 18px no-repeat local,
+  linear-gradient(transparent, var(--sheet-shade)) bottom / 100% 18px no-repeat scroll,
+  var(--color-bg-canvas);
+  --sheet-shade: var(--color-scroll-shade);
+}
+[data-theme='dark'] .telo .sheet__body {
+  --sheet-shade: var(--color-player-line);
+}
+@media (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene &gt; .ghostname--arch {
+    display: none;
+  }
+}
+@media (max-width: 767px), (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) .band--race &gt; :is(.place, .stat) {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) .nums {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .band {
+    align-content: end;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) .band--race &gt; :is(.place, .stat) {
+    display: grid;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet--strip) .band--race &gt; .stat {
+    visibility: hidden;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) .line__block {
+    display: none;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .sheet--strip {
+    left: var(--run-block);
+  }
+}
+.run .sheet--strip .btn {
+  min-width: var(--target-run-phone);
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) {
+    grid-template-rows: minmax(0, 1fr) 67vh;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene {
+    --py: 0.5;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    bottom: calc(18.8vh + 62px);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 481px) {
+  .run__main:has(&gt; .sheet) &gt; .run__scene &gt; .tube {
+    left: auto;
+    right: 12px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 481px) {
+  .run__main:has(&gt; .sheet) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    top: 294px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 481px) {
+  .run__main:has(&gt; .sheet--strip) &gt; .run__scene &gt; .tube {
+    top: calc(36px + max(64px, 8.6vh));
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 481px) {
+  .run__main:has(&gt; .sheet--strip) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    top: calc(36px + max(64px, 8.6vh) + 282px);
+  }
+}
+@media (max-width: 1150px) and (min-aspect-ratio: 1/1) and (min-height: 481px) {
+  .run__main:has(&gt; .sheet) &gt; .run__scene &gt; .tube {
+    width: min(480px, 38vw);
+  }
+}
+@media (min-width: 1920px) {
+  .run__main:has(&gt; .sheet) &gt; .run__scene &gt; .tube {
+    right: 5vw;
+  }
+}
+@media (min-width: 1920px) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    top: calc(5vh + 282px);
+  }
+}
+@media (min-width: 1920px) {
+  .run__main:has(&gt; .sheet--strip) &gt; .run__scene &gt; .tube {
+    top: calc(5vh + 24px + 8.6vh);
+  }
+}
+@media (min-width: 1920px) {
+  .run__main:has(&gt; .sheet--strip) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    top: calc(5vh + 8.6vh + 306px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    grid-auto-flow: column;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet--strip) &gt; .run__scene &gt; .tube {
+    top: calc(24px + max(56px, 8.6vh));
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    top: max(212px, calc(50% + 12px));
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene &gt; .tube {
+    left: auto;
+    right: 70px;
+    width: 42%;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) &gt; .run__scene:has(&gt; .tube) &gt; .run__corner {
+    display: none;
+  }
+}
+.run .sheet .src {
+  font-size: max(18px, 0.85em);
+}
+@media (min-width: 576px) and (min-height: 481px) {
+  .run .sheet--strip .btn,
+  .run .sheet--strip .sheet__head .btn {
+    min-width: var(--target-run);
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    bottom: 202px;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    bottom: calc(18.8vh + 106px);
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet--strip) &gt; .run__scene &gt; .tube {
+    top: 92px;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    bottom: 222px;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) {
+    grid-template-rows: minmax(0, 1fr) 64vh;
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .run__main:has(&gt; .sheet:not(.sheet--strip)) {
+    grid-template-rows: minmax(0, 1fr) 68vh;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .sheet:not(.sheet--strip) {
+    bottom: calc(18.8vh + 134px);
+  }
+}</code></pre></details>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>In 42 of the 407 mocks:</p>
+      <ul>
+        <li><a href="../../mocks/dialogs/speed-panel/default.html">Speed on your console</a>, 5 states</li>
+        <li><a href="../../mocks/dialogs/field-panel/default.html">The whole field</a>, 12 states</li>
+        <li><a href="../../mocks/dialogs/more-panel/default.html">More about this run</a>, 17 states</li>
+        <li><a href="../../mocks/dialogs/music-panel/default.html">Music during a run</a>, 4 states</li>
+        <li><a href="../../mocks/dialogs/camera-panel/default.html">Camera</a>, 3 states</li>
+        <li><a href="../../mocks/dialogs/source-panel/calories.html">Where a number comes from</a>, 1 state</li>
+      </ul>
+      <p>Changed or left open: the focus ring of Close is cut off at the bottom. It is so in the approved design, and is listed in the README.</p>
+      <p>Still to check: the cut focus ring of Close: the owner decides. a screen reader, real devices and other browsers, as for every component.</p>
+    </section>
+
+    <footer class="ds-footer"><span>Taken from <a href="../../mocks/index.html">the mocks</a> of the approved design</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

@@ -35,7 +35,7 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 - [x] 2. Journeys updated at start — N/A: no journey of the app changes
 - [x] 3. Magic Patterns design confirmed (UI)
 - [x] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI) — its own step, built from these mocks
+- [x] 5. Design system updated (UI): [docs/design-system/](../design-system/README.md), built from these mocks
 - [x] 6. Detailed design written — N/A: the mocks' README describes them
 - [x] 7. Acceptance tests written and failing, then passing; all required checks green
 - [ ] 8. Design, mock and app have zero differing pixels; totals written here (UI)
@@ -60,3 +60,12 @@ Without the mocks, 18 of the 22 tests that remain fail, and the other 4 have not
 | Messages are announced and never take the focus (L2-103, L2-105) | `notifications.spec.mjs` | Passed | Passes |
 | The camera stays behind you with reduced motion (L2-104) | `navigation.spec.mjs` | Passed | Passes |
 | No WCAG 2.2 A or AA violation in any state (L2-101) | `accessibility.spec.mjs` | Passed | Passes |
+
+The design system (step 5) was built test first, in `tools/design-system/tests/`:
+
+| Criterion | Test | Before | Now |
+| --- | --- | --- | --- |
+| One place for every value: the mocks load the system's tokens and components and hold none of their own (L2-112, L2-114) | `source.spec.mjs` | 6 of 6 failed: the files did not exist | Pass |
+| Every styled class and every token is explained once, and the pages match the mocks they are cut from | `catalogue.spec.mjs` | 3 of 3 failed: no pages and no builder | Pass |
+| Every page is complete in both themes at 360 and 1280 px, without sideways scrolling or a WCAG 2.2 AA problem (L2-098, L2-101) | `pages.spec.mjs` | Failed: no pages. Then examples at 360 px and the colours of some contrast samples failed until they were repaired | Pass |
+| Theme, keyboard, menu, links and reduced motion (L2-100, L2-103, L2-104) | `behaviour.spec.mjs` | 6 of 6 failed: no pages. Then a mock in a frame took the focus until that was repaired | Pass |
