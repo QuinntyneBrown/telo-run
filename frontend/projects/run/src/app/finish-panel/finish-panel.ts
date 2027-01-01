@@ -45,7 +45,11 @@ export class FinishPanel {
     const rows = this.result();
     const at = rows.findIndex(({ kind }) => kind === 'you');
     const [ahead, you, behind] = [rows[at - 1], rows[at], rows[at + 1]];
-    if (!you) return { title: `You ran ${this.ran()}`, more: '' };
+    if (!you)
+      return {
+        title: `You ran ${this.ran().join(' ')}${this.distanceM() === null ? '' : ` of ${this.goal()}`}`,
+        more: '',
+      };
     const apart = (one: ResultRow, two: ResultRow) =>
       `${Math.abs(two.seconds - one.seconds).toFixed(1)} seconds`;
     const [best] = this.bests();
@@ -66,8 +70,10 @@ export class FinishPanel {
     return `${Number(value)} ${unit}`;
   }
 
-  private ran(): string {
-    const ran = distanceText(this.run().distanceM, this.units());
-    return this.distanceM() === null ? ran : `${ran} of ${this.goal()}`;
-  }
+  /** How far, and in what. A finished race is its own distance, without the last stride beyond the line. */
+  protected readonly ran = computed(() => {
+    const goal = this.distanceM();
+    const metres = this.run().distanceM;
+    return distanceText(goal === null ? metres : Math.min(metres, goal), this.units()).split(' ');
+  });
 }

@@ -4,6 +4,7 @@
       class="run__scene"
       [class.run-page__finish]="run().state === 'finished'"
       [class.run__scene--finish]="run().state === 'finished'"
+      [class.run__scene--final]="finalStretch()"
     >
       @if (!over()) {
         @for (attempt of [tries()]; track attempt) {
@@ -138,7 +139,7 @@
       </section>
     } @else {
       <section class="band band--race" aria-label="Your race">
-        <h1 class="sr">{{ raceName() }}</h1>
+        <h1 class="sr">{{ raceName() }}{{ run().state === 'paused' ? ', paused' : '' }}</h1>
         <tr-course-line [frame]="session.frame()" />
         @if (alone()) {
           <button
@@ -180,6 +181,7 @@
             <button
               type="button"
               class="stat stat--gap"
+              [class.stat--close]="gap.close"
               [attr.aria-expanded]="panel() === 'field'"
               (click)="toggle('field')"
             >
@@ -211,7 +213,7 @@
               (click)="toggle('sources')"
             >
               <span class="digit" data-testid="distance-left">{{ left() }}</span>
-              <span class="stat__name">{{ miles() ? 'Mi' : 'Km' }} left</span>
+              <span class="stat__name">{{ miles() ? 'Miles' : 'Km' }} left</span>
               <span class="sr">. Where this comes from</span>
             </button>
           }

@@ -12,6 +12,11 @@ const kinds: Record<string, string> = {
   woff2: 'font/woff2',
 };
 
+interface Places {
+  dots: readonly { you: boolean; style: string }[];
+  done: string;
+}
+
 /** A mock from docs/mocks, in a second page of the same browser, to put beside the app's own screen. */
 export class DesignPage {
   readonly band: Locator;
@@ -20,7 +25,7 @@ export class DesignPage {
     this.band = page.locator('section.band');
   }
 
-  static async open(beside: Page, mock: string): Promise<DesignPage> {
+  static async open(beside: Page, mock: string, theme: 'light' | 'dark'): Promise<DesignPage> {
     const page = await beside.context().newPage();
     await page.setViewportSize(beside.viewportSize()!);
     await page.route('**/docs/**', (route) => {
@@ -31,7 +36,7 @@ export class DesignPage {
         contentType: type,
       });
     });
-    await page.goto(`/docs/mocks/${mock}.html?chrome=0&theme=light`);
+    await page.goto(`/docs/mocks/${mock}.html?chrome=0&theme=${theme}`);
     await page.evaluate(() => document.fonts.ready);
     return new DesignPage(page);
   }
@@ -60,16 +65,21 @@ export class DesignPage {
   }
 
   /** Puts the app's own runners where the app has them. They are data, as the numbers are. */
-  async place(dots: readonly { you: boolean; style: string }[]): Promise<void> {
-    await this.band.evaluate((band, places) => {
-      const line = band.querySelector('.line')!;
-      line.querySelectorAll('.line__other, .line__you').forEach((dot) => dot.remove());
-      for (const { you, style } of places) {
-        const dot = line.appendChild(document.createElement('span'));
-        dot.className = you ? 'line__you' : 'line__other';
-        dot.style.cssText = style;
-      }
-    }, dots);
+  async place({ dots, done }: Places): Promise<void> {
+    await this.band.evaluate(
+      (band, { places, clip }) => {
+        const line = band.querySelector('.line')!;
+        line.querySelectorAll('.line__other, .line__you').forEach((dot) => dot.remove());
+        for (const { you, style } of places) {
+          const dot = line.appendChild(document.createElement('span'));
+          dot.className = you ? 'line__you' : 'line__other';
+          dot.style.cssText = style;
+        }
+        const pink = band.querySelector<SVGElement>('.line__done')?.ownerSVGElement;
+        if (pink && clip) pink.style.clipPath = clip;
+      },
+      { places: dots, clip: done },
+    );
   }
 
   async close(): Promise<void> {
@@ -91,12 +101,13 @@ export function wordsOf(band: Locator): Promise<string[]> {
   });
 }
 
-/** Where the app has each runner on the line, in the order it draws them. */
-export function dotsOf(band: Locator): Promise<{ you: boolean; style: string }[]> {
-  return band.evaluate((root) =>
-    [...root.querySelectorAll<HTMLElement>('.line__other, .line__you')].map((dot) => ({
+/** Where the app has each runner on the line, in the order it draws them, and how far the line is run. */
+export function placesOf(band: Locator): Promise<Places> {
+  return band.evaluate((root) => ({
+    dots: [...root.querySelectorAll<HTMLElement>('.line__other, .line__you')].map((dot) => ({
       you: dot.classList.contains('line__you'),
       style: dot.style.cssText,
     })),
-  );
+    done: root.querySelector<SVGElement>('.line__done')?.ownerSVGElement?.style.clipPath ?? '',
+  }));
 }

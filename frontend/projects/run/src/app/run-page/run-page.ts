@@ -85,7 +85,7 @@ export class RunPage {
   protected readonly raceName = computed(() => {
     if (this.session.distanceM === null) return 'Free run';
     const [value, unit] = distanceText(this.session.distanceM, this.units()).split(' ');
-    return `${Number(value)} ${unit} race`;
+    return `${Number(value)} ${unit} ${this.alone() ? 'on your own' : 'race'}`;
   });
   protected readonly asking = signal(false);
   /** One panel at a time, over the left of the course. */
@@ -102,6 +102,12 @@ export class RunPage {
   }
 
   protected readonly over = computed(() => ['finished', 'ended'].includes(this.run().state));
+  /** The last 400 metres of a race of 1 km or more (L2-045). */
+  protected readonly finalStretch = computed(() => {
+    const { distanceLeftM } = this.run();
+    const long = (this.session.distanceM ?? 0) >= 1000;
+    return long && !this.over() && distanceLeftM !== null && distanceLeftM <= 400;
+  });
   protected readonly pace = computed(
     () => paceInUnits(this.run().paceSeconds, this.units()).split(' ')[0],
   );
@@ -119,7 +125,11 @@ export class RunPage {
   });
   protected readonly gap = computed(() => {
     const rival = nextRival(this.run().standings);
-    return rival && { seconds: rival.gapSeconds?.toFixed(1), text: `${rival.name} ${side(rival)}` };
+    if (!rival) return null;
+    const seconds = rival.gapSeconds?.toFixed(1);
+    // Within a second, either of you can take the place.
+    const close = seconds !== undefined && Number(seconds) < 1;
+    return { seconds, close, text: `${rival.name} ${side(rival)}` };
   });
   protected readonly heartRate = computed(() => {
     const heartRate = this.session.heartRate();

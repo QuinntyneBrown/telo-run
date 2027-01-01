@@ -1,9 +1,15 @@
 <ng-content />
 @if (you(); as you) {
   <div class="place" data-testid="result">
-    <span class="place__n"
-      >{{ you.place }}<sup>{{ you.suffix }}</sup></span
-    >&ngsp;<span class="place__of">of {{ result().length }}</span>
+    @if (result().length < 2) {
+      <span class="digit">{{ ran()[0] }}</span>&ngsp;<span class="place__of"
+        >{{ ran()[1] }} run</span
+      >
+    } @else {
+      <span class="place__n"
+        >{{ you.place }}<sup>{{ you.suffix }}</sup></span
+      >&ngsp;<span class="place__of">of {{ result().length }}</span>
+    }
   </div>
   <div class="stat stat--gap">
     <span class="digit" data-testid="finish-time">{{ you.time }}</span>

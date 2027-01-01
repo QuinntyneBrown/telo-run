@@ -2,8 +2,9 @@
 // Traces to: L2-114
 // Description: everything below the line of a race is the mock's, pixel for pixel, with the app's own numbers
 import type { Page } from '@playwright/test';
-import { DesignPage, dotsOf, wordsOf } from '../../pages/design.page';
+import { DesignPage, placesOf, wordsOf } from '../../pages/design.page';
 import { expect, test } from '../../support/test';
+import { TestLegs } from '../../support/test-hooks';
 
 const sizes = [
   [1280, 800],
@@ -13,15 +14,29 @@ const sizes = [
   [844, 390],
 ] as const;
 
-/** How many pixels differ, and in how many of them. */
-async function differing(page: Page, mock: string): Promise<string> {
+/** How many pixels differ below the line. */
+async function differing(
+  page: Page,
+  mock: string,
+  theme: 'light' | 'dark' = 'light',
+): Promise<string> {
   const band = page.locator('section.band');
   // No button is under the pointer in the design.
   await page.mouse.move(0, 0);
-  const design = await DesignPage.open(page, mock);
+  const design = await DesignPage.open(page, mock, theme);
   await design.say(await wordsOf(band));
-  await design.place(await dotsOf(band));
+  await design.place(await placesOf(band));
   const still = { animations: 'disabled' } as const;
+  // Painted whole, once: a browser that repaints only the digits that changed smooths their edges differently.
+  for (const one of [band, design.band])
+    await one.evaluate(async (element: HTMLElement) => {
+      const frame = () => new Promise((done) => requestAnimationFrame(done));
+      element.style.visibility = 'hidden';
+      await frame();
+      await frame();
+      element.style.visibility = '';
+      await frame();
+    });
   const [app, drawn] = [await band.screenshot(still), await design.band.screenshot(still)];
   await design.close();
   return page.evaluate(
@@ -40,7 +55,9 @@ async function differing(page: Page, mock: string): Promise<string> {
         return `app ${a!.width} × ${a!.height}, mock ${b!.width} × ${b!.height}`;
       const one = new Uint32Array(a!.data.buffer);
       const two = new Uint32Array(b!.data.buffer);
-      return `${one.filter((pixel, index) => pixel !== two[index]).length} differing`;
+      const where = [...one.keys()].filter((index) => one[index] !== two[index]);
+      const first = where.slice(0, 4).map((at) => `${at % a!.width},${Math.floor(at / a!.width)}`);
+      return [`${where.length} differing`, ...first].join(' ');
     },
     [app.toString('base64'), drawn.toString('base64')],
   );
@@ -67,3 +84,95 @@ for (const [width, height] of sizes)
     await expect(app.run.finishTime).toBeVisible();
     expect.soft(await differing(page, 'pages/finish/default'), 'finish').toBe('0 differing');
   });
+
+const everywhere = [
+  [1280, 800],
+  [360, 800],
+] as const;
+
+for (const [width, height] of everywhere) {
+  const at = `at ${width} × ${height}`;
+
+  test(`the race at night is the design ${at}`, async ({ app, clock, page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await app.home.open();
+    await app.home.race('Jog', 9);
+    await expect(app.run.countdown).toBeVisible();
+    expect.soft(await differing(page, 'pages/countdown/default', 'dark')).toBe('0 differing');
+    await clock.run({ minutes: 9 });
+    await expect(app.run.pauseButton).toBeVisible();
+    expect.soft(await differing(page, 'pages/run/default', 'dark')).toBe('0 differing');
+    await app.run.pause();
+    await expect(app.run.resumeButton).toBeVisible();
+    expect.soft(await differing(page, 'pages/run/paused', 'dark')).toBe('0 differing');
+    await app.run.resume();
+    await clock.run({ minutes: 40 });
+    await expect(app.run.finishTime).toBeVisible();
+    expect.soft(await differing(page, 'pages/finish/default', 'dark')).toBe('0 differing');
+  });
+
+  test(`the race in miles is the design ${at}`, async ({ app, clock, page }) => {
+    await page.setViewportSize({ width, height });
+    await app.settings.open();
+    await app.settings.choose('Imperial');
+    await expect(app.settings.status).toHaveText('Saved.');
+    await app.home.open();
+    await app.home.race('Jog', 9);
+    await expect(app.run.countdown).toBeVisible();
+    await clock.run({ minutes: 9 });
+    await expect(page.getByText('Miles left')).toBeVisible();
+    expect.soft(await differing(page, 'pages/run/miles')).toBe('0 differing');
+    await clock.run({ minutes: 40 });
+    await expect(app.run.finishTime).toBeVisible();
+    expect.soft(await differing(page, 'pages/finish/miles')).toBe('0 differing');
+  });
+
+  test(`a free run is the design ${at}`, async ({ app, clock, page }) => {
+    await page.setViewportSize({ width, height });
+    await app.raceSetup.open();
+    await app.raceSetup.choose('Free run');
+    await app.raceSetup.startAt('9');
+    await expect(app.run.countdown).toBeVisible();
+    expect.soft(await differing(page, 'pages/countdown/countdown-free')).toBe('0 differing');
+    await clock.run({ minutes: 9 });
+    await expect(app.run.pauseButton).toBeVisible();
+    expect.soft(await differing(page, 'pages/run/free')).toBe('0 differing');
+  });
+
+  test(`a run alone, then against itself, is the design ${at}`, async ({ app, clock, page }) => {
+    await page.setViewportSize({ width, height });
+    await app.raceSetup.open();
+    await page.getByRole('checkbox', { name: 'No simulated runners' }).check();
+    await app.raceSetup.startAt('8');
+    await expect(app.run.countdown).toBeVisible();
+    await clock.run({ minutes: 45 });
+    await expect(app.run.finishTime).toBeVisible();
+    // The second is faster, so that there is a best to name.
+    await new TestLegs(page).goAt(9);
+    await app.run.runAgain();
+    await expect(app.run.countdown).toBeVisible();
+    await clock.run({ minutes: 9 });
+    await expect(app.run.pauseButton).toBeVisible();
+    expect.soft(await differing(page, 'pages/run/alone')).toBe('0 differing');
+    await app.run.pause();
+    await expect(page.getByRole('heading', { name: '5 km on your own, paused' })).toHaveCount(1);
+    expect.soft(await differing(page, 'pages/run/alone+paused')).toBe('0 differing');
+    await app.run.resume();
+    await clock.run({ minutes: 40 });
+    await expect(app.run.finishTime).toBeVisible();
+    await expect(page.getByText('km run')).toBeVisible();
+    expect.soft(await differing(page, 'pages/finish/finish-alone')).toBe('0 differing');
+
+    await app.runs.open();
+    await new TestLegs(page).goAt(9);
+    await page.getByRole('button', { name: 'Race it' }).first().click();
+    await expect(app.run.countdown).toBeVisible();
+    expect.soft(await differing(page, 'pages/countdown/countdown-ghost')).toBe('0 differing');
+    await clock.run({ minutes: 33 });
+    await expect(app.run.distanceLeft).toHaveText('0.06');
+    await expect(app.run.gap).toHaveText(/^0\.\d s/);
+    // A rival within a second lights the gap up, as in the final stretch.
+    expect.soft(await differing(page, 'pages/run/final-stretch')).toBe('0 differing');
+  });
+}

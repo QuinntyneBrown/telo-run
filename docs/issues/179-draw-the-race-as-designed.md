@@ -40,11 +40,17 @@ See [the definition of done](../definition-of-done.md).
 The app now loads the design system's own stylesheet, `docs/design-system/assets/components.css`, in place of a copy of its look.
 
 `e2e/specs/quality/match-the-design.spec.ts` puts the app's numbers and runners in the mock and compares everything below the
-line. It failed first, because the app had no such band. Now 0 pixels differ in the countdown, race, pause, resume and finish, by
-day, at 1280 × 800, 1920 × 1080, 768 × 1024, 360 × 800 and 844 × 390: 25 comparisons.
+line. It failed first, because the app had no such band. Now 0 pixels differ in 45 comparisons:
 
-Not yet compared or not yet alike, so step 8 is open: the course picture (L2-114 AC5), the messages over it, the panels, night,
-miles, free runs and ghosts. The camera button is missing because the app has no camera choice yet.
+| What | Sizes |
+| --- | --- |
+| Countdown, race, pause, resume and finish by day | 1280 × 800, 1920 × 1080, 768 × 1024, 360 × 800, 844 × 390 |
+| Countdown, race, pause and finish by night | 1280 × 800, 360 × 800 |
+| Race and finish in miles; countdown and run of a free run | 1280 × 800, 360 × 800 |
+| Run, pause and finish alone; countdown against an earlier run; its final stretch | 1280 × 800, 360 × 800 |
+
+Step 8 stays open for the course picture (L2-114 AC5), the messages over it and the panels. The camera button is missing because
+the app has no camera choice yet. Other pages belong to their own issues.
 
 A saved run's results still said "Speed: entered by you." They now say that distance and pace are estimated from the band's
 steps and the stride.

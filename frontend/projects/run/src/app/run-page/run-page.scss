@@ -29,3 +29,8 @@
 .run__say--act {
   flex-wrap: wrap;
 }
+
+// The live course waits in grey too, as the picture does in the design.
+.run--paused tr-course-view {
+  filter: grayscale(1);
+}
