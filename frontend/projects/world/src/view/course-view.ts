@@ -179,7 +179,7 @@ export class CourseView {
     this.stones = new StonesLayer(files, this.path, rocks, tier.stones);
     this.water = new WaterLayer(files, shape, air, { strength: SUN_STRENGTH });
     this.finish = new FinishLayer(files, this.path);
-    const far = new FarLayer(files);
+    const far = new FarLayer(files, air.sunward);
     far.sun.value.copy(this.sun.light.color).multiplyScalar(SUN_STRENGTH / Math.PI);
     scene.add(
       air.dome(),
@@ -212,7 +212,10 @@ export class CourseView {
   private plainEdges(under: Object3D): void {
     if (this.tier.samples > 0) return;
     under.traverse((o) => {
-      if (o instanceof Mesh) (o.material as Material).alphaToCoverage = false;
+      if (!(o instanceof Mesh)) return;
+      const m = o.material as MeshStandardNodeMaterial;
+      if (m.alphaToCoverage && !m.alphaTestNode) m.alphaTest = 0.45;
+      m.alphaToCoverage = false;
     });
   }
 
@@ -233,7 +236,9 @@ export class CourseView {
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
           envMapIntensity:
-            { skin: 2, shoe: 2.2, hair: 2.4, beard: 2.4 }[(o.material as Material).name] ?? 1.3,
+            { skin: 2, shoe: 2.2, hair: 1.7, beard: 1.8, eyes: 0.8 }[
+              (o.material as Material).name
+            ] ?? 1.3,
         });
     });
     this.plainEdges(figure.object);

@@ -51,6 +51,9 @@ def shells(body, skeleton, joints, spec, beard=False):
     x, y, z = np.abs(body.points[:, 0]), body.points[:, 1], body.points[:, 2]
     ear = np.interp(z, [s["eye"][2] - 0.06, s["eye"][2] + 0.05], [0.075, 0.084])
     inside = np.minimum(inside, np.maximum.reduce([ear - x, s["eye"][1] + 0.045 - y, z - s["eye"][2] - 0.012]) - 0.004)
+    if not beard:  # a hairline wanders a little, and hair thins towards it
+        at = body.points
+        inside = inside + 0.0022 * np.sin(at[:, 0] * 410 + 1.3 * np.sin(at[:, 2] * 230)) * np.sin(at[:, 0] * 170 + at[:, 1] * 260 + 0.7) - 0.0015
     grow = near_head & (inside > -0.030)
     roots = np.clip((inside + 0.007) / 0.018, 0, 1) * near_head
     part = body.keep(np.flatnonzero(grow[body.tris].all(1)))
@@ -63,9 +66,9 @@ def shells(body, skeleton, joints, spec, beard=False):
     else:
         up = np.clip((p[:, 2] - (s["eye"][2] + 0.01)) / (s["crown"] - s["eye"][2] - 0.02), 0, 1)
         longest = spec["sides"] + (spec["length"] - spec["sides"]) * up ** spec.get("fade", 1.2)
-    longest = longest * np.clip((inside + 0.008) / spec.get("edge", 0.020), 0.0, 1) ** 0.7
+    longest = longest * np.clip((inside + 0.008) / spec.get("edge", 0.032), 0.0, 1) ** 0.85
     # Even the shortest hair stands clear of the skin, or the two fight for the same dots.
-    longest = np.where(inside > -0.004, np.maximum(longest, 0.0026), longest)
+    longest = np.where(inside > -0.004, np.maximum(longest, 0.0014 + 0.0012 * np.clip(inside / 0.012, 0, 1)), longest)
     # Strands run away from a whorl, or back to where the hair is tied.
     tie = np.array(spec.get("tie", (0.0, 0.070, 0.055))) + [0, s["middle"][1], s["eye"][2]]
     if beard:

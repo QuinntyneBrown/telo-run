@@ -1,5 +1,7 @@
 // The mountains: real shapes, with the colour and morning light that tools/scenery/build_place.py worked out for this view.
 import {
+  attribute,
+  float,
   mix,
   mx_noise_float,
   positionWorld,
@@ -8,6 +10,7 @@ import {
   texture,
   uniform,
   vec2,
+  varying,
   vec3,
 } from 'three/tsl';
 import type { Node } from 'three/webgpu';
@@ -18,6 +21,7 @@ import {
   Group,
   Mesh,
   MeshBasicNodeMaterial,
+  type Vector3,
 } from 'three/webgpu';
 import type { PlaceFiles } from './place-files';
 
@@ -26,7 +30,7 @@ export class FarLayer {
   readonly sun = uniform(new Color(1, 0.86, 0.68));
   readonly sky = uniform(new Color(0.55, 0.68, 0.9));
 
-  constructor(files: PlaceFiles) {
+  constructor(files: PlaceFiles, sunward: Vector3) {
     this.object.name = 'mountains';
     const m = new MeshBasicNodeMaterial();
     m.name = 'mountains';
@@ -58,7 +62,7 @@ export class FarLayer {
       .add(mx_noise_float(positionWorld.mul(0.42)).mul(0.2))
       .mul(close)
       .add(1);
-    const taken = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 4).rgb).mul(
+    const taken = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 6).rgb).mul(
       patches,
     );
     // Softly taken, a wood is a dark stain. Single crowns with light ground between them make it a wood again.
@@ -69,18 +73,33 @@ export class FarLayer {
       mx_noise_float(positionWorld.mul(vec3(0.21, 0.07, 0.21))),
     );
     const wood = mix(vec3(0.33, 0.37, 0.22), vec3(0.2, 0.29, 0.16), crowns).mul(patches);
-    const root = mix(taken, wood, dark.mul(0.85));
-    const light = soft(texture(files.horizonLight, at), texture(files.horizonLight, at, 3));
-    const sun = light.r.mul(light.r);
+    // Above it, pasture with rock breaking through.
+    const broken = smoothstep(
+      0.05,
+      0.35,
+      mx_noise_float(positionWorld.mul(vec3(0.02, 0.045, 0.02))).add(
+        mx_noise_float(positionWorld.mul(0.09)).mul(0.5),
+      ),
+    );
+    const pasture = mix(vec3(0.4, 0.48, 0.27), vec3(0.54, 0.54, 0.53), broken).mul(patches);
+    const slope = mix(taken, pasture, close.mul(0.7));
+    const root = mix(slope, wood, dark.mul(0.85));
+    // Their light cannot come from the picture either: it would lie on them in streaks, like sand.
+    const facing = varying(attribute('facing', 'float')).clamp(0, 1);
+    const drawn = texture(files.horizonLight, at);
+    const sun = mix(drawn.r.mul(drawn.r), facing.mul(0.95), close);
+    const open = mix(drawn.g, float(0.72), close);
     m.colorNode = root
       .mul(root)
-      .mul(this.sun.mul(sun).add(this.sky.mul(light.g))) as unknown as Node<'vec3'>;
+      .mul(this.sun.mul(sun).add(this.sky.mul(open))) as unknown as Node<'vec3'>;
     const points = new BufferAttribute(files.far.points, 3);
+    const faces = new BufferAttribute(towards(files.far.points, files.far.index, sunward), 1);
     let start = 0;
     for (const count of files.far.sectors) {
       if (count > 0) {
         const g = new BufferGeometry();
         g.setAttribute('position', points);
+        g.setAttribute('facing', faces);
         g.setIndex(
           new BufferAttribute(files.far.index.subarray(start * 3, (start + count) * 3), 1),
         );
@@ -91,6 +110,19 @@ export class FarLayer {
       start += count;
     }
   }
+}
+
+/** How squarely each point of the ground faces the sun: 1 straight on, below 0 turned away. */
+function towards(points: Float32Array, index: Uint32Array, sunward: Vector3): Float32Array {
+  const whole = new BufferGeometry();
+  whole.setAttribute('position', new BufferAttribute(points, 3));
+  whole.setIndex(new BufferAttribute(index, 1));
+  whole.computeVertexNormals();
+  const out = whole.getAttribute('normal');
+  return Float32Array.from(
+    { length: out.count },
+    (_, i) => out.getX(i) * sunward.x + out.getY(i) * sunward.y + out.getZ(i) * sunward.z,
+  );
 }
 
 /** The sphere round the points this part uses, not round all of them. */

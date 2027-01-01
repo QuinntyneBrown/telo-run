@@ -4,11 +4,14 @@ import {
   dot,
   float,
   fwidth,
+  interleavedGradientNoise,
   mix,
   mx_noise_float,
   normalMap,
   normalView,
+  normalWorld,
   positionViewDirection,
+  screenCoordinate,
   smoothstep,
   texture,
   transformNormalToView,
@@ -88,6 +91,11 @@ export function skinMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial
   const colour = texture(source.map!).rgb;
   const orm = texture(source.roughnessMap!);
   m.colorNode = colour;
+  // The sunlit path throws warm light up under chins, brows and arms.
+  m.emissiveNode = colour
+    .mul(vec3(1, 0.7, 0.48))
+    .mul(normalWorld.y.mul(-0.5).add(0.5).mul(0.13).add(0.02))
+    .mul(orm.r);
   m.normalNode = normalMap(texture(source.normalMap!), vec2(0.7, 0.7));
   m.aoNode = orm.r;
   const edge = float(1).sub(saturate(dot(normalView, positionViewDirection)));
@@ -245,13 +253,16 @@ export function hairMaterial(
     layer.sub(soft),
     layer.add(soft),
     reach.mul(inside.mul(0.55).add(0.5)),
-  ).mul(smoothstep(chance.a.mul(0.46), chance.a.mul(0.46).add(0.2), inside));
-  m.opacityNode = keep;
-  m.alphaToCoverage = true;
-  m.alphaTestNode = float(0.34);
+  ).mul(
+    smoothstep(chance.a.mul(beard ? 0.8 : 0.55), chance.a.mul(beard ? 0.8 : 0.55).add(0.2), inside),
+  );
+  softEdge(m, keep, 0.12, 0.92);
   const vary = mix(chance.b.mul(0.5).add(clump.a.mul(0.5)), clump.a.mul(0.5).add(0.25), crowd);
   const deep = layer.pow(0.8).mul(0.78).add(0.22);
-  const tint = colour.mul(vary.mul(0.7).add(0.65)).mul(deep);
+  const tint = colour
+    .mul(vary.mul(0.7).add(beard ? 1.15 : 0.65))
+    .add(beard ? 0.006 : 0)
+    .mul(deep);
   m.colorNode = tint;
   m.roughnessNode = float(0.72);
   m.specularIntensity = 0.25;
@@ -269,6 +280,22 @@ export function hairMaterial(
   return m;
 }
 
+/** Strands let what is behind them through by degrees. Three.js would sharpen the edge to one pixel. */
+function softEdge(
+  m: MeshStandardNodeMaterial,
+  shown: Node<'float'>,
+  from: number,
+  to: number,
+): void {
+  // Four samples give five steps. A little grain hides them.
+  const grain = interleavedGradientNoise(screenCoordinate.xy).sub(0.5).mul(0.24);
+  const share = smoothstep(from, to, shown);
+  m.opacityNode = saturate(
+    share.add(grain.mul(smoothstep(0, 0.2, share)).mul(smoothstep(1, 0.8, share))),
+  );
+  m.alphaToCoverage = true;
+}
+
 /** A braid or a ponytail: painted strands with the same shine. */
 export function tailMaterial(
   source: MeshStandardMaterial,
@@ -279,9 +306,7 @@ export function tailMaterial(
   m.side = DoubleSide;
   const picture = texture(source.map!);
   m.colorNode = colour.mul(picture.r.pow(1.5).mul(1.5));
-  m.opacityNode = picture.a;
-  m.alphaToCoverage = true;
-  m.alphaTestNode = float(0.3);
+  softEdge(m, picture.a as unknown as Node<'float'>, 0.12, 0.75);
   m.roughnessNode = float(0.6);
   m.specularIntensity = 0.3;
   strandShine(m, transformNormalToView(vec3(0, 1, 0)).normalize(), colour, picture.r.mul(0.35));
@@ -295,7 +320,7 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
   const lid = mix(float(0.42), float(0.95), smoothstep(0.35, -0.25, normalView.y));
   m.colorNode = texture(source.map!).rgb.mul(0.86).mul(lid);
   m.roughnessNode = float(0.12);
-  m.specularIntensity = 0.9;
+  m.specularIntensity = 0.4;
   m.aoNode = lid;
   return m;
 }
@@ -315,10 +340,10 @@ export function browMaterial(source: MeshStandardMaterial): MeshStandardNodeMate
   const m = new MeshStandardNodeMaterial();
   m.name = source.name;
   m.side = DoubleSide;
-  m.colorNode = vec3(source.color.r, source.color.g, source.color.b).mul(0.9);
-  m.opacityNode = texture(source.map!).a;
-  m.alphaToCoverage = true;
-  m.alphaTestNode = float(0.14);
+  m.colorNode = vec3(source.color.r, source.color.g, source.color.b)
+    .mul(0.9)
+    .add(vec3(0.016, 0.009, 0.006));
+  softEdge(m, texture(source.map!).a as unknown as Node<'float'>, 0.05, 0.85);
   m.roughnessNode = float(0.85);
   return m;
 }

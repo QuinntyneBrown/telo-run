@@ -172,10 +172,24 @@ export class GroundLayer {
     const earth = mix(photo.mul(vec3(1, 0.96, 0.78)), own, plants.r.mul(0.92)).mul(
       small.mul(0.16).add(tiny.mul(0.2)).add(0.92),
     );
+    // Away from the path, bare steep ground is grass with grey rock breaking through, not sand.
+    const steep = smoothstep(0.3, 0.75, marks.xy.length());
+    const wild = smoothstep(8, 15.5, marks.z);
+    const crag = mx_noise_float(here.mul(0.055))
+      .add(mx_noise_float(here.mul(0.23)).mul(0.6))
+      .add(small.mul(0.3))
+      .add(steep.mul(0.28));
+    const rock = mix(vec3(0.15, 0.155, 0.15), vec3(0.27, 0.27, 0.262), tiny.mul(0.5).add(0.5));
+    const grown = mix(turf.mul(0.72), rock, smoothstep(0.3, 0.62, crag));
+    const open = mix(
+      earth,
+      grown,
+      wild.mul(plants.r.mul(shape.fine(here)).mul(0.6).oneMinus()).mul(0.9),
+    );
     // Under the trees lie needles, moss and shade, which a photo from above cannot show.
     const wood = texture(this.wood.picture, this.wood.at(here)).r.add(small.mul(0.18)).clamp(0, 1);
-    const litter = mix(vec3(0.075, 0.07, 0.035), vec3(0.06, 0.095, 0.03), lush);
-    const floor = mix(earth, litter.mul(small.mul(0.3).add(1)), wood.mul(0.9));
+    const litter = mix(vec3(0.058, 0.07, 0.03), vec3(0.045, 0.088, 0.027), lush);
+    const floor = mix(open, litter.mul(small.mul(0.3).add(1)), wood.mul(0.9));
     const dusty = mix(floor, pale.mul(0.62), verge.mul(0.55));
     const colour = mix(dusty, gravel, path);
     const grain = texture(f.gravelNormal, here.mul(0.62))

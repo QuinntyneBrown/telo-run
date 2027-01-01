@@ -142,7 +142,7 @@ if spec.get("tail"):
     swinging = H.tail(parts["tail"], spec["tail"], skeleton, joints, skin)
     poses = H.swing(poses, skeleton, stride["seconds"], speed, spec["tail"]["heavy"])
 hair = H.shells(skin, {**skeleton, "index": skeleton["index"]}, joints, spec)
-beard = H.shells(skin, skeleton, joints, {**spec, "pulled": False, "edge": 0.014}, beard=True) if spec.get("beard") else None
+beard = H.shells(skin, skeleton, joints, {**spec, "pulled": False, "edge": 0.030}, beard=True) if spec.get("beard") else None
 for p in (parts["eyes"], parts["brows"], parts["lashes"], parts["teeth"]):
     p.normal = B.vertex_normals(p.points, p.tris)
 

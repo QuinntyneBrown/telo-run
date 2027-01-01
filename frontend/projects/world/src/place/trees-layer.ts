@@ -113,7 +113,9 @@ export class TreesLayer {
       const c = turn.cos();
       const s = turn.sin();
       const g = positionGeometry;
-      const wide = place.w.mul(mix(float(0.95), float(1.5), hash(chance.mul(91))));
+      const wide = place.w.mul(
+        mix(float(far ? 1.15 : 0.95), float(far ? 1.9 : 1.5), hash(chance.mul(91))),
+      );
       const sway = sin(this.time.mul(1.1).add(place.x)).mul(g.y.mul(g.y)).mul(0.012).mul(place.w);
       const x = g.x.mul(c).sub(g.z.mul(s)).mul(wide).add(sway);
       const z = g.x.mul(s).add(g.z.mul(c)).mul(wide);
@@ -147,7 +149,7 @@ export class TreesLayer {
     const deep = vertexColor().g;
     const tone = varying(chance).mul(0.6).add(vertexColor().r.mul(0.4));
     const needles = larch
-      ? mix(vec3(0.085, 0.18, 0.038), vec3(0.135, 0.235, 0.05), tone)
+      ? mix(vec3(0.055, 0.145, 0.042), vec3(0.09, 0.19, 0.052), tone)
       : mix(vec3(0.034, 0.105, 0.046), vec3(0.056, 0.145, 0.056), tone);
     const colour = mix(
       needles.mul(picture.r.mul(1.5).add(near ? 0.75 : 0.42)),
@@ -182,9 +184,9 @@ export class TreesLayer {
     m.softLight = ({ lightDirection, lightColor }) => {
       const through = dot(positionViewDirection, lightDirection.negate()).clamp(0, 1).pow(3);
       return colour
-        .mul(vec3(1, 1.3, 0.5))
+        .mul(vec3(0.88, 1.2, 0.6))
         .mul(lightColor)
-        .mul(through.mul(near ? 0.4 : 0.45).add(near ? 0.2 : 0.06))
+        .mul(through.mul(0.3).add(near ? 0.2 : 0.06))
         .mul(float(1).sub(bark))
         .mul(0.318) as unknown as Vec3;
     };

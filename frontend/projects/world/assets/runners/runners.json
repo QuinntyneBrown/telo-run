@@ -15,8 +15,8 @@
         "lean": 0.05
       },
       "file": "amara.glb",
-      "bytes": 1326756,
-      "sha256": "3ce204954c0f476fa5549abcada21b74d97f3200ca26e754b5a42e0c6a304090"
+      "bytes": 1328764,
+      "sha256": "79964d7b6a2d11f495f7236c2d2e5261c60ab2b02370f9d72973eccb28c687c5"
     },
     {
       "name": "finn",
@@ -32,8 +32,8 @@
         "lean": 0.62
       },
       "file": "finn.glb",
-      "bytes": 1711372,
-      "sha256": "14aaf9c75e8c554b8b19647bccdd655fea2c772e4d430cacdfa76379a4019415"
+      "bytes": 1708436,
+      "sha256": "5d9fcd485673bdabf2ae1d9f94f49234abebf6ff9d6c2dd032e00f6a61ffb11b"
     },
     {
       "name": "ingrid",
@@ -49,8 +49,8 @@
         "lean": 0.85
       },
       "file": "ingrid.glb",
-      "bytes": 1503480,
-      "sha256": "1e60a17181c209b7cb240473c1c4494247b817fe56dbde9525c184b73ad91c46"
+      "bytes": 1505032,
+      "sha256": "f3d71defd72869876321d8118d2bd52bc7810fdeab6d52ca3bbaabed3324212c"
     },
     {
       "name": "kenji",
@@ -66,8 +66,8 @@
         "lean": 0.8
       },
       "file": "kenji.glb",
-      "bytes": 1653504,
-      "sha256": "6545cc88a1db41cb3a254ea631bce04234bcb34c800fe63c47e7d49a0ae1c63b"
+      "bytes": 1659264,
+      "sha256": "96f0c63a1a07e58bac8083a498f3e2ed8c2b1c72882fabf5bd657ed8c97bdb27"
     },
     {
       "name": "mateo",
@@ -79,12 +79,12 @@
         "curl": 1,
         "rows": 0,
         "pulled": false,
-        "layers": 12,
+        "layers": 14,
         "lean": 0.1
       },
       "file": "mateo.glb",
-      "bytes": 1505872,
-      "sha256": "611c55a162650f7ee62eb0a173292e32011d52090f5da48b9326149ae9db7c1c"
+      "bytes": 1508652,
+      "sha256": "7d61e59996b772f2f740dbbca8c185ccc17d5b2fca29426c79be56aa60b8dc71"
     },
     {
       "name": "omar",
@@ -100,8 +100,8 @@
         "lean": 0.3
       },
       "file": "omar.glb",
-      "bytes": 1428248,
-      "sha256": "8e66490be9281232459749605b587568fd6bd0940f41b39123ef51b24dd8c706"
+      "bytes": 1427000,
+      "sha256": "0ca87bb4971573a1789c6dd3713179ab95e7a1e8d74f8f09ce62fde1ae2458ba"
     },
     {
       "name": "rosa",
@@ -117,8 +117,8 @@
         "lean": 0.7
       },
       "file": "rosa.glb",
-      "bytes": 1416824,
-      "sha256": "6db55f0fba6921d5bd9cbbd1392d96d68c532108d1d79f36dd71200b2a2a441f"
+      "bytes": 1415440,
+      "sha256": "2d8a768d2c898b1506fdb51ce22d903da0b7f549d30e79314220b9c4894c6921"
     },
     {
       "name": "you",
@@ -134,8 +134,8 @@
         "lean": 0.75
       },
       "file": "you.glb",
-      "bytes": 1639508,
-      "sha256": "9c76fc5b79287cca04a674010a6a6944472c1f34645cc85cb1fedb59d28db6d5"
+      "bytes": 1642316,
+      "sha256": "76b852187fbe828fa356eb4af6915af6f9084effa77c6f515c138d23b7556edb"
     }
   ]
 }

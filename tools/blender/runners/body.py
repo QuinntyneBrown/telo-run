@@ -26,7 +26,7 @@ RIG_GROUPS = (
 )
 
 
-def load_targets(human, ancestry, detail, effort):
+def load_targets(human, ancestry, detail, effort, strain):
     """Shape the face and body with MakeHuman's own targets. `detail` names may start with `both:` for left and right."""
     for name, weight in detail.items():
         for target in [f"{side}-{name[5:]}" for side in "lr"] if name.startswith("both:") else [name]:
@@ -39,6 +39,8 @@ def load_targets(human, ancestry, detail, effort):
         # Some breathe through the mouth, others keep it shut.
         share = effort[1] if name.startswith("mouth-") else effort[0]
         TargetService.load_target(human, path, weight=weight * share, name=name)
+    for name, weight in strain.items():  # and each face works in its own way
+        TargetService.load_target(human, f"{TARGETS}/expression/units/{ancestry}/{name}.target.gz", weight=weight, name=f"own-{name}")
 
 
 def _lay_thumb(rig, side, across):
@@ -237,7 +239,7 @@ def build(look):
         height=look["height"], cupsize=look.get("cupsize", 0.35), firmness=0.8,
         race=dict(asian=race[0], caucasian=race[1], african=race[2])))
     ancestry = ("asian", "caucasian", "african")[int(np.argmax(race))]
-    load_targets(human, ancestry, look.get("face", {}), look.get("effort", (1.0, 1.0)))
+    load_targets(human, ancestry, look.get("face", {}), look.get("effort", (1.0, 1.0)), look.get("strain", {}))
     curl_fingers(human)
     calm_chest(human)
     rig = HumanService.add_builtin_rig(human, "cmu_mb")
