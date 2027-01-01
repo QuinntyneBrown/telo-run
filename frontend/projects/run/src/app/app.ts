@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { filter, map, tap } from 'rxjs';
 import { MusicBar } from './music-bar/music-bar';
 import { MusicSession } from './session/music-session';
+import { OfflineCourse } from './session/offline-course';
 import { Theme } from './session/theme';
 import { UpdateOffer } from './update-offer/update-offer';
 
@@ -19,6 +20,11 @@ export class App {
   private readonly theme = inject(Theme, { optional: true });
 
   private wasInRun = false;
+
+  constructor() {
+    // In the background, so that a later run needs no connection (L2-096).
+    void inject(OfflineCourse).start();
+  }
 
   protected readonly tabs = [
     { name: 'Run', path: '/', under: ['/race'] },

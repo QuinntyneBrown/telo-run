@@ -187,3 +187,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [169 — Ask before keeping a very short run](169-ask-before-keeping-a-short-run.md)
 - [170 — Offer the console's distance on results](170-correct-distance-on-results.md)
 - [171 — Help with a silent band and show its battery](171-help-with-a-silent-band.md)
+- [172 — Download the course and say when it is ready offline](172-ready-offline.md)

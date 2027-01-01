@@ -64,6 +64,18 @@
     }
   </fieldset>
 
+  @if (offline.files(); as files) {
+    <section aria-labelledby="offline">
+      <h2 id="offline">Without a connection</h2>
+      @if (files.kept === files.total) {
+        <p>Ready offline</p>
+      } @else {
+        <p>Course files: {{ files.kept }} of {{ files.total }} on this device.</p>
+        <button trButton type="button" (click)="offline.download()">Download the course</button>
+      }
+    </section>
+  }
+
   <fieldset class="settings-page__choice">
     <legend>Motion</legend>
     @for (item of motions; track item.value) {

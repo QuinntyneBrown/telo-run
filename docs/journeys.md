@@ -25,7 +25,7 @@
 | J23: Run on any screen | Use phone, tablet, laptop or TV, turned or full screen. | 3 | 25% |
 | J24: Run with a screen reader | Hear race events and complete every task without sight. | 4 | 15% |
 | J25: Run with only a keyboard | Complete everything by keys, with shortcuts listed in help. | 2 | 45% |
-| J26: Run without a connection | Use everything except YouTube offline after the course downloads. | 3 | 60% |
+| J26: Run without a connection | Use everything except YouTube offline after the course downloads. | 3 | 75% |
 | J27: Keep running without 3D | Race on a simple map when the course fails or by choice. | 4 | 45% |
 | J28: Keep running when something fails | Get a plain message and carry on without losing data. | 3 | 35% |
 | J29: Try the simulated band | Explore heart rate without hardware, always labelled as simulated. | 3 | 55% |

@@ -22,6 +22,9 @@ test('every screen opens offline after the first load', async ({ app, context, p
       }),
     )
     .toBeGreaterThan(20);
+  // The first visit is finished only once the course is on the device.
+  await app.settings.open();
+  await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 60_000 });
   await context.setOffline(true);
   for (const address of [
     '/',

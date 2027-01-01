@@ -16,6 +16,7 @@ import {
   type Units,
 } from '@telo-run/domain';
 import { ProfileRepository, SettingsRepository, WeightRepository } from '@telo-run/infrastructure';
+import { OfflineCourse } from '../session/offline-course';
 import { Theme } from '../session/theme';
 
 const today = (): string => {
@@ -35,6 +36,7 @@ const today = (): string => {
 export class SettingsPage implements OnInit {
   private readonly store = inject(LOCAL_STORE);
   protected readonly theme = inject(Theme);
+  protected readonly offline = inject(OfflineCourse);
   protected readonly themes = [
     { value: 'device', name: 'As the device' },
     { value: 'light', name: 'Day' },
@@ -77,6 +79,7 @@ export class SettingsPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    void this.offline.start();
     const { units, shortcuts, courseView, quality, motion } = await this.settings.read();
     this.motion.set(motion);
     this.courseView.set(courseView);
