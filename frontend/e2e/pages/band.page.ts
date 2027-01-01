@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import type { Locator, Page } from '@playwright/test';
 
 export class BandPage {
@@ -8,6 +9,7 @@ export class BandPage {
   readonly notice: Locator;
   readonly connectBand: Locator;
   readonly searchAll: Locator;
+  readonly recording: Locator;
   private readonly useSimulated: Locator;
   private readonly disconnectButton: Locator;
   private readonly homeLink: Locator;
@@ -20,9 +22,22 @@ export class BandPage {
     this.notice = page.getByTestId('notice');
     this.connectBand = page.getByRole('button', { name: 'Connect a band' });
     this.searchAll = page.getByRole('button', { name: 'Search every nearby device' });
+    this.recording = page.getByRole('checkbox', { name: 'Record what the band sends' });
     this.useSimulated = this.trying.getByRole('button', { name: 'Use the simulated band' });
     this.disconnectButton = page.getByRole('button', { name: 'Disconnect' });
     this.homeLink = page.getByRole('link', { name: 'Run' });
+  }
+
+  async addNote(note: string): Promise<void> {
+    await this.page.getByRole('textbox', { name: 'Note' }).fill(note);
+    await this.page.getByRole('button', { name: 'Add note' }).click();
+  }
+
+  /** The text of the downloaded file. */
+  async saveRecording(): Promise<string> {
+    const download = this.page.waitForEvent('download');
+    await this.page.getByRole('button', { name: 'Save recording' }).click();
+    return readFile(await (await download).path(), 'utf8');
   }
 
   async open(): Promise<void> {

@@ -24,12 +24,14 @@ import {
   FitProBand,
   HeartRateMonitorDriver,
   openStore,
+  recordedLink,
   SimulatedBand,
   webBluetooth,
 } from '@telo-run/infrastructure';
 import { loadYouTubeApi, YouTubePlayer } from '@telo-run/music';
 import { routes } from './app.routes';
 import { BandSearch } from './session/band-search';
+import { Diagnostics } from './session/diagnostics';
 import { LoggingErrorHandler } from './session/logging-error-handler';
 import { PlayerHost } from './session/player-host';
 import { RunEffort } from './session/run-effort';
@@ -68,10 +70,15 @@ export const appConfig: ApplicationConfig = {
       provide: FITPRO_BAND,
       useFactory: () => {
         const search = inject(BandSearch);
+        const diagnostics = inject(Diagnostics);
+        const clock = inject(MONOTONIC_CLOCK);
         const inARun = () => location.pathname === '/run';
         return new FitProBand(
-          inject(MONOTONIC_CLOCK),
-          () => chooseFitPro(webBluetooth(), search.mode),
+          clock,
+          async () => {
+            const link = await chooseFitPro(webBluetooth(), search.mode);
+            return link && recordedLink(link, diagnostics, () => Math.round(clock.now()));
+          },
           inARun,
         );
       },

@@ -33,4 +33,18 @@
   } @else {
     <button trButton type="button" (click)="monitor.disconnect()">Disconnect</button>
   }
+
+  <section class="band-page__trying" aria-labelledby="diagnosis">
+    <h2 id="diagnosis">Diagnosis</h2>
+    <label class="band-page__record">
+      <input type="checkbox" #box [checked]="recording()" (change)="record(box.checked)" />
+      Record what the band sends
+    </label>
+    @if (recording()) {
+      <label>Note <input #text class="band-page__note" autocomplete="off" /></label>
+      <button trButton type="button" (click)="note(text)">Add note</button>
+      <p>The file holds device names and heart rate data. Nothing is sent anywhere.</p>
+      <button trButton type="button" (click)="save()">Save recording</button>
+    }
+  </section>
 </main>

@@ -28,3 +28,20 @@
   display: grid;
   gap: var(--space-3);
 }
+
+.band-page__record {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control);
+}
+
+.band-page__note {
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}

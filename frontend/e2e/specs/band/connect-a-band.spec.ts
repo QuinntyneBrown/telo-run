@@ -36,3 +36,21 @@ test('a browser without Bluetooth is explained, and the simulated band stays', a
   await expect(app.band.connectBand).toBeHidden();
   await expect(app.band.trying).toBeVisible();
 });
+
+// Traces to: L2-009
+test('recording is off until chosen, and saves the band bytes with a note', async ({
+  app,
+  page,
+}) => {
+  await fakeBluetooth(page, 'band');
+  await app.band.open();
+  await expect(app.band.recording).not.toBeChecked();
+  await app.band.recording.check();
+  await app.band.connectBand.click();
+  await expect(app.band.heartRate).toBeVisible();
+  await app.band.addNote('the band shows 72');
+  const file = await app.band.saveRecording();
+  expect(file).toContain('cd 00 11 15 01 0e');
+  expect(file).toContain('heartRate 71 bpm');
+  expect(file).toContain('note\tthe band shows 72');
+});

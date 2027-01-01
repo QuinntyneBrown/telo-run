@@ -1,11 +1,13 @@
 import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MONOTONIC_CLOCK } from '@telo-run/api';
 import { Button } from '@telo-run/components';
 import type { BluetoothSupport } from '@telo-run/domain';
 import { browserBluetooth } from '@telo-run/infrastructure';
 import { BandMonitor, type SourceKind } from '../session/band-monitor';
 import { BandSearch } from '../session/band-search';
+import { Diagnostics } from '../session/diagnostics';
 
 const cannot: Record<Exclude<BluetoothSupport, 'ready'>, string> = {
   noWebBluetooth:
@@ -26,6 +28,9 @@ const cannot: Record<Exclude<BluetoothSupport, 'ready'>, string> = {
 export class BandPage implements OnInit {
   protected readonly monitor = inject(BandMonitor);
   private readonly search = inject(BandSearch);
+  private readonly diagnostics = inject(Diagnostics);
+  private readonly clock = inject(MONOTONIC_CLOCK);
+  protected readonly recording = signal(this.diagnostics.on);
 
   protected readonly support = signal<BluetoothSupport | null>(null);
   protected readonly message = signal('');
@@ -54,6 +59,26 @@ export class BandPage implements OnInit {
     const source = heartRate.source === 'simulated' ? 'Simulated' : heartRate.device;
     return { bpm: heartRate.bpm, source };
   });
+
+  protected record(on: boolean): void {
+    if (on) this.diagnostics.start();
+    else this.diagnostics.stop();
+    this.recording.set(on);
+  }
+
+  protected note(input: HTMLInputElement): void {
+    if (!input.value.trim()) return;
+    this.diagnostics.note(Math.round(this.clock.now()), input.value.trim());
+    input.value = '';
+  }
+
+  protected save(): void {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([this.diagnostics.text()], { type: 'text/plain' }));
+    link.download = 'telo-run-band-recording.txt';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
 
   ngOnInit(): Promise<void> {
     return this.check();
