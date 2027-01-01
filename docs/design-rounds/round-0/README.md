@@ -1,11 +1,17 @@
 # Round 0: assets
 
-Assets for the first design of Telo Run. The designs are indexed in [designs.md](../../designs.md).
+Assets for the first design of Telo Run. The designs are indexed in [designs.md](../../designs.md) and scored on the
+[scoreboard](../scoreboard.md).
 
 | Folder | Contents | Source and licence |
 | --- | --- | --- |
+| [frames/](frames/) | The main screens, logo, wordmark and design system as pictures | Taken from the Magic Patterns designs. MIT, like the repository |
+| [states/](states/) | Every state of every screen on six sheets, listed in [states.md](states.md) | Taken from the Magic Patterns designs. MIT, like the repository |
 | [art/](art/) | Ten still pictures of a coastal path, used behind the designs | Made for this project with Blender 5.3, as described below. MIT, like the repository |
 | [brand/](brand/) | Logo, wordmark and app icon as SVG | Drawn for this project. MIT, like the repository |
+
+The pictures of screens use the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface (SIL Open Font License 1.1)
+and [Lucide](https://github.com/lucide-icons/lucide) icons (ISC).
 
 **The place in the pictures is invented.** The real course has not been chosen yet
 ([U-03](../../specs/uncertain-requirements.md#u-03-which-place-the-course-is)). The pictures show the light, the

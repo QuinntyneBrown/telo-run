@@ -85,7 +85,7 @@ their estimates, these instructions, the skills and the issues with their viewer
 | [docs/journeys.md](docs/journeys.md) | Every user journey, highest value first, with its fixed estimate and completion |
 | [docs/estimates/](docs/estimates/README.md) | Effort and completion of each detailed design. The journey estimates are derived from them |
 | [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
-| [docs/design-rounds/](docs/design-rounds/) | Each design round's art, brand files and pictures of its screens |
+| [docs/design-rounds/](docs/design-rounds/) | Each design round's art, brand files and pictures of its screens, and the [scoreboard](docs/design-rounds/scoreboard.md) of every round |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |

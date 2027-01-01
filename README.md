@@ -39,7 +39,7 @@ It is the running member of the Telo family. Its closest relative and main refer
 | --- | --- |
 | [Product brief](docs/project-brief.md) | Available |
 | [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
-| [Design file](docs/designs.md) | Created; it has no screen designs yet |
+| [Designs](docs/designs.md) | Round 0, the baseline, covers every screen and state. See its [score](docs/design-rounds/scoreboard.md) |
 | [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
 | Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written; none is implemented yet |
 | [Technical designs](docs/detailed-designs/README.md) | Written for every requirement; nothing is built yet |
