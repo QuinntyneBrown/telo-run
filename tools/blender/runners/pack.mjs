@@ -39,7 +39,7 @@ const pictures = [
 ];
 /** Most triangles of the parts that hold more than anyone sees, and of the whole figures for further away. */
 const TRIANGLES = {
-  middle: 5500,
+  middle: 7000,
   distant: 2400,
   skin: 13000,
   top: 9000,

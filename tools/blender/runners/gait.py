@@ -119,7 +119,7 @@ def bent(bones, done, name, aim, own, along):
     if angle >= 82:
         return aim
     axis = over.cross(fore)
-    return Quaternion(axis.normalized(), math.radians((82 - angle) * 0.7)) @ aim
+    return Quaternion(axis.normalized(), math.radians((82 - angle) * 0.5)) @ aim
 
 
 def thumbs_up(bones, name, aim, own, along):

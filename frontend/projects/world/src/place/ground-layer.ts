@@ -167,7 +167,13 @@ export class GroundLayer {
     const earth = mix(photo.mul(vec3(1, 0.96, 0.78)), own, plants.r.mul(0.92)).mul(
       small.mul(0.16).add(tiny.mul(0.2)).add(0.92),
     );
-    const dusty = mix(earth, pale.mul(0.62), verge.mul(0.55));
+    // Steep ground that the photo shows grey lies under trees: needles and moss, not bare rock.
+    const wood = smoothstep(0.35, 0.1, plants.r)
+      .mul(smoothstep(0.3, 0.55, marks.xy.length()))
+      .mul(shape.fine(here));
+    const litter = mix(vec3(0.075, 0.07, 0.035), vec3(0.06, 0.095, 0.03), lush);
+    const floor = mix(earth, litter.mul(small.mul(0.3).add(1)), wood.mul(0.8));
+    const dusty = mix(floor, pale.mul(0.62), verge.mul(0.55));
     const colour = mix(dusty, gravel, path);
     const grain = texture(f.gravelNormal, here.mul(0.62))
       .xy.mul(2)

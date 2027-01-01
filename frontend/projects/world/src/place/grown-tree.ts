@@ -114,7 +114,7 @@ export function treeShape(larch: boolean): InstancedBufferGeometry {
             .addScaledVector(up, 0.55)
             .addScaledVector(side, w * 0.35)
             .normalize();
-          const deep = (0.34 + 0.66 * t) * (0.72 + 0.28 * b.up);
+          const deep = (0.5 + 0.5 * t) * (0.72 + 0.28 * b.up);
           add(
             middle.clone().addScaledVector(side, half * w),
             n,

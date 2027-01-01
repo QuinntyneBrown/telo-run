@@ -97,7 +97,7 @@ export class Picture {
       // Shade leans blue, sun leans gold, as the morning does.
       const shade = smoothstep(0.45, 0, grey);
       const sun = smoothstep(0.45, 1, grey);
-      c.assign(mix(vec3(grey), c, 1.28).max(0));
+      c.assign(mix(vec3(grey), c, 1.32).max(0));
       c.assign(mix(c, c.mul(c).mul(vec3(3).sub(c.mul(2))), 0.45));
       c.mulAssign(mix(vec3(1), vec3(0.955, 0.985, 1.06), shade));
       c.mulAssign(mix(vec3(1), vec3(1.025, 1.0, 0.965), sun));

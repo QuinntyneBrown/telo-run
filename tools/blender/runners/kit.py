@@ -241,7 +241,7 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
         held = np.clip(pins[g.name](part.points), 0, 1)[:, None]
         free = 1 - held
         slack = np.maximum(g.ease - 0.0035, 0.0)[:, None]  # how far cloth may sink towards the skin
-        most = (0.010 + (0.060 if g.name == "top" else 0.040) * free * np.clip(g.hang, 0, 1)[:, None])  # and how far it may leave its anchor
+        most = (0.010 + (0.044 if g.name == "top" else 0.040) * free * np.clip(g.hang, 0, 1)[:, None])  # and how far it may leave its anchor
         now, last = anchors[0].copy(), anchors[-1].copy()
         phase = np.random.default_rng(seed).random(3) * 6.28
         kept = []
@@ -311,10 +311,10 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
         for k in range(steps):
             offset = _calm(local[k] - rest, edges, degree, free, 7)
             for _ in range(4):
-                offset[low] += out_of_it(offset, k, 0.011 if g.name == "top" else 0.006)
+                offset[low] += out_of_it(offset, k, 0.008 if g.name == "top" else 0.006)
                 offset += normal * np.maximum(least[k] - (offset * normal).sum(1), 0)[:, None]
                 offset = _calm(offset, edges, degree, free, 1)
-            offset[low] += out_of_it(offset, k, 0.011 if g.name == "top" else 0.006)
+            offset[low] += out_of_it(offset, k, 0.008 if g.name == "top" else 0.006)
             moved[k] = offset + normal * np.maximum(least[k] - (offset * normal).sum(1), 0)[:, None]
         keep_shapes(g, rest + moved)
         # What the few shapes cannot say is made good by standing a little further off.
@@ -328,27 +328,34 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
             step = _calm(normal * short[:, None], edges, degree, np.ones((count, 1)), 2)
             lift += step + normal * np.maximum(short - (step * normal).sum(1), 0)[:, None]
         if g.name == "top":
-            lift += _even_hem(part, lift)
+            lift += _even_hem(g, lift)
         g.report["lifted"] = float(np.linalg.norm(lift, axis=1).max())
         part.points = part.points + lift
         under = part.tris, np.array([blend(seen[k] + lift, part.weights, moves[k])[0] for k in range(steps)])
 
 
-def _even_hem(part, lift):
-    """Raise the few points that hang below the line of the hem round them, where the seat of the shorts pushed them down."""
-    points = part.points + lift
-    rim = np.unique(boundary(part.tris))
-    rim = rim[points[rim, 2] < np.median(points[:, 2]) - 0.1]
+def _even_hem(g, lift):
+    """Let the hem run in one soft line and span the hollow of the back, as hanging cloth does, instead of dipping into it."""
+    points = g.part.points + lift
+    rim = np.unique(boundary(g.part.tris))
+    rim = rim[(points[rim, 2] < np.median(points[:, 2]) - 0.1) & (np.abs(points[rim, 0]) < 0.26)]  # not the cuffs
     middle = points[rim, :2].mean(0)
-    turn = np.arctan2(*(points[rim, :2] - middle).T)
-    near = np.abs(np.angle(np.exp(1j * (turn[:, None] - turn[None])))) < 0.45
-    line = np.array([np.median(points[rim[n], 2]) for n in near])
-    up = np.maximum(line - 0.002 - points[rim, 2], 0)
+    flat = points[rim, :2] - middle
+    turn = np.arctan2(*flat.T)
+    apart = np.angle(np.exp(1j * (turn[:, None] - turn[None])))
+    near = np.exp(-((apart / 0.30) ** 2))
+    near /= near.sum(1, keepdims=True)
     far = np.linalg.norm(points[:, None] - points[rim][None], axis=2)
-    share = np.clip(1 - far / 0.05, 0, 1)
-    out = np.zeros_like(points)
-    out[:, 2] = (share * up[None]).max(1)
-    return out
+    share = np.clip(1 - far / 0.07, 0, 1)
+    weight = share / np.maximum(share.sum(1, keepdims=True), 1e-9)
+    reach = share.max(1, keepdims=True)
+    size = np.linalg.norm(flat, axis=1)
+    wider = np.maximum(near @ size - size, 0)
+    change = np.concatenate([flat / size[:, None] * wider[:, None], (near @ points[rim, 2] - points[rim, 2])[:, None]], 1)
+    for shape in range(len(g.shapes)):  # and it moves as one line
+        rough = near @ g.shapes[shape][rim] - g.shapes[shape][rim]
+        g.shapes[shape] += reach * (weight @ rough)
+    return reach * (weight @ change)
 
 
 def _corner_shares(p, corners):
@@ -402,13 +409,10 @@ def still(g):
     g.report = dict(moves=0.0, lost=0.0)
 
 
-def tuck(g, above):
-    """Leave out what a top hides of the shorts under it."""
-    kept = g.part.keep(np.flatnonzero(g.part.points[g.part.tris][:, :, 2].min(1) < above))
-    source = kept.source
-    g.part, g.edge, g.rest, g.normal = kept, g.edge[source], g.rest[source], g.normal[source]
-    if g.shapes is not None:
-        g.shapes, g.shape_normals = g.shapes[:, source], g.shape_normals[:, source]
+def tuck(g, hem):
+    """Sink the shorts a little where a top hangs over them, so that no fold brings the waistband through the top."""
+    over = np.clip((g.part.points[:, 2] - hem - 0.015) / 0.03, 0, 1)
+    g.part.points = g.part.points - g.normal * (0.009 * over)[:, None]
 
 
 def add_hems(g, thickness=0.0032):
@@ -466,14 +470,15 @@ def _bottom(human, bones, surface, marks, spec):
     hem = hip - (hip - knee) * down if down <= 1 else knee - (knee - marks["ankle"][2]) * (down - 1)
     tight = spec["cut"] in ("half-tights", "capri", "tights")
     wide = spec.get("wide", 1.0)
+    band = waist + 0.05  # high enough that no swing of the top uncovers the skin above it
 
     def keep(c, arm):
-        return hem - 0.05 < c.z < waist + 0.05 and abs(c.x) < 0.34 and arm < 0.3
+        return hem - 0.05 < c.z < band + 0.05 and abs(c.x) < 0.34 and arm < 0.3
 
     def outside(c, arm):
         # A split short rises at the side; every hem dips a little behind.
         rise = 0.055 * _ramp(abs(c.x), 0.11, 0.18) if spec["cut"] == "split" else 0.0
-        return max(c.z - waist, hem + rise - c.z)
+        return max(c.z - band, hem + rise - c.z)
 
     def ease(c):
         if tight:
@@ -489,7 +494,7 @@ def _bottom(human, bones, surface, marks, spec):
 def _top(human, bones, surface, marks, spec):
     shoulder, neck, waist = marks["shoulder"], marks["neck"], marks["waist"]
     cut_ = spec["cut"]
-    low = {"singlet": waist - 0.065, "tee": waist - 0.085, "long": waist - 0.085, "crop": waist + 0.13}[cut_]
+    low = {"singlet": waist - 0.095, "tee": waist - 0.105, "long": waist - 0.105, "crop": waist + 0.13}[cut_]
     sleeve = {"singlet": None, "crop": None, "tee": 0.62, "long": 1.93}[cut_]
     tight = cut_ == "crop"
     loose = spec.get("loose", 1.0)

@@ -19,7 +19,7 @@ CAST = [
          bottom=dict(cut="shorts", main="#15181d", trim="#0f9aa3", edge="#15181d"),
          shoes=dict(upper="#2fe0a6", accent="#f4f7f6", sole="#f5f6f6", lace="#10181a", sock="#f4f5f6")),
     dict(name="ingrid", eye="blue", number=23, take="09_03", seed=3, gender=0, race=(0, 1, 0), muscle=.62, weight=.33, height=.62,
-         skin="young_caucasian_female", tone=(1.0, .965, .94), gamma=1.08, brow="eyebrow001",
+         skin="young_caucasian_female", tone=(.97, .90, .85), gamma=1.2, brow="eyebrow001",
          face={"nose-point-up": .3, "nose-scale-horiz-decr": .35, "chin-height-incr": .2, "head-oval": .5, "both:cheek-volume-decr": .3},
          hair=dict(colour="#c49a5c", length=.010, sides=.008, layers=9, lean=.85, pulled=True, tie=(0, .105, .062),
                    tail=dict(asset="ponytail01", heavy=.75)),

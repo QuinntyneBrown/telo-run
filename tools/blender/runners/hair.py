@@ -49,8 +49,8 @@ def shells(body, skeleton, joints, spec, beard=False):
     near_head = body.weights[:, skeleton["index"]["Head"]] + body.weights[:, skeleton["index"]["Neck1"]] > 0.4
     # Nothing grows on the ears. Inside, outside and the soft edge between are one smooth measure, cut by the page and not here.
     x, y, z = np.abs(body.points[:, 0]), body.points[:, 1], body.points[:, 2]
-    ear = np.interp(z, [s["eye"][2] - 0.06, s["eye"][2] + 0.05], [0.073, 0.079])
-    inside = np.minimum(inside, np.maximum.reduce([ear - x, s["eye"][1] + 0.045 - y, z - s["eye"][2] - 0.03]) - 0.004)
+    ear = np.interp(z, [s["eye"][2] - 0.06, s["eye"][2] + 0.05], [0.075, 0.084])
+    inside = np.minimum(inside, np.maximum.reduce([ear - x, s["eye"][1] + 0.045 - y, z - s["eye"][2] - 0.012]) - 0.004)
     grow = near_head & (inside > -0.030)
     roots = np.clip((inside - 0.003) / 0.016, 0, 1) * near_head
     part = body.keep(np.flatnonzero(grow[body.tris].all(1)))

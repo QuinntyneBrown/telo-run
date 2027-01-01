@@ -339,16 +339,9 @@ export class CourseView {
     });
     const stand = this.path.beside(you.metres, you.lateral);
     const others = moment.runners
-      .filter(
-        (r) =>
-          (moment.shot === 'duel' || r.id !== you.id) &&
-          Math.abs(r.metres - you.metres) < 20 &&
-          !(moment.shot === 'duel' && r === near),
-      )
+      .filter((r) => r.id !== you.id && Math.abs(r.metres - you.metres) < 20)
       .map((r) => this.path.beside(r.metres, r.lateral));
-    const asked =
-      moment.shot === 'duel' && near ? this.path.beside(near.metres, near.lateral) : stand;
-    const clear = clearWish(plain, asked, others);
+    const clear = clearWish(plain, stand, others);
     const step = [
       clear.position[0] - plain.position[0],
       clear.position[2] - plain.position[2],

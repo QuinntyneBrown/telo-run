@@ -200,7 +200,6 @@ export class TreesLayer {
       // A slow device draws every third tree of the far woods.
       if (this.share < 0.5 && away > 420 && i % 12 > 0) continue;
       const levels = this.kinds[this.larch[i / 4]!]!;
-      const n = away < levels[0]!.to ? 0 : away < levels[1]!.to ? 1 : 2;
       const tall = trees[i + 3]!;
       // A tree out of the picture still counts if its shadow may reach in.
       if (
@@ -210,11 +209,15 @@ export class TreesLayer {
         )
       )
         continue;
-      const level = levels[n]!;
-      if ((level.count + 1) * 4 > level.places.array.length) continue;
-      level.gone.array[level.count] = away < 40 ? inTheWay(camera, you, trees, i) : 0;
-      level.places.array.set([trees[i]!, trees[i + 1]!, trees[i + 2]!, tall], level.count * 4);
-      level.count++;
+      const before = away < 40 ? inTheWay(camera, you, trees, i) : 0;
+      const shares = levelShares(away, levels[0]!.to, levels[1]!.to);
+      for (let n = 0; n < levels.length; n++) {
+        const level = levels[n]!;
+        if (!shares[n] || (level.count + 1) * 4 > level.places.array.length) continue;
+        level.gone.array[level.count] = Math.max(before, 1 - shares[n]!);
+        level.places.array.set([trees[i]!, trees[i + 1]!, trees[i + 2]!, tall], level.count * 4);
+        level.count++;
+      }
     }
     for (const kind of this.kinds)
       for (const level of kind) {
@@ -231,6 +234,18 @@ export class TreesLayer {
 }
 const sphere = new Sphere();
 const centre = new Vector3();
+
+/** How much of each level of detail is drawn at a distance: one grows in while the one before it goes, so that no tree jumps. */
+export function levelShares(away: number, first: number, second: number): [number, number, number] {
+  const past = (edge: number): number =>
+    Math.min(Math.max((away - edge * 0.88) / (edge * 0.12), 0), 1);
+  const a = past(first);
+  const b = past(second);
+  // The next one is whole by the middle of the change, and only then does the first go.
+  const into = (t: number): number => Math.min(t * 2, 1);
+  const out = (t: number): number => Math.min((1 - t) * 2, 1);
+  return [out(a), Math.min(into(a), out(b)), into(b)];
+}
 
 /** How much a tree hides of the line from the camera to you, from 0 to 1. */
 export function inTheWay(

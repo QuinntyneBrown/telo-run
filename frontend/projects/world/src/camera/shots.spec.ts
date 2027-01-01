@@ -110,6 +110,36 @@ describe('L2-059 the shots', () => {
     expect(x).toBeLessThan(0.7);
   });
 
+  it.each([
+    [2, 0.3, -0.6],
+    [3, -0.4, 0.5],
+    [3, 0.1, 0.2],
+    [5, 0.5, -0.3],
+  ])(
+    'shows both runners of a Duel apart, you near and the rival beyond (gap %s m)',
+    (gap, lateral, beside) => {
+      const rival = { distance: 500 + gap, lateral: beside };
+      const mirrored = otherSide('duel', lateral, rival);
+      const wish = shotWish('duel', {
+        path: flat,
+        distance: 500,
+        lateral,
+        height: 1.75,
+        rival,
+        mirrored,
+        aspect: 16 / 9,
+      });
+      const seen = (metres: number, across: number): number => {
+        const at = flat.beside(metres, across);
+        return inPicture(wish, [at.x, 1.3, at.z], 16 / 9).x * (mirrored ? -1 : 1);
+      };
+      expect(seen(500, lateral)).toBeGreaterThan(-0.75);
+      expect(seen(500, lateral)).toBeLessThan(-0.25);
+      expect(seen(500 + gap, beside)).toBeGreaterThan(0.1);
+      expect(seen(500 + gap, beside)).toBeLessThan(0.7);
+    },
+  );
+
   it('looks past the rival in a Duel, with the path ahead in view', () => {
     const wish = shotWish('duel', {
       path: flat,

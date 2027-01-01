@@ -112,7 +112,7 @@ for g in garments:
     if g.tight:
         K.still(g)
     if g.name == "bottom" and look["top"]["cut"] != "crop":
-        K.tuck(g, next(o.low for o in garments if o.name == "top") + 0.05)
+        K.tuck(g, next(o.low for o in garments if o.name == "top"))
     K.add_hems(g)
     K.lay_flat(g, marks)
     log(g.name, len(g.part.points), g.report)

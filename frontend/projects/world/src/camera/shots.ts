@@ -121,22 +121,62 @@ export function otherSide(
   rival: { readonly lateral: number } | null,
 ): boolean {
   if (!rival) return false;
-  if (shot === 'duel') return rival.lateral > 0;
-  return (shot === 'chase' || shot === 'ground') && rival.lateral < lateral;
+  return (shot === 'duel' || shot === 'chase' || shot === 'ground') && rival.lateral < lateral;
 }
 
 /** Where the camera would like to be. It steps back until the whole runner is in the picture, whatever its shape. */
 export function shotWish(shot: Shot, subject: ShotSubject): CameraWish {
+  if (shot === 'duel' && subject.rival) return duelWish(subject, subject.rival);
   const usual = FRAMES[shot];
   const f = subject.mirrored
     ? { ...usual, right: -usual.right, lookRight: -usual.lookRight }
     : usual;
-  const about = shot === 'duel' && subject.rival ? subject.rival : subject;
   const fieldOfView = (360 / Math.PI) * Math.atan(18 / f.lens / WIDE);
-  let wish = place(f, 1, about, subject.path, fieldOfView);
+  let wish = place(f, 1, subject, subject.path, fieldOfView);
   for (let back = 1.05; f.whole && back < 2.6 && !fits(wish, subject); back += 0.05)
-    wish = place(f, back, about, subject.path, fieldOfView);
+    wish = place(f, back, subject, subject.path, fieldOfView);
   return wish;
+}
+
+/** Behind you and a little to the rival's side: you stand large on one side, the rival beyond on the other. */
+function duelWish(
+  subject: ShotSubject,
+  rival: { readonly distance: number; readonly lateral: number },
+): CameraWish {
+  const { path, distance, lateral, aspect } = subject;
+  const side = (subject.mirrored ?? otherSide('duel', lateral, rival)) ? -1 : 1;
+  const fieldOfView = (360 / Math.PI) * Math.atan(18 / FRAMES.duel.lens / WIDE);
+  // Half of what the picture shows, side to side, for each metre of depth.
+  const half = Math.tan((fieldOfView * Math.PI) / 360) * aspect;
+  const back = 2.4 * Math.min(Math.max(1.3 / aspect, 1), 2);
+  // Measured between the two as they stand, so a bend in the path moves nobody out of the picture.
+  const stand = path.beside(distance, lateral);
+  const beyond = path.beside(rival.distance, rival.lateral);
+  const before = path.beside(distance - back, 0);
+  const after = path.beside(rival.distance + 2, 0);
+  const long = Math.hypot(after.x - before.x, after.z - before.z) || 1;
+  const on = { x: (after.x - before.x) / long, z: (after.z - before.z) / long };
+  const beside = { x: -on.z * side, z: on.x * side };
+  const from = { x: beyond.x - stand.x, z: beyond.z - stand.z };
+  const gap = Math.max(from.x * on.x + from.z * on.z, 1.2);
+  const across = from.x * beside.x + from.z * beside.z;
+  // Where both should fall in the picture, from its middle to its edge.
+  const you = 0.46 * half * back;
+  const them = 0.27 * half * (back + gap);
+  const turn = Math.min(Math.max((across - you - them) / gap, -0.5), 0.15);
+  const aside = you - turn * back;
+  const reach = 9;
+  const spot = (along: number, over: number): readonly [number, number] => [
+    stand.x + on.x * along + beside.x * over,
+    stand.z + on.z * along + beside.z * over,
+  ];
+  const at = spot(-back, aside);
+  const look = spot(reach - back, aside + turn * reach);
+  return {
+    position: [at[0], before.y + 1.5, at[1]],
+    target: [look[0], path.beside(distance - back + reach, 0).y + 0.78, look[1]],
+    fieldOfView,
+  };
 }
 
 function place(

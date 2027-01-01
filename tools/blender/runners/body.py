@@ -57,7 +57,7 @@ def curl_fingers(human):
         first, last = bones[f"finger2-1.{side}"].head_local, bones[f"finger5-1.{side}"].head_local
         across = (last - first).normalized()
         along = (first - bones[f"wrist.{side}"].head_local).normalized()
-        for finger, bends in ((2, (62, 88, 50)), (3, (68, 92, 52)), (4, (72, 92, 52)), (5, (74, 88, 52)), (1, (20, 34, 44))):
+        for finger, bends in ((2, (68, 92, 54)), (3, (68, 92, 52)), (4, (72, 92, 52)), (5, (74, 88, 52)), (1, (26, 46, 62))):
             for joint, bend in enumerate(bends):
                 pose = rig.pose.bones[f"finger{finger}-{joint + 1}.{side}"]
                 axis = across if finger > 1 else (across + along * 0.9).normalized()

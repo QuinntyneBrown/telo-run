@@ -67,14 +67,14 @@ export class Air {
     const near = dot(d, this.towards).clamp(0, 1);
     // Morning: rose and gold low down, strongest towards the sun.
     const low = exp(d.y.max(0).mul(-5.5));
-    const warm = mix(vec3(1.14, 0.85, 0.85), vec3(1.22, 0.92, 0.66), near.pow(2));
+    const warm = mix(vec3(1.2, 0.83, 0.84), vec3(1.28, 0.9, 0.64), near.pow(2));
     return light.mul(mix(vec3(0.82, 0.95, 1.12), warm, low)).mul(this.skyLight) as unknown as Vec3;
   }
 
   /** The colour distance fades to. */
   haze(direction: Vec3): Vec3 {
     const near = dot(direction.normalize(), this.towards).mul(0.5).add(0.5);
-    return mix(vec3(0.45, 0.53, 0.68), vec3(1.25, 0.86, 0.6), near.pow(3.2))
+    return mix(vec3(0.56, 0.53, 0.66), vec3(1.25, 0.86, 0.6), near.pow(3.2))
       .mul(this.skyLight)
       .mul(1.25) as unknown as Vec3;
   }
