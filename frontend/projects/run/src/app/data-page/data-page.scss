@@ -1,0 +1,32 @@
+.data-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.data-page__links {
+  justify-self: end;
+}
+
+.data-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}
+
+.data-page__problem {
+  font-weight: var(--weight-strong);
+}
+
+.data-page__section {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.data-page__choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

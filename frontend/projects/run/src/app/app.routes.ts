@@ -14,6 +14,10 @@ export const routes: Routes = [
     loadComponent: () => import('./band-page/band-page').then((m) => m.BandPage),
   },
   {
+    path: 'settings/data',
+    loadComponent: () => import('./data-page/data-page').then((m) => m.DataPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },

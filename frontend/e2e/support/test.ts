@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import { BandPage } from '../pages/band.page';
+import { DataPage } from '../pages/data.page';
 import { HomePage } from '../pages/home.page';
 import { NotFoundPage } from '../pages/not-found.page';
 import { RunPage } from '../pages/run.page';
@@ -9,6 +10,7 @@ export interface App {
   home: HomePage;
   run: RunPage;
   band: BandPage;
+  data: DataPage;
   notFound: NotFoundPage;
 }
 
@@ -56,6 +58,7 @@ export const test = base.extend<Fixtures>({
       home: new HomePage(page),
       run: new RunPage(page),
       band: new BandPage(page),
+      data: new DataPage(page),
       notFound: new NotFoundPage(page),
     });
     expect(faults).toEqual([]);

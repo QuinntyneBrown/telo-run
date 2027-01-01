@@ -1,0 +1,62 @@
+<main class="data-page">
+  <nav class="data-page__links"><a trButton routerLink="/">Home</a></nav>
+  <h1 class="data-page__title">Your data</h1>
+  <p>Your data stays on this device.</p>
+
+  <p role="status">{{ status() }}</p>
+  @if (problem()) {
+    <p class="data-page__problem" role="alert">{{ problem() }}</p>
+  }
+
+  <section class="data-page__section" aria-labelledby="export-title">
+    <h2 id="export-title">Export</h2>
+    <p>The file is not encrypted and holds personal data.</p>
+    <button trButton="main" type="button" (click)="export()">Export</button>
+  </section>
+
+  <section class="data-page__section" aria-labelledby="import-title">
+    <h2 id="import-title">Import</h2>
+    <label>
+      Choose an export file
+      <input #file type="file" accept=".json,application/json" multiple (change)="choose(file)" />
+    </label>
+    @if (chosen(); as found) {
+      <p>The file holds {{ holds() }}.</p>
+      @if (found.clashes) {
+        <fieldset class="data-page__choice">
+          <legend>Weights on the same date</legend>
+          <label>
+            <input type="radio" name="keep" checked (change)="keep.set('mine')" />
+            Keep mine
+          </label>
+          <label>
+            <input type="radio" name="keep" (change)="keep.set('file')" />
+            Use the file's
+          </label>
+        </fieldset>
+      }
+      <button trButton="main" type="button" (click)="import('merge')">Add to what is here</button>
+      <button trButton type="button" (click)="import('replace')">Replace everything</button>
+    }
+  </section>
+
+  <section class="data-page__section" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete</h2>
+    @if (deleting()) {
+      <p>
+        This removes your profile, weights, runs, playlist, settings and remembered devices from
+        this browser. Files you exported are yours to remove.
+      </p>
+      <button trButton type="button" (click)="export()">Export first</button>
+      <label>
+        <input type="checkbox" (change)="understood.set(!understood())" />
+        I understand this cannot be undone
+      </label>
+      <button trButton="main" type="button" [disabled]="!understood()" (click)="erase()">
+        Delete all my data
+      </button>
+    } @else {
+      <button trButton type="button" (click)="deleting.set(true)">Delete my data</button>
+    }
+  </section>
+</main>
