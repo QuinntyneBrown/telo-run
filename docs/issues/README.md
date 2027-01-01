@@ -58,3 +58,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [006 — Show the live course in a race](006-live-course-in-a-race.md)
 - [007 — Keep finished runs and race one again](007-keep-runs-and-race-them.md)
 - [004 — Read and build FitPro frames, and gate every write](004-fitpro-frames-and-write-gate.md)
+- [005 — Accept YouTube links and keep playlist rules](005-youtube-links-and-playlist-rules.md)
