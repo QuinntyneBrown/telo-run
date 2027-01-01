@@ -89,13 +89,13 @@ and a race with seed 42.
 
 ### L2-027 AC1
 
-> Given any metric on the run or results screen, when it shows, then its source is one of these words, visible without hovering: measured, calculated, estimated, entered, simulated.
+> Given any metric on the run or results screen, when it shows, then its source is one of measured, calculated, estimated, entered or simulated, given to screen readers and one tap deeper. The word is visible on the screen only for simulated, estimated, signal lost and not connected.
 
 - **Proof:** Playwright — `frontend/e2e/specs/metrics/show-live-metrics.spec.ts`
-- **Test:** "every metric states its source in view"
+- **Test:** "only a doubtful number shows its source"
 - **Arrange:** A race and its results, at 320 and 1194.
 - **Act:** Read each `MetricTile`.
-- **Assert:** Each has one of the five words as visible text, without hovering.
+- **Assert:** Each has one of the words for screen readers. Only simulated, estimated, signal lost and not connected are visible text.
 
 ### L2-027 AC2
 
@@ -129,14 +129,14 @@ and a race with seed 42.
 
 ### L2-027 AC5
 
-> Given the source label, when the runner selects it, then it says which device or formula gave the value.
+> Given a metric, when the runner selects it, then it says its source and which device or formula gave the value.
 
 - **Proof:** Playwright — `frontend/e2e/specs/metrics/show-live-metrics.spec.ts`
-- **Test:** "a source word explains itself"
+- **Test:** "a metric explains itself"
 - **Arrange:** A run with weight and the simulated band.
-- **Act:** Press the source word of calories, then of heart rate.
-- **Assert:** "ACSM running equation" and "Simulated band" show.
-- **Failure and recovery:** Escape closes the text and returns focus to the word.
+- **Act:** Press calories, then heart rate.
+- **Assert:** The source, then "ACSM running equation" and "Simulated band" show.
+- **Failure and recovery:** Escape closes the text and returns focus to the metric.
 
 ## [L2-028](../../../specs/L2.md#l2-028-units): Units
 

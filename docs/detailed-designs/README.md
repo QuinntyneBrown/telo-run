@@ -83,7 +83,7 @@ The one real place: evidence, data, look, figures, files and frame rate.
 | [Build the course data](course/build-the-course-data/README.md) | `L2-052` `L2-053` | [10 scenarios and 2 failure scenarios](course/build-the-course-data/acceptance-tests.md) |
 | [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` | [20 scenarios and 2 failure scenarios](course/draw-the-place/acceptance-tests.md) |
 | [Move the camera](course/move-the-camera/README.md) | `L2-059` | [4 scenarios and 2 failure scenarios](course/move-the-camera/acceptance-tests.md) |
-| [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [16 scenarios and 3 failure scenarios](course/animate-the-runners/acceptance-tests.md) |
+| [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [22 scenarios and 3 failure scenarios](course/animate-the-runners/acceptance-tests.md) |
 | [Build and load the assets](course/build-and-load-the-assets/README.md) | `L2-063` `L2-064` | [8 scenarios and 1 failure scenario](course/build-and-load-the-assets/acceptance-tests.md) |
 | [Render and fall back](course/render-and-fall-back/README.md) | `L2-065` `L2-066` | [7 scenarios and 2 failure scenarios](course/render-and-fall-back/acceptance-tests.md) |
 | [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) | `L2-067` | [7 scenarios and 2 failure scenarios](course/hold-60-frames-a-second/acceptance-tests.md) |
@@ -137,7 +137,7 @@ Speed, long runs, offline use, screens, accessibility and failures.
 | [Load and respond fast](quality/load-and-respond-fast/README.md) | `L2-092` | [4 scenarios and 1 failure scenario](quality/load-and-respond-fast/acceptance-tests.md) |
 | [Last a two-hour run](quality/last-a-two-hour-run/README.md) | `L2-093` | [5 scenarios and 1 failure scenario](quality/last-a-two-hour-run/acceptance-tests.md) |
 | [Work offline and update](quality/work-offline-and-update/README.md) | `L2-096` `L2-097` | [8 scenarios and 2 failure scenarios](quality/work-offline-and-update/acceptance-tests.md) |
-| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` | [17 scenarios and 2 failure scenarios](quality/fit-every-screen/acceptance-tests.md) |
+| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` `L2-112` | [22 scenarios and 2 failure scenarios](quality/fit-every-screen/acceptance-tests.md) |
 | [Include every runner](quality/include-every-runner/README.md) | `L2-101` `L2-102` `L2-103` `L2-104` | [19 scenarios and 2 failure scenarios](quality/include-every-runner/acceptance-tests.md) |
 | [Explain and contain failures](quality/explain-and-contain-failures/README.md) | `L2-105` `L2-106` | [8 scenarios and 1 failure scenario](quality/explain-and-contain-failures/acceptance-tests.md) |
 
@@ -216,7 +216,7 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-057](../specs/L2.md#l2-057-vegetation-and-ground) | Vegetation and ground | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-057-vegetation-and-ground) | Build check, Review |
 | [L2-058](../specs/L2.md#l2-058-landmarks-distance-and-life) | Landmarks, distance and life | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-058-landmarks-distance-and-life) | Build check, Review |
 | [L2-059](../specs/L2.md#l2-059-cinematic-camera) | Cinematic camera | L1-014 | [Move the camera](course/move-the-camera/README.md) | [4](course/move-the-camera/acceptance-tests.md#l2-059-cinematic-camera) | Playwright, Unit, Review |
-| [L2-060](../specs/L2.md#l2-060-runner-figures) | Runner figures | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [5](course/animate-the-runners/acceptance-tests.md#l2-060-runner-figures) | Build check, Review |
+| [L2-060](../specs/L2.md#l2-060-runner-figures) | Runner figures | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [11](course/animate-the-runners/acceptance-tests.md#l2-060-runner-figures) | Build check, Playwright, Review |
 | [L2-061](../specs/L2.md#l2-061-walking-jogging-running-and-sprinting) | Walking, jogging, running and sprinting | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [6](course/animate-the-runners/acceptance-tests.md#l2-061-walking-jogging-running-and-sprinting) | Unit, Build check, Review |
 | [L2-062](../specs/L2.md#l2-062-a-varied-field) | A varied field | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [5](course/animate-the-runners/acceptance-tests.md#l2-062-a-varied-field) | Unit, Review |
 | [L2-063](../specs/L2.md#l2-063-repeatable-asset-builds) | Repeatable asset builds | L1-016 | [Build and load the assets](course/build-and-load-the-assets/README.md) | [4](course/build-and-load-the-assets/acceptance-tests.md#l2-063-repeatable-asset-builds) | Build check |
@@ -268,6 +268,7 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-109](../specs/L2.md#l2-109-automated-tests) | Automated tests | L1-027 | [Test without hardware](platform/test-without-hardware/README.md) | [5](platform/test-without-hardware/acceptance-tests.md#l2-109-automated-tests) | Build check |
 | [L2-110](../specs/L2.md#l2-110-the-hardware-checklist) | The hardware checklist | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [4](platform/track-hardware-checks/acceptance-tests.md#l2-110-the-hardware-checklist) | Build check, Review, Hardware |
 | [L2-111](../specs/L2.md#l2-111-never-wait-for-hardware) | Never wait for hardware | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [3](platform/track-hardware-checks/acceptance-tests.md#l2-111-never-wait-for-hardware) | Build check, Review |
+| [L2-112](../specs/L2.md#l2-112-simple-white-and-free-of-filler) | Simple, white and free of filler | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [5](quality/fit-every-screen/acceptance-tests.md#l2-112-simple-white-and-free-of-filler) | Playwright, Review |
 
 ## Coverage of L1 requirements
 

@@ -158,6 +158,10 @@ These apply to the planned application code.
 - **Stack:** a static Angular and TypeScript app, with Three.js rendering through WebGPU and a
   WebGL2 fallback. Prefer current Angular practice: standalone components, signals and lazy routes.
 - **Components:** one folder per component, with separate `.ts`, `.html` and `.scss` files.
+- **Look:** simple first, deeper on request. No filler, no needless captions, no beige or cream: pure white,
+  near-black and neutral grey. See "Look" in the [brief](docs/project-brief.md) and L2-112.
+- **Runner:** one continuous, realistic skinned body with epic shadows. Never joined blocks, tubes or balls, not even
+  as a stand-in. See "The runner" in the brief and L2-060.
 - **Styles:** BEM class names and design tokens. No Tailwind or other utility framework.
 - **Devices:** put the band behind an interface with a real and a simulated implementation.
   Keep Web Bluetooth calls inside the real one. Explain clearly when a browser cannot connect.

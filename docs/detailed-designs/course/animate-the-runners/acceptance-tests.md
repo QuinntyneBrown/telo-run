@@ -63,6 +63,66 @@ in the browser checks of the picker.
 - **Act:** List meshes and skins.
 - **Assert:** At least two levels of detail use the same bones.
 
+### L2-060 AC6
+
+> Given any human figure in the app, a picture or a stand-in, when its mesh is checked, then it is not made from capsules, tubes, balls, metaballs or separate rigid parts.
+
+- **Proof:** Build check — `frontend/tools/checks/runner-mesh.check.mjs`
+- **Test:** "no figure is made of joined parts"
+- **Arrange:** The Blender sources of the app figures and of every concept picture.
+- **Act:** List the objects, metaballs and loose parts of each figure.
+- **Assert:** Each body is one continuous skinned mesh. None comes from a capsule, tube, ball or metaball.
+
+### L2-060 AC7
+
+> Given the close level of detail, when it is reviewed from behind, the side and the front, then shoulder blades, spine, glutes, hamstrings, calves, knees, ankles, separate fingers, ears and a face can be made out, and hair, shoes and clothes are modelled.
+
+- **Proof:** Documented review — `docs/course/review/README.md`; Build check — `frontend/tools/checks/runner-mesh.check.mjs`
+- **Test:** "the body reads as a person"
+- **Arrange:** The close level of detail, lit by a low sun.
+- **Act:** Render it from behind, the side and the front.
+- **Assert:** A reviewer can point to each body part the criterion names, and hair, shoes and clothes have their own geometry.
+
+### L2-060 AC8
+
+> Given the close level of detail, when its materials are checked, then skin, cloth, shoes and hair each have their own roughness and normal detail, and cloth folds change through the stride.
+
+- **Proof:** Build check — `frontend/tools/checks/runner-mesh.check.mjs`; Documented review — `docs/course/review/README.md`
+- **Test:** "each material has its own surface"
+- **Arrange:** The built file, and frames a quarter stride apart.
+- **Act:** Read each material, and compare the cloth in the frames.
+- **Assert:** Skin, cloth, shoes and hair have different roughness and their own normal detail. The folds differ between frames.
+
+### L2-060 AC9
+
+> Given the sun, when any runner moves, then the whole figure casts a sharp moving shadow on the path, shades itself, and has a contact shadow under a foot on the ground. The low tier may use a cheaper shadow but never none.
+
+- **Proof:** Playwright — `frontend/e2e/specs/course/animate-the-runners.spec.ts`; Documented review — `docs/course/review/README.md`
+- **Test:** "every runner has a shadow"
+- **Arrange:** A field of 8 at a fixed place, hour and seed, in each tier.
+- **Act:** Take pictures with shadows on and off.
+- **Assert:** Each runner darkens the path along the sun's direction in every tier. The high tiers also show self-shadow and a contact shadow.
+
+### L2-060 AC10
+
+> Given renders from behind, the side, the front and the feet, beside Telo Ride's rider and photographs of real runners, when an independent reviewer scores body, face and hands, cloth, motion and shadows from 1 to 5, then each is at least 4 and none is below Telo Ride's.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "at least as good as Telo Ride"
+- **Arrange:** Matching renders of Telo Run, Telo Ride's rider and photographs of runners.
+- **Act:** Have a reviewer who did not build the figure score the five categories.
+- **Assert:** Each is at least 4 and none is below Telo Ride's. A lower score names the next improvement and repeats the stage.
+
+### L2-060 AC11
+
+> Given a base mesh, motion capture or texture from elsewhere, when it is used, then its source, author and licence are recorded and the licence allows redistribution.
+
+- **Proof:** Build check — `frontend/tools/checks/runner-mesh.check.mjs`
+- **Test:** "every source is recorded"
+- **Arrange:** `docs/course/sources.md` and the asset folder.
+- **Act:** Match each outside base, capture and texture to its record.
+- **Assert:** Each has a source, an author and a licence that allows redistribution.
+
 ## [L2-061](../../../specs/L2.md#l2-061-walking-jogging-running-and-sprinting): Walking, jogging, running and sprinting
 
 ### L2-061 AC1

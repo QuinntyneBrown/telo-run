@@ -221,3 +221,55 @@ is a scenario below, for a failure that no criterion covers in full.
 - **Act:** Lower the height to 600, then to 480.
 - **Assert:** At each step the course is less high than before. The key figures stay at least 8 % of the height, "Pause run" stays at least 64 × 64, and all are inside the viewport.
 - **Failure and recovery:** Return to 834. The course has its first height again, and the run went on.
+
+## [L2-112](../../../specs/L2.md#l2-112-simple-white-and-free-of-filler): Simple, white and free of filler
+
+### L2-112 AC1
+
+> Given any screen other than a run in progress, when it opens, then it has one main action and at most two other choices besides the main navigation. Everything else opens from a visible control in one tap and closes in one.
+
+- **Proof:** Playwright — `frontend/e2e/specs/quality/fit-every-screen.spec.ts`
+- **Test:** "one main action a screen"
+- **Arrange:** Each screen outside a run, with typical data.
+- **Act:** Count the visible controls in the main area, and open and close each deeper layer.
+- **Assert:** One main action and at most two others. Each layer opens in one tap and closes in one.
+
+### L2-112 AC2
+
+> Given any screen, when each word, number, picture and control is listed with its purpose, then each helps the runner at that moment. None is a slogan, a repeated fact, a decorative card or an unneeded caption.
+
+- **Proof:** Documented review — `docs/design-review.md`
+- **Test:** "nothing is filler"
+- **Arrange:** A picture of every screen.
+- **Act:** Write the purpose of each word, number, picture and control.
+- **Assert:** Anything without a purpose at that moment is removed, and the screen is reviewed again.
+
+### L2-112 AC3
+
+> Given the light theme, when the computed background, surface and line colours are read, then each neutral has red, green and blue within 4 of each other out of 255, and the page background is #ffffff.
+
+- **Proof:** Playwright — `frontend/e2e/specs/quality/fit-every-screen.spec.ts`
+- **Test:** "light neutrals are neutral"
+- **Arrange:** Every screen in the light theme.
+- **Act:** Read the computed background, surface and line colours.
+- **Assert:** The page is #ffffff and each neutral has channels within 4 of each other.
+
+### L2-112 AC4
+
+> Given the Weight screen with two or more weights, when it opens, then the weight chart is the largest thing on it, the total change is its heading, and history and goal are closed until asked for.
+
+- **Proof:** Playwright — `frontend/e2e/specs/quality/fit-every-screen.spec.ts`
+- **Test:** "the weight chart is the hero"
+- **Arrange:** Twelve weights and a goal.
+- **Act:** Open Weight, then History and goal.
+- **Assert:** The chart has the largest area and the heading gives the total change. History and goal show only after the tap.
+
+### L2-112 AC5
+
+> Given the run screen, when a race is running, then it shows at most five numbers, each readable as L2-099 asks. More are one tap deeper.
+
+- **Proof:** Playwright — `frontend/e2e/specs/quality/fit-every-screen.spec.ts`
+- **Test:** "five numbers in a race"
+- **Arrange:** A race in progress at 320, 1194 and 1920.
+- **Act:** Count the visible metrics, then open the details.
+- **Assert:** At most five show. The rest appear in the details.

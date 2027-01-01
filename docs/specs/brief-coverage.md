@@ -20,6 +20,17 @@ When the brief changes, update this file in the same change.
 | "Reuse its ideas and code where they help" | Context: reference project |
 | "is an unfinished earlier copy" | Context: background only, never written to |
 
+## Look: simple, white, no filler
+
+| Brief | Requirements |
+| --- | --- |
+| "Simple first, deeper on request, like an onion" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
+| "No filler" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
+| "No captions unless absolutely needed" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler), [L2-027](L2.md#l2-027-the-source-of-every-metric) |
+| "No beige, cream, ivory or sand in the light theme" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
+| "Weight is the burn-down chart, the total lost and Add a weight, with history and goal behind one tap" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
+| "A design round that adds clutter has failed" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
+
 ## Goals
 
 | Brief | Requirements |
@@ -39,7 +50,7 @@ When the brief changes, update this file in the same change.
 | "Use Web Bluetooth in Chrome or Edge for the band, behind an interface, with a simulator for development and tests" | [L2-005](L2.md#l2-005-browser-support-explained), [L2-006](L2.md#l2-006-finding-and-connecting-a-device), [L2-019](L2.md#l2-019-one-band-interface-two-implementations), [L2-024](L2.md#l2-024-simulated-band), [L2-107](L2.md#l2-107-angular-workspace-and-code-style) |
 | "Explain clearly when a browser cannot connect" | [L2-005](L2.md#l2-005-browser-support-explained) |
 | "Never present simulated or estimated values as measured" | [L2-027](L2.md#l2-027-the-source-of-every-metric), [L2-025](L2.md#l2-025-simulated-data-is-labelled) |
-| "Label the source of every metric" | [L2-027](L2.md#l2-027-the-source-of-every-metric) |
+| "Keep the source of every metric one tap away, and show it only as the Look section says" | [L2-027](L2.md#l2-027-the-source-of-every-metric) |
 | "Treadmill: the app does not connect to a treadmill" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control) |
 | "The owner's Echelon Stride enforces security that prevents it, and the owner decided to leave every treadmill connection out" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control) |
 | "Do not build a treadmill driver, a mock treadmill, belt controls or FTMS support" | [L2-016](L2.md#l2-016-no-treadmill-connection-or-control) |
@@ -94,6 +105,18 @@ When the brief changes, update this file in the same change.
 | "Runners use the same rendering approach as the cyclist of ride-one's original course" | [L2-060](L2.md#l2-060-runner-figures) |
 | "one connected watertight skinned mesh built by a Blender script, a humanoid armature, baked animation played from cadence, kit with thickness, vertex-coloured regions" | [L2-060](L2.md#l2-060-runner-figures), [L2-061](L2.md#l2-061-walking-jogging-running-and-sprinting) |
 | "Build natural walking, jogging, running and sprinting cycles without foot sliding, and varied bodies, kits and hair for the field" | [L2-061](L2.md#l2-061-walking-jogging-running-and-sprinting), [L2-062](L2.md#l2-062-a-varied-field) |
+
+## The runner: epic realism
+
+| Brief | Requirements |
+| --- | --- |
+| "At least as good as Telo Ride's rider in every respect" | [L2-060](L2.md#l2-060-runner-figures) |
+| "NO CONNECTED BLOCKS" | [L2-060](L2.md#l2-060-runner-figures) |
+| "Start from a detailed human base" | [L2-060](L2.md#l2-060-runner-figures), [L2-051](L2.md#l2-051-sources-and-licences) |
+| "Real materials" | [L2-060](L2.md#l2-060-runner-figures) |
+| "Real motion from a real running gait" | [L2-061](L2.md#l2-061-walking-jogging-running-and-sprinting) |
+| "Epic shadows" | [L2-060](L2.md#l2-060-runner-figures), [L2-055](L2.md#l2-055-light-and-atmosphere) |
+| "Prove it with close renders" | [L2-060](L2.md#l2-060-runner-figures) |
 
 ## Music
 
