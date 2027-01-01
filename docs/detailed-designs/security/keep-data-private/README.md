@@ -65,14 +65,14 @@ makes no promise about YouTube, and links to YouTube's own terms.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-087`](../../../specs/L2.md#l2-087-no-account-and-no-backend) | [`L1-021`](../../../specs/L1.md) | **No account and no backend.** |
-| [`L2-088`](../../../specs/L2.md#l2-088-no-analytics-no-other-parties) | [`L1-021`](../../../specs/L1.md) | **No analytics, no other parties.** |
-| [`L2-091`](../../../specs/L2.md#l2-091-privacy-page-and-logs) | [`L1-021`](../../../specs/L1.md) | **Privacy page and logs.** |
+| [`L2-087`](../../../specs/L2.md#l2-087-no-account-and-no-backend) | [`L1-021`](../../../specs/L1.md#l1-021-security-and-privacy) | **No account and no backend.**<br>**AC1.** Given the app, when it is used, then it asks for no account, email, password or name, and sets no cookie of its own.<br>**AC2.** Given the published app, when its parts are listed, then it is static files only, with no server code. Authentication and authorisation of users do not apply because no one else's data is reachable.<br>**AC3.** Given a backend is ever added, when its tests are checked, then they use no database of any kind. |
+| [`L2-088`](../../../specs/L2.md#l2-088-no-analytics-no-other-parties) | [`L1-021`](../../../specs/L1.md#l1-021-security-and-privacy) | **No analytics, no other parties.**<br>**AC1.** Given a whole run with no music, when requests are checked, then every one goes to the app's own origin.<br>**AC2.** Given a YouTube mode, when requests are checked, then the only other origins contacted by the app's page are YouTube's.<br>**AC3.** Given the app and its dependencies, when they are checked, then there is no analytics, advertising, tracking or remote error reporting, and fonts are served by the app. |
+| [`L2-091`](../../../specs/L2.md#l2-091-privacy-page-and-logs) | [`L1-021`](../../../specs/L1.md#l1-021-security-and-privacy) | **Privacy page and logs.**<br>**AC1.** Given any screen outside a run, when the runner looks for privacy, then the page is at most two presses away and says what is stored, where, what YouTube receives and how to export and delete.<br>**AC2.** Given the app's logs, when they are written, then they stay on the device, and contain no height, weight, heart rate, device identifier or name.<br>**AC3.** Given dependencies, when they are checked before each release, then there is no known vulnerability rated high or critical in what is shipped. |
 
 ## Diagrams
 

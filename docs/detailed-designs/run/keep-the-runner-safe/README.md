@@ -55,13 +55,13 @@ connector's list back it up (L2-017, L2-089).
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-015`](../../../specs/L2.md#l2-015-the-console-and-safety-key-always-win) | [`L1-004`](../../../specs/L1.md) | **The console and safety key always win.** |
-| [`L2-016`](../../../specs/L2.md#l2-016-no-treadmill-connection-or-control) | [`L1-004`](../../../specs/L1.md) | **No treadmill connection or control.** |
+| [`L2-015`](../../../specs/L2.md#l2-015-the-console-and-safety-key-always-win) | [`L1-004`](../../../specs/L1.md#l1-004-treadmill-safety-and-honesty) | **The console and safety key always win.**<br>**AC1.** Given a device with no finished run, when the screen with start shows, then a notice beside start says in plain words that the app cannot start, slow or stop the treadmill, that the runner controls it from its console, that the safety key and the console always win, and to clip on the safety key. It needs no extra press.<br>**AC2.** Given any run screen, when the runner opens the speed panel, then "Control the treadmill from its console. The safety key and the console always win." is visible.<br>**AC3.** Given help or settings, when the runner opens safety, then the same notice can be read at any time. |
+| [`L2-016`](../../../specs/L2.md#l2-016-no-treadmill-connection-or-control) | [`L1-004`](../../../specs/L1.md#l1-004-treadmill-safety-and-honesty) | **No treadmill connection or control.**<br>**AC1.** Given the app's code, when it is searched, then it holds no treadmill driver, no simulated treadmill, no belt command and no Fitness Machine Service (`0x1826`) request.<br>**AC2.** Given any control or message, when its words are reviewed, then none implies that the app moves, slows or stops the belt. Controls say "Pause run" and "End run", never "Stop" alone.<br>**AC3.** Given the runner pauses, ends or finishes a run, or a countdown begins, when the screen changes, then it says in one short line what to do at the console, for example "Slow the belt at the console".<br>**AC4.** Given the race calls for more effort, when a message shows, then the app never asks the runner to set a given belt speed and never changes the hand-set speed by itself. |
 
 ## Diagrams
 

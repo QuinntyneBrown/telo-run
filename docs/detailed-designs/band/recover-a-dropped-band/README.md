@@ -50,12 +50,12 @@ A retry uses only the device the runner picked. It repeats the same allowed star
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-008`](../../../specs/L2.md#l2-008-dropped-connections) | [`L1-002`](../../../specs/L1.md) | **Dropped connections.** |
+| [`L2-008`](../../../specs/L2.md#l2-008-dropped-connections) | [`L1-002`](../../../specs/L1.md#l1-002-band-connection) | **Dropped connections.**<br>**AC1.** Given a connected device drops, when the browser reports the disconnection, then its state reads reconnecting within 1 second and its metrics stop counting as live.<br>**AC2.** Given a dropped device, when the app retries, then it waits 1, 2, 4, 8 and then 15 seconds between attempts, for as long as the run lasts, or for 2 minutes outside a run.<br>**AC3.** Given a retry succeeds, when readings return, then the metrics and their source labels update without the runner doing anything and the run has not ended.<br>**AC4.** Given retries are running, when the runner chooses to stop trying, then retries end and the run continues without heart rate.<br>**AC5.** Given 50 drops and reconnections in one session, when the listeners on the device are counted, then there is exactly one per subscribed characteristic. |
 
 ## Diagrams
 

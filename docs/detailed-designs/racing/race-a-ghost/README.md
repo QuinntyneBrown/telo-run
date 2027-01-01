@@ -59,14 +59,14 @@ checks before they are stored (L2-084).
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-040`](../../../specs/L2.md#l2-040-recording-a-run-to-race-later) | [`L1-011`](../../../specs/L1.md) | **Recording a run to race later.** |
-| [`L2-041`](../../../specs/L2.md#l2-041-choosing-ghosts) | [`L1-011`](../../../specs/L1.md) | **Choosing ghosts.** |
-| [`L2-042`](../../../specs/L2.md#l2-042-replaying-the-recorded-pace) | [`L1-011`](../../../specs/L1.md) | **Replaying the recorded pace.** |
+| [`L2-040`](../../../specs/L2.md#l2-040-recording-a-run-to-race-later) | [`L1-011`](../../../specs/L1.md#l1-011-racing-previous-runs) | **Recording a run to race later.**<br>**AC1.** Given a run, when it is recorded, then a point is stored for each second of running time with elapsed time, distance, speed, incline and heart rate, each with its source.<br>**AC2.** Given a recorded run, when it is stored, then its distances never decrease and the last point matches the stored total distance and time exactly.<br>**AC3.** Given a run of 2 hours, when it is stored, then its points take at most 1 MB on the device. |
+| [`L2-041`](../../../specs/L2.md#l2-041-choosing-ghosts) | [`L1-011`](../../../specs/L1.md#l1-011-racing-previous-runs) | **Choosing ghosts.**<br>**AC1.** Given stored runs, when the runner opens ghosts in race setup, then up to 3 are chosen from a list that shows date, distance, time and pace.<br>**AC2.** Given a race distance, when the list shows, then only runs that covered at least that distance can be chosen, the best at that distance is marked, and the rest say why they cannot.<br>**AC3.** Given a free run, when the list shows, then every kept run can be chosen.<br>**AC4.** Given no suitable run, when ghosts show, then the app says so and how to get one, and the race can go ahead without.<br>**AC5.** Given results or a run in the history, when the runner chooses to race it, then race setup opens with it chosen as a ghost. |
+| [`L2-042`](../../../specs/L2.md#l2-042-replaying-the-recorded-pace) | [`L1-011`](../../../specs/L1.md#l1-011-racing-previous-runs) | **Replaying the recorded pace.**<br>**AC1.** Given a ghost, when a race has run for t seconds, then the ghost's distance is the recorded distance at t, read between points by straight line, within 1 m.<br>**AC2.** Given a ghost whose recorded pace changed, when it is replayed, then it speeds up and slows down at the same times. It is never drawn at the average pace.<br>**AC3.** Given a recording with pauses, when it is replayed, then the paused time is left out.<br>**AC4.** Given a ghost reaches the race distance or the end of its recording, when the race continues, then it is shown as finished or ended and leaves the course.<br>**AC5.** Given a ghost in the scene, when it is drawn, then it is a translucent runner with a label giving its date, distinct from the field without relying on colour alone.<br>**AC6.** Given a damaged recording, when it is chosen, then the app says the run cannot be raced, the rest of the race works, and the run is not deleted. |
 
 ## Diagrams
 

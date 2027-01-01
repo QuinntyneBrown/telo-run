@@ -76,14 +76,14 @@ log.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-026`](../../../specs/L2.md#l2-026-live-metrics) | [`L1-007`](../../../specs/L1.md) | **Live metrics.** |
-| [`L2-027`](../../../specs/L2.md#l2-027-the-source-of-every-metric) | [`L1-007`](../../../specs/L1.md) | **The source of every metric.** |
-| [`L2-028`](../../../specs/L2.md#l2-028-units) | [`L1-007`](../../../specs/L1.md) | **Units.** |
+| [`L2-026`](../../../specs/L2.md#l2-026-live-metrics) | [`L1-007`](../../../specs/L1.md#l1-007-live-metrics-with-honest-sources) | **Live metrics.**<br>**AC1.** Given a free run, when the run screen shows, then speed, pace, distance, elapsed time, calories and heart rate are visible without scrolling at every width from 320 CSS pixels.<br>**AC2.** Given a race, when the run screen shows, then its numbers are place, gap ahead, gap behind, pace, distance left, speed, elapsed time and heart rate. Calories, distance run and the rest are one press away.<br>**AC3.** Given a new band reading or speed, when it arrives, then the shown metric reflects it within 1 second, and each metric changes at most twice a second.<br>**AC4.** Given 10.0 km/h, when pace is shown, then it reads 6:00 per km or 9:39 per mile. At speed 0 it reads "—".<br>**AC5.** Given a constant 10.0 km/h for 6 minutes of running time, when distance is read, then it is 1.00 km within 0.1 %.<br>**AC6.** Given a value that is not known, when its metric shows, then it reads "—", never 0.<br>**AC7.** Given a run, when the runner opens details, then average pace, incline, elevation gained on the course, and the band's steps and calories, if known, are shown too. |
+| [`L2-027`](../../../specs/L2.md#l2-027-the-source-of-every-metric) | [`L1-007`](../../../specs/L1.md#l1-007-live-metrics-with-honest-sources) | **The source of every metric.**<br>**AC1.** Given any metric on the run or results screen, when it shows, then its source is one of these words, visible without hovering: measured, calculated, estimated, entered, simulated.<br>**AC2.** Given each metric, when its source shows, then speed and incline read entered, pace and distance read calculated, calories read estimated, heart rate and steps from a real device read measured, and the band's own calories read estimated by the band.<br>**AC3.** Given a value that comes from the simulated band, when its source shows, then it reads simulated and never measured.<br>**AC4.** Given a source changes during a run, when results show, then the metric's label names every source used, for example "measured, then simulated".<br>**AC5.** Given the source label, when the runner selects it, then it says which device or formula gave the value. |
+| [`L2-028`](../../../specs/L2.md#l2-028-units) | [`L1-007`](../../../specs/L1.md#l1-007-live-metrics-with-honest-sources) | **Units.**<br>**AC1.** Given settings, when the runner chooses metric or imperial, then every distance, speed, pace, height, weight and elevation in the app uses it at once, including charts and results.<br>**AC2.** Given first use, when no unit is chosen, then imperial is preselected for a browser locale of the United States and metric otherwise.<br>**AC3.** Given values are stored, when the unit changes, then the stored values do not change. Switching there and back shows the same values as before.<br>**AC4.** Given a conversion, when it is made, then 1 mile is 1,609.344 m, 1 lb is 0.45359237 kg and 1 inch is 2.54 cm. |
 
 ## Diagrams
 

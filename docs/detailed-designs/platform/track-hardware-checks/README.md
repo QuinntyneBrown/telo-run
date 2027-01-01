@@ -63,19 +63,19 @@ Captures are never committed as they were recorded. Only the scrubbed frame is.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-110`](../../../specs/L2.md#l2-110-the-hardware-checklist) | [`L1-028`](../../../specs/L1.md) | **The hardware checklist.** |
-| [`L2-111`](../../../specs/L2.md#l2-111-never-wait-for-hardware) | [`L1-028`](../../../specs/L1.md) | **Never wait for hardware.** |
+| [`L2-110`](../../../specs/L2.md#l2-110-the-hardware-checklist) | [`L1-028`](../../../specs/L1.md#l1-028-hardware-checks) | **The hardware checklist.**<br>**AC1.** Given `docs/hardware-checks.md`, when it is read, then it lists every check that needs the real band, a real heart rate monitor, a real tablet or people, each with steps, the expected result, its L2, and the state "not verified" until the owner reports a result with a date.<br>**AC2.** Given a criterion marked for hardware in this document, when the checklist is searched, then the criterion's L2 is there.<br>**AC3.** Given a check done while running, when it is listed, then it says to control the treadmill from its console with the safety key clipped on.<br>**AC4.** Given a check that no owner has confirmed, when the app, `README.md` or a report describes the feature, then it is called not verified on hardware. |
+| [`L2-111`](../../../specs/L2.md#l2-111-never-wait-for-hardware) | [`L1-028`](../../../specs/L1.md#l1-028-hardware-checks) | **Never wait for hardware.**<br>**AC1.** Given an issue whose real-device check is open, when its other steps are complete, then it can be completed, and the check stays on the list as not verified.<br>**AC2.** Given an uncertain byte or behaviour, when it is needed, then the best documented interpretation is used, noted with its source in `docs/hardware-checks.md`, and kept in one place in the code so it can be corrected.<br>**AC3.** Given a later capture disagrees with an interpretation, when it is corrected, then the frame is added as a test case with personal identifiers removed. |
 
 ## Diagrams
 
 ### System context
 
-The runner is checked on hardware by Telo Run. Telo Run waits for confirmation from the fitness
+The runner reads what is not verified in Telo Run. Telo Run waits for confirmation from the fitness
 band.
 
 ![C4 system context for track hardware checks](diagrams/c4-context.png)

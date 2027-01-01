@@ -62,13 +62,13 @@ and loads no map tiles from others (L2-088).
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-043`](../../../specs/L2.md#l2-043-position-and-gaps) | [`L1-012`](../../../specs/L1.md) | **Position and gaps.** |
-| [`L2-044`](../../../specs/L2.md#l2-044-where-everyone-is) | [`L1-012`](../../../specs/L1.md) | **Where everyone is.** |
+| [`L2-043`](../../../specs/L2.md#l2-043-position-and-gaps) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Position and gaps.**<br>**AC1.** Given a race, when the run screen shows, then the runner's place and the field size are always visible, for example "3 of 8". Simulated runners and ghosts both count.<br>**AC2.** Given runners ahead and behind, when gaps show, then the nearest one on each side is named with the gap in seconds. The full field also gives it in metres or feet.<br>**AC3.** Given a gap in seconds to a runner ahead, when it is worked out, then it is the time since that runner passed the place where the runner is now. For a runner behind it is the time since the runner passed the place where they are now.<br>**AC4.** Given places change, when the standings update, then they do so within 1 second and at most once a second.<br>**AC5.** Given two runners within 0.5 m, when places are worked out, then the order does not switch back and forth more than once in 3 seconds.<br>**AC6.** Given the runner opens the full field, when it shows, then every runner is listed with place and gap, reached in one press and closed in one press, while the main metrics stay visible. |
+| [`L2-044`](../../../specs/L2.md#l2-044-where-everyone-is) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Where everyone is.**<br>**AC1.** Given a race or free run, when the run screen shows, then a small map or profile of the course marks the runner, the field and the finish.<br>**AC2.** Given the race distance, when the runner advances, then the distance remaining and the lap, where there is more than one, are shown.<br>**AC3.** Given a width below 576 CSS pixels, when the run screen shows, then the map is reachable in one press if it does not fit beside the main metrics. |
 
 ## Diagrams
 

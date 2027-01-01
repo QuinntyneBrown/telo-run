@@ -61,13 +61,13 @@ real one, and is never chosen without the runner's press.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-024`](../../../specs/L2.md#l2-024-simulated-band) | [`L1-006`](../../../specs/L1.md) | **Simulated band.** |
-| [`L2-025`](../../../specs/L2.md#l2-025-simulated-data-is-labelled) | [`L1-006`](../../../specs/L1.md) | **Simulated data is labelled.** |
+| [`L2-024`](../../../specs/L2.md#l2-024-simulated-band) | [`L1-006`](../../../specs/L1.md#l1-006-simulated-band) | **Simulated band.**<br>**AC1.** Given the simulated band, when the runner connects it, then it goes through the same steps as a real band and streams heart rate, steps and calories once a second.<br>**AC2.** Given a runner at rest and then 3 minutes at 10 km/h, when heart rate is read, then it rises smoothly by at most 3 bpm a second from 55 to 80 bpm to between 120 and 170 bpm.<br>**AC3.** Given the runner stops after that, when 2 minutes pass, then heart rate has fallen by at least 15 bpm.<br>**AC4.** Given a faster speed or a steeper incline held for 3 minutes, when heart rate is compared, then the harder effort has the higher heart rate.<br>**AC5.** Given its test controls, when they are used, then it is able to drop out, reconnect, lose skin contact and start at a chosen battery level that falls with time.<br>**AC6.** Given steps and calories, when they are read during a run, then neither ever decreases, and steps rise by 140 to 200 a minute while running. |
+| [`L2-025`](../../../specs/L2.md#l2-025-simulated-data-is-labelled) | [`L1-006`](../../../specs/L1.md#l1-006-simulated-band) | **Simulated data is labelled.**<br>**AC1.** Given the simulated band in use, when the band, run, results, history or progress screens show its values, then each is labelled "Simulated" in text.<br>**AC2.** Given a run with the simulated band, when it is stored, then its heart rate, steps and band calories are marked as simulated for good, in the export too. Its speed, distance and time keep the source entered.<br>**AC3.** Given a run that used both the simulated and the real band, when it is stored, then each reading keeps its own mark.<br>**AC4.** Given the published app, when the band screen shows, then the simulated band is offered apart from the real one, under a heading that says it is for trying the app, and is never chosen without the runner's action. |
 
 ## Diagrams
 

@@ -53,12 +53,12 @@ The address holds a random run ID and no value of the run.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-048`](../../../specs/L2.md#l2-048-results) | [`L1-012`](../../../specs/L1.md) | **Results.** |
+| [`L2-048`](../../../specs/L2.md#l2-048-results) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Results.**<br>**AC1.** Given a finished race, when results show, then they give the place, finish time, average pace, the full field with times and gaps, splits, calories, average and highest heart rate if known, and every metric's source.<br>**AC2.** Given a new best effort, when results show, then it is named, with the previous best and the difference.<br>**AC3.** Given results, when they show, then "Race this run" is the main action, and the runner is also able to run again, see progress, or go Home, each in one press.<br>**AC4.** Given a run that lost the band or used several sources, when results show, then they say so in one sentence.<br>**AC5.** Given a race that was not finished, when results show, then they say how far the runner went, kindly, with no place. |
 
 ## Diagrams
 

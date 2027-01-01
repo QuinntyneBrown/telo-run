@@ -74,22 +74,22 @@ Settings stay on the device. The app does not record that assistive technology i
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-101`](../../../specs/L2.md#l2-101-wcag-22-aa) | [`L1-025`](../../../specs/L1.md) | **WCAG 2.2 AA.** |
-| [`L2-102`](../../../specs/L2.md#l2-102-contrast-and-colour) | [`L1-025`](../../../specs/L1.md) | **Contrast and colour.** |
-| [`L2-103`](../../../specs/L2.md#l2-103-focus-and-screen-readers) | [`L1-025`](../../../specs/L1.md) | **Focus and screen readers.** |
-| [`L2-104`](../../../specs/L2.md#l2-104-reduced-motion) | [`L1-025`](../../../specs/L1.md) | **Reduced motion.** |
+| [`L2-101`](../../../specs/L2.md#l2-101-wcag-22-aa) | [`L1-025`](../../../specs/L1.md#l1-025-accessibility) | **WCAG 2.2 AA.**<br>**AC1.** Given every screen and state, when it is checked automatically against WCAG 2.2 A and AA rules, then there is no violation.<br>**AC2.** Given every screen, when it is reviewed by hand with a checklist of all WCAG 2.2 A and AA criteria, then each has a result and evidence in `docs/accessibility.md`, and none fails.<br>**AC3.** Given 200 % zoom and 400 % at 1280 pixels wide, when a screen is used, then all content and features remain, without scrolling in two directions apart from the map and the course.<br>**AC4.** Given text spacing set as WCAG 1.4.12 describes, when a screen shows, then no text is lost.<br>**AC5.** Given the course view, when assistive technology reads it, then it has a name and a text equivalent of place, gaps and distance, and nothing depends on seeing the scene. |
+| [`L2-102`](../../../specs/L2.md#l2-102-contrast-and-colour) | [`L1-025`](../../../specs/L1.md#l1-025-accessibility) | **Contrast and colour.**<br>**AC1.** Given text and essential graphics, when contrast is measured, then text has at least 4.5 to 1, large text and controls at least 3 to 1.<br>**AC2.** Given metrics over the course, when contrast is measured at the brightest and darkest of the review viewpoints, then they still have 4.5 to 1, by a backing if needed.<br>**AC3.** Given any state, source, runner or result, when colour marks it, then text, shape or an icon marks it too.<br>**AC4.** Given forced colours or a high contrast setting, when a screen shows, then all controls and focus marks can be seen. |
+| [`L2-103`](../../../specs/L2.md#l2-103-focus-and-screen-readers) | [`L1-025`](../../../specs/L1.md#l1-025-accessibility) | **Focus and screen readers.**<br>**AC1.** Given any control, when it gets focus by keyboard, then a focus mark at least 2 CSS pixels thick with 3 to 1 contrast shows and nothing covers it.<br>**AC2.** Given a dialog or panel, when it opens and closes, then focus moves into it and back to where it was. Focus never gets lost.<br>**AC3.** Given a run, when the numbers change, then they are not announced one by one. The start, each kilometre or mile, place changes at most once in 10 seconds, pause, errors and the finish are.<br>**AC4.** Given a message that needs action, when it shows, then it is announced at once. Others wait for a pause.<br>**AC5.** Given each screen, when it opens, then it has its own title, one main heading, landmarks and a language set. |
+| [`L2-104`](../../../specs/L2.md#l2-104-reduced-motion) | [`L1-025`](../../../specs/L1.md#l1-025-accessibility) | **Reduced motion.**<br>**AC1.** Given the device asks for reduced motion, when the course is drawn, then there are no camera sweeps, shake, bob or zoom, and the view follows the path steadily.<br>**AC2.** Given reduced motion, when screens change, then slides, parallax, confetti and other decorative movement are replaced by a plain change or a fade of at most 200 ms.<br>**AC3.** Given settings, when the runner chooses reduced, full or same as the device, then it is applied at once and kept.<br>**AC4.** Given reduced motion, when a race runs, then all of its information is still there, and the simple view of L2-066 is offered.<br>**AC5.** Given any motion setting, when a screen shows, then nothing flashes more than 3 times a second. |
 
 ## Diagrams
 
 ### System context
 
-The runner uses with any ability Telo Run. Telo Run follows motion and contrast settings of the
-tablet system.
+The runner sees, hears or reads a race in Telo Run. Telo Run follows motion and contrast settings of
+the tablet system.
 
 ![C4 system context for include every runner](diagrams/c4-context.png)
 

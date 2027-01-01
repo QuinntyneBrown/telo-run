@@ -52,14 +52,14 @@ Heart rate is stored only with a run, on the device, and never in a log.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-018`](../../../specs/L2.md#l2-018-standard-heart-rate-monitors) | [`L1-005`](../../../specs/L1.md) | **Standard heart rate monitors.** The brief asks for the standard service too. U-05 records what is open about it. Tests use a stand-in for the browser's Bluetooth interface. |
-| [`L2-022`](../../../specs/L2.md#l2-022-valid-and-stale-heart-rate) | [`L1-005`](../../../specs/L1.md) | **Valid and stale heart rate.** |
-| [`L2-023`](../../../specs/L2.md#l2-023-band-battery) | [`L1-005`](../../../specs/L1.md) | **Band battery.** |
+| [`L2-018`](../../../specs/L2.md#l2-018-standard-heart-rate-monitors) | [`L1-005`](../../../specs/L1.md#l1-005-heart-rate-and-band) | **Standard heart rate monitors.** The brief asks for the standard service too. U-05 records what is open about it. Tests use a stand-in for the browser's Bluetooth interface.<br>**AC1.** Given a device with the Heart Rate Service (`0x180D`), when it is connected, then the app subscribes to Heart Rate Measurement (`0x2A37`).<br>**AC2.** Given the frames `00 8E` and `01 2C 01`, when they are decoded, then the values are 142 bpm and 300 bpm, and the second is rejected under L2-022.<br>**AC3.** Given a frame whose flags say that skin contact is supported but not detected, when it arrives, then heart rate reads "—" with "No skin contact".<br>**AC4.** Given a device with the Battery Service (`0x180F`), when it is connected, then its battery level shows on the band screen. |
+| [`L2-022`](../../../specs/L2.md#l2-022-valid-and-stale-heart-rate) | [`L1-005`](../../../specs/L1.md#l1-005-heart-rate-and-band) | **Valid and stale heart rate.**<br>**AC1.** Given a heart rate reading, when it is outside 30 to 240 bpm, then it is ignored.<br>**AC2.** Given no valid reading for 10 seconds from a standard monitor or 30 seconds from the band, when the metric updates, then it reads "—" with "Signal lost", never the old value.<br>**AC3.** Given readings return, when the first valid one arrives, then the value shows again within 1 second.<br>**AC4.** Given both a band and a standard monitor are connected, when heart rate shows, then the standard monitor is used and the screen names it. |
+| [`L2-023`](../../../specs/L2.md#l2-023-band-battery) | [`L1-005`](../../../specs/L1.md#l1-005-heart-rate-and-band) | **Band battery.**<br>**AC1.** Given a band that reports its battery level, when it is connected, then the level shows in percent on the band screen.<br>**AC2.** Given a level of 15 % or less, when it is first reported in a session, then one message says the band is low. In a run it does not cover the metrics or the pause control, and it leaves by itself after 8 seconds or when dismissed.<br>**AC3.** Given a band that reports no level, when the band screen shows, then it reads "Battery not reported", never 0 %. |
 
 ## Diagrams
 

@@ -51,13 +51,13 @@ History is read from the device. Names of ghosts and runners in old results are 
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-078`](../../../specs/L2.md#l2-078-run-history) | [`L1-019`](../../../specs/L1.md) | **Run history.** |
-| [`L2-080`](../../../specs/L2.md#l2-080-best-efforts-and-race-results) | [`L1-019`](../../../specs/L1.md) | **Best efforts and race results.** |
+| [`L2-078`](../../../specs/L2.md#l2-078-run-history) | [`L1-019`](../../../specs/L1.md#l1-019-running-performance-over-time) | **Run history.**<br>**AC1.** Given finished runs, when history opens, then each shows date, type, distance, time, average pace, and place if it was a race, newest first.<br>**AC2.** Given a run in the history, when it is opened, then its full results show, as in L2-048, with speed and heart rate over the run.<br>**AC3.** Given a run, when the runner deletes it, then charts, best efforts and ghosts follow, and undo is offered for 8 seconds.<br>**AC4.** Given 1,000 stored runs, when history opens, then the first screen shows within 1 second.<br>**AC5.** Given no runs, when history opens, then it says so and offers to start one. |
+| [`L2-080`](../../../specs/L2.md#l2-080-best-efforts-and-race-results) | [`L1-019`](../../../specs/L1.md#l1-019-running-performance-over-time) | **Best efforts and race results.**<br>**AC1.** Given stored runs, when best efforts show, then they give the fastest 1 km, 1 mile, 5 km, 10 km and half marathon, and the longest run, each with its date.<br>**AC2.** Given a longer run, when a best effort is worked out, then it is the fastest continuous stretch of that distance anywhere in the run, in running time, within 1 second.<br>**AC3.** Given best efforts, when they show, then each says that its distance is calculated from the speed the runner set.<br>**AC4.** Given finished races, when race results show, then they list distance, level, place, field size and time, and can be opened. |
 
 ## Diagrams
 

@@ -57,12 +57,12 @@ read them.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-003`](../../../specs/L2.md#l2-003-leaving-and-returning-during-a-run) | [`L1-001`](../../../specs/L1.md) | **Leaving and returning during a run.** Moving around the app never loses or ends a run by accident. |
+| [`L2-003`](../../../specs/L2.md#l2-003-leaving-and-returning-during-a-run) | [`L1-001`](../../../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | **Leaving and returning during a run.** Moving around the app never loses or ends a run by accident.<br>**AC1.** Given a run in progress, when the runner uses the browser's back action, then the app asks whether to end the run and the run continues until the runner answers.<br>**AC2.** Given a run in progress, when the runner closes or reloads the tab, then the browser's leave warning is requested.<br>**AC3.** Given a run in progress in one tab, when the app opens in a second tab, then the second tab says a run is in progress elsewhere and offers no start. |
 
 ## Diagrams
 

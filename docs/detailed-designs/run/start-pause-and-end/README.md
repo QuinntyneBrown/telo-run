@@ -65,14 +65,14 @@ The run is stored only on the device. No state of the run appears in an address.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-032`](../../../specs/L2.md#l2-032-starting-a-run) | [`L1-009`](../../../specs/L1.md) | **Starting a run.** |
-| [`L2-033`](../../../specs/L2.md#l2-033-pausing-and-resuming) | [`L1-009`](../../../specs/L1.md) | **Pausing and resuming.** |
-| [`L2-034`](../../../specs/L2.md#l2-034-ending-a-run) | [`L1-009`](../../../specs/L1.md) | **Ending a run.** |
+| [`L2-032`](../../../specs/L2.md#l2-032-starting-a-run) | [`L1-009`](../../../specs/L1.md#l1-009-run-control) | **Starting a run.**<br>**AC1.** Given race setup or Home, when the runner presses start, then the countdown of 5, 4, 3, 2, 1 is shown in digits at least 96 CSS pixels high, announced to screen readers, and can be cancelled.<br>**AC2.** Given the countdown is shown, when it runs, then the screen says to bring the belt up to speed at the console, and the speed can still be changed.<br>**AC3.** Given the countdown reaches zero, when the run begins, then the run clock, distance and field start together at the hand-set speed.<br>**AC4.** Given the course is still loading, when the runner presses start, then the run can start on the simple view of L2-066 and the course replaces it when ready. |
+| [`L2-033`](../../../specs/L2.md#l2-033-pausing-and-resuming) | [`L1-009`](../../../specs/L1.md#l1-009-run-control) | **Pausing and resuming.**<br>**AC1.** Given a run, when the runner presses pause, then the run clock, distance, calories, field and ghosts all hold within 200 ms, and the runners in the scene stand still.<br>**AC2.** Given a run, when it shows in any state, then the pause control is visible without scrolling, nothing covers it, and one press pauses without a question.<br>**AC3.** Given a paused run, when the runner presses resume, then the 5-second countdown runs again and everything continues from where it held, at the speed set before the pause unless the runner changes it.<br>**AC4.** Given a run with pauses, when results show, then they state the running time and the paused time separately, and pace uses the running time.<br>**AC5.** Given a paused run, when it shows, then resume and end run are visible, the screen reminds the runner to stop the belt at the console, and a paused run is never ended by the app. |
+| [`L2-034`](../../../specs/L2.md#l2-034-ending-a-run) | [`L1-009`](../../../specs/L1.md#l1-009-run-control) | **Ending a run.**<br>**AC1.** Given a free run, when the runner presses end run and confirms, then the run is stored and its results open within 2 seconds.<br>**AC2.** Given a race, when the runner ends it before the distance is reached, then the run is stored as not finished, with no place, and still counts in distance and time totals.<br>**AC3.** Given a run shorter than 60 seconds or 100 m, when it ends, then the app asks whether to keep it.<br>**AC4.** Given the confirmation, when it shows, then the run goes on behind it, pause stays visible, and dismissing it returns to the run. |
 
 ## Diagrams
 

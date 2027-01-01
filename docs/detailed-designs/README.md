@@ -7,6 +7,7 @@ Start with the shared pages:
 
 - [Architecture](architecture.md) — parts, libraries, interfaces, stored data, failures and security.
 - [Test strategy](test-strategy.md) — order of work, page objects, fixtures and mocked requests.
+- [Dependencies](dependencies.md) — build order, packages, sources, decision records and open points.
 
 Then open a feature. Its `README.md` gives the overview, building blocks, requirements and diagrams. Its
 `acceptance-tests.md` quotes every acceptance criterion and gives one scenario for each.

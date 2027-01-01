@@ -17,7 +17,7 @@ slice adds. No application code exists yet, so every type, file and command here
 | The simulated band ships in the published app. | It serves demonstrations as well as tests. | L2-024, L2-025 |
 
 Each significant choice becomes a record in `docs/adr/` when its first slice is built (L2-107).
-Dependencies lists the records.
+[Dependencies](dependencies.md#decision-records) lists the records.
 
 ## System context
 

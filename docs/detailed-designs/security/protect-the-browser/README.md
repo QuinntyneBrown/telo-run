@@ -64,19 +64,19 @@ text. YouTube's script runs in the page after consent, as its API requires.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-089`](../../../specs/L2.md#l2-089-browser-protections) | [`L1-021`](../../../specs/L1.md) | **Browser protections.** |
-| [`L2-090`](../../../specs/L2.md#l2-090-untrusted-input) | [`L1-021`](../../../specs/L1.md) | **Untrusted input.** |
+| [`L2-089`](../../../specs/L2.md#l2-089-browser-protections) | [`L1-021`](../../../specs/L1.md#l1-021-security-and-privacy) | **Browser protections.**<br>**AC1.** Given the app's pages, when they are served as documented, then a Content Security Policy allows scripts, styles, workers, images and connections only from the app's origin, plus what the YouTube player needs, and forbids objects and framing by others.<br>**AC2.** Given the policy, when scripts are allowed, then neither `unsafe-inline` nor `unsafe-eval` is among them. WebAssembly is allowed only by its own keyword if a decoder needs it.<br>**AC3.** Given responses, when headers are checked, then they include `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a Permissions Policy that allows Bluetooth only to the app itself.<br>**AC4.** Given a full run with the simulators, when the console is read, then there is no policy violation. |
+| [`L2-090`](../../../specs/L2.md#l2-090-untrusted-input) | [`L1-021`](../../../specs/L1.md#l1-021-security-and-privacy) | **Untrusted input.**<br>**AC1.** Given text from a device name, playlist name, link, imported file or stored data, when it shows, then it is plain text and never runs.<br>**AC2.** Given Bluetooth frames of random bytes and lengths from 0 to 512, when 10,000 are fed to each decoder, then none throws, hangs or yields a value outside the valid ranges.<br>**AC3.** Given a device name longer than 40 characters or with control characters, when it shows, then it is shortened and cleaned.<br>**AC4.** Given stored data that fails its check, when it is read, then that item is set aside and reported, and the rest of the data still loads. |
 
 ## Diagrams
 
 ### System context
 
-The runner uses safely Telo Run. Telo Run receives headers from the static host. Telo Run limits
+The runner opens and uses Telo Run. Telo Run receives headers from the static host. Telo Run limits
 scripts and frames to YouTube.
 
 ![C4 system context for protect the browser](diagrams/c4-context.png)

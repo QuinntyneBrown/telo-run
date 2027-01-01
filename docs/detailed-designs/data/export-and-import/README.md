@@ -81,13 +81,13 @@ are parsed with `JSON.parse`, checked, and copied field by field into new object
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-083`](../../../specs/L2.md#l2-083-export) | [`L1-020`](../../../specs/L1.md) | **Export.** |
-| [`L2-084`](../../../specs/L2.md#l2-084-import) | [`L1-020`](../../../specs/L1.md) | **Import.** |
+| [`L2-083`](../../../specs/L2.md#l2-083-export) | [`L1-020`](../../../specs/L1.md#l1-020-the-runners-data) | **Export.**<br>**AC1.** Given settings, when the runner exports, then one JSON file is downloaded, named with the date, that holds the profile, weights, goal, runs with all points and sources, playlist and settings, with a format version.<br>**AC2.** Given the file, when it is read, then values are in metres, seconds, kilograms and bpm, with units in the field names or the documentation in `docs/data-format.md`.<br>**AC3.** Given the file, when it is checked, then it contains no Bluetooth device identifier or diagnostic recording.<br>**AC4.** Given an export, when it is made, then the app says the file is not encrypted and holds personal data.<br>**AC5.** Given 1,000 runs of 1 hour, when they are exported, then the app stays usable and the file is complete, or is split into numbered files the import accepts together. |
+| [`L2-084`](../../../specs/L2.md#l2-084-import) | [`L1-020`](../../../specs/L1.md#l1-020-the-runners-data) | **Import.**<br>**AC1.** Given an exported file, when it is imported into an empty app, then exporting again gives the same data apart from the export date.<br>**AC2.** Given a file, when it is chosen, then the app shows how many runs and weights it holds and offers to merge or replace before anything changes.<br>**AC3.** Given a merge, when a run with the same identifier exists, then it is not duplicated, and for weights on the same date the runner chooses once which to keep.<br>**AC4.** Given a file that is damaged, too new, not from Telo Run or holds values out of range, when it is chosen, then nothing is changed and the app says what is wrong.<br>**AC5.** Given a failure part way, when the import stops, then the data is exactly as it was before.<br>**AC6.** Given names in the file that contain markup, when they show, then they appear as plain text. |
 
 ## Diagrams
 

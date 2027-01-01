@@ -65,14 +65,14 @@ Messages hold an invented name or the date of a run, as plain text.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-045`](../../../specs/L2.md#l2-045-moments-of-tension) | [`L1-012`](../../../specs/L1.md) | **Moments of tension.** |
-| [`L2-046`](../../../specs/L2.md#l2-046-race-start) | [`L1-012`](../../../specs/L1.md) | **Race start.** |
-| [`L2-047`](../../../specs/L2.md#l2-047-race-finish) | [`L1-012`](../../../specs/L1.md) | **Race finish.** |
+| [`L2-045`](../../../specs/L2.md#l2-045-moments-of-tension) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Moments of tension.**<br>**AC1.** Given a race, when the runner passes or is passed, then a short message names who, for 3 seconds.<br>**AC2.** Given a race of 1 km or more, when the last 400 m begin, then the screen marks the final stretch, and shows the time gap to the next place.<br>**AC3.** Given a runner within 3 seconds ahead or behind, when it stays so for 10 seconds, then the closest rival is highlighted.<br>**AC4.** Given each kilometre or mile, when it is completed, then its split time shows for 5 seconds with the difference from the previous one.<br>**AC5.** Given several messages at once, when they show, then only one is visible at a time, none covers pause, place, speed or distance, at least 5 seconds pass between messages except for the start and the finish, and one that holds a number takes the place of a gap so that the limit of L2-004 holds.<br>**AC6.** Given any message, when it is worded, then it encourages, never mocks, and never tells the runner to exceed their limits. |
+| [`L2-046`](../../../specs/L2.md#l2-046-race-start) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Race start.**<br>**AC1.** Given a race, when the countdown shows, then the runner and the field stand together at the start line on the course and set off when it reaches zero.<br>**AC2.** Given the start, when the first 5 seconds pass, then no two runners in the scene occupy the same space. |
+| [`L2-047`](../../../specs/L2.md#l2-047-race-finish) | [`L1-012`](../../../specs/L1.md#l1-012-race-experience-and-results) | **Race finish.**<br>**AC1.** Given the runner reaches the race distance, when the finish is recorded, then the time is interpolated between readings to 0.1 second, and a finish line and banner show the time and place for 5 seconds.<br>**AC2.** Given the finish, when the banner ends, then results open, with a line above them that reminds the runner to slow the belt at the console.<br>**AC3.** Given the finish, when distance continues, then nothing after the finish is added to the race's time, distance or calories.<br>**AC4.** Given runners still on the course, when results show, then their times are worked out from their pacing plans and labelled projected. |
 
 ## Diagrams
 

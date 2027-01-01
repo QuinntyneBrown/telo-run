@@ -62,13 +62,13 @@ field uses browser autofill names.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-074`](../../../specs/L2.md#l2-074-height-and-weight-on-first-use) | [`L1-018`](../../../specs/L1.md) | **Height and weight on first use.** |
-| [`L2-075`](../../../specs/L2.md#l2-075-weight-over-time) | [`L1-018`](../../../specs/L1.md) | **Weight over time.** |
+| [`L2-074`](../../../specs/L2.md#l2-074-height-and-weight-on-first-use) | [`L1-018`](../../../specs/L1.md#l1-018-height-weight-and-weight-loss) | **Height and weight on first use.**<br>**AC1.** Given a new runner's first screen, or settings at any later time, when the runner opens height and weight, then it asks for both, in metric (cm, kg) or imperial (feet and inches, lb), says why each is used and that both stay on this device.<br>**AC2.** Given the form, when height is outside 100 to 250 cm or weight outside 25 to 300 kg, or their imperial equals, then the field names the accepted range and keeps what was typed.<br>**AC3.** Given a decimal comma or point, when a weight is entered, then both are accepted.<br>**AC4.** Given the form, when the runner skips it, then the app works, and calories follow L2-029 without a weight.<br>**AC5.** Given the form, when the runner opens more, then birth year and sex are offered as optional, with the one reason they are used: calories from heart rate (L2-030).<br>**AC6.** Given settings, when the runner changes height, birth year or sex at any time, then later runs use the new value and stored runs keep the values they were calculated with. |
+| [`L2-075`](../../../specs/L2.md#l2-075-weight-over-time) | [`L1-018`](../../../specs/L1.md#l1-018-height-weight-and-weight-loss) | **Weight over time.**<br>**AC1.** Given Home or progress, when the runner adds a weight, then it takes at most two presses besides the number, and the date is today unless changed.<br>**AC2.** Given a second weight on the same date, when it is added, then it replaces the first after the app says so.<br>**AC3.** Given a weight in the log, when the runner edits or deletes it, then charts, trend and totals follow at once, and a deletion can be undone for 8 seconds.<br>**AC4.** Given a date in the future, when it is entered, then it is refused with the reason.<br>**AC5.** Given at least one weight, when a run starts, then the newest weight on or before that day is used for calories. |
 
 ## Diagrams
 

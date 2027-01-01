@@ -54,12 +54,12 @@ A draft has the same privacy as a stored run. "Delete all data" removes it (L2-0
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-035`](../../../specs/L2.md#l2-035-recovering-an-interrupted-run) | [`L1-009`](../../../specs/L1.md) | **Recovering an interrupted run.** |
+| [`L2-035`](../../../specs/L2.md#l2-035-recovering-an-interrupted-run) | [`L1-009`](../../../specs/L1.md#l1-009-run-control) | **Recovering an interrupted run.**<br>**AC1.** Given a run in progress, when 5 seconds of running time have passed since the last save, then the run so far is saved on the device.<br>**AC2.** Given a reload, crash or closed tab during a run, when the app opens again, then it offers to continue, keep or discard the run, and at most 5 seconds of it are missing.<br>**AC3.** Given the runner continues a recovered run, when it opens, then it is paused and the band reconnects only by the runner's action.<br>**AC4.** Given 50 forced reloads, closed tabs and band drops in automated tests, when each run is opened again, then none is lost.<br>**AC5.** Given the time the app was closed, when the run is continued, then that time counts as neither running time nor distance. |
 
 ## Diagrams
 

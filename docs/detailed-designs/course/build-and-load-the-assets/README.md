@@ -80,13 +80,13 @@ use WebAssembly, which the policy allows by its own keyword (L2-089).
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-063`](../../../specs/L2.md#l2-063-repeatable-asset-builds) | [`L1-016`](../../../specs/L1.md) | **Repeatable asset builds.** |
-| [`L2-064`](../../../specs/L2.md#l2-064-compact-lazy-files) | [`L1-016`](../../../specs/L1.md) | **Compact, lazy files.** |
+| [`L2-063`](../../../specs/L2.md#l2-063-repeatable-asset-builds) | [`L1-016`](../../../specs/L1.md#l1-016-course-production-loading-and-drawing) | **Repeatable asset builds.**<br>**AC1.** Given Blender 5.x and the documented command, when it is run from a clean checkout without opening Blender's window, then it builds every course and runner GLB file.<br>**AC2.** Given the same inputs, when the build is run twice, then the two results have the same mesh, material, bone and animation counts, sizes within 0.1 % and vertex positions within 1 mm.<br>**AC3.** Given a built file, when the build ends, then it is checked against the budgets of L2-064 and the build fails when one is exceeded.<br>**AC4.** Given the scripts, when they are read, then no asset depends on a change made by hand that a rebuild would lose. |
+| [`L2-064`](../../../specs/L2.md#l2-064-compact-lazy-files) | [`L1-016`](../../../specs/L1.md#l1-016-course-production-loading-and-drawing) | **Compact, lazy files.**<br>**AC1.** Given the published course and runner files, when their transfer sizes are added, then what is needed for the first view is at most 8 MB and everything together at most 30 MB.<br>**AC2.** Given a runner who has not opened race setup or a run, when requests before the offline download of L2-096 are checked, then no course file, runner file or Three.js code has been requested by the first screen.<br>**AC3.** Given a 25 Mbps connection, when a run opens with nothing stored, then the first view of the course shows within 10 seconds, and later sections load before the runner reaches them at 20 km/h.<br>**AC4.** Given loading, when it takes longer than 1 second, then progress is shown with a real percentage, over a picture or outline of the course. |
 
 ## Diagrams
 

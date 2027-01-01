@@ -78,13 +78,13 @@ identifier to either.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-072`](../../../specs/L2.md#l2-072-when-youtube-cannot-play) | [`L1-017`](../../../specs/L1.md) | **When YouTube cannot play.** |
-| [`L2-073`](../../../specs/L2.md#l2-073-youtubes-terms) | [`L1-017`](../../../specs/L1.md) | **YouTube's terms.** |
+| [`L2-072`](../../../specs/L2.md#l2-072-when-youtube-cannot-play) | [`L1-017`](../../../specs/L1.md#l1-017-music) | **When YouTube cannot play.**<br>**AC1.** Given player errors 100, 101 and 150, when one arrives, then the app says that the video is unavailable or that its owner does not allow it here, marks the entry, and plays the next one that can play.<br>**AC2.** Given player errors 2, 5 and 153, when one arrives, then the app says that YouTube is unable to play it, and offers try again and skip.<br>**AC3.** Given every entry fails, when the list has been tried once, then playback stops with one message instead of looping.<br>**AC4.** Given no network, a blocked player, or no playback within 10 seconds, when music is chosen, then the app says YouTube cannot be reached and that the run is not affected, and offers to try again.<br>**AC5.** Given the browser blocks sound until the runner acts, when playback does not start, then a play button is shown.<br>**AC6.** Given any music failure, when it happens, then the run clock, race, speed control and metrics are unaffected. |
+| [`L2-073`](../../../specs/L2.md#l2-073-youtubes-terms) | [`L1-017`](../../../specs/L1.md#l1-017-music) | **YouTube's terms.**<br>**AC1.** Given the first time the runner chooses a YouTube mode, when the player has not been loaded, then a short notice says that YouTube will receive data under its own terms, links to the YouTube Terms of Service, the Google Privacy Policy and the app's privacy page, says that continuing accepts the YouTube terms, and asks to continue.<br>**AC2.** Given the player, when it loads, then it comes from `www.youtube-nocookie.com` through YouTube's own player interface, with a referrer sent as `strict-origin-when-cross-origin`.<br>**AC3.** Given the player, when it shows, then its controls, links, branding and advertisements are never hidden, changed or blocked. The hidden audio mode is the one exception, under U-01.<br>**AC4.** Given any YouTube content, when it is used, then the app never downloads, stores or caches it.<br>**AC5.** Given the app, when players are counted, then there is never more than one. |
 
 ## Diagrams
 

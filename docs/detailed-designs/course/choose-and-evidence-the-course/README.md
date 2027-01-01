@@ -74,14 +74,14 @@ evidence in `docs/`, are not part of the app, and are not requested by it.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-049`](../../../specs/L2.md#l2-049-choosing-the-course-by-research) | [`L1-013`](../../../specs/L1.md) | **Choosing the course by research.** |
-| [`L2-050`](../../../specs/L2.md#l2-050-the-reference-set) | [`L1-013`](../../../specs/L1.md) | **The reference set.** |
-| [`L2-051`](../../../specs/L2.md#l2-051-sources-and-licences) | [`L1-013`](../../../specs/L1.md) | **Sources and licences.** |
+| [`L2-049`](../../../specs/L2.md#l2-049-choosing-the-course-by-research) | [`L1-013`](../../../specs/L1.md#l1-013-the-course-and-its-evidence) | **Choosing the course by research.**<br>**AC1.** Given `docs/course/choice.md`, when it is read, then it compares at least 10 real places on at least 4 continents by beauty, variety along the route, water, vegetation, light, path surface, landmarks, freely licensed references, map and elevation data, and feasibility in real time, each scored from 1 to 5 with a reason and a source.<br>**AC2.** Given the comparison, when the choice is stated, then it names one place, one route, one season and time of day, and justifies them against the two next best.<br>**AC3.** Given the app, when its courses are counted, then there is exactly one, and no screen offers a choice of course.<br>**AC4.** Given the chosen place, when it shows in race setup, then its name, country, route length and climb are given. |
+| [`L2-050`](../../../specs/L2.md#l2-050-the-reference-set) | [`L1-013`](../../../specs/L1.md#l1-013-the-course-and-its-evidence) | **The reference set.**<br>**AC1.** Given `docs/course/references/`, when its manifest is checked, then it lists at least 100 images, with at least 5 in each of these groups: terrain, vegetation, water, sky, light, path surface, landmarks, small details.<br>**AC2.** Given the route is divided into 500 m sections, when the manifest is checked, then each section has at least 3 images from at least 2 directions.<br>**AC3.** Given the chosen time of day, when the manifest is checked, then at least 20 images show it.<br>**AC4.** Given a place with no water, sky or landmark in a section, when the section is checked, then the manifest says so instead of leaving a gap. |
+| [`L2-051`](../../../specs/L2.md#l2-051-sources-and-licences) | [`L1-013`](../../../specs/L1.md#l1-013-the-course-and-its-evidence) | **Sources and licences.**<br>**AC1.** Given every image in the manifest, when it is checked, then it has a source address, author, licence name and licence address, the date it was seen, the route section and the group.<br>**AC2.** Given an image file in the repository, when it is checked, then its licence is public domain, CC0, CC BY or CC BY-SA, and the manifest gives the attribution it requires. Every other image is a link only.<br>**AC3.** Given an image file without a manifest entry, when the check runs, then it fails.<br>**AC4.** Given course data, models, textures or fonts from others, when the app's credits open, then each is listed with its author and licence. |
 
 ## Diagrams
 

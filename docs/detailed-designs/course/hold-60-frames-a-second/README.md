@@ -71,12 +71,12 @@ Frame times stay in memory. They are not logged or sent.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-067`](../../../specs/L2.md#l2-067-60-fps-with-quality-tiers) | [`L1-016`](../../../specs/L1.md) | **60 fps with quality tiers.** |
+| [`L2-067`](../../../specs/L2.md#l2-067-60-fps-with-quality-tiers) | [`L1-016`](../../../specs/L1.md#l1-016-course-production-loading-and-drawing) | **60 fps with quality tiers.**<br>**AC1.** Given the course, when quality is set, then there are four tiers, low, medium, high and ultra, and automatic, which is the default.<br>**AC2.** Given the reference tablet of A-12 and automatic quality, when a race with a field of 11 runs for 10 minutes, then the average is at least 60 frames a second, 95 % of frames take at most 20 ms and none takes more than 100 ms. This is measured by the owner.<br>**AC3.** Given the build computer, when the same race is drawn at 1920 by 1200 without a frame limit, then the low tier reaches at least 240 frames a second and the high tier at least 120.<br>**AC4.** Given any place on the route, when a frame is counted, then it has at most 250,000 triangles and 150 draw calls in the low tier, and 1,500,000 triangles and 400 draw calls in ultra.<br>**AC5.** Given automatic quality, when fewer than 95 % of the frames in 3 seconds meet the target, then it steps down one tier within 2 seconds. It steps up only after 30 seconds with time to spare and, after a step down, at most once more in that run.<br>**AC6.** Given a tier change, when it happens, then no blank frame shows and no frame takes longer than 100 ms.<br>**AC7.** Given a hidden tab, when time passes, then no frame is drawn and quality does not change. |
 
 ## Diagrams
 

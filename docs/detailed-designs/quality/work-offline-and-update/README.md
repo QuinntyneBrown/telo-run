@@ -61,13 +61,13 @@ Cached files hold nothing personal. They are checked against their hash before u
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-096`](../../../specs/L2.md#l2-096-offline-after-the-first-load) | [`L1-023`](../../../specs/L1.md) | **Offline after the first load.** |
-| [`L2-097`](../../../specs/L2.md#l2-097-app-updates) | [`L1-023`](../../../specs/L1.md) | **App updates.** |
+| [`L2-096`](../../../specs/L2.md#l2-096-offline-after-the-first-load) | [`L1-023`](../../../specs/L1.md#l1-023-offline-use) | **Offline after the first load.**<br>**AC1.** Given the first visit finished and the course was downloaded, when the network is cut and the app is reloaded, then every screen opens, and a whole race with the course, results, history and progress works.<br>**AC2.** Given the first screen has loaded, when the app is idle, then the course files are downloaded in the background without slowing input, and settings say "Ready offline" or how much is left.<br>**AC3.** Given a browser that asks to save data, or a download that was interrupted, when settings open, then the runner is able to start or continue it.<br>**AC4.** Given no network, when music is opened, then L2-072 applies and nothing else shows an error.<br>**AC5.** Given no network, when the band is connected, then it works as with one. |
+| [`L2-097`](../../../specs/L2.md#l2-097-app-updates) | [`L1-023`](../../../specs/L1.md#l1-023-offline-use) | **App updates.**<br>**AC1.** Given a new version is published, when the app is open, then it is fetched in the background and offered with one action. It is never applied during a run.<br>**AC2.** Given an update, when it is applied, then the app and the course files are from the same version.<br>**AC3.** Given an update that fails to download, when the app opens, then the version already on the device works. |
 
 ## Diagrams
 

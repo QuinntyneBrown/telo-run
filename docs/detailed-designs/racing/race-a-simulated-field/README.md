@@ -72,13 +72,13 @@ Names are invented and carry no real person's data. The seed holds nothing about
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-038`](../../../specs/L2.md#l2-038-believable-pacing) | [`L1-010`](../../../specs/L1.md) | **Believable pacing.** |
-| [`L2-039`](../../../specs/L2.md#l2-039-telling-the-field-apart) | [`L1-010`](../../../specs/L1.md) | **Telling the field apart.** |
+| [`L2-038`](../../../specs/L2.md#l2-038-believable-pacing) | [`L1-010`](../../../specs/L1.md#l1-010-racing-simulated-runners) | **Believable pacing.**<br>**AC1.** Given a simulated runner, when it runs a race distance, then its finish time is within 2 % of the target time drawn for it.<br>**AC2.** Given the whole field, when it is made, then at least three pacing styles are present: even, fast start that fades, and slow start that finishes strongly.<br>**AC3.** Given a simulated runner's speed, when it is sampled every second after the first 10 seconds, then it changes from second to second, by at most 0.3 m/s in a second, and stays within 15 % of its average outside the last 400 m.<br>**AC4.** Given a race of 21 km, when the first and last quarters are compared, then a runner with the fading style is slower in the last quarter.<br>**AC5.** Given the same seed, field and distance, when the race is simulated twice, then every runner's position at every second is the same. Two races with different seeds differ.<br>**AC6.** Given the runner speeds up, slows down or pauses, when the field's planned paces are compared, then they are unchanged: the field never adjusts itself to the runner (A-09). |
+| [`L2-039`](../../../specs/L2.md#l2-039-telling-the-field-apart) | [`L1-010`](../../../specs/L1.md#l1-010-racing-simulated-runners) | **Telling the field apart.**<br>**AC1.** Given a field, when it is made, then each runner has a different invented name and a look of its own from L2-062, and is described as simulated in race setup, standings and results.<br>**AC2.** Given the standings, when they show, then the runner, simulated runners and ghosts are told apart by text or shape as well as colour.<br>**AC3.** Given the names, when they are chosen, then none is the name of a well-known athlete, and names come from varied cultures. |
 
 ## Diagrams
 

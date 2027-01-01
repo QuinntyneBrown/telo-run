@@ -62,13 +62,13 @@ Text from it is shown as plain text.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-052`](../../../specs/L2.md#l2-052-real-route-and-elevation) | [`L1-013`](../../../specs/L1.md) | **Real route and elevation.** |
-| [`L2-053`](../../../specs/L2.md#l2-053-course-data-and-laps) | [`L1-013`](../../../specs/L1.md) | **Course data and laps.** |
+| [`L2-052`](../../../specs/L2.md#l2-052-real-route-and-elevation) | [`L1-013`](../../../specs/L1.md#l1-013-the-course-and-its-evidence) | **Real route and elevation.**<br>**AC1.** Given the course data, when `docs/course/data.md` is read, then it names the map and elevation sources, their licences, the date they were fetched and the script that turns them into the course file.<br>**AC2.** Given the built route, when it is compared with the source route, then every point is within 10 m of it and the length differs by at most 1 %.<br>**AC3.** Given the built elevation, when it is compared with the source elevation every 50 m, then it is within 5 m, and smoothing is described in the document.<br>**AC4.** Given the script and its saved inputs, when it is run twice, then the course file is identical.<br>**AC5.** Given map data that requires attribution, when the course or map shows in the app, then the attribution is one press away at most. |
+| [`L2-053`](../../../specs/L2.md#l2-053-course-data-and-laps) | [`L1-013`](../../../specs/L1.md#l1-013-the-course-and-its-evidence) | **Course data and laps.**<br>**AC1.** Given the course file, when it is checked against its schema, then it has a version, name, route points with distance and elevation, total distance, climb, and lap definition, and distances rise from 0 to the total.<br>**AC2.** Given a runner's distance, when the place on the course is worked out, then it is distance modulo the lap length and moves without a jump at the lap line.<br>**AC3.** Given a run longer than one lap, when a lap is completed, then the lap count rises by one and the scene continues without a break or reload.<br>**AC4.** Given the runner's gradient and elevation gained on the course, when they show, then they come from the course file and are labelled as the course's.<br>**AC5.** Given a course file that fails its check, when a run starts, then the run works on the simple view of L2-066 and the app says the course did not load. |
 
 ## Diagrams
 

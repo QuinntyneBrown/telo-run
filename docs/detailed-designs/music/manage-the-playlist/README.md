@@ -59,13 +59,13 @@ as plain text.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-069`](../../../specs/L2.md#l2-069-managing-the-playlist) | [`L1-017`](../../../specs/L1.md) | **Managing the playlist.** |
-| [`L2-070`](../../../specs/L2.md#l2-070-accepting-youtube-links) | [`L1-017`](../../../specs/L1.md) | **Accepting YouTube links.** |
+| [`L2-069`](../../../specs/L2.md#l2-069-managing-the-playlist) | [`L1-017`](../../../specs/L1.md#l1-017-music) | **Managing the playlist.**<br>**AC1.** Given a new runner, when the playlist first shows, then it holds exactly two entries in this order: `https://www.youtube.com/watch?v=xfgZRgPkoME` and `https://www.youtube.com/watch?v=uxzgYztkaB4`, named "Default video" and "Video 2" as in ride-one.<br>**AC2.** Given the playlist, when the runner pastes a link and presses add, then the entry joins the end of the list and can be played at once. A name is optional and is "Video n" when left empty.<br>**AC3.** Given an entry, when the runner renames it, then a name of 1 to 80 characters is accepted and stored.<br>**AC4.** Given entries, when the runner reorders them, then it can be done by move up and move down buttons, by keyboard and by dragging, and the order is kept.<br>**AC5.** Given an entry, when the runner removes it, then it goes at once and undo is offered for 8 seconds. If it was playing, the next entry plays.<br>**AC6.** Given an empty playlist, when it shows, then it explains how to add a link, and offers to restore the two first entries.<br>**AC7.** Given 200 entries, when another is added, then the app says the list is full. |
+| [`L2-070`](../../../specs/L2.md#l2-070-accepting-youtube-links) | [`L1-017`](../../../specs/L1.md#l1-017-music) | **Accepting YouTube links.**<br>**AC1.** Given links of the forms `youtube.com/watch?v=`, `youtu.be/`, `youtube.com/shorts/`, `youtube.com/live/`, `youtube.com/embed/`, `m.youtube.com` and `music.youtube.com`, with or without `https://` and other parameters, when one is added, then the 11-character video identifier is taken from it.<br>**AC2.** Given a link to another site, a playlist or channel without a video, or plain text, when it is added, then nothing is stored and the field says what is accepted, keeping what was typed.<br>**AC3.** Given a video already in the list, when it is added again, then the app says so and shows the existing entry.<br>**AC4.** Given a link that contains markup or script, when it is added, then only a valid identifier is ever stored or used in an address.<br>**AC5.** Given a link is added, when it is checked, then no request leaves the device until the runner plays it. |
 
 ## Diagrams
 

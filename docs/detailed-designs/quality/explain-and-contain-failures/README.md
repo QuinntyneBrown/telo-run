@@ -66,13 +66,13 @@ values. Copy puts it on the clipboard only after a press. Nothing is sent.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-105`](../../../specs/L2.md#l2-105-clear-messages) | [`L1-026`](../../../specs/L1.md) | **Clear messages.** |
-| [`L2-106`](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run) | [`L1-026`](../../../specs/L1.md) | **One failure never ends a run.** |
+| [`L2-105`](../../../specs/L2.md#l2-105-clear-messages) | [`L1-026`](../../../specs/L1.md#l1-026-error-handling) | **Clear messages.**<br>**AC1.** Given any failure the runner is able to notice, when it is reported, then the message says what happened, what still works and what to do, without codes or jargon, and offers an action where one exists.<br>**AC2.** Given a run, when a message shows, then it covers neither pause nor the main metrics, and one that needs no action leaves after 8 seconds or when dismissed.<br>**AC3.** Given the same failure repeats, when it is reported, then it updates one message instead of adding more.<br>**AC4.** Given a form with errors, when it is sent, then focus moves to the first one, each is described at its field, and nothing typed is lost. |
+| [`L2-106`](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run) | [`L1-026`](../../../specs/L1.md#l1-026-error-handling) | **One failure never ends a run.**<br>**AC1.** Given a run, when the course, music, band, storage or a chart fails, alone or two together, then the clock, distance, speed control, pause and the rest continue.<br>**AC2.** Given an unexpected error in the app, when it happens in a run, then the run stays on the screen or is recovered under L2-035, and the error is kept in a local log.<br>**AC3.** Given an unexpected error outside a run, when it happens, then a page explains it and offers to reload or go Home, and the runner's data is unchanged.<br>**AC4.** Given help, when the runner opens the local log, then the last 200 errors can be read, copied and cleared, and nothing is sent. |
 
 ## Diagrams
 

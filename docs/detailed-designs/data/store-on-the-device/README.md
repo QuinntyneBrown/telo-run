@@ -75,13 +75,13 @@ copy goes to `localStorage`, cookies or a server.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-082`](../../../specs/L2.md#l2-082-stored-on-the-device) | [`L1-020`](../../../specs/L1.md) | **Stored on the device.** |
-| [`L2-086`](../../../specs/L2.md#l2-086-when-storage-is-full) | [`L1-020`](../../../specs/L1.md) | **When storage is full.** |
+| [`L2-082`](../../../specs/L2.md#l2-082-stored-on-the-device) | [`L1-020`](../../../specs/L1.md#l1-020-the-runners-data) | **Stored on the device.**<br>**AC1.** Given profile, weights, runs, playlist and settings, when they are stored, then they are kept only in the browser's storage on this device.<br>**AC2.** Given the first run or weight is stored, when the browser allows it, then the app asks for storage that the browser does not clear by itself, and settings say whether it was granted.<br>**AC3.** Given an app update that changes the stored form, when it opens, then the data is brought up to date without loss, or left untouched with a clear message if that fails.<br>**AC4.** Given data written by a newer version, when an older version opens it, then it does not change the data and says that the app must be updated.<br>**AC5.** Given private browsing or blocked storage, when the app opens, then it works for the session and says that nothing will be kept. |
+| [`L2-086`](../../../specs/L2.md#l2-086-when-storage-is-full) | [`L1-020`](../../../specs/L1.md#l1-020-the-runners-data) | **When storage is full.**<br>**AC1.** Given a write fails because storage is full, when it is a finished run, then the run stays in memory, the app says it is not stored yet, and offers export, freeing space and trying again.<br>**AC2.** Given a run in progress, when saves fail, then the run continues and a message says so once.<br>**AC3.** Given downloaded course files and personal data compete for space, when room is needed, then course files are removed first and no run or weight is ever removed by the app. |
 
 ## Diagrams
 

@@ -65,13 +65,13 @@ an address or a log. The YouTube notice opens only after the runner chooses musi
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-001`](../../../specs/L2.md#l2-001-first-run-to-results-to-ghost) | [`L1-001`](../../../specs/L1.md) | **First run to results to ghost.** A new runner completes the brief's whole success path with the simulated band. |
-| [`L2-002`](../../../specs/L2.md#l2-002-home-and-repeat-runs) | [`L1-001`](../../../specs/L1.md) | **Home and repeat runs.** A returning runner starts a run with almost no effort. |
+| [`L2-001`](../../../specs/L2.md#l2-001-first-run-to-results-to-ghost) | [`L1-001`](../../../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | **First run to results to ghost.** A new runner completes the brief's whole success path with the simulated band.<br>**AC1.** Given a new runner with no stored data, when the app opens, then one screen shows the course, the safety notice (L2-015), the console speed and start, with a 5 km race against 7 steady runners already chosen. It offers height and weight (L2-074), the band, music and other races without requiring any of them.<br>**AC2.** Given that screen, when the runner sets the console speed and presses start, then the countdown begins with no other screen, choice or field.<br>**AC3.** Given the simulated band, when the runner chooses to enter height and weight, connects it, sets the console speed, chooses a race, starts a YouTube entry, runs the whole distance and finishes, then each step leads to the next without a dead end and the results open.<br>**AC4.** Given those results, when the runner chooses to race that run as a ghost, then race setup opens with the run chosen as a ghost and the same distance set, and the race can be started from there.<br>**AC5.** Given both runs are finished, when the runner opens progress, then both runs appear in the charts and history. |
+| [`L2-002`](../../../specs/L2.md#l2-002-home-and-repeat-runs) | [`L1-001`](../../../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | **Home and repeat runs.** A returning runner starts a run with almost no effort.<br>**AC1.** Given stored profile data, when the app opens, then Home shows start, race, progress, music, band and settings, each reachable in one action.<br>**AC2.** Given a finished run exists, when Home opens, then one press begins the countdown with the last race and speed, one press opens race setup to change them, and at most two presses race the last run as a ghost.<br>**AC3.** Given Home, when it shows, then it states the band's connection state in words.<br>**AC4.** Given a runner who skipped the profile, when Home opens, then it offers to add height and weight and nothing else is blocked.<br>**AC5.** Given an address inside the app that does not exist, when it opens, then the page says so and offers a link to Home. |
 
 ## Diagrams
 

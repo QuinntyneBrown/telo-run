@@ -60,13 +60,13 @@ The worker is the app's own file, allowed by `worker-src 'self'`. It receives an
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-094`](../../../specs/L2.md#l2-094-accurate-time) | [`L1-022`](../../../specs/L1.md) | **Accurate time.** |
-| [`L2-095`](../../../specs/L2.md#l2-095-screen-stays-on) | [`L1-022`](../../../specs/L1.md) | **Screen stays on.** |
+| [`L2-094`](../../../specs/L2.md#l2-094-accurate-time) | [`L1-022`](../../../specs/L1.md#l1-022-speed-and-long-run-stability) | **Accurate time.**<br>**AC1.** Given a run, when time is measured, then it comes from a clock that never goes back or jumps, and a change of the device's clock or time zone does not affect it.<br>**AC2.** Given a two-hour run, when its time is compared with a reference clock, then it differs by at most 0.5 seconds.<br>**AC3.** Given the device sleeps during a run, when it wakes, then the run is paused at the moment it slept, and the app says so.<br>**AC4.** Given tests, when they need time to pass, then the clock can be driven faster without fixed waits. |
+| [`L2-095`](../../../specs/L2.md#l2-095-screen-stays-on) | [`L1-022`](../../../specs/L1.md#l1-022-speed-and-long-run-stability) | **Screen stays on.**<br>**AC1.** Given a run, when the browser supports it, then the screen is kept awake, also after the tab was hidden and shown again.<br>**AC2.** Given the run ends or is paused for 10 minutes, when that happens, then the screen is allowed to sleep.<br>**AC3.** Given a browser that refuses or lacks the feature, when a run starts, then one message suggests changing the device's sleep setting, and the run is not affected. |
 
 ## Diagrams
 

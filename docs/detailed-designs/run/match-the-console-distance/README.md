@@ -61,12 +61,12 @@ number.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-012`](../../../specs/L2.md#l2-012-matching-the-consoles-distance) | [`L1-003`](../../../specs/L1.md) | **Matching the console's distance.** |
+| [`L2-012`](../../../specs/L2.md#l2-012-matching-the-consoles-distance) | [`L1-003`](../../../specs/L1.md#l1-003-speed-set-from-the-treadmills-console) | **Matching the console's distance.**<br>**AC1.** Given a run that has ended, when results show, then the runner is able to enter the distance the console shows. This is offered once, without blame, and can be skipped or done later from the history.<br>**AC2.** Given a run of 5.00 km corrected to 5.20 km, when it is stored, then every recorded distance and speed is multiplied by 1.04, times do not change, and pace, calories, splits, best efforts, totals and ghosts follow.<br>**AC3.** Given a corrected value more than 25 % above or below the app's, when it is entered, then the app asks whether it is right before it uses it.<br>**AC4.** Given a corrected race, when results show, then the place and finish time stay as they were raced, and the distance is labelled as corrected by the runner.<br>**AC5.** Given a corrected run, when the runner undoes the correction, then the original values return exactly. |
 
 ## Diagrams
 

@@ -5,6 +5,6 @@ title System context — Track hardware checks
 Person(runner, "Runner", "One person on a treadmill at home")
 System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
 System_Ext(band, "Fitness band", "Brookstone band that speaks FitPro over Bluetooth")
-Rel(runner, telo, "Is checked on hardware by")
+Rel(runner, telo, "Reads what is not verified in")
 Rel(telo, band, "Waits for confirmation from")
 @enduml

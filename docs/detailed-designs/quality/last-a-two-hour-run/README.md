@@ -59,12 +59,12 @@ The reports hold counts and times, not run data.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-093`](../../../specs/L2.md#l2-093-a-two-hour-run) | [`L1-022`](../../../specs/L1.md) | **A two-hour run.** |
+| [`L2-093`](../../../specs/L2.md#l2-093-a-two-hour-run) | [`L1-022`](../../../specs/L1.md#l1-022-speed-and-long-run-stability) | **A two-hour run.**<br>**AC1.** Given a race of 2 hours of simulated time with a field of 11, 2 ghosts, the simulated band and the course, when it runs, then it ends with results and no error in the console.<br>**AC2.** Given that run in real time, when memory is measured after 10 minutes and at 2 hours, following garbage collection, then it has grown by at most 50 MB.<br>**AC3.** Given that run, when frame times of the first and last 10 minutes are compared, then the average is at most 10 % slower.<br>**AC4.** Given the runner opens and leaves a run 10 times, when timers, listeners, players and graphics memory are counted, then the tenth leaves no more than the third.<br>**AC5.** Given a hidden or throttled tab for 10 minutes, when it shows again, then time and distance are within 1 second of true, and the field is where it belongs. |
 
 ## Diagrams
 

@@ -54,12 +54,12 @@ Deleting reaches only this browser. Files the runner exported are theirs to remo
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-085`](../../../specs/L2.md#l2-085-delete) | [`L1-020`](../../../specs/L1.md) | **Delete.** |
+| [`L2-085`](../../../specs/L2.md#l2-085-delete) | [`L1-020`](../../../specs/L1.md#l1-020-the-runners-data) | **Delete.**<br>**AC1.** Given settings, when the runner deletes all data, then the app says what will be lost, offers an export first and needs a second, deliberate confirmation.<br>**AC2.** Given the confirmation, when deletion ends, then every stored item, remembered device and diagnostic recording is gone, and the app opens as for a new runner. Downloaded course files, which hold nothing personal, stay for offline use.<br>**AC3.** Given a failure during deletion, when it stops, then the app says what remains and offers to try again.<br>**AC4.** Given a run in progress, when settings open, then deleting all data is not available, and the reason is stated. |
 
 ## Diagrams
 

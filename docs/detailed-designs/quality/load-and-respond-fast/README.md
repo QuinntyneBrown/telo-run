@@ -58,12 +58,12 @@ Measures are taken by tests. The published app reports no timing to anyone.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-092`](../../../specs/L2.md#l2-092-loading-and-response) | [`L1-022`](../../../specs/L1.md) | **Loading and response.** |
+| [`L2-092`](../../../specs/L2.md#l2-092-loading-and-response) | [`L1-022`](../../../specs/L1.md#l1-022-speed-and-long-run-stability) | **Loading and response.**<br>**AC1.** Given the first screen, when its transferred size is measured, then its JavaScript is at most 250 kB compressed and its other files at most 250 kB.<br>**AC2.** Given a simulated Fast 4G network and a processor slowed 4 times, when the app is first opened, then its largest content shows within 2.5 seconds and layout shift is at most 0.1.<br>**AC3.** Given any press or key, when it is handled, then the screen responds within 200 ms at the 75th percentile, and during a run at the 95th for pause and speed.<br>**AC4.** Given a second visit, when the app opens, then the first screen shows within 1 second on the build computer. |
 
 ## Diagrams
 

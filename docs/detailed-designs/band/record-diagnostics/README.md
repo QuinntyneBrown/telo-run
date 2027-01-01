@@ -55,12 +55,12 @@ anywhere. Recordings are left out of exports (L2-083) and removed by "Delete all
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-009`](../../../specs/L2.md#l2-009-diagnostic-recording) | [`L1-002`](../../../specs/L1.md) | **Diagnostic recording.** The owner records raw frames so that uncertain bytes can be checked later. |
+| [`L2-009`](../../../specs/L2.md#l2-009-diagnostic-recording) | [`L1-002`](../../../specs/L1.md#l1-002-band-connection) | **Diagnostic recording.** The owner records raw frames so that uncertain bytes can be checked later.<br>**AC1.** Given the runner turns on diagnostic recording in the band screen, when a device sends or is sent bytes, then each frame is stored with a millisecond time, direction, service, characteristic, hexadecimal bytes and what the decoder made of it.<br>**AC2.** Given diagnostic recording is off, when devices are used, then no frame is stored. It is off by default.<br>**AC3.** Given a recording, when it reaches 20,000 entries or 3 MB, then the oldest entries are dropped and the file states how many.<br>**AC4.** Given a recording in progress, when the runner adds a note such as the value the band itself shows, then the note is stored with its time.<br>**AC5.** Given a recording, when the runner saves it, then a text file is downloaded and nothing is sent anywhere, and the screen warns that the file contains device names and heart rate data. |
 
 ## Diagrams
 

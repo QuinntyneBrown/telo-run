@@ -58,12 +58,12 @@ The camera only reads positions. No device camera is used, and the Permissions P
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-059`](../../../specs/L2.md#l2-059-cinematic-camera) | [`L1-014`](../../../specs/L1.md) | **Cinematic camera.** |
+| [`L2-059`](../../../specs/L2.md#l2-059-cinematic-camera) | [`L1-014`](../../../specs/L1.md#l1-014-the-courses-look) | **Cinematic camera.**<br>**AC1.** Given a run, when the camera follows the runner, then it moves smoothly, never enters the ground, scenery or a runner, and keeps the runner and the path ahead in view.<br>**AC2.** Given a run, when the runner changes the view, then at least three are offered in one press each: follow, close to the runner's own eyes, and wide.<br>**AC3.** Given the race start, final stretch and finish, when they happen, then the camera moves to a composed view and returns within 6 seconds, without hiding the metrics.<br>**AC4.** Given reduced motion, when the scene is drawn, then L2-104 applies to the camera. |
 
 ## Diagrams
 

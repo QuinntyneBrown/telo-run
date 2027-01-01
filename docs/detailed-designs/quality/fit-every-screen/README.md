@@ -77,20 +77,20 @@ Nothing here reads or stores personal data. The class of screen is not recorded.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-098`](../../../specs/L2.md#l2-098-layout-at-every-width) | [`L1-024`](../../../specs/L1.md) | **Layout at every width.** |
-| [`L2-099`](../../../specs/L2.md#l2-099-readable-and-usable-at-running-pace) | [`L1-024`](../../../specs/L1.md) | **Readable and usable at running pace.** |
-| [`L2-100`](../../../specs/L2.md#l2-100-touch-and-keyboard) | [`L1-024`](../../../specs/L1.md) | **Touch and keyboard.** |
+| [`L2-098`](../../../specs/L2.md#l2-098-layout-at-every-width) | [`L1-024`](../../../specs/L1.md#l1-024-any-screen-at-running-pace) | **Layout at every width.**<br>**AC1.** Given widths of 320, 375, 576, 768, 992, 1200 and 1920 CSS pixels, when every screen is opened, then nothing is cut off, overlaps or scrolls sideways. Below 576 the layout has a single column.<br>**AC2.** Given a phone held sideways, 667 by 375, when the run screen shows, then speed, distance, time, place and pause are visible without scrolling.<br>**AC3.** Given a tablet turned during a run, when the layout changes, then it settles within 1 second and nothing in the run changes.<br>**AC4.** Given a TV of 1920 by 1080 or wider, when the run screen shows, then text and controls grow with the screen and content keeps 5 % clear of the edges.<br>**AC5.** Given the runner chooses full screen, when the browser supports it, then the run fills the screen, and leaving it does not affect the run. |
+| [`L2-099`](../../../specs/L2.md#l2-099-readable-and-usable-at-running-pace) | [`L1-024`](../../../specs/L1.md#l1-024-any-screen-at-running-pace) | **Readable and usable at running pace.**<br>**AC1.** Given a run at 768 CSS pixels or wider, when digits are measured, then place, gaps, pace and distance left, or speed, pace and distance in a free run, are at least 8 % of the viewport's height, and all others at least 3 %. Below 768 they are at least 32 and 20 CSS pixels high.<br>**AC2.** Given a run, when any text shows, then none is smaller than 18 CSS pixels, except inside the YouTube player and map attribution.<br>**AC3.** Given controls used in a run, when they are measured, then each is at least 64 by 64 CSS pixels, or 56 by 56 below 576, with at least 8 between them.<br>**AC4.** Given a run, when controls are used, then none needs a drag, long press, double press, hover or two fingers. Holding a speed button is a convenience only.<br>**AC5.** Given 10 people a metre from an 11-inch tablet, when each sees the run screen for 1 second, then at least 9 name the place and the gap. This needs people, and is not verified until it is done.<br>**AC6.** Given numbers that change, when they update, then they do not move or resize what is around them.<br>**AC7.** Given a run, when the runner does nothing, then the main metrics, speed control and pause never hide. |
+| [`L2-100`](../../../specs/L2.md#l2-100-touch-and-keyboard) | [`L1-024`](../../../specs/L1.md#l1-024-any-screen-at-running-pace) | **Touch and keyboard.**<br>**AC1.** Given every feature, when only touch or only a keyboard is used, then it can be completed. The browser's own device chooser is outside the app.<br>**AC2.** Given a run, when the runner presses P or M, then the run pauses or resumes, or music opens, and these letters can be turned off in settings.<br>**AC3.** Given a run, when Escape is pressed, then the top panel closes, and if none is open nothing happens.<br>**AC4.** Given a text field has focus, when a shortcut's key is pressed, then it types and does not act.<br>**AC5.** Given help, when it opens, then it lists every shortcut. |
 
 ## Diagrams
 
 ### System context
 
-The runner uses by touch or keyboard Telo Run. Telo Run fits its layout to the tablet system.
+The runner touches controls or types in Telo Run. Telo Run fits its layout to the tablet system.
 
 ![C4 system context for fit every screen](diagrams/c4-context.png)
 

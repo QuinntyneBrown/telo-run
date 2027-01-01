@@ -64,13 +64,13 @@ screen and not the export, and says so.
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-076`](../../../specs/L2.md#l2-076-goal-trend-and-total-change) | [`L1-018`](../../../specs/L1.md) | **Goal, trend and total change.** |
-| [`L2-077`](../../../specs/L2.md#l2-077-kind-words-no-medical-claims) | [`L1-018`](../../../specs/L1.md) | **Kind words, no medical claims.** |
+| [`L2-076`](../../../specs/L2.md#l2-076-goal-trend-and-total-change) | [`L1-018`](../../../specs/L1.md#l1-018-height-weight-and-weight-loss) | **Goal, trend and total change.**<br>**AC1.** Given progress, when the runner sets a goal weight from 25 to 300 kg, then it shows as a line on the chart with the difference still to go. The goal can be changed or removed.<br>**AC2.** Given two or more weights, when the total change shows, then it is the newest minus the first, with its sign in words, for example "3.2 kg less since 4 January".<br>**AC3.** Given weights over time, when the trend shows, then each day's trend is the average of the weights of the last 7 days, and is labelled as such.<br>**AC4.** Given weights 80.0, 79.0 and 78.0 kg on days 1, 4 and 7, when day 7 shows, then the trend is 79.0 kg and the total change is 2.0 kg less.<br>**AC5.** Given one weight or none, when the chart shows, then it explains what will appear instead of drawing a trend. |
+| [`L2-077`](../../../specs/L2.md#l2-077-kind-words-no-medical-claims) | [`L1-018`](../../../specs/L1.md#l1-018-height-weight-and-weight-loss) | **Kind words, no medical claims.**<br>**AC1.** Given weight or performance goes up, down or stays, when it is described, then the words are neutral and no colour or symbol marks a change as bad.<br>**AC2.** Given any text in the app, when it is reviewed, then it makes no claim about health, diagnosis, treatment or safe weight, and shows no body mass index or heart rate zone presented as medical advice.<br>**AC3.** Given a goal weight or a gap in the log, when it shows, then the app neither urges a speed of weight loss nor scolds for days missed.<br>**AC4.** Given settings, when the runner hides weight, then no weight, goal or change shows on Home, progress or results until they show it again. |
 
 ## Diagrams
 

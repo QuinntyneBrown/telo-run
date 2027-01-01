@@ -67,13 +67,13 @@ The own distance is parsed as a number with a point or comma. Nothing on this pa
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-036`](../../../specs/L2.md#l2-036-choosing-a-run) | [`L1-010`](../../../specs/L1.md) | **Choosing a run.** |
-| [`L2-037`](../../../specs/L2.md#l2-037-levels-of-the-field) | [`L1-010`](../../../specs/L1.md) | **Levels of the field.** |
+| [`L2-036`](../../../specs/L2.md#l2-036-choosing-a-run) | [`L1-010`](../../../specs/L1.md#l1-010-racing-simulated-runners) | **Choosing a run.**<br>**AC1.** Given race setup, when it shows, then the runner chooses a free run, one lap of the course, 1 mile, 5 km, 10 km, a half marathon (21.0975 km) or their own distance from 0.5 to 42.2 km.<br>**AC2.** Given an own distance outside that range or not a number, when it is entered, then the field says what is accepted and start stays unavailable with the reason stated.<br>**AC3.** Given race setup, when it shows, then the runner chooses no opponents, simulated runners, ghosts, or both.<br>**AC4.** Given simulated runners, when they are chosen, then the field size is 3, 5, 7 or 11, with 7 as the default.<br>**AC5.** Given a free run, when simulated runners join it, then standings compare distance covered, no finish line is drawn and results give no race place.<br>**AC6.** Given a runner returns to race setup, when it opens, then the last choices are kept. |
+| [`L2-037`](../../../specs/L2.md#l2-037-levels-of-the-field) | [`L1-010`](../../../specs/L1.md#l1-010-racing-simulated-runners) | **Levels of the field.**<br>**AC1.** Given race setup, when levels show, then there are five, each named with its typical 5 km time: easy 45:00, steady 35:00, brisk 28:00, fast 22:00 and elite 16:00.<br>**AC2.** Given at least one finished run of 1 km or more, when levels show, then a sixth, "around my pace", is offered and is the default. Before that the default is steady. Its middle runner is set from the runner's best effort of the last 90 days, or their latest run if there is none.<br>**AC3.** Given a level and a distance other than 5 km, when a target time is worked out, then it is T₂ = T₁ × (D₂ ÷ D₁)^1.06.<br>**AC4.** Given a chosen level, when the field is made, then the runners' target times spread from 12 % faster to 12 % slower than the level's time. |
 
 ## Diagrams
 

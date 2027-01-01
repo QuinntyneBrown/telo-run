@@ -54,18 +54,18 @@ Tests use built data, never a real person's export. Workflow permissions are rea
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-109`](../../../specs/L2.md#l2-109-automated-tests) | [`L1-027`](../../../specs/L1.md) | **Automated tests.** |
+| [`L2-109`](../../../specs/L2.md#l2-109-automated-tests) | [`L1-027`](../../../specs/L1.md#l1-027-platform-tests-and-delivery) | **Automated tests.**<br>**AC1.** Given each acceptance criterion marked for Playwright or unit tests, when the tests are searched, then at least one names its L2 in a `Traces to:` header.<br>**AC2.** Given web end-to-end tests, when they are checked, then they use Playwright with page objects, run only the frontend, replace every outside request with `page.route`, use the simulated band and never real Bluetooth, and contain no fixed wait, skipped test or weakened assertion.<br>**AC3.** Given the test command, when it is run without a network or Bluetooth, then all tests pass, three times in a row, in Chromium. Screens and hand-set runs also pass in WebKit and Firefox.<br>**AC4.** Given lint, types, formatting, unit tests, end-to-end tests and the production build, when a change is pushed, then all have passed on that exact revision.<br>**AC5.** Given metrics, calories, decoders, pacing, ghosts, standings and imports, when unit test coverage is measured, then at least 90 % of their branches are covered. |
 
 ## Diagrams
 
 ### System context
 
-The runner is checked by tests in Telo Run. Telo Run runs its checks in GitHub.
+The runner relies on tested behaviour in Telo Run. Telo Run runs its checks in GitHub.
 
 ![C4 system context for test without hardware](diagrams/c4-context.png)
 

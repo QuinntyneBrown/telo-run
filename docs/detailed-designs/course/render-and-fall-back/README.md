@@ -68,13 +68,13 @@ The app never reads the graphics adapter's name into a log. Settings show only "
 ## Requirements
 
 The feature realizes the level-2 (L2) requirements below. The text is copied from
-[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
-acceptance criterion and gives its test design.
+[`docs/specs/L2.md`](../../../specs/L2.md), which states each requirement by its acceptance criteria (AC).
+[Acceptance tests](acceptance-tests.md) gives the test design for each criterion.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-065`](../../../specs/L2.md#l2-065-webgpu-with-webgl2-fallback) | [`L1-016`](../../../specs/L1.md) | **WebGPU with WebGL2 fallback.** |
-| [`L2-066`](../../../specs/L2.md#l2-066-simple-view-without-3d) | [`L1-016`](../../../specs/L1.md) | **Simple view without 3D.** |
+| [`L2-065`](../../../specs/L2.md#l2-065-webgpu-with-webgl2-fallback) | [`L1-016`](../../../specs/L1.md#l1-016-course-production-loading-and-drawing) | **WebGPU with WebGL2 fallback.**<br>**AC1.** Given a browser with WebGPU, when the course opens, then it is drawn with WebGPU.<br>**AC2.** Given WebGPU is absent, fails to start or is lost, when the course opens or is running, then WebGL2 is used, the run continues, and all runners, places and metrics are the same.<br>**AC3.** Given a graphics context lost during a run, when it happens, then the metrics continue without a gap and the course returns or the simple view replaces it within 5 seconds.<br>**AC4.** Given the two renderers, when the review pictures are compared, then the same objects are present in both. |
+| [`L2-066`](../../../specs/L2.md#l2-066-simple-view-without-3d) | [`L1-016`](../../../specs/L1.md#l1-016-course-production-loading-and-drawing) | **Simple view without 3D.**<br>**AC1.** Given neither renderer works, or the course files cannot be loaded, when a run is in progress, then a flat view of the route shows the runner, field, ghosts, elevation and finish, and every other feature works.<br>**AC2.** Given the simple view, when it shows because of a failure, then the app says why in one sentence and offers to try the course again.<br>**AC3.** Given settings, when the runner prefers the simple view, then it is used from the start and no course model is requested. |
 
 ## Diagrams
 
