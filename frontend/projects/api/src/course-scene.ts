@@ -17,6 +17,6 @@ export interface CourseScene {
 }
 
 /** Makes a scene, loading the 3D code only when it is first asked for. */
-export const COURSE_SCENE = new InjectionToken<(tier: Quality) => Promise<CourseScene>>(
-  'CourseScene',
-);
+export const COURSE_SCENE = new InjectionToken<
+  (tier: Quality, still: boolean) => Promise<CourseScene>
+>('CourseScene');

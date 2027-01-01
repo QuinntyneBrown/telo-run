@@ -14,9 +14,10 @@ interface Choices {
 }
 
 /** Draws nothing costly, and records what the run shows it. */
-function standInScene(opens: boolean): CourseScene {
+function standInScene(opens: boolean, still: boolean): CourseScene {
   const box = document.createElement('div');
   box.dataset['testid'] = 'course-scene';
+  box.dataset['motion'] = still ? 'reduced' : 'full';
   return {
     open: async (host) => {
       if (opens) host.append(box);
@@ -38,7 +39,8 @@ export function provideTestHooks(): (Provider | EnvironmentProviders)[] {
       : [
           {
             provide: COURSE_SCENE,
-            useValue: async () => standInScene(choices.course !== 'none'),
+            useValue: async (_tier: string, still: boolean) =>
+              standInScene(choices.course !== 'none', still),
           },
         ]),
     { provide: RACE_SEED, useValue: () => choices.seed ?? 42 },

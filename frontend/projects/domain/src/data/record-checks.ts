@@ -96,7 +96,9 @@ export function readSettings(value: unknown): Settings {
       typeof youtubeAccepted === 'string' && day.test(youtubeAccepted) ? youtubeAccepted : null,
     shortcuts: shortcuts !== false,
     hideWeight: hideWeight === true,
-    motion: oneOf(motion, ['device', 'reduced'] as const) ? motion : DEFAULT_SETTINGS.motion,
+    motion: oneOf(motion, ['device', 'reduced', 'full'] as const)
+      ? motion
+      : DEFAULT_SETTINGS.motion,
     theme: oneOf(theme, ['device', 'light', 'dark'] as const) ? theme : DEFAULT_SETTINGS.theme,
     courseView: found['courseView'] === 'simple' ? 'simple' : 'live',
     quality: oneOf(found['quality'], ['low', 'medium', 'high', 'ultra'] as const)

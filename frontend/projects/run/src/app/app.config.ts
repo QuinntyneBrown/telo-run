@@ -104,8 +104,8 @@ export const appConfig: ApplicationConfig = {
     // The 3D course comes in its own file, and only a run asks for it.
     {
       provide: COURSE_SCENE,
-      useValue: async (tier: Settings['quality']) =>
-        new (await import('@telo-run/world')).CourseWorld({ tier }),
+      useValue: async (tier: Settings['quality'], still: boolean) =>
+        new (await import('@telo-run/world')).CourseWorld({ tier, still }),
     },
     { provide: SCREEN_AWAKE, useFactory: () => new WakeLockScreen() },
     ...provideTestHooks(),

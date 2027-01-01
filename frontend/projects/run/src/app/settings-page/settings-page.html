@@ -65,6 +65,21 @@
   </fieldset>
 
   <fieldset class="settings-page__choice">
+    <legend>Motion</legend>
+    @for (item of motions; track item.value) {
+      <label class="settings-page__option">
+        <input
+          type="radio"
+          name="motion"
+          [checked]="motion() === item.value"
+          (change)="chooseCourse({ motion: item.value })"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
+
+  <fieldset class="settings-page__choice">
     <legend>Course quality</legend>
     @for (item of qualities; track item.value) {
       <label class="settings-page__option">

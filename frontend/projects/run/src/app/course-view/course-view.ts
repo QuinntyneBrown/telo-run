@@ -31,9 +31,13 @@ export class CourseView implements AfterViewInit, OnDestroy {
   async ngAfterViewInit(): Promise<void> {
     if (!this.makeScene) return;
     try {
-      const { courseView, quality } = await new SettingsRepository(this.store).read();
+      const { courseView, quality, motion } = await new SettingsRepository(this.store).read();
       if (courseView === 'simple' || this.closed) return;
-      const scene = await this.makeScene(quality);
+      // A steady camera, where the runner or else their device asks for less motion.
+      const still =
+        motion === 'reduced' ||
+        (motion === 'device' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const scene = await this.makeScene(quality, still);
       const host = this.host().nativeElement;
       const opened = !this.closed && (await scene.open(host));
       if (!opened || this.closed) {

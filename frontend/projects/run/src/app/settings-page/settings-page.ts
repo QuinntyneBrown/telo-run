@@ -40,6 +40,12 @@ export class SettingsPage implements OnInit {
     { value: 'light', name: 'Day' },
     { value: 'dark', name: 'Night' },
   ] as const;
+  protected readonly motions = [
+    { value: 'device', name: 'Same as the device' },
+    { value: 'reduced', name: 'Reduced' },
+    { value: 'full', name: 'Full' },
+  ] as const;
+  protected readonly motion = signal<Settings['motion']>('device');
   protected readonly courseViews = [
     { value: 'live', name: 'Live course' },
     { value: 'simple', name: 'Simple view' },
@@ -71,7 +77,8 @@ export class SettingsPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    const { units, shortcuts, courseView, quality } = await this.settings.read();
+    const { units, shortcuts, courseView, quality, motion } = await this.settings.read();
+    this.motion.set(motion);
     this.courseView.set(courseView);
     this.quality.set(quality);
     this.units.set(units);
@@ -98,13 +105,14 @@ export class SettingsPage implements OnInit {
   }
 
   protected async chooseCourse(
-    choice: Partial<Pick<Settings, 'courseView' | 'quality'>>,
+    choice: Partial<Pick<Settings, 'courseView' | 'quality' | 'motion'>>,
   ): Promise<void> {
     this.say('');
     const next = { ...(await this.settings.read()), ...choice };
     if (!this.saved(await this.settings.save(next))) return;
     this.courseView.set(next.courseView);
     this.quality.set(next.quality);
+    this.motion.set(next.motion);
     this.say('Saved.');
   }
 
