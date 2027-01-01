@@ -53,3 +53,25 @@ with the test course.
 - **Arrange:** The same browser after the first visit.
 - **Act:** Open `/` again five times.
 - **Assert:** The median time to the first screen is at most 1 second.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A lazy part that fails to load shows "This part could not be loaded" with "Try again". The run route is loaded in advance and is in the service worker's first group. | [L2-047 AC2](../../racing/build-the-race-moments/acceptance-tests.md#l2-047-ac2), [F1](#f1) |
+| F2 | A build over budget fails and names the largest files. | [L2-092 AC1](#l2-092-ac1) |
+
+### F1
+
+> A lazy part that fails to load shows "This part could not be loaded" with "Try again". The run route is loaded in advance and is in the service worker's first group.
+
+- **Traces to:** [L2-105](../../../specs/L2.md#l2-105-clear-messages)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/load-and-respond-fast.spec.ts`
+- **Test:** "a part that does not load can be tried again"
+- **Arrange:** Home open and idle, with the script of the progress route aborted.
+- **Act:** Open Progress. Then go Home and start a run.
+- **Assert:** "This part could not be loaded" shows with "Try again". The run starts all the same, because its route was loaded in advance.
+- **Failure and recovery:** End the run, let the script through, open Progress and press "Try again" if it is offered. Progress opens with the run.

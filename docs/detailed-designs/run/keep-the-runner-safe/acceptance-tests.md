@@ -84,3 +84,25 @@ fixtures, mocks and rules they share.
 - **Arrange:** A race with a rival 2 seconds ahead.
 - **Act:** Run through a pass, the final stretch and the finish without a press.
 - **Assert:** The hand-set speed never changes. No message holds a number with km/h, mph or a pace to reach.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | When stored runs cannot be read, the notice shows. | [L2-015 AC1](#l2-015-ac1) |
+| F2 | A missing text key fails the build. | [F2](#f2) |
+
+### F2
+
+> A missing text key fails the build.
+
+- **Traces to:** [L2-016](../../../specs/L2.md#l2-016-no-treadmill-connection-or-control)
+- **Proof:** Build check — `frontend/tools/checks/safety-words.check.mjs`
+- **Test:** "a missing safety text stops the build"
+- **Arrange:** An example in which the pause screen asks `safetyText` for a key that is not there, and one in which a key is empty.
+- **Act:** Run the build and the check on each.
+- **Assert:** Both fail, and the message names the key and the file.
+- **Failure and recovery:** With the sentence in place, both pass.

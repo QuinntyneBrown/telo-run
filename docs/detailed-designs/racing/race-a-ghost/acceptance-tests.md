@@ -157,3 +157,26 @@ fixtures, mocks and rules they share.
 - **Act:** Choose it and start.
 - **Assert:** "This run cannot be raced" shows and the race goes on without it.
 - **Failure and recovery:** History still lists the run.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | **Damaged points.** The codec finds a wrong count, falling distance or a value out of range. The picker says "This run cannot be raced", and the run stays in the history. | [L2-042 AC6](#l2-042-ac6), [F1](#f1) |
+| F2 | **A ghost that ends early** in a free run is shown as ended, and leaves the course. | [L2-042 AC4](#l2-042-ac4) |
+| F3 | **No suitable run.** The picker says how to get one, and Start stays on. | [L2-041 AC4](#l2-041-ac4) |
+
+### F1
+
+> **Damaged points.** The codec finds a wrong count, falling distance or a value out of range. The picker says "This run cannot be raced", and the run stays in the history.
+
+- **Traces to:** [L2-040](../../../specs/L2.md#l2-040-recording-a-run-to-race-later)
+- **Proof:** Unit test — `frontend/projects/domain/src/run/run-points-codec.spec.ts`
+- **Test:** "each kind of damage is refused with its reason"
+- **Arrange:** Packed points of 5 minutes, and copies with a count one too high, a distance that falls, and a speed of 300 km/h.
+- **Act:** Unpack each.
+- **Assert:** Each copy gives a reason and no points, and nothing is thrown.
+- **Failure and recovery:** The undamaged points unpack to the values that were packed.

@@ -129,3 +129,14 @@ the script, abort the frame, or never answer.
 - **Arrange:** A run with video.
 - **Act:** Change entry, mode and screen ten times.
 - **Assert:** The page never has more than one frame.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A script that failed to load is removed, so a second try loads it again. | [L2-072 AC4](#l2-072-ac4) |
+| F2 | Every path ends in a message or in playback. | [L2-072 AC1](#l2-072-ac1), [L2-072 AC2](#l2-072-ac2), [L2-072 AC3](#l2-072-ac3), [L2-072 AC4](#l2-072-ac4), [L2-072 AC5](#l2-072-ac5) |
+| F3 | None calls the run. | [L2-072 AC6](#l2-072-ac6) |

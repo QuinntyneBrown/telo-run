@@ -104,3 +104,14 @@ fixtures, mocks and rules they share.
 - **Act:** Turn on "Hide weight", then visit Home, progress and results.
 - **Assert:** No weight, goal or change shows.
 - **Failure and recovery:** Turning it off brings all back.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | With fewer than two weights the chart explains what will appear. | [L2-076 AC5](#l2-076-ac5) |
+| F2 | A goal outside the range names it at the field. | [L2-076 AC1](#l2-076-ac1) |
+| F3 | A chart that fails to draw leaves its table and sentence. | [L2-081 AC1](../chart-progress/acceptance-tests.md#l2-081-ac1) |

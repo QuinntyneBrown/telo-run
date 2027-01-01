@@ -221,3 +221,37 @@ hour, and known sun positions of two other places from a published almanac.
 - **Arrange:** Paths of people and animals, and the runners' lanes.
 - **Act:** Measure the distance between them over the lap.
 - **Assert:** It is never below 0.75 m.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A layer that cannot load is left out, logged and tried once more. Ground and path are required: without them the simple view shows (L2-066). | [L2-066 AC1](../render-and-fall-back/acceptance-tests.md#l2-066-ac1), [F1](#f1) |
+| F2 | A layer that throws in `update()` is switched off for the run. The rest is drawn. | [F2](#f2) |
+
+### F1
+
+> A layer that cannot load is left out, logged and tried once more. Ground and path are required: without them the simple view shows (L2-066).
+
+- **Traces to:** [L2-106](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run)
+- **Proof:** Unit test — `frontend/projects/world/src/scene/course-world.spec.ts`
+- **Test:** "one missing layer does not cost the course"
+- **Arrange:** `CourseWorld` with fake layers. The plant layer's `load()` rejects. In a second case the ground layer's does.
+- **Act:** Open the scene and draw 10 frames.
+- **Assert:** Without plants the scene is ready and every other layer is updated. The plant layer was tried twice and logged. Without ground the scene reports `failed`, which leads to the simple view.
+- **Failure and recovery:** When the plant layer's second try succeeds, it is updated from the next frame.
+
+### F2
+
+> A layer that throws in `update()` is switched off for the run. The rest is drawn.
+
+- **Traces to:** [L2-106](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run)
+- **Proof:** Unit test — `frontend/projects/world/src/scene/course-world.spec.ts`
+- **Test:** "a layer that throws is switched off alone"
+- **Arrange:** `CourseWorld` with fake layers, of which the life layer throws in `update()`.
+- **Act:** Draw 10 frames.
+- **Assert:** The life layer is not called after it threw, one entry is logged, and the other layers are updated in all 10 frames.
+- **Failure and recovery:** Close the scene and open one for a new run. The life layer is updated again.

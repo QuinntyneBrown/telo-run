@@ -51,8 +51,11 @@ interface FieldRunner {
   id: number; name: string; look: RunnerLook; style: PacingStyle;
   targetSeconds: number; plan: PacePlan;
 }
-createField(plan: RunPlan, seed: number): readonly FieldRunner[];
+createField(plan: RunPlan, seed: number, limits?: PaceLimits): readonly FieldRunner[];
+interface PaceLimits { changePerSecond: number; partOfAverage: number; }    // 0.3 m/s and 0.15 unless given
 ```
+A `PacePlan` also holds `redraws`, from 0 to 20, and `fellBack`. `domain` cannot log, so `RunSession` reads
+`fellBack` and writes one `paceFallback` entry with the number of runners. Tests give tighter `limits` to reach both cases.
 
 A half marathon at the slowest easy target takes 13,900 seconds. Eleven plans of 64-bit values take 1.2 MB
 in memory. Only the seed and the plan are stored, because they rebuild every position.
@@ -62,8 +65,9 @@ field is kept from adapting (A-09).
 
 ### Failure handling
 
-A plan that breaks a limit after scaling is drawn again with the next number of the seed, up to 20 times,
-then falls back to the even style. The fallback is logged and still repeatable.
+- A plan that breaks a limit after scaling is drawn again with the next number of the seed, up to 20 times.
+- When the twentieth new draw breaks a limit too, the plan falls back to the even style. `RunSession` logs the
+  fallback, and the same seed still gives the same plan.
 
 ### Security and privacy
 

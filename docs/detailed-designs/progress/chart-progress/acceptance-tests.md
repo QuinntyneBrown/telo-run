@@ -125,3 +125,26 @@ real and simulated heart rates, and weights.
 - **Arrange:** Width of 320.
 - **Act:** Open progress and results.
 - **Assert:** No two label boxes overlap, and the page's width equals the viewport's.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | No data in a range says so and offers "All time". | [F1](#f1) |
+| F2 | A chart that cannot be drawn leaves the sentence and the table, which do not depend on it. | [L2-081 AC1](#l2-081-ac1) |
+| F3 | A run with a missing metric leaves a gap in that chart only. | [L2-079 AC5](#l2-079-ac5) |
+
+### F1
+
+> No data in a range says so and offers "All time".
+
+- **Traces to:** [L2-079](../../../specs/L2.md#l2-079-performance-over-time)
+- **Proof:** Playwright — `frontend/e2e/specs/progress/chart-progress.spec.ts`
+- **Test:** "an empty range leads to one with runs"
+- **Arrange:** One run, 6 months ago.
+- **Act:** Open progress and choose 4 weeks.
+- **Assert:** Each chart says that there are no runs in these 4 weeks and offers "All time". No empty axis and no 0 show.
+- **Failure and recovery:** Press "All time". The run shows in each chart's table.

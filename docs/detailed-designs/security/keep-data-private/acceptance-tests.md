@@ -105,3 +105,37 @@ fixtures, mocks and rules they share.
 - **Arrange:** The locked packages before a release.
 - **Act:** Run `dependencies.check.mjs` and record the result with its date.
 - **Assert:** No high or critical vulnerability is known in what is shipped.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A log that cannot be written is dropped. It never raises an error of its own. | [F1](#f1) |
+| F2 | A failed audit stops the release and not the tests. | [L2-091 AC3](#l2-091-ac3), [F2](#f2) |
+
+### F1
+
+> A log that cannot be written is dropped. It never raises an error of its own.
+
+- **Traces to:** [L2-091](../../../specs/L2.md#l2-091-privacy-page-and-logs), [L2-106](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run)
+- **Proof:** Playwright — `frontend/e2e/specs/security/keep-data-private.spec.ts`; Unit test — `frontend/projects/infrastructure/src/log/app-log.spec.ts`
+- **Test:** "a log that cannot be written stays silent"
+- **Arrange:** `faults.storage('log', 'refused')` and a run in progress. In the unit test, `AppLog` over a `MemoryStore` that refuses the `log` area.
+- **Act:** `faults.raise('map')` in the run, run the clock 10 seconds, end the run and open the log. In the unit test, call `error()`.
+- **Assert:** Time, distance and "Pause run" go on. No message about the log shows, no error is unhandled, and the log page opens with no entry. In the unit test `error()` returns without throwing, tries one write and logs nothing about itself.
+- **Failure and recovery:** After `faults.clear()`, the next error is the one entry in the log. The dropped one is not written later.
+
+### F2
+
+> A failed audit stops the release and not the tests.
+
+- **Traces to:** [L2-109](../../../specs/L2.md#l2-109-automated-tests)
+- **Proof:** Build check — `frontend/tools/checks/dependencies.check.mjs`; Build check — `frontend/tools/checks/verify.mjs`
+- **Test:** "a failed audit holds the release and not the tests"
+- **Arrange:** A saved audit answer with one high vulnerability in a shipped package, and one without any. `verify.mjs` with the network off.
+- **Act:** Run `dependencies.check.mjs` on both answers, then `verify.mjs`.
+- **Assert:** The first answer fails and names the package. `verify.mjs` passes, because it does not run the audit.
+- **Failure and recovery:** With the package updated, the second answer passes and the release can go on.

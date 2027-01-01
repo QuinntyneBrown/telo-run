@@ -115,3 +115,14 @@ fixtures, mocks and rules they share.
 - **Arrange:** Published build, empty storage.
 - **Act:** Open `/band` and Home.
 - **Assert:** The simulated band sits under "Try the app without a band", after the real one. No band connects without a press.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A dropped simulated band goes through the same reconnector as a real one | [L2-019 AC1](../read-the-fitpro-band/acceptance-tests.md#l2-019-ac1), [L2-024 AC5](#l2-024-ac5) |
+| F2 | Lost contact stops the values and keeps the connection. | [L2-024 AC5](#l2-024-ac5) |
+| F3 | Steps and calories never fall after a reconnection. | [L2-024 AC6](#l2-024-ac6) |

@@ -159,3 +159,39 @@ with the same frames. Frames come from the published samples, never from a perso
 - **Arrange:** `FITPRO_FACTS` entries marked uncertain, and the text of `docs/hardware-checks.md`.
 - **Act:** Compare them.
 - **Assert:** Each entry's identifier, interpretation and source address appear in the document.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A frame with a wrong header, wrong length or too few bytes is ignored and counted. The count shows only in diagnostics. | [L2-020 AC5](#l2-020-ac5), [L2-020 AC6](#l2-020-ac6), [F1](#f1) |
+| F2 | After 30 seconds without a heart rate value the driver sends heart rate on again, at most once every 30 seconds. Silence for 60 seconds brings the help text back (L2-021). | [L2-020 AC7](#l2-020-ac7), [L2-021 AC2](../connect-a-band/acceptance-tests.md#l2-021-ac2) |
+| F3 | A refused write throws in tests and is logged in the published app. The band stays connected. | [L2-017 AC1](#l2-017-ac1), [F3](#f3) |
+| F4 | A failed heart rate off frame does not stop the disconnection. | [L2-020 AC3](#l2-020-ac3) |
+
+### F1
+
+> A frame with a wrong header, wrong length or too few bytes is ignored and counted. The count shows only in diagnostics.
+
+- **Traces to:** [L2-020](../../../specs/L2.md#l2-020-fitpro-band-driver)
+- **Proof:** Playwright — `frontend/e2e/specs/band/read-the-fitpro-band.spec.ts`
+- **Test:** "bad frames stay out of the run"
+- **Arrange:** A `FakeBluetooth` band that has sent 71 bpm, with a run in progress.
+- **Act:** Send a frame with a wrong header, one with a wrong length and one that is cut short. End the run and open diagnostics on `/band`.
+- **Assert:** Heart rate reads 71 after each frame, and no message shows in the run. Diagnostics shows 3 ignored frames.
+- **Failure and recovery:** In a second run, a bad frame followed by a good one with 72 bpm shows 72 within 1 second.
+
+### F3
+
+> A refused write throws in tests and is logged in the published app. The band stays connected.
+
+- **Traces to:** [L2-017](../../../specs/L2.md#l2-017-only-known-commands-reach-the-band)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/bluetooth/fitpro-band.spec.ts`
+- **Test:** "a refused write is loud in tests and quiet in the app"
+- **Arrange:** `FitProBand` over `FakeGattServer`, once with the test setting and once with the published one. Its start-up list holds one frame that is not allowed.
+- **Act:** Connect each.
+- **Assert:** The first rejects with the refused command's name. The second logs one entry without the bytes, and its state is `connected`. The server records no refused write in either case.
+- **Failure and recovery:** The published one then streams 71 bpm from the next good frame.

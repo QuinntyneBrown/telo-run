@@ -128,3 +128,28 @@ fixtures, mocks and rules they share.
 - **Arrange:** `FakeBluetooth` band without a Battery Service.
 - **Act:** Connect and open `/band`.
 - **Assert:** "Battery not reported" shows and "0 %" does not.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A value outside 30 to 240 bpm is ignored and does not refresh the time of the last valid reading. | [L2-022 AC1](#l2-022-ac1), [F1](#f1) |
+| F2 | A stale source reads "—" with "Signal lost". The next valid value shows within 1 second. | [L2-022 AC2](#l2-022-ac2), [L2-022 AC3](#l2-022-ac3) |
+| F3 | No skin contact reads "—" with "No skin contact", even while numbers arrive. | [L2-018 AC3](#l2-018-ac3) |
+| F4 | When the monitor goes stale and the band is live, the band is used and named. | [L2-022 AC4](#l2-022-ac4) |
+| F5 | A missing Battery Service reads "Battery not reported", never 0 %. | [L2-023 AC3](#l2-023-ac3) |
+
+### F1
+
+> A value outside 30 to 240 bpm is ignored and does not refresh the time of the last valid reading.
+
+- **Traces to:** [L2-022](../../../specs/L2.md#l2-022-valid-and-stale-heart-rate)
+- **Proof:** Unit test — `frontend/projects/domain/src/heart-rate/heart-rate-gate.spec.ts`
+- **Test:** "a wrong value does not keep an old one alive"
+- **Arrange:** A monitor that gives 142 bpm at 0 seconds.
+- **Act:** Accept 250 bpm at 6 seconds. View the gate at 9.9 and at 10 seconds.
+- **Assert:** The view is 142 at 9.9 seconds and `signalLost` at 10. 250 never shows.
+- **Failure and recovery:** 143 bpm at 12 seconds makes the view live again.

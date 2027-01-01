@@ -149,3 +149,15 @@ fixtures, mocks and rules they share.
 - **Arrange:** A run at 3 minutes.
 - **Act:** Press "End run", run the clock 10 seconds, then press "Keep running".
 - **Assert:** Time reads 03:10 behind the dialog, "Pause run" is visible and works, and the run goes on.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | **The course is not ready.** The run starts on the simple view, and the course replaces it when loaded (L2-066). Start never waits for it. | [L2-032 AC4](#l2-032-ac4) |
+| F2 | **Saving fails.** The run stays in memory, and results open with "Not stored yet" (L2-086). | [L2-034 AC1](#l2-034-ac1), [L2-086 AC1](../../data/store-on-the-device/acceptance-tests.md#l2-086-ac1) |
+| F3 | **The dialog is dismissed.** The run went on behind it, so nothing is lost. | [L2-034 AC4](#l2-034-ac4) |
+| F4 | **Pause during a countdown to resume** returns to the hold. | [L2-033 AC3](#l2-033-ac3) |

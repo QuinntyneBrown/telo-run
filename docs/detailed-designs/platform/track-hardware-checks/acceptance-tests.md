@@ -83,3 +83,50 @@ A list with one missing requirement, one `confirmed` without a date, and one run
 - **Arrange:** Files in `captures/`.
 - **Act:** Check each for names, identifiers, dates and a test that reads it.
 - **Assert:** None holds personal data, and each has a test. A reviewer confirms it for each new capture.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A requirement marked for hardware without a check fails the build check. | [L2-110 AC2](#l2-110-ac2), [F1](#f1) |
+| F2 | A `confirmed` state without a date fails too. | [F2](#f2) |
+| F3 | A failed check opens an issue. The feature stays in the app, described as not verified on hardware. | [F3](#f3) |
+
+### F1
+
+> A requirement marked for hardware without a check fails the build check.
+
+- **Traces to:** [L2-110](../../../specs/L2.md#l2-110-the-hardware-checklist)
+- **Proof:** Build check — `frontend/tools/checks/hardware-checks.check.mjs`
+- **Test:** "a requirement without its check stops the build"
+- **Arrange:** An example list that lacks every check for L2-095.
+- **Act:** Run the check.
+- **Assert:** It exits with an error that names L2-095.
+- **Failure and recovery:** With one complete check for L2-095 added, it passes.
+
+### F2
+
+> A `confirmed` state without a date fails too.
+
+- **Traces to:** [L2-110](../../../specs/L2.md#l2-110-the-hardware-checklist)
+- **Proof:** Build check — `frontend/tools/checks/hardware-checks.check.mjs`
+- **Test:** "a confirmation needs its date"
+- **Arrange:** Example lists with the states `confirmed`, `confirmed 2027-01-12` and `failed`.
+- **Act:** Run the check on each.
+- **Assert:** The first and third fail, and the message names the check and the missing date. The second passes.
+- **Failure and recovery:** With dates added, all pass.
+
+### F3
+
+> A failed check opens an issue. The feature stays in the app, described as not verified on hardware.
+
+- **Traces to:** [L2-111](../../../specs/L2.md#l2-111-never-wait-for-hardware)
+- **Proof:** Build check — `frontend/tools/checks/issues-hardware.check.mjs`; Documented review — `docs/hardware-checks.md`
+- **Test:** "a failed check becomes work, and the claim stays modest"
+- **Arrange:** An example list with HC-05 as `failed 2027-01-12`, once without an issue and once with a link to one.
+- **Act:** Run the check on both. A reviewer reads the feature's text in the app and `README.md`.
+- **Assert:** The list without an issue fails and names HC-05. The feature is still in the app, described as "not verified on hardware".
+- **Failure and recovery:** The issue is completed and the owner repeats the check. Its state becomes `confirmed` with the new date, and the check passes.

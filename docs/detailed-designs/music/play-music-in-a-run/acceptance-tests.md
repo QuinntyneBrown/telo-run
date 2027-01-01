@@ -145,3 +145,13 @@ playback position. Data: `aPlaylist(4)` with the notice accepted.
 - **Arrange:** Results with music playing.
 - **Act:** Press Home.
 - **Assert:** The stub is destroyed and the page has no frame.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | Errors, blocked sound and no network belong to [handle YouTube's limits](../handle-youtubes-limits/README.md). | [L2-072 AC2](../handle-youtubes-limits/acceptance-tests.md#l2-072-ac2), [L2-072 AC4](../handle-youtubes-limits/acceptance-tests.md#l2-072-ac4), [L2-072 AC5](../handle-youtubes-limits/acceptance-tests.md#l2-072-ac5) |
+| F2 | `MusicController` has no reference to `RunSession`, so no failure of music can reach the run. | [L2-072 AC6](../handle-youtubes-limits/acceptance-tests.md#l2-072-ac6), [L2-106 AC1](../../quality/explain-and-contain-failures/acceptance-tests.md#l2-106-ac1), [L2-107 AC3](../../platform/structure-the-workspace/acceptance-tests.md#l2-107-ac3) |

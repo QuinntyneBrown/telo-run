@@ -96,3 +96,26 @@ from the build. Data: empty storage, then one `aRun()`.
 - **Act:** A reviewer who did not make the design scores each line with a reason.
 - **Assert:** The total is at least 90 of 100 and no line is below 80 %.
 - **Failure and recovery:** A miss opens an issue and a new review.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A measure that cannot be taken fails the check and names the step reached. It never counts as met. | [L2-004 AC3](#l2-004-ac3), [F1](#f1) |
+| F2 | One slow try does not decide the time measure: the median of 10 tries does. All ten are printed. | [L2-004 AC3](#l2-004-ac3) |
+| F3 | A rubric line below 80 % of its points becomes a numbered issue, and the review is repeated. | [L2-004 AC8](#l2-004-ac8) |
+
+### F1
+
+> A measure that cannot be taken fails the check and names the step reached. It never counts as met.
+
+- **Traces to:** [L2-004](../../../specs/L2.md#l2-004-quicker-and-clearer-than-the-nearest-app)
+- **Proof:** Build check — `frontend/tools/checks/tenfold.check.mjs`
+- **Test:** "a measure that cannot be taken fails by name"
+- **Arrange:** An example build whose Start button does nothing.
+- **Act:** Run the check.
+- **Assert:** It exits with an error that names the countdown as the step not reached. The measure reads "not taken", and no index is printed.
+- **Failure and recovery:** With the published build the same check gives seven values and an index.

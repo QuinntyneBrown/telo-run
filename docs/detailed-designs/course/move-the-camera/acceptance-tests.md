@@ -52,3 +52,38 @@ fixtures, mocks and rules they share.
 - **Arrange:** `reducedMotion: 'reduce'`.
 - **Act:** Run the same race.
 - **Assert:** No composed view is named. In the unit test the camera's height above the path and its field of view never change on level ground.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | With no clear place behind the runner, the camera rises and moves closer instead of passing through. | [F1](#f1) |
+| F2 | A composed view that finds no clearance is skipped. | [F2](#f2) |
+| F3 | After a hidden tab the camera is placed at the wish at once, so it does not race over the course. | [L2-059 AC1](#l2-059-ac1) |
+
+### F1
+
+> With no clear place behind the runner, the camera rises and moves closer instead of passing through.
+
+- **Traces to:** [L2-059](../../../specs/L2.md#l2-059-cinematic-camera)
+- **Proof:** Unit test — `frontend/projects/world/src/camera/camera-rig.spec.ts`
+- **Test:** "a blocked camera rises and comes closer"
+- **Arrange:** A follow view with a wall across the path 2 m behind the runner.
+- **Act:** Draw 5 seconds of frames.
+- **Assert:** The camera never comes within 0.3 m of the wall or passes through it. It ends higher than 2.2 m and closer than 4.5 m, with the runner in the picture.
+- **Failure and recovery:** With the wall behind, the camera returns to 4.5 m and 2.2 m without a jump in speed above 0.05 m/s from frame to frame.
+
+### F2
+
+> A composed view that finds no clearance is skipped.
+
+- **Traces to:** [L2-059](../../../specs/L2.md#l2-059-cinematic-camera)
+- **Proof:** Unit test — `frontend/projects/world/src/camera/camera-rig.spec.ts`
+- **Test:** "a composed view without room is skipped"
+- **Arrange:** A final stretch where scenery stands on every point of the composed movement.
+- **Act:** Pass the 400 m mark.
+- **Assert:** The chosen view is kept with its clearance, and no composed view is named.
+- **Failure and recovery:** The finish has room. Its composed view plays and ends within 6 seconds.

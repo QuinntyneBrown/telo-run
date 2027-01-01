@@ -86,3 +86,39 @@ fixtures, mocks and rules they share.
 - **Arrange:** `request()` rejects, or `wakeLock` is missing.
 - **Act:** Start a run, hide and show the page twice.
 - **Assert:** One message suggests the device's sleep setting. The time never stops.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | **The device slept.** The run is paused at the last heartbeat, and the screen says "Paused when the device slept". | [L2-094 AC3](#l2-094-ac3) |
+| F2 | **The worker cannot start.** The page's own tick serves as the heartbeat. A gap then counts as sleep only when the page was visible, so a hidden tab is never paused by mistake. | [F2](#f2) |
+| F3 | **The wake lock is refused or missing.** One message suggests changing the device's sleep setting. The run goes on. | [L2-095 AC3](#l2-095-ac3) |
+| F4 | **The system releases the lock**, for example in battery saving. The policy asks once more when the tab is next shown. | [L2-095 AC1](#l2-095-ac1), [F4](#f4) |
+
+### F2
+
+> **The worker cannot start.** The page's own tick serves as the heartbeat. A gap then counts as sleep only when the page was visible, so a hidden tab is never paused by mistake.
+
+- **Traces to:** [L2-094](../../../specs/L2.md#l2-094-accurate-time)
+- **Proof:** Playwright — `frontend/e2e/specs/run/keep-the-run-clock-true.spec.ts`
+- **Test:** "a missing worker does not pause a hidden run"
+- **Arrange:** `Worker` made to throw. A run at 10 km/h and 05:00.
+- **Act:** Hide the page, run the clock 10 minutes and show it. Then hold the page still for 40 minutes while it is visible.
+- **Assert:** After the hidden time it reads 15:00 within 1 second, is not paused, and the distance matches. After the second gap it is paused at the last tick with "Paused when the device slept".
+- **Failure and recovery:** Resume counts down, and time and distance go on from the held values.
+
+### F4
+
+> **The system releases the lock**, for example in battery saving. The policy asks once more when the tab is next shown.
+
+- **Traces to:** [L2-095](../../../specs/L2.md#l2-095-screen-stays-on)
+- **Proof:** Unit test — `frontend/projects/run/src/run/wake-policy.spec.ts`
+- **Test:** "a lock taken by the system is asked for once more"
+- **Arrange:** `FakeWakeLock` with a held lock in a run.
+- **Act:** Release it from outside while the page is visible, advance 60 seconds, then hide and show the page.
+- **Assert:** No request is made while the page stays visible, and one is made when it is shown again.
+- **Failure and recovery:** The new request is granted, and the state is `held`. If it is refused, the run goes on and no further request follows until the page is shown again.

@@ -103,3 +103,37 @@ fixtures, mocks and rules they share.
 - **Arrange:** The names shown over 20 seeds, and the reviewed list with its culture groups.
 - **Act:** Collect them.
 - **Assert:** Every name is on the list, at least 8 culture groups appear, and none is on the list of well-known athletes.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A plan that breaks a limit after scaling is drawn again with the next number of the seed, up to 20 times. | [L2-038 AC3](#l2-038-ac3), [F1](#f1) |
+| F2 | When the twentieth new draw breaks a limit too, the plan falls back to the even style. `RunSession` logs the fallback, and the same seed still gives the same plan. | [F2](#f2) |
+
+### F1
+
+> A plan that breaks a limit after scaling is drawn again with the next number of the seed, up to 20 times.
+
+- **Traces to:** [L2-038](../../../specs/L2.md#l2-038-believable-pacing)
+- **Proof:** Unit test — `frontend/projects/domain/src/racing/pace-plan.spec.ts`
+- **Test:** "a plan over a limit is drawn again"
+- **Arrange:** `createPacePlan()` for 5 km in 35:00 with seed 42 and a strong finish. Its limits are set so that the first 2 draws break them and the third does not.
+- **Act:** Create the plan twice.
+- **Assert:** `redraws` is 2 and `fellBack` is false. The plan keeps the strong finish, is within the limits given and meets its target within 2 %. Both plans are equal at each second.
+- **Failure and recovery:** With the normal limits the same seed gives `redraws` 0.
+
+### F2
+
+> When the twentieth new draw breaks a limit too, the plan falls back to the even style. `RunSession` logs the fallback, and the same seed still gives the same plan.
+
+- **Traces to:** [L2-038](../../../specs/L2.md#l2-038-believable-pacing)
+- **Proof:** Unit test — `frontend/projects/domain/src/racing/pace-plan.spec.ts`; Unit test — `frontend/projects/run/src/run/run-session.spec.ts`
+- **Test:** "the even style is the last resort"
+- **Arrange:** The same call with a limit that no draw can meet. `RunSession` with one such runner in a field of 3.
+- **Act:** Create the plan twice, then start the race.
+- **Assert:** `redraws` is exactly 20, `fellBack` is true and the style is even. Both plans are equal at each second and meet the target within 2 %. `AppLog` has one `paceFallback` entry with the count 1, and all 3 runners race.
+- **Failure and recovery:** A new race with the normal limits has no fallback and adds no log entry.

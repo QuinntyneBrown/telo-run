@@ -55,3 +55,26 @@ recording and a course cache.
 - **Act:** Open the data page.
 - **Assert:** The button is off with "End the run first".
 - **Failure and recovery:** After the run has ended it works.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A failure lists what remains, in words, with "Try again". | [L2-085 AC3](#l2-085-ac3) |
+| F2 | While a run is in progress, here or in another tab, the action is off and says "End the run first". | [L2-085 AC4](#l2-085-ac4) |
+| F3 | An open tab that hears of the reset closes its database connection and opens Home. | [F3](#f3) |
+
+### F3
+
+> An open tab that hears of the reset closes its database connection and opens Home.
+
+- **Traces to:** [L2-085](../../../specs/L2.md#l2-085-delete)
+- **Proof:** Playwright — `frontend/e2e/specs/data/delete-all-data.spec.ts`
+- **Test:** "another open tab starts fresh too"
+- **Arrange:** Everything filled. Page two of the same context shows `/progress`.
+- **Act:** Delete all data in page one.
+- **Assert:** Page two goes to Home with the first-run screen, without a press and without an error. Page one reports nothing left.
+- **Failure and recovery:** Add a weight in page two and reload it. The weight is there, so its store works again.

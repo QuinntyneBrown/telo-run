@@ -207,3 +207,30 @@ device, rejects with `NotFoundError`, never answers, or lacks `getDevices`. Ever
 - **Arrange:** The same silent device.
 - **Act:** Start a run.
 - **Assert:** The countdown opens and heart rate reads "—" during the run.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | Chooser closed | [L2-006 AC4](#l2-006-ac4) |
+| F2 | Device missing | [L2-006 AC3](#l2-006-ac3) |
+| F3 | 15 seconds without an answer | [L2-006 AC5](#l2-006-ac5) |
+| F4 | Wrong device | [L2-006 AC6](#l2-006-ac6) |
+| F5 | No heart rate for 60 seconds | [L2-021 AC2](#l2-021-ac2) |
+| F6 | Bluetooth off or blocked | [L2-005 AC4](#l2-005-ac4), [F6](#f6) |
+| F7 | `getDevices` missing | [L2-007 AC2](#l2-007-ac2) |
+
+### F6
+
+> Bluetooth off or blocked
+
+- **Traces to:** [L2-005](../../../specs/L2.md#l2-005-browser-support-explained)
+- **Proof:** Playwright — `frontend/e2e/specs/band/connect-a-band.spec.ts`
+- **Test:** "a blocked Bluetooth is named and can be checked again"
+- **Arrange:** `FakeBluetooth` whose `requestDevice()` rejects with `SecurityError` once, then works.
+- **Act:** Open `/band` and press "Connect band".
+- **Assert:** The message says that this browser blocks Bluetooth for the page and what to turn on. It is not the text for Bluetooth that is off. "Check again" shows, and a run can still be started.
+- **Failure and recovery:** Press "Check again", then "Connect band". The state reads "Connected" and the message is gone.

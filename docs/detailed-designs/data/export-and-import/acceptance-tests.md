@@ -127,3 +127,26 @@ from another app, out of range, and with markup in names.
 - **Arrange:** Names with `<img onerror>` and `<script>`.
 - **Act:** Import and visit history, results and playlist.
 - **Assert:** The names show as typed, and no script ran.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A refused file names the problem and the place, for example "Run 3 has a distance below 0". Nothing changes. | [L2-084 AC4](#l2-084-ac4) |
+| F2 | A write that fails undoes the whole transaction, so the data is as it was. | [L2-084 AC5](#l2-084-ac5) |
+| F3 | Import is off while a run is in progress. | [F3](#f3) |
+
+### F3
+
+> Import is off while a run is in progress.
+
+- **Traces to:** [L2-084](../../../specs/L2.md#l2-084-import)
+- **Proof:** Playwright — `frontend/e2e/specs/data/export-and-import.spec.ts`
+- **Test:** "import waits for the end of a run"
+- **Arrange:** A run in progress in another tab, and the full file.
+- **Act:** Open the data page.
+- **Assert:** Import is off, with "End the run first" beside it. The stored data and the run are unchanged.
+- **Failure and recovery:** End the run. Import is on without a reload, and the file is imported.

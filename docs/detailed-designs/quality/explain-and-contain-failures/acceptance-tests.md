@@ -95,3 +95,25 @@ errors, `band.dropOut()`, writes refused, and a test hook that throws inside one
 - **Arrange:** 205 logged errors.
 - **Act:** Open the log, press Copy and then Clear.
 - **Assert:** 200 entries show, the newest first. The clipboard holds them, then the list is empty. No request was made.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | An error while showing an error is logged and dropped. | [F1](#f1) |
+| F2 | An error in `RunSession` itself is the worst case. The page then reloads into recovery with a draft at most 5 seconds old (L2-035). | [L2-106 AC2](#l2-106-ac2) |
+
+### F1
+
+> An error while showing an error is logged and dropped.
+
+- **Traces to:** [L2-106](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run)
+- **Proof:** Unit test — `frontend/projects/run/src/errors/app-error-handler.spec.ts`
+- **Test:** "an error while showing an error ends there"
+- **Arrange:** `AppErrorHandler` with a `Messages` stand-in whose `show()` throws once.
+- **Act:** Hand it an error.
+- **Assert:** Nothing is thrown, and `show()` was called once, so there is no loop. The log has the first error and the one from showing it.
+- **Failure and recovery:** Hand it a second error. Its message shows.

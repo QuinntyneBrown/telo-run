@@ -64,3 +64,39 @@ finished race with place 3.
 - **Act:** Press "Undo correction".
 - **Assert:** Every number equals the original, and the stored points are byte for byte the same.
 - **Failure and recovery:** A failed save keeps the corrected values and offers "Try again".
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A value more than 25 % away asks "Is 7.0 km right?" before it is used. "Change it" returns to the field with the number kept. | [L2-012 AC3](#l2-012-ac3) |
+| F2 | An invalid value names what is accepted and keeps what was typed. | [F2](#f2) |
+| F3 | A failed save leaves the old values on the screen and offers "Try again". | [L2-012 AC5](#l2-012-ac5), [F3](#f3) |
+| F4 | "Not now" hides the line for that run. The history offers it at any time. | [L2-012 AC1](#l2-012-ac1) |
+
+### F2
+
+> An invalid value names what is accepted and keeps what was typed.
+
+- **Traces to:** [L2-012](../../../specs/L2.md#l2-012-matching-the-consoles-distance)
+- **Proof:** Playwright — `frontend/e2e/specs/run/match-the-console-distance.spec.ts`
+- **Test:** "a distance that is no distance is explained"
+- **Arrange:** `aRun()` of 5.00 km.
+- **Act:** Enter "abc", "0" and "-1" in turn and press "Use it" each time.
+- **Assert:** Each time the field names what is accepted, a number above 0, and keeps what was typed. The results still read 5.00 km.
+- **Failure and recovery:** Enter 5.20. The results read 5.20 km, and the message is gone.
+
+### F3
+
+> A failed save leaves the old values on the screen and offers "Try again".
+
+- **Traces to:** [L2-012](../../../specs/L2.md#l2-012-matching-the-consoles-distance)
+- **Proof:** Playwright — `frontend/e2e/specs/run/match-the-console-distance.spec.ts`
+- **Test:** "a correction that is not saved is not shown"
+- **Arrange:** `aRun()` of 5.00 km in 30:00 and `faults.storage('runs', 'refused')`.
+- **Act:** Enter 5.20 and press "Use it".
+- **Assert:** The results still read 5.00 km and 6:00 per km. A message offers "Try again", and the field holds 5.20.
+- **Failure and recovery:** After `faults.clear()`, press "Try again". 5.20 km and 5:46 per km show, also after a reload.

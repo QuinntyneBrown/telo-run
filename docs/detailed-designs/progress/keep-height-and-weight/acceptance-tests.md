@@ -126,3 +126,27 @@ fixtures, mocks and rules they share.
 - **Arrange:** 80 kg on day 1, 79 on day 4, 78 on day 7.
 - **Act:** Ask for days 0, 1, 5 and 9.
 - **Assert:** None, 80, 79 and 78.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A value outside its range names the range at the field and keeps what was typed. | [L2-074 AC2](#l2-074-ac2) |
+| F2 | A date in the future is refused with "Choose today or an earlier day". | [L2-075 AC4](#l2-075-ac4) |
+| F3 | A second weight on a day asks nothing: it replaces the first and says so, with Undo. | [L2-075 AC2](#l2-075-ac2) |
+| F4 | A failed save leaves the form open with "Not saved. Try again". | [L2-075 AC3](#l2-075-ac3), [F4](#f4) |
+
+### F4
+
+> A failed save leaves the form open with "Not saved. Try again".
+
+- **Traces to:** [L2-074](../../../specs/L2.md#l2-074-height-and-weight-on-first-use)
+- **Proof:** Playwright — `frontend/e2e/specs/progress/keep-height-and-weight.spec.ts`
+- **Test:** "a form that cannot be saved stays open"
+- **Arrange:** `faults.storage('profile', 'refused')`.
+- **Act:** Open the profile form, type 175 cm and 70 kg and press Save.
+- **Assert:** The form stays open with both values and "Not saved. Try again".
+- **Failure and recovery:** After `faults.clear()`, press "Try again". The form closes, and both values are there after a reload.

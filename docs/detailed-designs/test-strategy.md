@@ -52,7 +52,21 @@ change that adds it also updates that table.
 - Locators use role, label or text first. `data-testid` is used only for the scene and maps.
 - No fixed wait, skipped test, retry or weakened assertion is allowed. A web-first assertion or the
   test clock waits instead.
-- Each feature covers success, failure and recovery.
+- Each feature covers success, failure and recovery, as [failure scenarios](#failure-scenarios) describes.
+
+## Failure scenarios
+
+A criterion says what shall work. A design also promises what happens when something breaks. Each
+`acceptance-tests.md` therefore ends with "Failure and recovery". Its table lists every promise under "Failure
+handling" in the feature's `README.md` and links to the scenarios that prove it, in this feature or another.
+
+- A promise that no criterion covers in full has its own scenario, numbered F1, F2 and so on.
+- It has the same parts as any other scenario, and always a recovery step: the cause is removed and the feature
+  works again.
+- Its "Traces to" line names the requirement it protects. Its proof is one that the requirement allows.
+- It is written first and seen to fail, like a criterion. Its test names it:
+  `// Traces to: L2-098, quality/fit-every-screen F1`.
+- A new promise under "Failure handling" needs its row in the same change.
 
 ## Folders
 
@@ -74,7 +88,7 @@ frontend/
 | --- | --- |
 | `HomePage` | `open()`, `start()`, `openRaceSetup()`, `raceLastRun()`, `goTo(place)` |
 | `RaceSetupPage` | `chooseDistance()`, `chooseOpponents()`, `chooseLevel()`, `ghosts`, `start()` |
-| `RunPage` | `pause()`, `resume()`, `end()`, `openDetails()`, `openField()`, `openMusic()` |
+| `RunPage` | `pause()`, `resume()`, `end()`, `openDetails()`, `openField()`, `openMusic()`, `toggleFullScreen()` |
 | `ResultsPage` | `raceThisRun()`, `runAgain()`, `matchConsole(distance)`, `metric(name)` |
 | `ProgressPage`, `HistoryPage` | `showRange()`, `openTable()`, `openRun()`, `deleteRun()`, `undo()` |
 | `BandPage` | `connect(kind)`, `disconnect()`, `forget()`, `startRecording()`, `saveRecording()` |
@@ -105,6 +119,9 @@ export class SpeedControl {
 
 `e2e/support/test.ts` extends Playwright's `test`. Every spec imports it.
 
+A spec that causes a failure on purpose declares the console error or policy violation it expects. `app` lets only that
+one through, and fails the test when it does not come.
+
 | Fixture | What it does |
 | --- | --- |
 | `app` | Opens the app and builds the page objects. Fails the test on a page error, a console error, a policy violation or an unexpected request |
@@ -114,6 +131,8 @@ export class SpeedControl {
 | `youtube` | Routes the player script and frame to `YouTubeStub` |
 | `bluetooth` | Installs `FakeBluetooth`, or removes the interface, with `addInitScript` |
 | `band` | Drives the simulated band: `dropOut()`, `reconnect()`, `loseContact()`, `battery(percent)` |
+| `faults` | `storage(area, 'full' \| 'refused' \| 'unreadable')` makes that area of the store fail. `raise(part)` makes one part throw, such as `map` or `heartRateTile`. `clear()` ends both |
+| `fullScreen` | Replaces `requestFullscreen()` with `addInitScript`: `refuse()` rejects as a browser does, `allow()` fills the screen, `remove()` takes the interface away |
 | `network` | `offline()`, `online()` and named speed limits |
 
 ### Mocked responses
@@ -134,7 +153,7 @@ cannot see a worker's requests. Those specs use `context.route` and the local se
 ### Test hooks
 
 The `e2e` build configuration is the production build plus one file, `provide-test-hooks.ts`. It puts
-the band's test controls, the heartbeat and the race seed on `window.teloRunTest`. A build check
+the band's test controls, the heartbeat, the race seed and the faults on `window.teloRunTest`. A build check
 fails if the published build contains that name. Size, speed and policy checks run on the published
 build.
 

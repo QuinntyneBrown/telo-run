@@ -209,3 +209,38 @@ and each state is opened.
 - **Arrange:** Each screen and the finish, at 30 pictures a second.
 - **Act:** Count changes of brightness as WCAG defines a flash.
 - **Assert:** At most 3 in any second. The review repeats it for the real course.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A focus target that is gone sends focus to the main heading. | [L2-103 AC2](#l2-103-ac2) |
+| F2 | A browser without `prefers-reduced-motion` counts as full motion, and the setting still works. | [L2-104 AC3](#l2-104-ac3), [F2](#f2) |
+| F3 | When the scene is lost, the course description goes on, because it reads the race and not the scene. | [L2-101 AC5](#l2-101-ac5), [F3](#f3) |
+
+### F2
+
+> A browser without `prefers-reduced-motion` counts as full motion, and the setting still works.
+
+- **Traces to:** [L2-104](../../../specs/L2.md#l2-104-reduced-motion)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/reduced-motion.spec.ts`
+- **Test:** "the setting works where the browser has no preference"
+- **Arrange:** `matchMedia` answers as for an unknown feature when asked for `prefers-reduced-motion`.
+- **Act:** Open the app, then choose reduced motion in settings.
+- **Assert:** `data-motion` reads full at first, without an error, and reduced at once after the choice.
+- **Failure and recovery:** Choose "Same as device" and reload. It reads full again.
+
+### F3
+
+> When the scene is lost, the course description goes on, because it reads the race and not the scene.
+
+- **Traces to:** [L2-101](../../../specs/L2.md#l2-101-wcag-22-aa)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/accessibility.spec.ts`
+- **Test:** "the description goes on without the scene"
+- **Arrange:** A race on the course view at 1 minute.
+- **Act:** Lose the graphics context twice, then run the clock until a place changes.
+- **Assert:** The course view still has its name, and its text gives the new place, gaps and distance.
+- **Failure and recovery:** Press "Try the course again". The course view returns, and the text goes on from the same race.

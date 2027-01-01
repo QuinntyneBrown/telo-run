@@ -19,7 +19,8 @@ Local terms:
 ### Building blocks
 
 - **`traces.check.mjs`** — reads each requirement marked for Playwright or unit tests in `L2.md` and each scenario in
-  `acceptance-tests.md`, and looks for a test that names the requirement and the criterion.
+  `acceptance-tests.md`, and looks for a test that names the requirement and the criterion. It does the same for each failure
+  scenario, such as F1, and fails when a promise under "Failure handling" has no scenario.
 - **`test-rules.check.mjs`** — searches browser tests for `waitForTimeout`, `test.skip`, `test.only`, `test.fixme`, retries,
   locators in specs, `navigator.bluetooth` without the stand-in, and servers other than the static one.
 - **`e2e/support/test.ts`** — Playwright's `test` with the fixtures. It aborts and reports any request without a mock.
@@ -38,7 +39,8 @@ Local terms:
 // Description: Pause holds the whole race and is always one press away
 ```
 
-The header names criteria where the file covers only some. `traces.check.mjs` prints a table of requirement, criterion and test
+The header names criteria where the file covers only some, and failure scenarios with their feature, for example
+`quality/fit-every-screen F1`. `traces.check.mjs` prints a table of requirement, criterion and test
 paths.
 
 ### Failure handling

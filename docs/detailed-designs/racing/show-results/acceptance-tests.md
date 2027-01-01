@@ -63,3 +63,38 @@ earlier 5 km in 30:00, a run with a lost band, and an unfinished race.
 - **Arrange:** A 5 km race ended at 2 km.
 - **Act:** Open the results.
 - **Assert:** "You ran 2.00 km of 5 km" shows, with no place and no word such as "failed".
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | An unknown run ID shows "This run is not on this device" with links to History and Home. | [F1](#f1) |
+| F2 | Damaged points hide the chart and splits, and say so. The summary still shows. | [L2-048 AC1](#l2-048-ac1) |
+| F3 | A failed best-effort search leaves the note out and is logged. | [F3](#f3) |
+
+### F1
+
+> An unknown run ID shows "This run is not on this device" with links to History and Home.
+
+- **Traces to:** [L2-048](../../../specs/L2.md#l2-048-results)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/show-results.spec.ts`
+- **Test:** "an unknown run has a way on"
+- **Arrange:** One stored run.
+- **Act:** Open `/results/no-such-run`.
+- **Assert:** "This run is not on this device" shows with links to History and Home, and no metric shows.
+- **Failure and recovery:** Press History and open the stored run. Its results show.
+
+### F3
+
+> A failed best-effort search leaves the note out and is logged.
+
+- **Traces to:** [L2-048](../../../specs/L2.md#l2-048-results)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/show-results.spec.ts`
+- **Test:** "a failed best-effort search costs only its note"
+- **Arrange:** An earlier 5 km in 30:00, a new one in 28:30, and `faults.raise('bestEfforts')`.
+- **Act:** Open the new results, then the log.
+- **Assert:** Place, time, splits and field show, and there is no best-effort note. The log has one entry for it.
+- **Failure and recovery:** After `faults.clear()` and a reload, "Best 5 km: 28:30, 1:30 faster than 30:00" shows.

@@ -63,3 +63,38 @@ fixtures, mocks and rules they share.
 - **Act:** Press "Save recording", then confirm.
 - **Assert:** The warning names device names and heart rate data. One `.txt` download starts, and the request log is empty.
 - **Failure and recovery:** A failed download shows "Try again", and the recording is still there.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | Full storage stops the recording, keeps what is stored and says so once. The run and the band go on. | [F1](#f1) |
+| F2 | A reload ends the recording and keeps its entries, which can still be saved. | [F2](#f2) |
+| F3 | A failed download leaves the recording in place with "Try again". | [L2-009 AC5](#l2-009-ac5) |
+
+### F1
+
+> Full storage stops the recording, keeps what is stored and says so once. The run and the band go on.
+
+- **Traces to:** [L2-009](../../../specs/L2.md#l2-009-diagnostic-recording)
+- **Proof:** Playwright — `frontend/e2e/specs/band/record-diagnostics.spec.ts`
+- **Test:** "full storage ends the recording and nothing else"
+- **Arrange:** A run with a recording of 10 entries. `faults.storage('diagnostics', 'full')`.
+- **Act:** Send more frames for 10 seconds of clock time.
+- **Assert:** One message says that the recording stopped because storage is full. The switch is off and 10 entries remain. Heart rate, time and distance go on.
+- **Failure and recovery:** "Save recording" downloads the 10 entries. After `faults.clear()` the switch starts a recording again.
+
+### F2
+
+> A reload ends the recording and keeps its entries, which can still be saved.
+
+- **Traces to:** [L2-009](../../../specs/L2.md#l2-009-diagnostic-recording)
+- **Proof:** Playwright — `frontend/e2e/specs/band/record-diagnostics.spec.ts`
+- **Test:** "a reload keeps what was recorded"
+- **Arrange:** A recording with 10 stored entries.
+- **Act:** Reload and open `/band`.
+- **Assert:** The switch is off and the count reads 10. No further entry is added while frames arrive.
+- **Failure and recovery:** "Save recording" downloads a file with the 10 entries.

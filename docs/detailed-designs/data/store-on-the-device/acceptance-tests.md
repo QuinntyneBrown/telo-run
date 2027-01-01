@@ -98,3 +98,37 @@ writes. No unit test opens a database.
 - **Arrange:** A full fake store with runs, weights and a course cache.
 - **Act:** Save a run.
 - **Assert:** The cache is removed, the run is saved, and the number of runs and weights only grows.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A record set aside is copied to the `log` area by its key and reason only, and stays where it is. The rest loads. | [L2-090 AC4](../../security/protect-the-browser/acceptance-tests.md#l2-090-ac4), [F1](#f1) |
+| F2 | A closed database connection is opened again on the next call. | [F2](#f2) |
+
+### F1
+
+> A record set aside is copied to the `log` area by its key and reason only, and stays where it is. The rest loads.
+
+- **Traces to:** [L2-090](../../../specs/L2.md#l2-090-untrusted-input)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/storage/repositories.spec.ts`
+- **Test:** "a bad record is noted without its content"
+- **Arrange:** `MemoryStore` with 3 weights, one of them 999 kg.
+- **Act:** List the weights twice.
+- **Assert:** Two weights load each time. The `log` area has one entry with the record's key and the reason, and "999" is not in it. The bad record is byte for byte the same.
+- **Failure and recovery:** Save a valid weight for the same date. All three load.
+
+### F2
+
+> A closed database connection is opened again on the next call.
+
+- **Traces to:** [L2-082](../../../specs/L2.md#l2-082-stored-on-the-device)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/storage/indexed-db-store.spec.ts`
+- **Test:** "a closed connection is opened again"
+- **Arrange:** `IndexedDbStore` over a fake opener that counts calls. No database is opened.
+- **Act:** Write a weight, close the connection from outside, then read and write again.
+- **Assert:** The opener was called twice. Both later calls succeed, and the first weight is there.
+- **Failure and recovery:** When the second opening is refused, the call returns `failed` with a reason. The next call opens it and succeeds.

@@ -64,3 +64,76 @@ fixtures, mocks and rules they share.
 - **Arrange:** `FakeGattServer` with heart rate, activity and battery.
 - **Act:** Drop and reopen 50 times.
 - **Assert:** The listener count is exactly 1 for each subscribed characteristic.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A retry that does not finish in 15 seconds counts as failed, and the next wait starts. | [L2-008 AC2](#l2-008-ac2), [F1](#f1) |
+| F2 | "Stop trying" cancels the pending timer and any open attempt. The state becomes `notConnected`. | [L2-008 AC4](#l2-008-ac4), [F2](#f2) |
+| F3 | Outside a run the plan ends after 2 minutes with the state `failed` and "Try again". | [L2-008 AC2](#l2-008-ac2), [F3](#f3) |
+| F4 | A drop during start-up is part of the connect attempt and not a drop (L2-006). | [F4](#f4) |
+| F5 | Disconnecting by choice removes the drop listener first, so it starts no retry. | [L2-006 AC7](../connect-a-band/acceptance-tests.md#l2-006-ac7), [F5](#f5) |
+
+### F1
+
+> A retry that does not finish in 15 seconds counts as failed, and the next wait starts.
+
+- **Traces to:** [L2-008](../../../specs/L2.md#l2-008-dropped-connections)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/bluetooth/band-reconnector.spec.ts`
+- **Test:** "an attempt that hangs is given up after 15 seconds"
+- **Arrange:** `ManualClock`, a run in progress, and a link whose first two attempts never answer.
+- **Act:** Drop the link and advance 37 seconds.
+- **Assert:** Attempts start at 1, 18 and 37 seconds: each is given 15 seconds, then the next wait of 2 or 4 seconds begins. Only one attempt is open at a time.
+- **Failure and recovery:** The third attempt answers, and the state is `connected`.
+
+### F2
+
+> "Stop trying" cancels the pending timer and any open attempt. The state becomes `notConnected`.
+
+- **Traces to:** [L2-008](../../../specs/L2.md#l2-008-dropped-connections)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/bluetooth/band-reconnector.spec.ts`
+- **Test:** "stopping ends the wait and the open attempt"
+- **Arrange:** A dropped link, once during a wait and once during an open attempt.
+- **Act:** Stop the retries, advance 60 seconds, then let the open attempt answer late.
+- **Assert:** No attempt starts after the stop. The late link is disconnected at once, and the state stays `notConnected`.
+- **Failure and recovery:** Connecting again by choice gives `connected`.
+
+### F3
+
+> Outside a run the plan ends after 2 minutes with the state `failed` and "Try again".
+
+- **Traces to:** [L2-008](../../../specs/L2.md#l2-008-dropped-connections)
+- **Proof:** Playwright — `frontend/e2e/specs/band/recover-a-dropped-band.spec.ts`
+- **Test:** "outside a run the retries end with a way back"
+- **Arrange:** `/band` with the simulated band connected and no run.
+- **Act:** `band.dropOut()`, then run the clock 2 minutes and 15 seconds.
+- **Assert:** The state reads "Reconnecting", then "Failed" with "Try again".
+- **Failure and recovery:** The band answers again. "Try again" leads to "Connected".
+
+### F4
+
+> A drop during start-up is part of the connect attempt and not a drop (L2-006).
+
+- **Traces to:** [L2-006](../../../specs/L2.md#l2-006-finding-and-connecting-a-device)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/bluetooth/web-bluetooth-connector.spec.ts`
+- **Test:** "a drop while connecting is a failed attempt"
+- **Arrange:** `FakeGattServer` that disconnects while its services are read.
+- **Act:** Connect, then advance 60 seconds.
+- **Assert:** The result is `noAnswer`, and the reconnector has made 0 attempts.
+- **Failure and recovery:** A second `connect()` to a server that stays gives `connected`.
+
+### F5
+
+> Disconnecting by choice removes the drop listener first, so it starts no retry.
+
+- **Traces to:** [L2-008](../../../specs/L2.md#l2-008-dropped-connections)
+- **Proof:** Unit test — `frontend/projects/infrastructure/src/bluetooth/band-reconnector.spec.ts`
+- **Test:** "a chosen disconnection starts no retry"
+- **Arrange:** A connected link over `FakeGattServer`, which raises `gattserverdisconnected` for any disconnection.
+- **Act:** Disconnect by choice and advance 60 seconds.
+- **Assert:** The state is `notConnected` and 0 attempts were made.
+- **Failure and recovery:** Connect again, then drop the link without a choice. The first attempt starts after 1 second.

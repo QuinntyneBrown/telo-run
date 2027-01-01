@@ -179,3 +179,26 @@ and a race with seed 42.
 - **Arrange:** 1 mile, 1 lb and 1 inch.
 - **Act:** Convert each.
 - **Assert:** 1,609.344 m, 0.45359237 kg and 2.54 cm.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | An unknown value reads "—", never 0. | [L2-026 AC6](#l2-026-ac6) |
+| F2 | An unknown browser locale gives metric. | [L2-028 AC2](#l2-028-ac2) |
+| F3 | A tile that fails to render is replaced by "—" and logged. The other tiles go on. | [F3](#f3) |
+
+### F3
+
+> A tile that fails to render is replaced by "—" and logged. The other tiles go on.
+
+- **Traces to:** [L2-106](../../../specs/L2.md#l2-106-one-failure-never-ends-a-run)
+- **Proof:** Playwright — `frontend/e2e/specs/metrics/show-live-metrics.spec.ts`
+- **Test:** "one broken tile leaves the others"
+- **Arrange:** A free run with the simulated band, and `faults.raise('heartRateTile')` at 1 minute.
+- **Act:** Run the clock 10 seconds more, then open the log after the run.
+- **Assert:** The heart rate tile reads "—". Speed, pace, distance, time and calories go on changing, and "Pause run" works. The log has one entry for the tile.
+- **Failure and recovery:** After `faults.clear()`, a new run shows heart rate again.

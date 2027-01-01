@@ -116,3 +116,26 @@ best effort of 100 days ago.
 - **Arrange:** 35:00 and each size.
 - **Act:** `fieldTargets()`.
 - **Assert:** The fastest is 1,848 s, the slowest 2,352 s, the middle 2,100 s and the steps are even.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | An own distance that is not a number or outside the range marks the field, names the range and turns Start off with the reason beside it. What was typed stays. | [L2-036 AC2](#l2-036-ac2) |
+| F2 | A stored plan with a ghost that was deleted opens without that ghost. | [L2-036 AC6](#l2-036-ac6) |
+| F3 | A damaged stored plan is replaced by the ready race. | [F3](#f3) |
+
+### F3
+
+> A damaged stored plan is replaced by the ready race.
+
+- **Traces to:** [L2-036](../../../specs/L2.md#l2-036-choosing-a-run)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/choose-a-race.spec.ts`
+- **Test:** "a damaged stored plan gives the ready race"
+- **Arrange:** A stored plan with the distance "far" and a field of 4.
+- **Act:** Open race setup.
+- **Assert:** 5 km and 7 steady runners are set, nothing is marked as wrong, and Start works once a speed is set.
+- **Failure and recovery:** Choose 10 km and reload. The new choice is there.

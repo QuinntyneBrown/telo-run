@@ -96,3 +96,40 @@ network. `SettingsPage`, `HomePage` and `RunPage`.
 - **Act:** Check for updates, then reload.
 - **Assert:** Version 1 opens and a run works. No update is offered.
 - **Failure and recovery:** When the script is there, version 2 is offered.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | **The browser asks to save data** (`navigator.connection.saveData`), or the cache is full: nothing is downloaded by itself, and settings offer it. | [L2-096 AC3](#l2-096-ac3), [F1](#f1) |
+| F2 | **A download breaks off.** Settings show how much is left and "Continue". | [L2-096 AC3](#l2-096-ac3) |
+| F3 | **An update fails to download.** The service worker keeps the version that works. | [L2-097 AC3](#l2-097-ac3) |
+| F4 | **No network.** Only the music panel says so (L2-072). | [L2-096 AC4](#l2-096-ac4) |
+| F5 | **A broken service worker.** It removes itself, and the app works from the network. | [F5](#f5) |
+
+### F1
+
+> **The browser asks to save data** (`navigator.connection.saveData`), or the cache is full: nothing is downloaded by itself, and settings offer it.
+
+- **Traces to:** [L2-096](../../../specs/L2.md#l2-096-offline-after-the-first-load)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/work-offline-and-update.spec.ts`
+- **Test:** "a full cache stops the download quietly"
+- **Arrange:** A first visit in which the course cache refuses to store after the first file.
+- **Act:** Wait for the download to stop, then open settings.
+- **Assert:** No further course file is asked for, and no message shows outside settings. Settings show what is left and offer "Continue". A run starts.
+- **Failure and recovery:** With room again, press "Continue". Only the missing files are fetched, and "Ready offline" shows.
+
+### F5
+
+> **A broken service worker.** It removes itself, and the app works from the network.
+
+- **Traces to:** [L2-097](../../../specs/L2.md#l2-097-app-updates)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/work-offline-and-update.spec.ts`
+- **Test:** "a broken service worker steps aside"
+- **Arrange:** The app installed with one finished run. The local server then answers 404 for `ngsw.json`.
+- **Act:** Check for updates, then reload.
+- **Assert:** No service worker is registered. The app opens from the network, a run works, and the finished run is in the history.
+- **Failure and recovery:** With `ngsw.json` back, the next visit registers the service worker, and the app opens offline.

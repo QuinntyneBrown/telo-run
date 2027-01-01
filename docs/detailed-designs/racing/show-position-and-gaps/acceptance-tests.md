@@ -106,3 +106,50 @@ field with exact speeds in unit tests.
 - **Arrange:** Widths of 320 and 575.
 - **Act:** Press "Map", then "Close".
 - **Assert:** The map opens in one press with the marks, and the main metrics stay visible.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | With nobody ahead the tile reads "Leading". With nobody behind it reads "Last on the course". Neither is a number, and neither scolds. | [L2-043 AC2](#l2-043-ac2), [F1](#f1) |
+| F2 | A runner at the start line has no earlier time at a point, so the gap reads "—" for the first second. | [F2](#f2) |
+| F3 | A course file that failed its check gives a straight line with the distances, and the marks still move. | [L2-053 AC5](../../course/build-the-course-data/acceptance-tests.md#l2-053-ac5), [F3](#f3) |
+
+### F1
+
+> With nobody ahead the tile reads "Leading". With nobody behind it reads "Last on the course". Neither is a number, and neither scolds.
+
+- **Traces to:** [L2-043](../../../specs/L2.md#l2-043-position-and-gaps)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/show-position-and-gaps.spec.ts`
+- **Test:** "the last place is stated calmly"
+- **Arrange:** A race against 3 runners at 4.0 km/h, so that everyone passes.
+- **Act:** Run the clock 2 minutes and read the gap behind.
+- **Assert:** It reads "Last on the course", with no number.
+- **Failure and recovery:** Set 25.0 km/h until the nearest rival is passed. The tile then gives a name and seconds.
+
+### F2
+
+> A runner at the start line has no earlier time at a point, so the gap reads "—" for the first second.
+
+- **Traces to:** [L2-043](../../../specs/L2.md#l2-043-position-and-gaps)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/show-position-and-gaps.spec.ts`
+- **Test:** "there is no gap before there is a time"
+- **Arrange:** A race against 3 runners, at the last second of the countdown.
+- **Act:** Run the clock to zero, then 0.5 seconds.
+- **Assert:** Both gaps read "—", and neither reads "0".
+- **Failure and recovery:** After 2 more seconds each gap that has a rival shows seconds.
+
+### F3
+
+> A course file that failed its check gives a straight line with the distances, and the marks still move.
+
+- **Traces to:** [L2-044](../../../specs/L2.md#l2-044-where-everyone-is)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/show-position-and-gaps.spec.ts`
+- **Test:** "the map works without the course's shape"
+- **Arrange:** `course.json` with falling distances, and a 1 km race against 3 runners.
+- **Act:** Start the race and run the clock 1 minute.
+- **Assert:** The map is a straight line with its distances. The marks of the runner, the field and the finish are there, and they move with the clock.
+- **Failure and recovery:** Serve a good file and press "Try the course again". The map shows the route, with each mark at the same distance.

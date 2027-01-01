@@ -166,3 +166,38 @@ year of 1986 and each sex, on 31 December 2026.
 - **Arrange:** The document's table of worked examples.
 - **Act:** A reviewer compares each row with the expected values in `acsm.spec.ts` and `heart-rate-rate.spec.ts`, and checks each reference.
 - **Assert:** Every row matches within 0.01, and the blend, limits and full references are present.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A missing input falls back to ACSM without a message during the run. | [L2-030 AC2](#l2-030-ac2), [F1](#f1) |
+| F2 | A heart rate that goes stale changes the method from that moment. Calories already counted stay. | [L2-030 AC3](#l2-030-ac3), [L2-030 AC4](#l2-030-ac4) |
+| F3 | A weight added during a run applies to later runs. The current one still reads "—". | [L2-029 AC5](#l2-029-ac5), [F3](#f3) |
+
+### F1
+
+> A missing input falls back to ACSM without a message during the run.
+
+- **Traces to:** [L2-029](../../../specs/L2.md#l2-029-calories-from-speed-incline-and-weight)
+- **Proof:** Playwright — `frontend/e2e/specs/metrics/estimate-calories.spec.ts`
+- **Test:** "a missing birth year changes the formula quietly"
+- **Arrange:** A profile with 70 kg and no birth year or sex. A `FakeBluetooth` band that sends 150 bpm.
+- **Act:** Run 2 minutes at 10 km/h, then press "estimated".
+- **Assert:** Calories are a whole number above 0, and no message showed in the run. The explanation names the ACSM running equation.
+- **Failure and recovery:** Add a birth year and a sex, then start another run. Its explanation names the heart rate formula.
+
+### F3
+
+> A weight added during a run applies to later runs. The current one still reads "—".
+
+- **Traces to:** [L2-029](../../../specs/L2.md#l2-029-calories-from-speed-incline-and-weight)
+- **Proof:** Playwright — `frontend/e2e/specs/metrics/estimate-calories.spec.ts`
+- **Test:** "a weight added during a run waits for the next one"
+- **Arrange:** No weight. A run in progress in page one.
+- **Act:** Add 70 kg in page two of the same context, then run page one's clock 1 minute and end the run.
+- **Assert:** Calories read "—" in the run and in its results.
+- **Failure and recovery:** Start another run. Calories show a number with "estimated".

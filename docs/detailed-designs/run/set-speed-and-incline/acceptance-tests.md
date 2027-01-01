@@ -212,3 +212,38 @@ fixtures, mocks and rules they share.
 - **Arrange:** `navigator.bluetooth` removed.
 - **Act:** Repeat the race, then press "Connect band".
 - **Assert:** The race completes. The action explains why this browser cannot connect.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | With speed 0 the clock goes on, distance holds and pace reads "—". The screen suggests Pause. | [L2-011 AC3](#l2-011-ac3), [F1](#f1) |
+| F2 | Settings that cannot be saved leave the presets at their last values in memory. | [L2-010 AC3](#l2-010-ac3), [F2](#f2) |
+| F3 | Start with no speed asks for one and moves focus to the control. | [L2-010 AC7](#l2-010-ac7) |
+
+### F1
+
+> With speed 0 the clock goes on, distance holds and pace reads "—". The screen suggests Pause.
+
+- **Traces to:** [L2-011](../../../specs/L2.md#l2-011-pace-and-distance-from-the-set-speed)
+- **Proof:** Playwright — `frontend/e2e/specs/run/set-speed-and-incline.spec.ts`
+- **Test:** "speed 0 suggests Pause"
+- **Arrange:** A run at 10 km/h for 1 minute.
+- **Act:** Set the speed to 0 and run the clock 5 seconds.
+- **Assert:** A line suggests "Pause run". The run is not paused by itself, and the time goes on.
+- **Failure and recovery:** Set 10.0 again. The line goes, and the distance rises.
+
+### F2
+
+> Settings that cannot be saved leave the presets at their last values in memory.
+
+- **Traces to:** [L2-010](../../../specs/L2.md#l2-010-setting-the-console-speed-by-hand)
+- **Proof:** Playwright — `frontend/e2e/specs/run/set-speed-and-incline.spec.ts`
+- **Test:** "presets learn even when they cannot be saved"
+- **Arrange:** Empty settings and `faults.storage('settings', 'refused')`.
+- **Act:** Hold 11.0 km/h for 60 seconds, end the run, start another and press Run.
+- **Assert:** The speed reads 11.0, and the run is not held up.
+- **Failure and recovery:** After a reload Run gives 10.0. After `faults.clear()`, hold 11.0 again for 60 seconds and reload. Run gives 11.0.

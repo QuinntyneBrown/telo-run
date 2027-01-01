@@ -105,3 +105,26 @@ fixtures, mocks and rules they share.
 - **Arrange:** Two races.
 - **Act:** Open race results, then the first.
 - **Assert:** Each has distance, level, place, field size and time. The result opens.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A damaged summary is left out of the list, and one line says how many could not be read. | [L2-090 AC4](../../security/protect-the-browser/acceptance-tests.md#l2-090-ac4) |
+| F2 | A run whose points are damaged keeps its row and opens with what is there. | [L2-048 AC1](../../racing/show-results/acceptance-tests.md#l2-048-ac1), [L2-042 AC6](../../racing/race-a-ghost/acceptance-tests.md#l2-042-ac6) |
+| F3 | A failed deletion puts the row back and says so. Undo after a failed restore keeps the run in memory and offers "Try again". | [L2-078 AC3](#l2-078-ac3), [F3](#f3) |
+
+### F3
+
+> A failed deletion puts the row back and says so. Undo after a failed restore keeps the run in memory and offers "Try again".
+
+- **Traces to:** [L2-078](../../../specs/L2.md#l2-078-run-history)
+- **Proof:** Playwright — `frontend/e2e/specs/progress/review-run-history.spec.ts`
+- **Test:** "a run is not lost when Undo cannot be stored"
+- **Arrange:** Three runs. The best 5 km is deleted, then `faults.storage('runs', 'refused')`.
+- **Act:** Press Undo at 3 seconds, then run the clock 10 seconds.
+- **Assert:** A message says that the run could not be put back and offers "Try again". It is still offered after the 8 seconds.
+- **Failure and recovery:** After `faults.clear()`, press "Try again". The row, the week's total and the best effort are back, also after a reload.

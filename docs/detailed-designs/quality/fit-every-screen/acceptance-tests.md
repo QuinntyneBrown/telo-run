@@ -186,3 +186,38 @@ and 1920, and the sizes 667 × 375 and 1194 × 834.
 - **Arrange:** The help page.
 - **Act:** Compare its list with the keys that act in a run.
 - **Assert:** Every key in the table is there.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | Full screen that is refused leaves the page as it was, without a message. Leaving it never touches the run. | [L2-098 AC5](#l2-098-ac5), [F1](#f1) |
+| F2 | A turned tablet changes only the layout class. No component is made again, so the course, video and run go on. | [L2-098 AC3](#l2-098-ac3) |
+| F3 | On a low screen the course gives up its room first. Figures and pause never do. | [L2-098 AC2](#l2-098-ac2), [F3](#f3) |
+
+### F1
+
+> Full screen that is refused leaves the page as it was, without a message. Leaving it never touches the run.
+
+- **Traces to:** [L2-098](../../../specs/L2.md#l2-098-layout-at-every-width)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/layout.spec.ts`
+- **Test:** "a refused full screen changes nothing, and can be tried again"
+- **Arrange:** A race at 1 minute. `fullScreen.refuse()` makes `requestFullscreen()` reject with a `TypeError`, as a browser does.
+- **Act:** `run.toggleFullScreen()`, then run the clock 5 seconds.
+- **Assert:** The boxes of the metrics, course, speed control and "Pause run" are the same as before. The button still reads "Full screen", no message or alert shows, and no error is unhandled. Time and distance went on.
+- **Failure and recovery:** `fullScreen.allow()`, then `run.toggleFullScreen()` again. The run fills the screen and the button reads "Leave full screen". Escape brings the page back, and the time never stopped.
+
+### F3
+
+> On a low screen the course gives up its room first. Figures and pause never do.
+
+- **Traces to:** [L2-098](../../../specs/L2.md#l2-098-layout-at-every-width)
+- **Proof:** Playwright — `frontend/e2e/specs/quality/layout.spec.ts`
+- **Test:** "the course gives up its room first"
+- **Arrange:** A race at 1194 × 834.
+- **Act:** Lower the height to 600, then to 480.
+- **Assert:** At each step the course is less high than before. The key figures stay at least 8 % of the height, "Pause run" stays at least 64 × 64, and all are inside the viewport.
+- **Failure and recovery:** Return to 834. The course has its first height again, and the run went on.

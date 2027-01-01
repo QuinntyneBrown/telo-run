@@ -176,3 +176,50 @@ in the browser checks of the picker.
 - **Arrange:** Settings over `MemoryStore`.
 - **Act:** Choose a body, skin tone, hair and kit, then load again.
 - **Assert:** The same look comes back and is the one passed to the scene. A reviewer sees it on the course.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A runner file that cannot load sends the run to the simple view (L2-066). | [L2-066 AC2](../render-and-fall-back/acceptance-tests.md#l2-066-ac2), [F1](#f1) |
+| F2 | A look with an unknown part, for example from an import, uses part 0. | [F2](#f2) |
+| F3 | A foot lock that would stretch a leg beyond its length lets go instead. | [F3](#f3) |
+
+### F1
+
+> A runner file that cannot load sends the run to the simple view (L2-066).
+
+- **Traces to:** [L2-066](../../../specs/L2.md#l2-066-simple-view-without-3d)
+- **Proof:** Playwright — `frontend/e2e/specs/course/animate-the-runners.spec.ts`
+- **Test:** "a race goes on without the runner file"
+- **Arrange:** `**/runners/*.glb` aborted and the course files served. A 1 km race against 3 runners.
+- **Act:** Start the race and run the clock 1 minute.
+- **Assert:** The simple view shows the runner and the field, with one sentence that the files could not be loaded. Time, distance and place change.
+- **Failure and recovery:** Let the file through and press "Try the course again". The course view returns, and the time never stopped.
+
+### F2
+
+> A look with an unknown part, for example from an import, uses part 0.
+
+- **Traces to:** [L2-062](../../../specs/L2.md#l2-062-a-varied-field)
+- **Proof:** Unit test — `frontend/projects/world/src/figures/runner-figure.spec.ts`
+- **Test:** "an unknown part becomes part 0"
+- **Arrange:** Looks with body 9, skin −1, hair 2.5 or kit 99, each with its other three parts valid.
+- **Act:** Build a figure from each.
+- **Assert:** The unknown part is 0, the other three are as stored, and nothing is thrown.
+- **Failure and recovery:** Give the same figure a valid look. It shows each chosen part.
+
+### F3
+
+> A foot lock that would stretch a leg beyond its length lets go instead.
+
+- **Traces to:** [L2-061](../../../specs/L2.md#l2-061-walking-jogging-running-and-sprinting)
+- **Proof:** Unit test — `frontend/projects/world/src/figures/foot-lock.spec.ts`
+- **Test:** "a foot lets go before the leg is overstretched"
+- **Arrange:** A figure with one foot locked, then moved 1.5 m ahead in one step, as after a hidden tab.
+- **Act:** Update the lock frame by frame.
+- **Assert:** The lock is released in that frame. The distance from hip to ankle is never above the leg's length, and the foot follows the action instead.
+- **Failure and recovery:** At its next landing the foot locks again and stays within 2 cm.

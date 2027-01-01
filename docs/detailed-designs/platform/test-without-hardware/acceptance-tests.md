@@ -64,3 +64,38 @@ without a test.
 - **Arrange:** Coverage of metrics, calories, decoders, pacing, ghosts, standings and imports.
 - **Act:** Run the check.
 - **Assert:** Each has at least 90 % of its branches covered.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A flaky test is a failing test. The suite runs three times in a row before a release, without retries. | [L2-109 AC2](#l2-109-ac2), [L2-109 AC3](#l2-109-ac3) |
+| F2 | A failed browser test keeps its trace and a picture in `test-results/`, which Git ignores. | [F2](#f2) |
+| F3 | A missing browser stops the run with the install command. | [F3](#f3) |
+
+### F2
+
+> A failed browser test keeps its trace and a picture in `test-results/`, which Git ignores.
+
+- **Traces to:** [L2-109](../../../specs/L2.md#l2-109-automated-tests)
+- **Proof:** Build check — `frontend/tools/checks/verify.mjs`
+- **Test:** "a failed browser test leaves its evidence"
+- **Arrange:** An example spec that fails on purpose, run with the repository's `playwright.config.ts`.
+- **Act:** Run it, then ask Git for changes.
+- **Assert:** The command fails after one try. `test-results/` holds a trace and a picture for the test, and Git lists neither.
+- **Failure and recovery:** The corrected spec passes, and the old evidence is gone.
+
+### F3
+
+> A missing browser stops the run with the install command.
+
+- **Traces to:** [L2-109](../../../specs/L2.md#l2-109-automated-tests)
+- **Proof:** Build check — `frontend/tools/checks/verify.mjs`
+- **Test:** "a missing browser is explained"
+- **Arrange:** `PLAYWRIGHT_BROWSERS_PATH` set to an empty folder.
+- **Act:** Run `npm run e2e`.
+- **Assert:** It stops with an error and shows `npx playwright install`. No test is reported as passed or skipped.
+- **Failure and recovery:** With the browsers in place the same command runs the suite.

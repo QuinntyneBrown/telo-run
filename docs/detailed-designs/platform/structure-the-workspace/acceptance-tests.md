@@ -93,3 +93,50 @@ Each check has a good and a bad example in `frontend/tools/checks/examples/`.
 - **Arrange:** The build behind the local server with `headers.json` over HTTPS with a test certificate.
 - **Act:** Open each route directly, and ask for a missing file.
 - **Assert:** Each route opens, and the file answers 404. The document lists the same headers and rules.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A wrong Node.js version stops `npm ci` with the version needed, by `engines` and `engine-strict`. | [F1](#f1) |
+| F2 | A port in use is named by `npm start`, and `--port` changes it. | [F2](#f2) |
+| F3 | Each check prints the file, the rule and the reason. | [F3](#f3) |
+
+### F1
+
+> A wrong Node.js version stops `npm ci` with the version needed, by `engines` and `engine-strict`.
+
+- **Traces to:** [L2-108](../../../specs/L2.md#l2-108-from-a-clean-checkout)
+- **Proof:** Build check — `frontend/tools/checks/clean-checkout.check.mjs`
+- **Test:** "a wrong Node.js version is named"
+- **Arrange:** A clean copy, and a Node.js version below the one in `engines`.
+- **Act:** Run `npm ci`.
+- **Assert:** It exits with an error that names the version needed and the one found, and installs nothing.
+- **Failure and recovery:** With the version needed, `npm ci` and `npm start` work in the same copy.
+
+### F2
+
+> A port in use is named by `npm start`, and `--port` changes it.
+
+- **Traces to:** [L2-108](../../../specs/L2.md#l2-108-from-a-clean-checkout)
+- **Proof:** Build check — `frontend/tools/checks/clean-checkout.check.mjs`
+- **Test:** "a port in use is named"
+- **Arrange:** A clean copy with its packages, and another server on port 4200.
+- **Act:** Run `npm start`.
+- **Assert:** The output names port 4200 as in use, and the other server still answers.
+- **Failure and recovery:** `npm start -- --port 4300` opens the app at `http://localhost:4300`.
+
+### F3
+
+> Each check prints the file, the rule and the reason.
+
+- **Traces to:** [L2-107](../../../specs/L2.md#l2-107-angular-workspace-and-code-style)
+- **Proof:** Build check — `frontend/tools/checks/workspace.check.mjs`
+- **Test:** "a failing check says where and why"
+- **Arrange:** The bad example of each check of this feature.
+- **Act:** Run each check on its example.
+- **Assert:** Each exits with an error, and prints the file, the rule and the reason.
+- **Failure and recovery:** Each passes on the corrected example.

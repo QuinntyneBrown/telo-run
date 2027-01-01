@@ -84,3 +84,37 @@ computer, whose graphics card is named in the report.
 - **Arrange:** A fake page that is hidden for 10 minutes.
 - **Act:** Advance time, then show it.
 - **Assert:** No frame was asked for while hidden, and the tier is unchanged.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A tier that fails to apply returns to the last one that worked, and the governor stops stepping up. | [L2-067 AC6](#l2-067-ac6), [F1](#f1) |
+| F2 | Out of memory counts as a context loss ([render and fall back](../render-and-fall-back/README.md)). | [L2-065 AC3](../render-and-fall-back/acceptance-tests.md#l2-065-ac3), [F2](#f2) |
+
+### F1
+
+> A tier that fails to apply returns to the last one that worked, and the governor stops stepping up.
+
+- **Traces to:** [L2-067](../../../specs/L2.md#l2-067-60-fps-with-quality-tiers)
+- **Proof:** Unit test — `frontend/projects/world/src/scene/course-world.spec.ts`
+- **Test:** "a tier that fails is not tried again in the run"
+- **Arrange:** `CourseWorld` at medium with fake layers, one of which throws in `applyTier('high')`.
+- **Act:** Feed 35 seconds of fast frames, then 60 seconds more.
+- **Assert:** The tier is medium again after the failure, in every layer. High was asked for once.
+- **Failure and recovery:** In a new run whose layers accept high, the tier steps up after 30 seconds.
+
+### F2
+
+> Out of memory counts as a context loss ([render and fall back](../render-and-fall-back/README.md)).
+
+- **Traces to:** [L2-065](../../../specs/L2.md#l2-065-webgpu-with-webgl2-fallback)
+- **Proof:** Playwright — `frontend/e2e/specs/course/render-and-fall-back.spec.ts`
+- **Test:** "running out of graphics memory costs no metric"
+- **Arrange:** A race on WebGL2 at 1 minute.
+- **Act:** `faults.raise('outOfMemory')`, then run the clock 5 seconds.
+- **Assert:** The simple view shows at once. Time, distance and place go on.
+- **Failure and recovery:** The course view is back within 5 seconds.

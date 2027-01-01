@@ -63,3 +63,25 @@ band at 10.5 km/h, which takes 2:00:33.
 - **Arrange:** A race at 5 minutes, page hidden, heartbeats on, page timers held back to one a minute.
 - **Act:** Run the clock 10 minutes and show the page.
 - **Assert:** Time reads 15:00 within 1 second, distance matches, and places equal those of the same race left visible.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | Growing memory fails the soak test, which names the type of object that grew most. | [L2-093 AC2](#l2-093-ac2), [F1](#f1) |
+| F2 | A lost renderer in a long run follows [render and fall back](../../course/render-and-fall-back/README.md). | [L2-065 AC3](../../course/render-and-fall-back/acceptance-tests.md#l2-065-ac3) |
+
+### F1
+
+> Growing memory fails the soak test, which names the type of object that grew most.
+
+- **Traces to:** [L2-093](../../../specs/L2.md#l2-093-a-two-hour-run)
+- **Proof:** Build check — `frontend/tools/checks/soak.check.mjs`
+- **Test:** "growing memory is caught and named"
+- **Arrange:** Saved readings of two runs: one whose memory grows by 80 MB, mostly in `Float32Array`, and one that grows by 10 MB.
+- **Act:** Run the check's comparison on both.
+- **Assert:** The first fails and names `Float32Array` with its growth.
+- **Failure and recovery:** The second passes.

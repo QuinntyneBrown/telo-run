@@ -10,7 +10,8 @@ Start with the shared pages:
 - [Dependencies](dependencies.md) — build order, packages, sources, decision records and open points.
 
 Then open a feature. Its `README.md` gives the overview, building blocks, requirements and diagrams. Its
-`acceptance-tests.md` quotes every acceptance criterion and gives one scenario for each.
+`acceptance-tests.md` quotes every acceptance criterion and gives one scenario for each. It then lists every promise under
+"Failure handling", with the scenario that proves it.
 
 ## Features
 
@@ -20,9 +21,9 @@ Opening the app, starting at once, and coming back.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Start from Home](journey/start-from-home/README.md) | `L2-001` `L2-002` | [10 scenarios](journey/start-from-home/acceptance-tests.md) |
-| [Leave and return safely](journey/leave-and-return-safely/README.md) | `L2-003` | [3 scenarios](journey/leave-and-return-safely/acceptance-tests.md) |
-| [Meet the tenfold measures](journey/meet-the-tenfold-measures/README.md) | `L2-004` | [8 scenarios](journey/meet-the-tenfold-measures/acceptance-tests.md) |
+| [Start from Home](journey/start-from-home/README.md) | `L2-001` `L2-002` | [10 scenarios and 2 failure scenarios](journey/start-from-home/acceptance-tests.md) |
+| [Leave and return safely](journey/leave-and-return-safely/README.md) | `L2-003` | [3 scenarios and 2 failure scenarios](journey/leave-and-return-safely/acceptance-tests.md) |
+| [Meet the tenfold measures](journey/meet-the-tenfold-measures/README.md) | `L2-004` | [8 scenarios and 1 failure scenario](journey/meet-the-tenfold-measures/acceptance-tests.md) |
 
 ### Band
 
@@ -30,11 +31,11 @@ Heart rate, steps and calories over Bluetooth, real or simulated.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Connect a band](band/connect-a-band/README.md) | `L2-005` `L2-006` `L2-007` `L2-021` | [18 scenarios](band/connect-a-band/acceptance-tests.md) |
-| [Recover a dropped band](band/recover-a-dropped-band/README.md) | `L2-008` | [5 scenarios](band/recover-a-dropped-band/acceptance-tests.md) |
-| [Record diagnostics](band/record-diagnostics/README.md) | `L2-009` | [5 scenarios](band/record-diagnostics/acceptance-tests.md) |
-| [Read the FitPro band](band/read-the-fitpro-band/README.md) | `L2-017` `L2-019` `L2-020` | [14 scenarios](band/read-the-fitpro-band/acceptance-tests.md) |
-| [Read heart rate](band/read-heart-rate/README.md) | `L2-018` `L2-022` `L2-023` | [11 scenarios](band/read-heart-rate/acceptance-tests.md) |
+| [Connect a band](band/connect-a-band/README.md) | `L2-005` `L2-006` `L2-007` `L2-021` | [18 scenarios and 1 failure scenario](band/connect-a-band/acceptance-tests.md) |
+| [Recover a dropped band](band/recover-a-dropped-band/README.md) | `L2-008` | [5 scenarios and 5 failure scenarios](band/recover-a-dropped-band/acceptance-tests.md) |
+| [Record diagnostics](band/record-diagnostics/README.md) | `L2-009` | [5 scenarios and 2 failure scenarios](band/record-diagnostics/acceptance-tests.md) |
+| [Read the FitPro band](band/read-the-fitpro-band/README.md) | `L2-017` `L2-019` `L2-020` | [14 scenarios and 2 failure scenarios](band/read-the-fitpro-band/acceptance-tests.md) |
+| [Read heart rate](band/read-heart-rate/README.md) | `L2-018` `L2-022` `L2-023` | [11 scenarios and 1 failure scenario](band/read-heart-rate/acceptance-tests.md) |
 | [Simulate a band](band/simulate-a-band/README.md) | `L2-024` `L2-025` | [10 scenarios](band/simulate-a-band/acceptance-tests.md) |
 
 ### Run
@@ -43,12 +44,12 @@ Speed, safety, the clock, and the life of a run.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Set speed and incline](run/set-speed-and-incline/README.md) | `L2-010` `L2-011` `L2-013` `L2-014` | [19 scenarios](run/set-speed-and-incline/acceptance-tests.md) |
-| [Match the console's distance](run/match-the-console-distance/README.md) | `L2-012` | [5 scenarios](run/match-the-console-distance/acceptance-tests.md) |
-| [Keep the runner safe](run/keep-the-runner-safe/README.md) | `L2-015` `L2-016` | [7 scenarios](run/keep-the-runner-safe/acceptance-tests.md) |
+| [Set speed and incline](run/set-speed-and-incline/README.md) | `L2-010` `L2-011` `L2-013` `L2-014` | [19 scenarios and 2 failure scenarios](run/set-speed-and-incline/acceptance-tests.md) |
+| [Match the console's distance](run/match-the-console-distance/README.md) | `L2-012` | [5 scenarios and 2 failure scenarios](run/match-the-console-distance/acceptance-tests.md) |
+| [Keep the runner safe](run/keep-the-runner-safe/README.md) | `L2-015` `L2-016` | [7 scenarios and 1 failure scenario](run/keep-the-runner-safe/acceptance-tests.md) |
 | [Start, pause and end a run](run/start-pause-and-end/README.md) | `L2-032` `L2-033` `L2-034` | [13 scenarios](run/start-pause-and-end/acceptance-tests.md) |
-| [Recover an interrupted run](run/recover-an-interrupted-run/README.md) | `L2-035` | [5 scenarios](run/recover-an-interrupted-run/acceptance-tests.md) |
-| [Keep the run clock true](run/keep-the-run-clock-true/README.md) | `L2-094` `L2-095` | [7 scenarios](run/keep-the-run-clock-true/acceptance-tests.md) |
+| [Recover an interrupted run](run/recover-an-interrupted-run/README.md) | `L2-035` | [5 scenarios and 3 failure scenarios](run/recover-an-interrupted-run/acceptance-tests.md) |
+| [Keep the run clock true](run/keep-the-run-clock-true/README.md) | `L2-094` `L2-095` | [7 scenarios and 2 failure scenarios](run/keep-the-run-clock-true/acceptance-tests.md) |
 
 ### Metrics
 
@@ -56,8 +57,8 @@ Live numbers, their sources, units and calories.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Show live metrics](metrics/show-live-metrics/README.md) | `L2-026` `L2-027` `L2-028` | [16 scenarios](metrics/show-live-metrics/acceptance-tests.md) |
-| [Estimate calories](metrics/estimate-calories/README.md) | `L2-029` `L2-030` `L2-031` | [15 scenarios](metrics/estimate-calories/acceptance-tests.md) |
+| [Show live metrics](metrics/show-live-metrics/README.md) | `L2-026` `L2-027` `L2-028` | [16 scenarios and 1 failure scenario](metrics/show-live-metrics/acceptance-tests.md) |
+| [Estimate calories](metrics/estimate-calories/README.md) | `L2-029` `L2-030` `L2-031` | [15 scenarios and 2 failure scenarios](metrics/estimate-calories/acceptance-tests.md) |
 
 ### Racing
 
@@ -65,12 +66,12 @@ Fields, ghosts, places, moments and results.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Choose a race](racing/choose-a-race/README.md) | `L2-036` `L2-037` | [10 scenarios](racing/choose-a-race/acceptance-tests.md) |
-| [Race a simulated field](racing/race-a-simulated-field/README.md) | `L2-038` `L2-039` | [9 scenarios](racing/race-a-simulated-field/acceptance-tests.md) |
-| [Race a ghost](racing/race-a-ghost/README.md) | `L2-040` `L2-041` `L2-042` | [14 scenarios](racing/race-a-ghost/acceptance-tests.md) |
-| [Show position and gaps](racing/show-position-and-gaps/README.md) | `L2-043` `L2-044` | [9 scenarios](racing/show-position-and-gaps/acceptance-tests.md) |
-| [Build the race moments](racing/build-the-race-moments/README.md) | `L2-045` `L2-046` `L2-047` | [12 scenarios](racing/build-the-race-moments/acceptance-tests.md) |
-| [Show results](racing/show-results/README.md) | `L2-048` | [5 scenarios](racing/show-results/acceptance-tests.md) |
+| [Choose a race](racing/choose-a-race/README.md) | `L2-036` `L2-037` | [10 scenarios and 1 failure scenario](racing/choose-a-race/acceptance-tests.md) |
+| [Race a simulated field](racing/race-a-simulated-field/README.md) | `L2-038` `L2-039` | [9 scenarios and 2 failure scenarios](racing/race-a-simulated-field/acceptance-tests.md) |
+| [Race a ghost](racing/race-a-ghost/README.md) | `L2-040` `L2-041` `L2-042` | [14 scenarios and 1 failure scenario](racing/race-a-ghost/acceptance-tests.md) |
+| [Show position and gaps](racing/show-position-and-gaps/README.md) | `L2-043` `L2-044` | [9 scenarios and 3 failure scenarios](racing/show-position-and-gaps/acceptance-tests.md) |
+| [Build the race moments](racing/build-the-race-moments/README.md) | `L2-045` `L2-046` `L2-047` | [12 scenarios and 1 failure scenario](racing/build-the-race-moments/acceptance-tests.md) |
+| [Show results](racing/show-results/README.md) | `L2-048` | [5 scenarios and 2 failure scenarios](racing/show-results/acceptance-tests.md) |
 
 ### Course
 
@@ -78,14 +79,14 @@ The one real place: evidence, data, look, figures, files and frame rate.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | `L2-049` `L2-050` `L2-051` | [12 scenarios](course/choose-and-evidence-the-course/acceptance-tests.md) |
-| [Build the course data](course/build-the-course-data/README.md) | `L2-052` `L2-053` | [10 scenarios](course/build-the-course-data/acceptance-tests.md) |
-| [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` | [20 scenarios](course/draw-the-place/acceptance-tests.md) |
-| [Move the camera](course/move-the-camera/README.md) | `L2-059` | [4 scenarios](course/move-the-camera/acceptance-tests.md) |
-| [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [16 scenarios](course/animate-the-runners/acceptance-tests.md) |
-| [Build and load the assets](course/build-and-load-the-assets/README.md) | `L2-063` `L2-064` | [8 scenarios](course/build-and-load-the-assets/acceptance-tests.md) |
-| [Render and fall back](course/render-and-fall-back/README.md) | `L2-065` `L2-066` | [7 scenarios](course/render-and-fall-back/acceptance-tests.md) |
-| [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) | `L2-067` | [7 scenarios](course/hold-60-frames-a-second/acceptance-tests.md) |
+| [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | `L2-049` `L2-050` `L2-051` | [12 scenarios and 1 failure scenario](course/choose-and-evidence-the-course/acceptance-tests.md) |
+| [Build the course data](course/build-the-course-data/README.md) | `L2-052` `L2-053` | [10 scenarios and 2 failure scenarios](course/build-the-course-data/acceptance-tests.md) |
+| [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` | [20 scenarios and 2 failure scenarios](course/draw-the-place/acceptance-tests.md) |
+| [Move the camera](course/move-the-camera/README.md) | `L2-059` | [4 scenarios and 2 failure scenarios](course/move-the-camera/acceptance-tests.md) |
+| [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [16 scenarios and 3 failure scenarios](course/animate-the-runners/acceptance-tests.md) |
+| [Build and load the assets](course/build-and-load-the-assets/README.md) | `L2-063` `L2-064` | [8 scenarios and 1 failure scenario](course/build-and-load-the-assets/acceptance-tests.md) |
+| [Render and fall back](course/render-and-fall-back/README.md) | `L2-065` `L2-066` | [7 scenarios and 2 failure scenarios](course/render-and-fall-back/acceptance-tests.md) |
+| [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) | `L2-067` | [7 scenarios and 2 failure scenarios](course/hold-60-frames-a-second/acceptance-tests.md) |
 
 ### Music
 
@@ -94,7 +95,7 @@ YouTube, within its terms.
 | Feature | Requirements | Tests |
 | --- | --- | --- |
 | [Play music in a run](music/play-music-in-a-run/README.md) | `L2-068` `L2-071` | [13 scenarios](music/play-music-in-a-run/acceptance-tests.md) |
-| [Manage the playlist](music/manage-the-playlist/README.md) | `L2-069` `L2-070` | [12 scenarios](music/manage-the-playlist/acceptance-tests.md) |
+| [Manage the playlist](music/manage-the-playlist/README.md) | `L2-069` `L2-070` | [12 scenarios and 2 failure scenarios](music/manage-the-playlist/acceptance-tests.md) |
 | [Handle YouTube's limits](music/handle-youtubes-limits/README.md) | `L2-072` `L2-073` | [11 scenarios](music/handle-youtubes-limits/acceptance-tests.md) |
 
 ### Progress
@@ -103,10 +104,10 @@ Body, history and charts.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Keep height and weight](progress/keep-height-and-weight/README.md) | `L2-074` `L2-075` | [11 scenarios](progress/keep-height-and-weight/acceptance-tests.md) |
+| [Keep height and weight](progress/keep-height-and-weight/README.md) | `L2-074` `L2-075` | [11 scenarios and 1 failure scenario](progress/keep-height-and-weight/acceptance-tests.md) |
 | [Follow weight over time](progress/follow-weight/README.md) | `L2-076` `L2-077` | [9 scenarios](progress/follow-weight/acceptance-tests.md) |
-| [Review run history](progress/review-run-history/README.md) | `L2-078` `L2-080` | [9 scenarios](progress/review-run-history/acceptance-tests.md) |
-| [Chart progress](progress/chart-progress/README.md) | `L2-079` `L2-081` | [11 scenarios](progress/chart-progress/acceptance-tests.md) |
+| [Review run history](progress/review-run-history/README.md) | `L2-078` `L2-080` | [9 scenarios and 1 failure scenario](progress/review-run-history/acceptance-tests.md) |
+| [Chart progress](progress/chart-progress/README.md) | `L2-079` `L2-081` | [11 scenarios and 1 failure scenario](progress/chart-progress/acceptance-tests.md) |
 
 ### Data
 
@@ -114,9 +115,9 @@ Storage on the device, export, import and delete.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Store on the device](data/store-on-the-device/README.md) | `L2-082` `L2-086` | [8 scenarios](data/store-on-the-device/acceptance-tests.md) |
-| [Export and import](data/export-and-import/README.md) | `L2-083` `L2-084` | [11 scenarios](data/export-and-import/acceptance-tests.md) |
-| [Delete all data](data/delete-all-data/README.md) | `L2-085` | [4 scenarios](data/delete-all-data/acceptance-tests.md) |
+| [Store on the device](data/store-on-the-device/README.md) | `L2-082` `L2-086` | [8 scenarios and 2 failure scenarios](data/store-on-the-device/acceptance-tests.md) |
+| [Export and import](data/export-and-import/README.md) | `L2-083` `L2-084` | [11 scenarios and 1 failure scenario](data/export-and-import/acceptance-tests.md) |
+| [Delete all data](data/delete-all-data/README.md) | `L2-085` | [4 scenarios and 1 failure scenario](data/delete-all-data/acceptance-tests.md) |
 
 ### Security
 
@@ -124,8 +125,8 @@ Privacy, browser protections and untrusted input.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Keep data private](security/keep-data-private/README.md) | `L2-087` `L2-088` `L2-091` | [9 scenarios](security/keep-data-private/acceptance-tests.md) |
-| [Protect the browser](security/protect-the-browser/README.md) | `L2-089` `L2-090` | [8 scenarios](security/protect-the-browser/acceptance-tests.md) |
+| [Keep data private](security/keep-data-private/README.md) | `L2-087` `L2-088` `L2-091` | [9 scenarios and 2 failure scenarios](security/keep-data-private/acceptance-tests.md) |
+| [Protect the browser](security/protect-the-browser/README.md) | `L2-089` `L2-090` | [8 scenarios and 1 failure scenario](security/protect-the-browser/acceptance-tests.md) |
 
 ### Quality
 
@@ -133,12 +134,12 @@ Speed, long runs, offline use, screens, accessibility and failures.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Load and respond fast](quality/load-and-respond-fast/README.md) | `L2-092` | [4 scenarios](quality/load-and-respond-fast/acceptance-tests.md) |
-| [Last a two-hour run](quality/last-a-two-hour-run/README.md) | `L2-093` | [5 scenarios](quality/last-a-two-hour-run/acceptance-tests.md) |
-| [Work offline and update](quality/work-offline-and-update/README.md) | `L2-096` `L2-097` | [8 scenarios](quality/work-offline-and-update/acceptance-tests.md) |
-| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` | [17 scenarios](quality/fit-every-screen/acceptance-tests.md) |
-| [Include every runner](quality/include-every-runner/README.md) | `L2-101` `L2-102` `L2-103` `L2-104` | [19 scenarios](quality/include-every-runner/acceptance-tests.md) |
-| [Explain and contain failures](quality/explain-and-contain-failures/README.md) | `L2-105` `L2-106` | [8 scenarios](quality/explain-and-contain-failures/acceptance-tests.md) |
+| [Load and respond fast](quality/load-and-respond-fast/README.md) | `L2-092` | [4 scenarios and 1 failure scenario](quality/load-and-respond-fast/acceptance-tests.md) |
+| [Last a two-hour run](quality/last-a-two-hour-run/README.md) | `L2-093` | [5 scenarios and 1 failure scenario](quality/last-a-two-hour-run/acceptance-tests.md) |
+| [Work offline and update](quality/work-offline-and-update/README.md) | `L2-096` `L2-097` | [8 scenarios and 2 failure scenarios](quality/work-offline-and-update/acceptance-tests.md) |
+| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` | [17 scenarios and 2 failure scenarios](quality/fit-every-screen/acceptance-tests.md) |
+| [Include every runner](quality/include-every-runner/README.md) | `L2-101` `L2-102` `L2-103` `L2-104` | [19 scenarios and 2 failure scenarios](quality/include-every-runner/acceptance-tests.md) |
+| [Explain and contain failures](quality/explain-and-contain-failures/README.md) | `L2-105` `L2-106` | [8 scenarios and 1 failure scenario](quality/explain-and-contain-failures/acceptance-tests.md) |
 
 ### Platform
 
@@ -146,9 +147,9 @@ Workspace, tests and hardware checks.
 
 | Feature | Requirements | Tests |
 | --- | --- | --- |
-| [Structure the workspace](platform/structure-the-workspace/README.md) | `L2-107` `L2-108` | [8 scenarios](platform/structure-the-workspace/acceptance-tests.md) |
-| [Test without hardware](platform/test-without-hardware/README.md) | `L2-109` | [5 scenarios](platform/test-without-hardware/acceptance-tests.md) |
-| [Track hardware checks](platform/track-hardware-checks/README.md) | `L2-110` `L2-111` | [7 scenarios](platform/track-hardware-checks/acceptance-tests.md) |
+| [Structure the workspace](platform/structure-the-workspace/README.md) | `L2-107` `L2-108` | [8 scenarios and 3 failure scenarios](platform/structure-the-workspace/acceptance-tests.md) |
+| [Test without hardware](platform/test-without-hardware/README.md) | `L2-109` | [5 scenarios and 2 failure scenarios](platform/test-without-hardware/acceptance-tests.md) |
+| [Track hardware checks](platform/track-hardware-checks/README.md) | `L2-110` `L2-111` | [7 scenarios and 3 failure scenarios](platform/track-hardware-checks/acceptance-tests.md) |
 
 ## Coverage of L2 requirements
 

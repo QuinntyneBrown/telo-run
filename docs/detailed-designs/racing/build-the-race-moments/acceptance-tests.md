@@ -138,3 +138,26 @@ whose exact paces are set by the seed hook.
 - **Arrange:** A race the runner wins.
 - **Act:** Open results.
 - **Assert:** Each runner still on the course has a time marked "projected", equal to `timeAt(distance)` of the plan.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A lost scene drops the composed views. Messages and times go on. | [L2-045 AC1](#l2-045-ac1) |
+| F2 | A hidden tab that wakes after more than one event shows only the newest of the highest rank. | [L2-045 AC5](#l2-045-ac5), [F2](#f2) |
+| F3 | If results cannot open, the banner stays with "Open results". | [L2-047 AC2](#l2-047-ac2) |
+
+### F2
+
+> A hidden tab that wakes after more than one event shows only the newest of the highest rank.
+
+- **Traces to:** [L2-045](../../../specs/L2.md#l2-045-moments-of-tension)
+- **Proof:** Playwright — `frontend/e2e/specs/racing/build-the-race-moments.spec.ts`
+- **Test:** "waking shows the newest important moment only"
+- **Arrange:** A race with the page hidden. In the last 4 seconds before it is shown, the runner passes two rivals and completes a kilometre.
+- **Act:** Show the page and step the clock by 0.5 seconds for 5 seconds.
+- **Assert:** One message shows: the pass of the second rival. The first pass is never shown, and the split does not show beside it.
+- **Failure and recovery:** A later pass with the page visible shows as usual for 3 seconds.

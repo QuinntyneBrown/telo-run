@@ -138,3 +138,26 @@ browser tests use the test course's facts and a credits file with three entries.
 - **Arrange:** Course data, models, textures and fonts in the build, and `credits.json`.
 - **Act:** Compare them, and render the credits route.
 - **Assert:** Each work by others is listed with author and licence.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | An image without an entry, or with another licence, fails the check, and the change is not published. | [L2-051 AC2](#l2-051-ac2), [L2-051 AC3](#l2-051-ac3) |
+| F2 | A source that disappears keeps its entry with the date it was seen. A committed file stays valid under the licence recorded. | [F2](#f2) |
+| F3 | A section that falls short of 3 images from 2 directions fails, unless `absences` explains it. | [L2-050 AC2](#l2-050-ac2), [L2-050 AC4](#l2-050-ac4) |
+
+### F2
+
+> A source that disappears keeps its entry with the date it was seen. A committed file stays valid under the licence recorded.
+
+- **Traces to:** [L2-051](../../../specs/L2.md#l2-051-sources-and-licences)
+- **Proof:** Build check — `frontend/tools/checks/references.check.mjs`
+- **Test:** "a vanished source does not break the evidence"
+- **Arrange:** An example manifest whose source address no longer answers, with its committed file, licence and `seenOn` date. A copy lacks the date.
+- **Act:** Run the check on both with the network off.
+- **Assert:** The first passes, because the check never asks the address. The copy fails and names the entry and the missing date.
+- **Failure and recovery:** With the date put back, the copy passes.

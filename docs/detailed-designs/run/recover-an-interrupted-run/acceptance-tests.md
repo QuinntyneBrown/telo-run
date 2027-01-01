@@ -64,3 +64,51 @@ fixtures, mocks and rules they share.
 - **Arrange:** A race lost at 03:05.
 - **Act:** Move the clock on 1 hour, reopen and continue.
 - **Assert:** Running time and distance equal the last save. Paused time does not include the hour. The date of the run is its start.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | **A chunk is missing or damaged.** The run is rebuilt up to the last good chunk, and the dialog says how much was recovered. | [L2-035 AC2](#l2-035-ac2), [F1](#f1) |
+| F2 | **Saving fails during a run.** The run goes on, and one message says it cannot be recovered after a reload (L2-086). The writer tries again at the next chunk. | [L2-086 AC2](../../data/store-on-the-device/acceptance-tests.md#l2-086-ac2) |
+| F3 | **The draft belongs to a tab that is still open.** The run lock is held, so nothing is offered (L2-003). | [L2-003 AC3](../../journey/leave-and-return-safely/acceptance-tests.md#l2-003-ac3), [F3](#f3) |
+| F4 | **An unreadable draft** is set aside and reported, and Home opens. | [F4](#f4) |
+
+### F1
+
+> **A chunk is missing or damaged.** The run is rebuilt up to the last good chunk, and the dialog says how much was recovered.
+
+- **Traces to:** [L2-035](../../../specs/L2.md#l2-035-recovering-an-interrupted-run)
+- **Proof:** Unit test — `frontend/projects/domain/src/run/restore-run.spec.ts`
+- **Test:** "a hole in the draft ends the recovery there"
+- **Arrange:** A draft of 30 seconds in 6 chunks at 10 km/h. In one copy the third chunk is missing, and in another it is damaged.
+- **Act:** `restoreRun()` on each.
+- **Assert:** Each engine is `paused` at 10 seconds and 27.8 m, within 0.1 m. The result states 10 of 30 seconds recovered. Later chunks are not used.
+- **Failure and recovery:** Resume and advance 10 seconds after the countdown. The time is 20 seconds, and distance never fell.
+
+### F3
+
+> **The draft belongs to a tab that is still open.** The run lock is held, so nothing is offered (L2-003).
+
+- **Traces to:** [L2-035](../../../specs/L2.md#l2-035-recovering-an-interrupted-run)
+- **Proof:** Playwright — `frontend/e2e/specs/run/recover-an-interrupted-run.spec.ts`
+- **Test:** "a run that is still open is not offered elsewhere"
+- **Arrange:** A run at 1 minute in page one.
+- **Act:** Open Home in page two of the same context.
+- **Assert:** "Continue your run?" does not show in page two. Page one's run goes on, and its draft is unchanged.
+- **Failure and recovery:** Close page one without ending the run, then reload page two. The run is offered, with at most 5 seconds missing.
+
+### F4
+
+> **An unreadable draft** is set aside and reported, and Home opens.
+
+- **Traces to:** [L2-035](../../../specs/L2.md#l2-035-recovering-an-interrupted-run)
+- **Proof:** Playwright — `frontend/e2e/specs/run/recover-an-interrupted-run.spec.ts`
+- **Test:** "an unreadable draft does not block the app"
+- **Arrange:** A stored draft whose header has no plan.
+- **Act:** Open the app.
+- **Assert:** Home opens with Start, and one message says that a run could not be recovered. No dialog shows, and the draft is set aside, not deleted.
+- **Failure and recovery:** Start a new run, reload at 12 seconds, and the new run is offered at 00:10.

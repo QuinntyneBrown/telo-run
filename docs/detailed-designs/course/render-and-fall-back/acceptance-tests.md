@@ -87,3 +87,38 @@ fixtures, mocks and rules they share.
 - **Arrange:** Setting "Simple view" on.
 - **Act:** Start a run.
 - **Assert:** The simple view shows with no message, and no request matches a `.glb` file or the world module.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | The run engine has no reference to a view. A view that throws is closed by `guard()` (L2-106). | [L2-106 AC1](../../quality/explain-and-contain-failures/acceptance-tests.md#l2-106-ac1), [L2-106 AC2](../../quality/explain-and-contain-failures/acceptance-tests.md#l2-106-ac2) |
+| F2 | Three failures in one run stop further automatic tries. The button stays. | [L2-065 AC3](#l2-065-ac3), [F2](#f2) |
+| F3 | `close()` disposes geometries, textures, render targets and the device, also after a loss. | [L2-093 AC4](../../quality/last-a-two-hour-run/acceptance-tests.md#l2-093-ac4), [F3](#f3) |
+
+### F2
+
+> Three failures in one run stop further automatic tries. The button stays.
+
+- **Traces to:** [L2-065](../../../specs/L2.md#l2-065-webgpu-with-webgl2-fallback)
+- **Proof:** Playwright — `frontend/e2e/specs/course/render-and-fall-back.spec.ts`
+- **Test:** "three failures end the automatic tries"
+- **Arrange:** A run on WebGL2.
+- **Act:** Lose the context twice, press "Try the course again", lose it a third time, then run the clock 60 seconds.
+- **Assert:** The simple view stays, and no new context is asked for. "Try the course again" is still there, and time and distance go on.
+- **Failure and recovery:** Press the button with a context that holds. The course view returns.
+
+### F3
+
+> `close()` disposes geometries, textures, render targets and the device, also after a loss.
+
+- **Traces to:** [L2-065](../../../specs/L2.md#l2-065-webgpu-with-webgl2-fallback)
+- **Proof:** Unit test — `frontend/projects/world/src/scene/course-world.spec.ts`
+- **Test:** "closing releases everything, also after a loss"
+- **Arrange:** `CourseWorld` with a renderer, geometries, textures and render targets that count `dispose()`. In a second case the context is lost first.
+- **Act:** Close the scene twice.
+- **Assert:** Each one is disposed of exactly once in both cases, and nothing is thrown.
+- **Failure and recovery:** A new scene opens and draws after each case.

@@ -95,3 +95,26 @@ marks and 10,000 characters.
 - **Act:** Open history and settings.
 - **Assert:** 11 rows show, with "1 run could not be read". The setting has its first value.
 - **Failure and recovery:** Export leaves the bad record out and says so.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A stored record that fails is set aside and counted. The rest loads, and settings say how many. | [L2-090 AC4](#l2-090-ac4) |
+| F2 | A frame that fails is counted in diagnostics only. | [L2-020 AC6](../../band/read-the-fitpro-band/acceptance-tests.md#l2-020-ac6), [F1 of read the fitpro band](../../band/read-the-fitpro-band/acceptance-tests.md#f1) |
+| F3 | A policy violation in a test fails it. In the published app it is logged by directive, without the address. | [L2-089 AC4](#l2-089-ac4), [F3](#f3) |
+
+### F3
+
+> A policy violation in a test fails it. In the published app it is logged by directive, without the address.
+
+- **Traces to:** [L2-089](../../../specs/L2.md#l2-089-browser-protections)
+- **Proof:** Playwright — `frontend/e2e/specs/security/content-security-policy.spec.ts`
+- **Test:** "a violation is caught in tests and logged without its address"
+- **Arrange:** The published build, with the violation declared to the `app` fixture as expected.
+- **Act:** Add an image from `https://example.test/secret.png` to the page, then open the log.
+- **Assert:** The image is blocked, and the fixture recorded one violation. The log has one entry with `img-src`, and neither "example.test" nor "secret" is in it. Without the declaration the same step fails the test.
+- **Failure and recovery:** Run for 1 minute afterwards. The run works, and the log has no further entry.

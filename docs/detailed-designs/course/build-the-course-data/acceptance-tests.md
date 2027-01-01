@@ -115,3 +115,38 @@ Unit tests use a square lap of 400 m with a hill of 8 m, and the real file. `Run
 - **Act:** Start a 1 km race and finish it.
 - **Assert:** "The course did not load" shows with the simple view, and results open.
 - **Failure and recovery:** "Try the course again" with a good file brings the course view back.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | **The check fails.** `loadCourse()` returns `damaged`. The run uses the simple view with a straight line of the race's length, and one message says the course did not load (L2-066). | [L2-053 AC5](#l2-053-ac5) |
+| F2 | **A height gap in the source** is filled from its neighbours up to 50 m, and the script fails beyond that. | [F2](#f2) |
+| F3 | **The route does not close within 10 m.** The script fails and names the distance. | [F3](#f3) |
+
+### F2
+
+> **A height gap in the source** is filled from its neighbours up to 50 m, and the script fails beyond that.
+
+- **Traces to:** [L2-052](../../../specs/L2.md#l2-052-real-route-and-elevation)
+- **Proof:** Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Test:** "a small height gap is filled and a large one stops the build"
+- **Arrange:** Saved example inputs with a height gap of 48 m and of 52 m.
+- **Act:** Run `build-course-data.mjs` on each.
+- **Assert:** The first succeeds, with heights on a straight line across the gap. The second exits with an error that names the place and the 52 m, and writes no file.
+- **Failure and recovery:** With the missing heights added, the second succeeds.
+
+### F3
+
+> **The route does not close within 10 m.** The script fails and names the distance.
+
+- **Traces to:** [L2-052](../../../specs/L2.md#l2-052-real-route-and-elevation)
+- **Proof:** Build check — `frontend/tools/checks/course-data.check.mjs`
+- **Test:** "a route that does not close stops the build"
+- **Arrange:** Saved example routes whose ends are 9 m and 12 m apart.
+- **Act:** Run `build-course-data.mjs` on each.
+- **Assert:** The first is closed, so its last point equals its first. The second exits with an error that names 12 m, and writes no file.
+- **Failure and recovery:** With its end moved within 10 m, the second succeeds.

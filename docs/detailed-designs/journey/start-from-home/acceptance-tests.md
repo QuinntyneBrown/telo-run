@@ -117,3 +117,39 @@ fixtures, mocks and rules they share.
 - **Arrange:** Any storage.
 - **Act:** Open `/no-such-page`, then press the link.
 - **Assert:** The heading reads "Page not found". "Go to Home" opens `/`.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A speed that is not set keeps Start on the screen. Pressing it moves focus to the speed control with "Set the speed on your console first". | [L2-001 AC2](#l2-001-ac2) |
+| F2 | Storage that cannot be read gives the new-runner layout and one message (L2-082). A run still starts. | [L2-082 AC5](../../data/store-on-the-device/acceptance-tests.md#l2-082-ac5), [L2-015 AC1](../../run/keep-the-runner-safe/acceptance-tests.md#l2-015-ac1), [F2](#f2) |
+| F3 | A failed course picture leaves its text and a flat outline of the route. | [F3](#f3) |
+| F4 | A last run that is damaged is left out of "Race your last run". Start still works. | [L2-002 AC2](#l2-002-ac2) |
+
+### F2
+
+> Storage that cannot be read gives the new-runner layout and one message (L2-082). A run still starts.
+
+- **Traces to:** [L2-002](../../../specs/L2.md#l2-002-home-and-repeat-runs)
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "unreadable storage gives a working first screen"
+- **Arrange:** A profile and a finished run, with `faults.storage('all', 'unreadable')`.
+- **Act:** Open Home, set 8.0 km/h and press Start.
+- **Assert:** The new-runner layout shows with the full safety notice and exactly one message. The countdown opens.
+- **Failure and recovery:** After `faults.clear()` and a reload, Home shows the last race, and the message is gone.
+
+### F3
+
+> A failed course picture leaves its text and a flat outline of the route.
+
+- **Traces to:** [L2-001](../../../specs/L2.md#l2-001-first-run-to-results-to-ghost)
+- **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
+- **Test:** "a missing course picture hides nothing that matters"
+- **Arrange:** Empty storage, with the request for the course picture aborted.
+- **Act:** Open Home.
+- **Assert:** The course name and its description are visible over a flat outline of the route. The safety notice, speed control and Start are in the viewport, and Start works.
+- **Failure and recovery:** Let the picture through and reload. It shows.

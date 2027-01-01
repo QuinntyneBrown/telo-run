@@ -136,3 +136,39 @@ request to a YouTube origin fails the test.
 - **Arrange:** Empty storage, request log on.
 - **Act:** Add three links.
 - **Assert:** No request is made.
+
+## Failure and recovery
+
+Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number
+is a scenario below, for a failure that no criterion covers in full.
+
+| ID | Promise | Proved by |
+| --- | --- | --- |
+| F1 | A refused link keeps the text in the field and says what is accepted. | [L2-070 AC2](#l2-070-ac2) |
+| F2 | A video already there moves focus to its entry. | [L2-070 AC3](#l2-070-ac3) |
+| F3 | A failed save keeps the change on the screen, says it is not stored, and tries again at the next change. | [F3](#f3) |
+| F4 | Removing the playing entry plays the next one. Undo puts it back in its place without playing it. | [L2-069 AC5](#l2-069-ac5), [F4](#f4) |
+
+### F3
+
+> A failed save keeps the change on the screen, says it is not stored, and tries again at the next change.
+
+- **Traces to:** [L2-069](../../../specs/L2.md#l2-069-managing-the-playlist)
+- **Proof:** Playwright — `frontend/e2e/specs/music/manage-the-playlist.spec.ts`
+- **Test:** "a change that cannot be saved is kept and tried again"
+- **Arrange:** `aPlaylist(2)` and `faults.storage('playlist', 'refused')`.
+- **Act:** Rename the first entry to "Warm up".
+- **Assert:** The list reads "Warm up", and a message says that the change is not stored.
+- **Failure and recovery:** After `faults.clear()`, rename the second entry. The message goes, and both new names are there after a reload.
+
+### F4
+
+> Removing the playing entry plays the next one. Undo puts it back in its place without playing it.
+
+- **Traces to:** [L2-069](../../../specs/L2.md#l2-069-managing-the-playlist)
+- **Proof:** Playwright — `frontend/e2e/specs/music/manage-the-playlist.spec.ts`
+- **Test:** "Undo brings an entry back without playing it"
+- **Arrange:** `aPlaylist(3)` with the first entry playing.
+- **Act:** Remove it, then press Undo.
+- **Assert:** The second entry plays after the removal. After Undo the first is at the top again, the second still plays, and the stub got no further load.
+- **Failure and recovery:** Press play on the first entry. It plays.
