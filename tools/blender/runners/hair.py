@@ -19,14 +19,15 @@ def skull(joints, body, skeleton):
     return dict(eye=eye, crown=crown, front=front, back=back, middle=np.array([0.0, (front + back) / 2 + 0.008, eye[2] + 0.028]))
 
 
-def _hairline(p, s, high):
+def _hairline(p, s, high, recede):
     """How far inside the hair a point of the head is, in metres: above nought grows hair."""
     eye = s["eye"]
     depth = (p[:, 1] - s["front"]) / (s["back"] - s["front"])  # 0 at the forehead, 1 at the back
     side = np.abs(p[:, 0])
     line = np.interp(depth, [0.0, 0.10, 0.20, 0.30, 0.40, 0.47, 0.56, 0.66, 0.80, 1.0],
                      [0.060, 0.062, 0.060, 0.046, 0.010, -0.018, 0.014, -0.010, -0.050, -0.062]) + high * np.interp(depth, [0, 0.3, 0.5], [1, 0.8, 0])
-    temple = 0.010 * np.exp(-((side - 0.052) / 0.012) ** 2) * (depth < 0.3)
+    # Never a ruled line: a low middle, and temples that fall back.
+    temple = (recede * np.exp(-((side - 0.046) / 0.015) ** 2) - 0.001 * np.exp(-((side / 0.014) ** 2))) * np.clip((0.34 - depth) / 0.08, 0, 1)
     return p[:, 2] - (eye[2] + line + temple)
 
 
@@ -45,7 +46,7 @@ def shells(body, skeleton, joints, spec, beard=False):
     """The scalp that hair grows from: how long it is at each point, how far inside the hairline, and which way it lies."""
     s = skull(joints, body, skeleton)
     normal = vertex_normals(body.points, body.tris)
-    inside = _beard(body.points, s, joints) if beard else _hairline(body.points, s, spec.get("high", 0.0))
+    inside = _beard(body.points, s, joints) if beard else _hairline(body.points, s, spec.get("high", 0.0), spec.get("recede", 0.011))
     near_head = body.weights[:, skeleton["index"]["Head"]] + body.weights[:, skeleton["index"]["Neck1"]] > 0.4
     # Nothing grows on the ears. Inside, outside and the soft edge between are one smooth measure, cut by the page and not here.
     x, y, z = np.abs(body.points[:, 0]), body.points[:, 1], body.points[:, 2]
@@ -54,6 +55,10 @@ def shells(body, skeleton, joints, spec, beard=False):
     if not beard:  # a hairline wanders a little, and hair thins towards it
         at = body.points
         inside = inside + 0.0022 * np.sin(at[:, 0] * 410 + 1.3 * np.sin(at[:, 2] * 230)) * np.sin(at[:, 0] * 170 + at[:, 1] * 260 + 0.7) - 0.0015
+        inside = inside + 0.0026 * np.sin(at[:, 0] * 95 + 2.1) * np.sin(at[:, 0] * 233 + 0.4 + at[:, 2] * 60)
+    else:
+        at = body.points
+        inside = inside + 0.003 * np.sin(at[:, 0] * 300 + 0.9 * np.sin(at[:, 2] * 260)) * np.sin(at[:, 2] * 210 + at[:, 1] * 190)
     grow = near_head & (inside > -0.030)
     roots = np.clip((inside + 0.007) / 0.018, 0, 1) * near_head
     part = body.keep(np.flatnonzero(grow[body.tris].all(1)))
@@ -66,7 +71,7 @@ def shells(body, skeleton, joints, spec, beard=False):
     else:
         up = np.clip((p[:, 2] - (s["eye"][2] + 0.01)) / (s["crown"] - s["eye"][2] - 0.02), 0, 1)
         longest = spec["sides"] + (spec["length"] - spec["sides"]) * up ** spec.get("fade", 1.2)
-    longest = longest * np.clip((inside + 0.008) / spec.get("edge", 0.032), 0.0, 1) ** 0.85
+    longest = longest * np.clip((inside + 0.008) / spec.get("edge", 0.044), 0.0, 1) ** 0.85
     # Even the shortest hair stands clear of the skin, or the two fight for the same dots.
     longest = np.where(inside > -0.004, np.maximum(longest, 0.0014 + 0.0012 * np.clip(inside / 0.012, 0, 1)), longest)
     # Strands run away from a whorl, or back to where the hair is tied.
@@ -91,7 +96,7 @@ def shells(body, skeleton, joints, spec, beard=False):
     whole = Part(p, part.tris, flat, part.weights)
     whole.normal = normal
     whole.flow = flow * (-1 if spec.get("pulled") else 1)
-    whole.marks = np.stack([np.clip(longest / LONGEST, 0, 1), np.clip((inside + 0.008) / 0.03, 0, 1), np.ones(len(p)), np.ones(len(p))], 1)
+    whole.marks = np.stack([np.clip(longest / LONGEST, 0, 1), np.clip((inside + 0.008) / (0.036 if beard else 0.046), 0, 1), np.ones(len(p)), np.ones(len(p))], 1)
     whole.roots = roots  # for every point of the body: how thick hair grows there
     whole.cap = Part(p + normal * (longest * 0.55)[:, None], part.tris, flat, part.weights)
     whole.cap.normal = normal

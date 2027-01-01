@@ -320,9 +320,9 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
   const m = new SoftPhysicalMaterial();
   m.name = 'eyes';
   // The lid shades the top of the eye, or it stares.
-  const lid = mix(float(0.42), float(0.95), smoothstep(0.35, -0.25, normalView.y));
+  const lid = mix(float(0.6), float(1), smoothstep(0.35, -0.25, normalView.y));
   m.colorNode = texture(source.map!).rgb.mul(0.86).mul(lid);
-  m.roughnessNode = float(0.12);
+  m.roughnessNode = float(0.06);
   m.specularIntensity = 0.75;
   m.aoNode = lid;
   return m;

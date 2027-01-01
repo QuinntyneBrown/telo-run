@@ -236,7 +236,7 @@ export class CourseView {
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
           envMapIntensity:
-            { skin: 2.1, shoe: 2, hair: 1.7, beard: 1.8, eyes: 0.8, far: 1.7 }[
+            { skin: 2.1, shoe: 2, hair: 1.7, beard: 1.8, eyes: 1.1, far: 1.7 }[
               (o.material as Material).name
             ] ?? 1,
         });
