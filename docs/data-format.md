@@ -10,7 +10,7 @@ Remembered devices, diagnostic recordings and the error log are never in it.
 | `format`, `version` | `telo-run`, `1` | |
 | `exportedAt` | When it was made | ISO 8601, UTC |
 | `exportId`, `part`, `parts` | Which export, and which part of it | |
-| `profile` | `heightCm`, `birthYear`, `sex`, `goalKg`, or `null`. Part 1 only | cm, year, kg |
+| `profile` | `heightCm`, `birthYear`, `sex`, `goalKg`, each of which may be `null`. Part 1 only | cm, year, kg |
 | `weights[]` | `date`, `kg`. Part 1 only | `YYYY-MM-DD`, kg |
 | `playlist[]` | `id`, `videoId`, `name`, `unavailable`. Part 1 only | |
 | `settings` | `units`, `music`, `repeat`, `youtubeAccepted`, `motion`, `theme`. Part 1 only | |

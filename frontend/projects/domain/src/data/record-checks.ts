@@ -47,10 +47,12 @@ export const checkWeight: Checker<WeightEntry> = (value) => {
 
 export const checkProfile: Checker<Profile> = (value) => {
   const found = asRecord(value);
-  if (!found || !between(found['heightCm'], heightRange.min, heightRange.max)) return undefined;
-  const { birthYear, sex, goalKg } = found;
+  if (!found) return undefined;
+  const { heightCm, birthYear, sex, goalKg } = found;
+  // A goal may be set before a height is given.
+  if (!(heightCm === null || between(heightCm, heightRange.min, heightRange.max))) return undefined;
   return {
-    heightCm: found['heightCm'],
+    heightCm,
     birthYear: between(birthYear, 1900, 2100) ? birthYear : null,
     sex: oneOf(sex, ['female', 'male'] as const) ? sex : null,
     goalKg: between(goalKg, weightRange.min, weightRange.max) ? goalKg : null,

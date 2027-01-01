@@ -1,0 +1,58 @@
+.weight-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.weight-page__links {
+  justify-self: end;
+}
+
+.weight-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}
+
+.weight-page__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.weight-page__field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.weight-page__input {
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-title);
+}
+
+.weight-page__problem {
+  font-weight: var(--weight-strong);
+}
+
+.weight-page__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weight-page__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}

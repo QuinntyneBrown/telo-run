@@ -75,3 +75,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [019 — Choose chart ticks and sum a chart up in words](019-chart-helpers.md)
 - [020 — Export, import and delete the runner's data](020-export-import-delete.md)
 - [021 — Export, import and delete from a page](021-data-page.md)
+- [022 — Keep a weight log with a trend and a goal](022-weight-page.md)

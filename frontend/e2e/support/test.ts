@@ -4,6 +4,7 @@ import { DataPage } from '../pages/data.page';
 import { HomePage } from '../pages/home.page';
 import { NotFoundPage } from '../pages/not-found.page';
 import { RunPage } from '../pages/run.page';
+import { WeightPage } from '../pages/weight.page';
 import { TestBand, TestClock } from './test-hooks';
 
 export interface App {
@@ -11,6 +12,7 @@ export interface App {
   run: RunPage;
   band: BandPage;
   data: DataPage;
+  weight: WeightPage;
   notFound: NotFoundPage;
 }
 
@@ -59,6 +61,7 @@ export const test = base.extend<Fixtures>({
       run: new RunPage(page),
       band: new BandPage(page),
       data: new DataPage(page),
+      weight: new WeightPage(page),
       notFound: new NotFoundPage(page),
     });
     expect(faults).toEqual([]);

@@ -18,6 +18,10 @@ export const routes: Routes = [
     loadComponent: () => import('./data-page/data-page').then((m) => m.DataPage),
   },
   {
+    path: 'weight',
+    loadComponent: () => import('./weight-page/weight-page').then((m) => m.WeightPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },

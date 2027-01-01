@@ -3,7 +3,7 @@ import type { Repeat } from '../music/playback';
 import type { Units } from '../progress/body-measures';
 
 export interface Profile {
-  heightCm: number;
+  heightCm: number | null;
   birthYear: number | null;
   sex: Sex | null;
   goalKg: number | null;
