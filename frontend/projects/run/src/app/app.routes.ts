@@ -53,6 +53,10 @@ export const routes: Routes = [
     loadComponent: () => import('./race-setup-page/race-setup-page').then((m) => m.RaceSetupPage),
   },
   {
+    path: 'credits',
+    loadComponent: () => import('./credits-page/credits-page').then((m) => m.CreditsPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },

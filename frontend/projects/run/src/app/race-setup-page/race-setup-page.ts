@@ -55,6 +55,8 @@ export class RaceSetupPage implements OnInit {
   protected readonly size = signal<FieldSize>(7);
   protected readonly speed = signal('8');
   protected readonly failed = signal(false);
+  /** The choices show once the kept ones are in, so that loading never overwrites a press. */
+  protected readonly ready = signal(false);
   protected readonly simulated = signal(true);
   protected readonly chosen = signal<string[]>([]);
   private readonly runs = new RunRepositoryOnStore(this.store);
@@ -110,6 +112,11 @@ export class RaceSetupPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    await this.restore().catch(() => undefined);
+    this.ready.set(true);
+  }
+
+  private async restore(): Promise<void> {
     this.units.set((await new SettingsRepository(this.store).read()).units);
     const runs = await this.runs.summaries();
     this.kept.set(

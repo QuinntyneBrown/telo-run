@@ -1,0 +1,16 @@
+.credits-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.credits-page__links {
+  justify-self: end;
+}
+
+.credits-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}

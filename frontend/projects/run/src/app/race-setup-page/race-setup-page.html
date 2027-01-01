@@ -2,114 +2,121 @@
   <nav class="race-setup-page__links"><a trButton routerLink="/">Home</a></nav>
   <h1 class="race-setup-page__title">Race setup</h1>
 
-  <fieldset class="race-setup-page__choices">
-    <legend>Distance</legend>
-    @for (item of distances; track item.key) {
-      <label class="race-setup-page__choice">
+  @if (ready()) {
+    <fieldset class="race-setup-page__choices">
+      <legend>Distance</legend>
+      @for (item of distances; track item.key) {
+        <label class="race-setup-page__choice">
+          <input
+            type="radio"
+            name="distance"
+            [checked]="distance() === item.key"
+            (change)="distance.set(item.key)"
+          />
+          {{ item.name }}
+        </label>
+      }
+    </fieldset>
+    @if (distance() === 'own') {
+      <label class="race-setup-page__field">
+        Distance in km
         <input
-          type="radio"
-          name="distance"
-          [checked]="distance() === item.key"
-          (change)="distance.set(item.key)"
+          #km
+          class="race-setup-page__input"
+          inputmode="decimal"
+          [value]="own()"
+          (input)="own.set(km.value)"
         />
-        {{ item.name }}
       </label>
     }
-  </fieldset>
-  @if (distance() === 'own') {
-    <label class="race-setup-page__field">
-      Distance in km
+
+    <fieldset class="race-setup-page__choices">
+      <legend>Level of the simulated runners</legend>
+      @if (myPace() !== null) {
+        <label class="race-setup-page__choice">
+          <input
+            type="radio"
+            name="level"
+            [checked]="level() === 'mine'"
+            (change)="level.set('mine')"
+          />
+          Around my pace, 5 km in {{ myPaceText() }}
+        </label>
+      }
+      @for (item of levels; track item.level) {
+        <label class="race-setup-page__choice">
+          <input
+            type="radio"
+            name="level"
+            [checked]="level() === item.level"
+            (change)="level.set(item.level)"
+          />
+          {{ item.name }}
+        </label>
+      }
+    </fieldset>
+
+    <fieldset class="race-setup-page__choices">
+      <legend>Simulated runners</legend>
+      @for (count of sizes; track count) {
+        <label class="race-setup-page__choice">
+          <input type="radio" name="size" [checked]="size() === count" (change)="size.set(count)" />
+          {{ count }}
+        </label>
+      }
+    </fieldset>
+
+    <label class="race-setup-page__choice">
       <input
-        #km
+        type="checkbox"
+        #none
+        [checked]="!simulated()"
+        (change)="simulated.set(!none.checked)"
+      />
+      No simulated runners
+    </label>
+
+    <fieldset class="race-setup-page__choices">
+      <legend>Ghosts of your runs, up to 3</legend>
+      @for (ghost of ghosts(); track ghost.id) {
+        <label class="race-setup-page__choice">
+          <input
+            type="checkbox"
+            #box
+            [checked]="chosen().includes(ghost.id)"
+            [disabled]="!ghost.covers || (chosen().length === 3 && !chosen().includes(ghost.id))"
+            (change)="choose(ghost.id, box.checked)"
+          />
+          {{ ghost.text }}
+          @if (ghost.isBest) {
+            (best at this distance)
+          } @else if (!ghost.covers) {
+            (shorter than this race)
+          }
+        </label>
+      }
+      @if (!anyGhost()) {
+        <p>No kept run covers this distance yet. Finish one, and you can race it here.</p>
+      }
+    </fieldset>
+
+    <label class="race-setup-page__field">
+      Your speed in km/h
+      <input
+        #kmh
         class="race-setup-page__input"
         inputmode="decimal"
-        [value]="own()"
-        (input)="own.set(km.value)"
+        [value]="speed()"
+        (input)="speed.set(kmh.value)"
       />
     </label>
+
+    @if (problem()) {
+      <p class="race-setup-page__problem" role="alert">{{ problem() }}</p>
+    }
+    <button trButton="start" type="button" [disabled]="!!problem()" (click)="start()">
+      Start race
+    </button>
+    <p>You control the treadmill from its console. Clip on the safety key.</p>
   }
-
-  <fieldset class="race-setup-page__choices">
-    <legend>Level of the simulated runners</legend>
-    @if (myPace() !== null) {
-      <label class="race-setup-page__choice">
-        <input
-          type="radio"
-          name="level"
-          [checked]="level() === 'mine'"
-          (change)="level.set('mine')"
-        />
-        Around my pace, 5 km in {{ myPaceText() }}
-      </label>
-    }
-    @for (item of levels; track item.level) {
-      <label class="race-setup-page__choice">
-        <input
-          type="radio"
-          name="level"
-          [checked]="level() === item.level"
-          (change)="level.set(item.level)"
-        />
-        {{ item.name }}
-      </label>
-    }
-  </fieldset>
-
-  <fieldset class="race-setup-page__choices">
-    <legend>Simulated runners</legend>
-    @for (count of sizes; track count) {
-      <label class="race-setup-page__choice">
-        <input type="radio" name="size" [checked]="size() === count" (change)="size.set(count)" />
-        {{ count }}
-      </label>
-    }
-  </fieldset>
-
-  <label class="race-setup-page__choice">
-    <input type="checkbox" #none [checked]="!simulated()" (change)="simulated.set(!none.checked)" />
-    No simulated runners
-  </label>
-
-  <fieldset class="race-setup-page__choices">
-    <legend>Ghosts of your runs, up to 3</legend>
-    @for (ghost of ghosts(); track ghost.id) {
-      <label class="race-setup-page__choice">
-        <input
-          type="checkbox"
-          #box
-          [checked]="chosen().includes(ghost.id)"
-          [disabled]="!ghost.covers || (chosen().length === 3 && !chosen().includes(ghost.id))"
-          (change)="choose(ghost.id, box.checked)"
-        />
-        {{ ghost.text }}
-        @if (ghost.isBest) {
-          (best at this distance)
-        } @else if (!ghost.covers) {
-          (shorter than this race)
-        }
-      </label>
-    }
-    @if (!anyGhost()) {
-      <p>No kept run covers this distance yet. Finish one, and you can race it here.</p>
-    }
-  </fieldset>
-
-  <label class="race-setup-page__field">
-    Your speed in km/h
-    <input
-      #kmh
-      class="race-setup-page__input"
-      inputmode="decimal"
-      [value]="speed()"
-      (input)="speed.set(kmh.value)"
-    />
-  </label>
-
-  @if (problem()) {
-    <p class="race-setup-page__problem" role="alert">{{ problem() }}</p>
-  }
-  <button trButton="start" type="button" [disabled]="!!problem()" (click)="start()">
-    Start race
-  </button>
-  <p>You control the treadmill from its console. Clip on the safety key.</p>
 </main>

@@ -11,6 +11,7 @@ const screens = [
   '/music',
   '/settings/data',
   '/privacy',
+  '/credits',
   '/help',
   '/nowhere',
 ];
