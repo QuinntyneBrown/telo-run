@@ -76,3 +76,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [020 — Export, import and delete the runner's data](020-export-import-delete.md)
 - [021 — Export, import and delete from a page](021-data-page.md)
 - [022 — Keep a weight log with a trend and a goal](022-weight-page.md)
+- [023 — Say what is stored and who controls the treadmill](023-privacy-and-help.md)

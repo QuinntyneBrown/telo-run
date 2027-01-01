@@ -1,1 +1,7 @@
 <router-outlet />
+@if (!inRun()) {
+  <footer class="app__foot">
+    <a class="app__link" routerLink="/help">Help and safety</a>
+    <a class="app__link" routerLink="/privacy">Privacy</a>
+  </footer>
+}

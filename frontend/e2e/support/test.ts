@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { BandPage } from '../pages/band.page';
 import { DataPage } from '../pages/data.page';
 import { HomePage } from '../pages/home.page';
+import { InformationPage } from '../pages/information.page';
 import { NotFoundPage } from '../pages/not-found.page';
 import { RunPage } from '../pages/run.page';
 import { WeightPage } from '../pages/weight.page';
@@ -12,6 +13,7 @@ export interface App {
   run: RunPage;
   band: BandPage;
   data: DataPage;
+  information: InformationPage;
   weight: WeightPage;
   notFound: NotFoundPage;
 }
@@ -61,6 +63,7 @@ export const test = base.extend<Fixtures>({
       run: new RunPage(page),
       band: new BandPage(page),
       data: new DataPage(page),
+      information: new InformationPage(page),
       weight: new WeightPage(page),
       notFound: new NotFoundPage(page),
     });

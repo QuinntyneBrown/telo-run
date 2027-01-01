@@ -1,0 +1,16 @@
+.privacy-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.privacy-page__links {
+  justify-self: end;
+}
+
+.privacy-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}

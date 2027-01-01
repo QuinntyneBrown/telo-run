@@ -22,6 +22,14 @@ export const routes: Routes = [
     loadComponent: () => import('./weight-page/weight-page').then((m) => m.WeightPage),
   },
   {
+    path: 'privacy',
+    loadComponent: () => import('./privacy-page/privacy-page').then((m) => m.PrivacyPage),
+  },
+  {
+    path: 'help',
+    loadComponent: () => import('./help-page/help-page').then((m) => m.HelpPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },
