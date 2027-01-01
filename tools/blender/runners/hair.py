@@ -52,6 +52,7 @@ def shells(body, skeleton, joints, spec, beard=False):
     ear = np.interp(z, [s["eye"][2] - 0.06, s["eye"][2] + 0.05], [0.073, 0.079])
     inside = np.minimum(inside, np.maximum.reduce([ear - x, s["eye"][1] + 0.045 - y, z - s["eye"][2] - 0.03]) - 0.004)
     grow = near_head & (inside > -0.030)
+    roots = np.clip((inside + 0.002) / 0.014, 0, 1) * near_head
     part = body.keep(np.flatnonzero(grow[body.tris].all(1)))
     inside = inside[part.source]
     normal = normal[part.source]
@@ -86,6 +87,7 @@ def shells(body, skeleton, joints, spec, beard=False):
     whole.normal = normal
     whole.flow = flow * (-1 if spec.get("pulled") else 1)
     whole.marks = np.stack([np.clip(longest / LONGEST, 0, 1), np.clip((inside + 0.008) / 0.03, 0, 1), np.ones(len(p)), np.ones(len(p))], 1)
+    whole.roots = roots  # for every point of the body: how thick hair grows there
     whole.cap = Part(p + normal * (longest * 0.55)[:, None], part.tris, flat, part.weights)
     whole.cap.normal = normal
     return whole

@@ -407,16 +407,22 @@ def add_hems(g, thickness=0.0032):
     to[inside] = len(part.points) + np.arange(len(inside))
     lining = part.tris[reach[part.tris].all(1)]
     a, b = rim[:, 0], rim[:, 1]
-    edge = np.concatenate([np.stack([b, a, to[a]], 1), np.stack([b, to[a], to[b]], 1)])
+    # The turned edge is lit like the cloth outside. Were it lit like the lining, sun from behind would draw a pale, ragged line.
+    turned = np.flatnonzero(on_rim)
+    over = np.full(len(part.points), -1)
+    over[turned] = len(part.points) + len(inside) + np.arange(len(turned))
+    edge = np.concatenate([np.stack([b, a, over[a]], 1), np.stack([b, over[a], over[b]], 1)])
+    facing = np.concatenate([-np.ones(len(inside)), np.ones(len(turned))])[:, None]
+    inside = np.concatenate([inside, turned])
     part.points = np.concatenate([part.points, part.points[inside] - normal[inside] * thickness])
     part.weights = np.concatenate([part.weights, part.weights[inside]])
     part.tris = np.concatenate([part.tris, edge, to[lining][:, ::-1]])
-    g.normal = np.concatenate([normal, -normal[inside]])
+    g.normal = np.concatenate([normal, normal[inside] * facing])
     g.lining = np.concatenate([np.zeros(len(normal), bool), np.ones(len(inside), bool)])
     g.source = np.concatenate([np.arange(len(normal)), inside])
     if g.shapes is not None:
         g.shapes = np.concatenate([g.shapes, g.shapes[:, inside]], 1)
-        g.shape_normals = np.concatenate([g.shape_normals, -g.shape_normals[:, inside]], 1)
+        g.shape_normals = np.concatenate([g.shape_normals, g.shape_normals[:, inside] * facing], 1)
 
 
 # The garments -------------------------------------------------------------------------------------------------------------

@@ -115,7 +115,7 @@ def hexed(colour):
     return np.array([int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 
 
-def skin(look, part, shade, size=2048):
+def skin(look, part, shade, roots, size=2048):
     """Skin: MakeHuman's photograph-based colour, toned for this runner, with pores and creases as a normal map, and sweat."""
     base = load(look["skin_path"], size)[..., :3].copy()
     tone = np.array(look.get("tone", (1, 1, 1)), np.float32)
@@ -124,6 +124,9 @@ def skin(look, part, shade, size=2048):
     base = np.clip(base * tone, 0, 1) ** look.get("gamma", 1.0)
     blotch = cloudy(size, 9, look["seed"])[..., None] - 0.5
     base = base * (1 + blotch * np.array([0.05, 0.09, 0.09]))
+    # Roots darken the scalp, or a parting shines through like a bald spot.
+    rooted = Map(part, size // 2, roots[:, None]).spread(6).values[..., 0].repeat(2, 0).repeat(2, 1)[..., None]
+    base = base * (1 - 0.82 * rooted) + hexed(look["hair"]["colour"]) * 0.9 * 0.82 * rooted
     fine = grey[..., 0]
     height = (fine - blur(fine, 9)) * 2.2 + (noise(size, 512, 3) - 0.5) * 0.035 + (noise(size, 300, 5) - 0.5) * 0.03
     normal = normal_from(height, 2.6)
@@ -217,7 +220,7 @@ def kit(look, garments, marks, shades, bib, size=1024):
         paint = paint * (1 - 0.22 * stitch[..., None]) * (1 - 0.16 * seam[..., None])
         paint = paint * (1 - 0.30 * damp[..., None])
         piping = np.clip((0.0055 - np.abs(rim)) / 0.001, 0, 1)[..., None] * (1.0 if spec.get("piping", True) else 0.0)
-        paint = paint * (1 - piping) + hexed(spec.get("edge", spec["trim"])) * piping
+        paint = paint * (1 - piping) + paint * 0.7 * piping  # a bound edge, in the cloth's own colour
         rough = 0.74 - 0.20 * damp
         lift = fold * 0.9 - seam * 1.1 - stitch * 0.5
         if g.name == "top" and bib is not None:

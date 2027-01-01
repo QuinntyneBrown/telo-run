@@ -122,14 +122,19 @@ socks = [S.sock(human, skeleton, skin, marks, s, tall) for s in ("Left", "Right"
 footwear = S.join([shoes["Left"], shoes["Right"], *socks])
 
 # Skin that lies well inside kit or shoes is not kept.
+under = np.zeros(len(skin.points))
 covered = (skin.points[:, 2] < marks["ankle"][2] + tall - 0.03) & (np.abs(skin.points[:, 0]) < 0.35)
 for i, (p, n) in enumerate(zip(skin.points, skin.normal)):
     for tree, edge, tight in covers:
         at, _, face, distance = tree.ray_cast(Vector(p) - Vector(n) * 0.002, Vector(n), 0.07)
+        if at is not None:
+            under[i] = max(under[i], min(max((edge[face] - 0.006) / 0.03, 0), 1))
         if at is not None and edge[face] > (0.03 if tight else 0.062):
             covered[i] = True
 shown = skin.keep(np.flatnonzero(~covered[skin.tris].all(1)))
 shown.normal = skin.normal[shown.source]
+# What is left under the edge of the kit sinks a little, so that no swing of an arm brings it through.
+shown.points = shown.points - shown.normal * 0.012 * under[shown.source][:, None]
 log("skin shown", len(shown.points))
 
 spec = look["hair"]
@@ -149,7 +154,7 @@ log("occlusion")
 
 bib = P.load(f"{B.LOOK}bib-{name}.png")
 pictures = dict(
-    skin=P.skin(look, shown, open_[0]), kit=P.kit(look, garments, marks, open_[1:3], bib),
+    skin=P.skin(look, shown, open_[0], np.maximum(hair.roots, beard.roots * 0.6 if beard else 0)[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
     shoe=P.shoe(look, footwear, open_[3], S.LAYOUT))
 files = {}
 for part, maps in pictures.items():

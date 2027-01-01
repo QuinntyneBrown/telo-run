@@ -83,6 +83,8 @@ export function skinMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial
   sharpen(source);
   const m = new SoftPhysicalMaterial();
   m.name = 'skin';
+  // The whole head throws its shadow, or sun from behind would reach the teeth.
+  m.shadowSide = DoubleSide;
   const colour = texture(source.map!).rgb;
   const orm = texture(source.roughnessMap!);
   m.colorNode = colour;
@@ -292,9 +294,9 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
 export function teethMaterial(source: MeshStandardMaterial): MeshStandardNodeMaterial {
   const m = new MeshStandardNodeMaterial();
   m.name = 'teeth';
-  m.colorNode = texture(source.map!).rgb.mul(0.3);
-  m.roughnessNode = float(0.3);
-  m.aoNode = float(0.5);
+  m.colorNode = texture(source.map!).rgb.mul(0.13);
+  m.roughnessNode = float(0.6);
+  m.aoNode = float(0.3);
   return m;
 }
 
