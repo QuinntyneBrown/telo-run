@@ -4,16 +4,48 @@ Each design round, scored with the [rubric](../research/design-benchmark.md#rubr
 design. The target is at least 90, with no line below 80% of its points. A round that adds clutter has failed,
 whatever its score.
 
+**Best so far: round 1.**
+
 | Round | Date | Score | Lines below 80% | Design | Pictures |
 | --- | --- | --: | --- | --- | --- |
-| [0, the baseline](#round-0-the-baseline) | 31 December 2026 | **80** | Logo, wordmark | [Round 0 · Baseline](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kxYf62tCnztoeJCZ9FkiQ5) | [Frames](round-0/frames/), [states](round-0/states.md) |
+| [1, Straight In](#round-1-straight-in) | 31 December 2026 | **79**, against 71 for round 0 from the same reviewer | Logo, wordmark, accessibility | [Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8) | [Record](round-01.md), [frames](round-1/frames/) |
+| [0, the baseline](#round-0-the-baseline) | 31 December 2026 | **80**, from an earlier reviewer | Logo, wordmark | [Round 0 · Baseline](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kxYf62tCnztoeJCZ9FkiQ5) | [Frames](round-0/frames/), [states](round-0/states.md) |
 
 For comparison, the best apps in the benchmark are Flighty and Gentler Streak, both with 79. Zwift, the closest product,
 has 62.
 
+**Reviewers differ, so compare scores only within one review.** Round 0 got 80 from one reviewer and 71 from the next. Every
+round is therefore scored beside the best version so far.
+
+## Round 1: Straight In
+
+Round 1 rethinks the main journey. One press starts a first run at 5, 8 or 10 km/h, and one press races it again. The course
+has 73% of a tablet instead of 57%, and nothing covers a runner there. It beats round 0 by 8 points, is level with Flighty and
+is 17 ahead of Zwift. **It is not ten times better yet.** The [record of round 1](round-01.md) has the weaknesses, changes, step
+counts, checks, faults and next steps.
+
+![The race screen of round 1](round-1/frames/race.jpg)
+
+| Line | Most | Flighty | Round 0, same reviewer | Round 1 | Why |
+| --- | --: | --: | --: | --: | --- |
+| First value | 10 | 8 | 8 | **9** | One press starts a run at 5, 8 or 10 km/h ([first visit](round-1/frames/home-first-visit.jpg)) |
+| Coming back | 10 | 9 | 8 | **9** | One press, and Home says what it will start. Racing a run again takes one press instead of four ([home](round-1/frames/home.jpg)) |
+| Use while live | 10 | 9 | 7 | **8** | Place, gap and figures in one band, and the course has 73% of a tablet. No runner has tried it ([race](round-1/frames/race.jpg)) |
+| Trust and recovery | 5 | 4 | 4 | **4** | Faults are clear and the race goes on ([band lost](round-1/frames/band-lost.jpg)) |
+| Hierarchy | 10 | 9 | 7 | **8** | One clear focus on Home, countdown and finish ([countdown](round-1/frames/countdown.jpg)) |
+| Typography | 5 | 4 | 4 | **4** | Strong figures. Secondary labels are small across a room ([TV](round-1/frames/race-tv.jpg)) |
+| Colour | 5 | 4 | 3 | **4** | Pink means you, and rivals match their dots ([field](round-1/frames/field.jpg)) |
+| Layout and navigation | 5 | 4 | 4 | **4** | Change opens in place, but Race setup repeats it ([change](round-1/frames/home-change.jpg)) |
+| Motion and imagery | 5 | 5 | 4 | **4** | Better runners and finish. Still pictures ([finish](round-1/frames/finish.jpg)) |
+| Logo | 10 | 7 | 6 | **7** | Clear at 16 pixels, but it can look like a flask ([brand sheet](round-1/frames/logo-and-wordmark.jpg)) |
+| Wordmark | 10 | 6 | 6 | **7** | Every letter reads. The heavy T looks detached ([brand sheet](round-1/frames/logo-and-wordmark.jpg)) |
+| Accessibility | 10 | 5 | 7 | **7** | Automated, keyboard and focus checks pass. No screen reader or real user |
+| Originality | 5 | 5 | 3 | **4** | The course's edge is also the progress line and the brand ([race](round-1/frames/race.jpg)) |
+| **Total** | **100** | **79** | **71** | **79** | Allow about five points either way |
+
 ## Round 0: the baseline
 
-Round 0 scores one point more than the best app, which is within the margin of error. **It is not ten times better
+Its first reviewer gave round 0 one point more than the best app, which is within the margin of error. **It is not ten times better
 yet**, and it misses the target by 10 points.
 
 ![The race screen of round 0](round-0/frames/race.jpg)
@@ -118,5 +150,6 @@ Most valuable first. None may add clutter.
 
 1. Work on a copy of the previous round and of its shared files. Never change an earlier round: round 0's are frozen in
    `shared/round-0/`.
-2. Ask a reviewer who did not make the design to score every line from pictures, with a reason for each.
+2. Ask a reviewer who did not make the design to score every line from pictures, with a reason for each. Show them the new round
+   and the best so far together, without saying which is which. Check that no picture names its round.
 3. Add a row at the top of this page and a section like the one above. Keep a score that went down.

@@ -6,6 +6,7 @@ Assets for design round 1, "Straight In". The designs are indexed in [designs.md
 | Folder | Contents | Source and licence |
 | --- | --- | --- |
 | [brand/](brand/) | Logo, wordmark and app icon as SVG. `logo-small.svg` is a separate drawing for 20 pixels and below | Drawn for this project. MIT, like the repository |
+| [frames/](frames/) | Pictures of the finished screens, taken from the built design | Drawn for this project, like the rest |
 | [art/](art/) | 45 still pictures of a coastal path, used behind the screens: 15 scenes in three shapes, and the script that draws them | Made for this project with Blender 5.3, as described below. MIT, like the repository |
 
 **The place in the pictures is invented.** The real course has not been chosen yet
@@ -20,6 +21,7 @@ runners and the space the interface needs. They are not a sample of the app's re
 - **Pink is only you** and the finish. The flowers beside the path are white.
 - **Every gap is taken from the race's numbers.** Mateo is 4.2 seconds ahead, so Mateo is drawn 12 metres ahead.
 - **You stand right of the middle,** so messages and panels open on the left without covering a runner.
+  On Home you are on the left, because nothing opens there.
 
 Each scene is drawn in three shapes: `<name>.jpg` for tablets, `<name>-wide.jpg` for TVs, laptops and phones held
 sideways, and `<name>-tall.jpg` for upright screens.

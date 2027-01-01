@@ -7,10 +7,10 @@ The Telo Run designs live in one Magic Patterns file:
 Use this file for all Telo Run design work. Its links use permanent IDs. Opening them requires signing in to a
 Magic Patterns account that has access. The pictures in this repository need no account.
 
-The current design is **round 0**, the first. Its score and the gaps to close next are on the
-[scoreboard](design-rounds/scoreboard.md).
+The current design is **round 1, Straight In**, the best so far. Its [record](design-rounds/round-01.md) has the changes,
+checks, faults and next steps. Every round is on the [scoreboard](design-rounds/scoreboard.md).
 
-![The race screen: third of eight on a coastal path, 4.2 seconds behind Mateo](design-rounds/round-0/frames/race.jpg)
+![The race screen: third of 8 on a coastal path, 4.2 seconds behind Mateo](design-rounds/round-1/frames/race.jpg)
 
 ## The owner's direction
 
@@ -21,6 +21,45 @@ Weight and the light colours changed in round 0 itself. Do not restore the earli
 
 The runner and the camera shots to reach or beat are in [runner and cameras](design-rounds/runner-and-cameras/README.md),
 and on the page "Runner and Cameras" in Magic Patterns.
+
+## Round 1: the current design
+
+**One line.** Above it is the course. Below it is everything that is yours. **Pink is you.** One press starts a run, and one
+press races it again. Its files are in `shared/round-1/`. Later rounds copy them and leave these unchanged.
+
+| Frame | Kind | Contents |
+| --- | --- | --- |
+| [Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8) | Page | The main journey, panels, every screen, and other sizes and themes |
+| [Round 1 · Every state](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=q4SRM8c53UtWNB2mxkY2Rq) | Page | 90 states of Home, Run, Results and Race setup |
+| [Telo Run App · Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ctWciEjojajFyE8dNpDuw4) | Design | The clickable app: 13 screens, 209 states, day and night |
+| [Brand and System · Round 1](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=umH9RmQ4YZSP6MxFZcr49D) | Design | [Logo and wordmark](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kgNqmYtNcrK2TNa65AkMB4), [design system](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=cx3fSpgijSVeVX1b53Ak8P) |
+
+| Screen | States | Pictures |
+| --- | --: | --- |
+| [Home](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ekTWpGTfWcYoahkPeSk1K6) | 19 | [home](design-rounds/round-1/frames/home.jpg), [home first visit](design-rounds/round-1/frames/home-first-visit.jpg), [home change](design-rounds/round-1/frames/home-change.jpg), [home night](design-rounds/round-1/frames/home-night.jpg), [home tv](design-rounds/round-1/frames/home-tv.jpg), [tablet upright home](design-rounds/round-1/frames/tablet-upright-home.jpg), [phone home](design-rounds/round-1/frames/phone-home.jpg), [phone first visit](design-rounds/round-1/frames/phone-first-visit.jpg), [phone change](design-rounds/round-1/frames/phone-change.jpg), [phone home night](design-rounds/round-1/frames/phone-home-night.jpg), [phone sideways home](design-rounds/round-1/frames/phone-sideways-home.jpg) |
+| [Race setup](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=f1bNWKzjPLsqHJjhMgx27Z) | 11 | [race setup](design-rounds/round-1/frames/race-setup.jpg), [setup distance](design-rounds/round-1/frames/setup-distance.jpg) |
+| [Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=sCFcWi8ngqR7rUSg1JPsSa) | 45 | [countdown](design-rounds/round-1/frames/countdown.jpg), [race](design-rounds/round-1/frames/race.jpg), [race ghost](design-rounds/round-1/frames/race-ghost.jpg), [final stretch](design-rounds/round-1/frames/final-stretch.jpg), [finish](design-rounds/round-1/frames/finish.jpg), [free run](design-rounds/round-1/frames/free-run.jpg), [paused](design-rounds/round-1/frames/paused.jpg), [speed](design-rounds/round-1/frames/speed.jpg), [more](design-rounds/round-1/frames/more.jpg), [field](design-rounds/round-1/frames/field.jpg), [cameras](design-rounds/round-1/frames/cameras.jpg), [source](design-rounds/round-1/frames/source.jpg), [band lost](design-rounds/round-1/frames/band-lost.jpg), [shot side](design-rounds/round-1/frames/shot-side.jpg), [shot front](design-rounds/round-1/frames/shot-front.jpg), [shot duel](design-rounds/round-1/frames/shot-duel.jpg), [shot ground](design-rounds/round-1/frames/shot-ground.jpg), [shot sky](design-rounds/round-1/frames/shot-sky.jpg), [race tv](design-rounds/round-1/frames/race-tv.jpg), [final stretch tv](design-rounds/round-1/frames/final-stretch-tv.jpg), [finish tv](design-rounds/round-1/frames/finish-tv.jpg), [tablet upright race](design-rounds/round-1/frames/tablet-upright-race.jpg), [countdown night](design-rounds/round-1/frames/countdown-night.jpg), [race night](design-rounds/round-1/frames/race-night.jpg), [finish night](design-rounds/round-1/frames/finish-night.jpg), [phone countdown](design-rounds/round-1/frames/phone-countdown.jpg), [phone race](design-rounds/round-1/frames/phone-race.jpg), [phone race night](design-rounds/round-1/frames/phone-race-night.jpg), [phone more](design-rounds/round-1/frames/phone-more.jpg), [phone finish](design-rounds/round-1/frames/phone-finish.jpg), [phone sideways race](design-rounds/round-1/frames/phone-sideways-race.jpg), [phone sideways more](design-rounds/round-1/frames/phone-sideways-more.jpg), [phone sideways band lost](design-rounds/round-1/frames/phone-sideways-band-lost.jpg) |
+| [Results](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=cN2b31JdiKyxxJVpfuqDdY) | 15 | [results](design-rounds/round-1/frames/results.jpg), [phone results](design-rounds/round-1/frames/phone-results.jpg) |
+| [Progress](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=hFX5MegMwu1PeLxjzqvmXA) | 9 | [progress](design-rounds/round-1/frames/progress.jpg), [progress night](design-rounds/round-1/frames/progress-night.jpg) |
+| [Runs and bests](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kHzCFpt2nKv9gMTNx93NkS) | 9 | [runs](design-rounds/round-1/frames/runs.jpg) |
+| [Weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=f4kkkFZC3SbXRPj6Z6ZCri) | 16 | [weight](design-rounds/round-1/frames/weight.jpg), [phone weight](design-rounds/round-1/frames/phone-weight.jpg) |
+| [Music](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=htPu7G6QSxfivCccZZZtUX) | 21 | [music](design-rounds/round-1/frames/music.jpg) |
+| [Band](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=e2WeaCVWFPefr4vp8DSv6A) | 23 | [band](design-rounds/round-1/frames/band.jpg) |
+| [Settings](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=h8uvCkFBQFftqWDL2yRwWJ) | 26 | [settings](design-rounds/round-1/frames/settings.jpg) |
+| [Safety and help](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=dSKDR71Z9vaNKMsLnfjzSy) | 8 | In Magic Patterns |
+| [Privacy](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=actWWL5wQypEyAH4wzUxdb) | 1 | In Magic Patterns |
+| [Problems](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=pC3YHLpPcRadmCMfhX7rV5) | 6 | In Magic Patterns |
+
+Round 1 adds six states: `countdown-8` and `countdown-ghost` in Run, and `change`, `change-new`, `change-ghost` and `change-free`
+in Home. Home's `no-speed` is gone, because every start carries its speed. Brand files: [logo](design-rounds/round-1/brand/logo.svg),
+[small logo](design-rounds/round-1/brand/logo-small.svg), [wordmark](design-rounds/round-1/brand/wordmark.svg),
+[app icon](design-rounds/round-1/brand/app-icon.svg). [Assets and sources](design-rounds/round-1/README.md).
+
+Four requirements would change if this design is built. They are
+[listed for approval](design-rounds/round-01.md#requirements-this-design-would-change).
+
+**The rest of this page describes round 0.** Its states and its audit against the brief still hold for the screens that
+round 1 did not rethink.
 
 ## Round 0 is the baseline
 
