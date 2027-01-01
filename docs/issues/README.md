@@ -78,3 +78,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [022 — Keep a weight log with a trend and a goal](022-weight-page.md)
 - [023 — Say what is stored and who controls the treadmill](023-privacy-and-help.md)
 - [024 — Work offline, and offer updates](024-offline-and-updates.md)
+- [025 — Build the playlist](025-playlist-page.md)

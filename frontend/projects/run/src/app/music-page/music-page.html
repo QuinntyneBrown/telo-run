@@ -1,0 +1,90 @@
+<main class="music-page">
+  <nav class="music-page__links"><a trButton routerLink="/">Home</a></nav>
+  <h1 class="music-page__title">Music</h1>
+
+  <form class="music-page__form" (submit)="$event.preventDefault(); add(link, name)">
+    <label class="music-page__field">
+      YouTube link
+      <input #link class="music-page__input" inputmode="url" autocomplete="off" />
+    </label>
+    <label class="music-page__field">
+      Name (optional)
+      <input #name class="music-page__input" autocomplete="off" [maxLength]="longestName" />
+    </label>
+    <button trButton="main" type="submit">Add</button>
+  </form>
+
+  <p role="status">{{ status() }}</p>
+  @if (problem()) {
+    <p class="music-page__problem" role="alert">{{ problem() }}</p>
+  }
+  @if (removed(); as gone) {
+    <p>
+      Removed “{{ gone.entry.name }}”.
+      <button trButton type="button" (click)="undo()">Undo</button>
+    </p>
+  }
+
+  <ol class="music-page__list" aria-label="Playlist">
+    @for (entry of entries(); track entry.id; let first = $first, last = $last) {
+      <li
+        class="music-page__entry"
+        draggable="true"
+        (dragstart)="drag($event, entry.id)"
+        (dragover)="$event.preventDefault()"
+        (drop)="drop($event, entry.id)"
+      >
+        @if (renaming() === entry.id) {
+          <label class="music-page__field">
+            New name
+            <input #next class="music-page__input" [value]="entry.name" [maxLength]="longestName" />
+          </label>
+          <button trButton="main" type="button" (click)="rename(entry.id, next.value)">
+            Save name
+          </button>
+        } @else {
+          <span class="music-page__name">{{ entry.name }}</span>
+          <button
+            trButton
+            type="button"
+            [attr.aria-label]="'Rename ' + entry.name"
+            (click)="renaming.set(entry.id)"
+          >
+            Rename
+          </button>
+        }
+        <button
+          trButton
+          type="button"
+          [attr.aria-label]="'Move up ' + entry.name"
+          [disabled]="first"
+          (click)="move(entry.id, -1)"
+        >
+          Up
+        </button>
+        <button
+          trButton
+          type="button"
+          [attr.aria-label]="'Move down ' + entry.name"
+          [disabled]="last"
+          (click)="move(entry.id, 1)"
+        >
+          Down
+        </button>
+        <button
+          trButton
+          type="button"
+          [attr.aria-label]="'Remove ' + entry.name"
+          (click)="remove(entry.id)"
+        >
+          Remove
+        </button>
+      </li>
+    }
+  </ol>
+
+  @if (loaded() && entries().length === 0) {
+    <p>Paste a YouTube link above to add it.</p>
+    <button trButton type="button" (click)="restoreFirst()">Restore the first two</button>
+  }
+</main>

@@ -1,0 +1,63 @@
+.music-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.music-page__links {
+  justify-self: end;
+}
+
+.music-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}
+
+.music-page__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.music-page__field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.music-page__input {
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}
+
+.music-page__problem {
+  font-weight: var(--weight-strong);
+}
+
+.music-page__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.music-page__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: var(--stroke) solid var(--line);
+  cursor: grab;
+}
+
+.music-page__name {
+  flex: 1 1 var(--column);
+  overflow-wrap: anywhere;
+}
