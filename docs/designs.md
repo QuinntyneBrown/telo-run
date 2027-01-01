@@ -12,6 +12,9 @@ checks, faults and next steps. Every round is on the [scoreboard](design-rounds/
 
 ![The race screen: third of 8 on a coastal path, 4.2 seconds behind Mateo](design-rounds/round-1/frames/race.jpg)
 
+**Round 2, Full Tilt, is unfinished and has no score.** Its new logo and wordmark beat round 1's in a blind comparison. Its
+[record](design-rounds/round-02.md) says what is finished, what is partial, and where its frames are.
+
 ## The owner's direction
 
 **31 December 2026:** simple, pure white, no beige, no filler, no needless captions, and a far more

@@ -4,10 +4,12 @@ Each design round, scored with the [rubric](../research/design-benchmark.md#rubr
 design. The target is at least 90, with no line below 80% of its points. A round that adds clutter has failed,
 whatever its score.
 
-**Best so far: round 1.**
+**Best score so far: round 1.** Round 2 ended early, when the owner ended the design phase, and has no score. In a blind comparison, its
+logo and wordmark beat round 1's.
 
 | Round | Date | Score | Lines below 80% | Design | Pictures |
 | --- | --- | --: | --- | --- | --- |
+| [2, Full Tilt](round-02.md) | 1 January 2027 | **Not scored** | Not scored | [Round 2 · Full Tilt](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kQvRCS1hsuDiFVv57E6JWx) | [Record](round-02.md), [frames](round-2/frames/) |
 | [1, Straight In](#round-1-straight-in) | 31 December 2026 | **83**, against 75 for round 0 from the same reviewer. An earlier review gave 79 against 71 | Logo, wordmark | [Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8) | [Record](round-01.md), [frames](round-1/frames/) |
 | [0, the baseline](#round-0-the-baseline) | 31 December 2026 | **80**, from an earlier reviewer | Logo, wordmark | [Round 0 · Baseline](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kxYf62tCnztoeJCZ9FkiQ5) | [Frames](round-0/frames/), [states](round-0/states.md) |
 
