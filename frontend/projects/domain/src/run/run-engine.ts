@@ -1,6 +1,11 @@
 import type { Body } from '../calories/body';
 import { CalorieCounter } from '../calories/calorie-counter';
 import type { HeartRateView } from '../heart-rate/heart-rate-view';
+import type { FieldRunner } from '../racing/create-field';
+import type { FigureState, RaceFrame } from '../racing/race-frame';
+import { defaultLook } from '../racing/runner-look';
+import { SettledOrder } from '../racing/settled-order';
+import { standings, type Standing } from '../racing/standings';
 import { RunTrack } from './run-track';
 import { limitSpeed, paceSeconds, stepIncline } from './speed-rules';
 
@@ -11,6 +16,8 @@ export interface RunSetup {
   /** The race distance. Null is a free run. */
   distanceM: number | null;
   speedKmh: number;
+  /** Empty for a run alone. */
+  field: readonly FieldRunner[];
   /** Null: no weight is known, so calories are not either. */
   body: Body | null;
   /** The year of the run, for the age in the calorie estimate. */
@@ -31,6 +38,8 @@ export interface RunSnapshot {
   paceSeconds: number | null;
   averagePaceSeconds: number | null;
   kcal: number | null;
+  /** Everyone in order, worked out again once a second. */
+  standings: readonly Standing[];
 }
 
 const COUNTDOWN_MS = 5000;
@@ -52,6 +61,8 @@ export class RunEngine {
   private heartRate: HeartRateView = { kind: 'none', reason: 'notConnected' };
   private readonly track: RunTrack;
   private readonly calories: CalorieCounter;
+  private readonly order = new SettledOrder();
+  private shown: { key: string; standings: readonly Standing[] } = { key: '', standings: [] };
 
   constructor(private readonly setup: RunSetup) {
     this.speedKmh = limitSpeed(setup.speedKmh);
@@ -140,7 +151,56 @@ export class RunEngine {
       paceSeconds: paceSeconds(this.speedKmh),
       averagePaceSeconds: distanceM > 0 ? this.runningMs / distanceM : null,
       kcal: this.calories.kcal,
+      standings: this.places(),
     };
+  }
+
+  /** Where every figure is. During the countdown all run up to the line, and they cross it together at zero. */
+  frame(at: number): RaceFrame {
+    this.advance(at);
+    const moving = this.state === 'countdown' || this.state === 'running';
+    const runUp = this.state === 'countdown' ? (this.zeroAt - this.at) / 1000 : 0;
+    const before = this.state === 'ready' ? COUNTDOWN_MS / 1000 : runUp;
+    const seconds = this.runningMs / 1000;
+    const figure = (
+      speedKmh: number,
+      metres: number,
+    ): Pick<FigureState, 'metres' | 'speedKmh'> => ({
+      metres: metres - (before * speedKmh) / 3.6,
+      speedKmh: moving ? speedKmh : 0,
+    });
+    return {
+      state: this.state,
+      runningMs: this.runningMs,
+      raceMetres: this.setup.distanceM,
+      you: {
+        ...figure(this.speedKmh, this.distanceM()),
+        id: 'you',
+        name: 'You',
+        lane: 0,
+        look: defaultLook,
+        ghost: false,
+      },
+      others: this.setup.field.map(({ id, name, look, plan }, index) => ({
+        ...figure(plan.speedAt(seconds) * 3.6, plan.distanceAt(seconds)),
+        id,
+        name,
+        lane: index % 2 ? (index + 1) / 2 : -(index / 2 + 1),
+        look,
+        ghost: false,
+      })),
+    };
+  }
+
+  private places(): readonly Standing[] {
+    const seconds = this.runningMs / 1000;
+    const key = `${Math.floor(seconds)} ${this.over()}`;
+    if (key !== this.shown.key) {
+      const { field, distanceM } = this.setup;
+      const order = standings(seconds, this.track, field, distanceM);
+      this.shown = { key, standings: this.order.settle(seconds, order) };
+    }
+    return this.shown.standings;
   }
 
   private distanceM(): number {

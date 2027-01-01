@@ -104,9 +104,8 @@ interface RunRepository {
 }
 
 interface CourseScene {
-  open(host: HTMLElement, course: Course, options: SceneOptions): Promise<OpenResult>;
+  open(host: HTMLElement): Promise<boolean>;   // false: this device cannot draw it
   show(frame: RaceFrame): void;
-  setCamera(view: CameraView): void;
   close(): void;
 }
 
@@ -119,6 +118,8 @@ interface MusicPlayer {
   close(): void;
 }
 ```
+
+`CourseScene` gains the choice of a camera and of quality with the designs that need them.
 
 `Band` has exactly two implementations, `SimulatedBand` and `FitProBand` (L2-019). A standard
 monitor uses a separate interface, `HeartRateMonitor`, so it never counts as a third band.

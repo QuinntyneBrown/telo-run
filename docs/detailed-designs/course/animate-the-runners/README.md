@@ -76,8 +76,18 @@ A step covers `speed ÷ cadence`. Each action is baked at one step length and sc
 
 ```ts
 interface RunnerLook { body: 0|1|2|3; skin: 0|1|2|3|4|5; hair: 0|1|2|3|4|5; kit: 0|1|2|3|4|5|6|7; }
-interface FigureState { place: CoursePlace; speedKmh: number; phase: number; look: RunnerLook; ghost: boolean; }
+interface FigureState {
+  id: string; name: string;
+  metres: number;      // from the start line, below 0 during the run-up
+  lane: number;        // 0 is the runner's own, others beside it, never changed in a race
+  speedKmh: number;    // 0 while the run is held
+  look: RunnerLook; ghost: boolean;
+}
 ```
+
+`domain` gives metres and a lane. `world` holds the course, so it works out the place from them with `positionAt()`. The stride
+follows the metres a figure moves, not a clock, so that no foot slides. Kit 0 is pink and only the runner wears it. The field
+wears kits 1 to 7.
 
 Four bodies, six skin tones, six hair styles and eight kits give 1,152 looks. The runner's own look is in
 `settings`. Height comes from the profile, or 175 cm.

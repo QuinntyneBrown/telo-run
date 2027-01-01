@@ -35,7 +35,8 @@ Local terms:
    to +5 %.
 3. Three slow waves with seeded lengths of 20 to 180 seconds add up to ±3 %. A small seeded step each
    second adds up to ±0.5 %.
-4. The first 10 seconds rise from standing. In the last 400 m a finisher may add up to 10 % more.
+4. The plan begins at race speed, because the start is moving: everyone already runs when they cross the line (L2-046). In the
+   last 400 m a finisher may add up to 10 % more.
 5. A limiter holds each change within 0.3 m/s a second and each speed within 15 % of the average outside
    the last 400 m.
 6. The table is scaled in time so the finish falls on the target within 2 %, and the limits are checked
@@ -48,10 +49,11 @@ adds the next 10 minutes of the table when needed.
 
 ```ts
 interface FieldRunner {
-  id: number; name: string; look: RunnerLook; style: PacingStyle;
+  id: string; name: string; look: RunnerLook; style: PacingStyle;
   targetSeconds: number; plan: PacePlan;
 }
-createField(plan: RunPlan, seed: number, limits?: PaceLimits): readonly FieldRunner[];
+createField(distanceM: number, field: { size: FieldSize; level: Level }, seed: number): readonly FieldRunner[];
+createPacePlan({ distanceM, targetSeconds, style, seed, limits? }): PacePlan;
 interface PaceLimits { changePerSecond: number; partOfAverage: number; }    // 0.3 m/s and 0.15 unless given
 ```
 A `PacePlan` also holds `redraws`, from 0 to 20, and `fellBack`. `domain` cannot log, so `RunSession` reads

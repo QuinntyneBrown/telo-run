@@ -45,11 +45,14 @@ settled within 5 seconds.
 
 ```ts
 interface RaceFrame {
-  at: number; state: RunState;
+  state: RunState; runningMs: number;
+  raceMetres: number | null;
   you: FigureState; others: readonly FigureState[];
-  raceMetres: number | null; events: readonly RaceEvent[];
 }
 ```
+
+`RunEngine.frame(at)` gives the frame for any moment, so a scene can ask for one at each animation frame. Race events join it with
+[the race moments](../../racing/build-the-race-moments/README.md).
 
 The same frame feeds both views, so places and gaps cannot differ between them. The view choice is stored
 only when the runner picks it in settings.

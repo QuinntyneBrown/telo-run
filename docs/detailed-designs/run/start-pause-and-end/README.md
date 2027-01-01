@@ -28,23 +28,28 @@ Local terms:
 | --- | --- | --- |
 | `ready` | start | `countdown` |
 | `countdown` | cancel, speed | `ready`, or `running` at zero |
-| `running` | pause, end, speed, incline | `paused`, `finished` at the distance, `ended` |
+| `running` | pause, end, speed, incline, heart rate | `paused`, `finished` at the distance, `ended` |
 | `paused` | resume, end, speed | `resuming`, `ended` |
-| `resuming` | pause, speed | `paused`, or `running` at zero |
+| `resuming` | pause, end, speed | `paused`, `ended`, or `running` at zero |
 | `finished`, `ended` | nothing | end states |
 
-A command that a state does not accept is ignored and logged. It never throws.
+A command that a state does not accept is ignored. It never throws.
 
 ### Interfaces and data
 
 ```ts
 class RunEngine {
-  constructor(plan: RunPlan, course: CourseData, field: readonly PacePlan[]);
-  start(at: number): void;      pause(at: number): void;    resume(at: number): void;
-  end(at: number): void;        advance(at: number): readonly RunEvent[];
-  snapshot(at: number): RunSnapshot;
+  constructor(setup: { distanceM: number | null; speedKmh: number; field: readonly FieldRunner[];
+                       body: Body | null; year: number });
+  start(at: number): boolean;   cancel(at: number): boolean;   pause(at: number): boolean;
+  resume(at: number): boolean;  end(at: number): boolean;      setSpeed(at: number, kmh: number): boolean;
+  setIncline(at: number, percent: number): boolean;            setHeartRate(at: number, view: HeartRateView): void;
+  advance(at: number): void;    snapshot(at: number): RunSnapshot;   frame(at: number): RaceFrame;
 }
 ```
+
+A command answers `false` when the state does not accept it. Run events, such as a pass or a split, are added with
+[the race moments](../../racing/build-the-race-moments/README.md).
 
 The countdown length is 5 seconds (A-05). Running time counts only `running`. Paused time counts
 `paused` and `resuming`. A run shorter than 60 seconds or 100 m asks before it is kept. `RunSession.end()`

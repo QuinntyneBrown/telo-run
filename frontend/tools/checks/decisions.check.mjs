@@ -11,6 +11,7 @@ const built = [
   'workspace-and-allowed-imports',
   'one-engine-fed-by-commands',
   'calorie-equations-and-their-order',
+  'how-simulated-runners-pace',
 ];
 
 test('choices are recorded', () => {
