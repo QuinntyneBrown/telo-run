@@ -78,6 +78,7 @@ export class RunPage {
   protected readonly asking = signal(false);
   protected readonly showsField = signal(false);
   protected readonly showsMusic = signal(false);
+  protected readonly toldOfSleep = signal(false);
   protected readonly showsSources = signal(false);
   protected readonly noCourse = signal(false);
   /** Each try makes a new scene. */

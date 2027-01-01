@@ -22,6 +22,8 @@ import { UnfinishedRun, type SavedRun } from './unfinished-run';
 
 const TICK_MS = 500;
 const SAVE_MS = 5000;
+/** A pause this long lets the screen sleep (L2-095). */
+const SLEEP_AFTER_MS = 10 * 60_000;
 
 /** Owns the engine of one run screen. It gives each command the time, and publishes what the engine answers. */
 @Injectable()
@@ -43,6 +45,7 @@ export class RunSession implements OnDestroy {
   private startedAt = '';
   private kept = false;
   private release: Release = () => undefined;
+  private pausedAt: number | null = null;
 
   private readonly view = signal(this.read());
   readonly snapshot = computed(() => this.view().snapshot);
@@ -56,10 +59,21 @@ export class RunSession implements OnDestroy {
 
   constructor() {
     this.lock.hold();
-    void this.awake?.hold();
     const { recovered } = this.plan;
     if (recovered) this.restore(recovered);
     else this.begin();
+  }
+
+  /** This device cannot be kept from turning its screen off. */
+  readonly maySleep = computed(() => this.awake?.state() === 'unavailable');
+
+  private keepAwake(state: string): void {
+    const now = this.clock.now();
+    this.pausedAt = state === 'paused' ? (this.pausedAt ?? now) : null;
+    const over = state === 'finished' || state === 'ended';
+    const longPause = this.pausedAt !== null && now - this.pausedAt >= SLEEP_AFTER_MS;
+    // Both are safe to repeat: a lock that is held or let go stays so.
+    void (over || longPause ? this.awake?.release() : this.awake?.hold());
   }
 
   pause(): void {
@@ -194,6 +208,7 @@ export class RunSession implements OnDestroy {
     const view = this.read();
     this.view.set(view);
     const { state, speedKmh, inclinePercent } = view.snapshot;
+    this.keepAwake(state);
     if (state === 'running') this.effort.set(speedKmh, inclinePercent);
     else this.effort.rest();
     if (state !== 'countdown') this.recorder.note(view.snapshot, this.monitor.heartRate());

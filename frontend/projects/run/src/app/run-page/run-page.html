@@ -10,6 +10,15 @@
         This run cannot be saved as you go. Storage may be full.
       </p>
     }
+    @if (session.maySleep() && !toldOfSleep() && !over()) {
+      <div class="run-page__no-course">
+        <p>
+          This device may turn the screen off. Turn off automatic screen lock in its settings for
+          your runs.
+        </p>
+        <button trButton type="button" (click)="toldOfSleep.set(true)">Dismiss</button>
+      </div>
+    }
     @if (noCourse() && !over()) {
       <div class="run-page__no-course">
         <p>The course cannot be drawn on this device. Your run is not affected.</p>
