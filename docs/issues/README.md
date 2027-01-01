@@ -62,3 +62,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [006 — Work out weight trend, change and body measures](006-weight-and-body-measure-rules.md)
 - [007 — Decide what counts as a live heart rate, and the band rules](007-heart-rate-and-band-rules.md)
 - [008 — Replay recorded runs, find best efforts and correct distance](008-ghost-replay-best-efforts-and-correction.md)
+- [009 — Work out progress over time](009-progress-series.md)
