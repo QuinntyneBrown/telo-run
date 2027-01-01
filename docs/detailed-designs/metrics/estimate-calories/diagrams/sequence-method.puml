@@ -1,0 +1,29 @@
+@startuml
+title UML sequence behaviour — The method changes during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "CalorieCounter" as counter
+  participant "calorieMethod" as method
+  participant "Equations" as eq
+end box
+actor Runner as r
+session -> counter : add(10 km/h, 0 %, 150 bpm measured, 1 min)
+counter -> method : Weight, age, sex, live and at least 90 bpm
+method --> counter : heartRate
+counter -> eq : heartRateRate(150)
+eq --> counter : 14.70 kcal a minute
+session -> counter : add(10 km/h, 0 %, signal lost, 1 min)
+counter -> method : No live heart rate
+method --> counter : acsm (L2-030 AC3)
+counter -> eq : acsmRate
+eq --> counter : 12.89 kcal a minute
+counter --> session : 27.6 kcal, both counted
+session --> r : "28 estimated"
+@enduml

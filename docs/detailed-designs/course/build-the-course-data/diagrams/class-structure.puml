@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Build the course data
+class Course {
+  +version: 1
+  +name: string
+  +country: string
+  +lapMetres: number
+  +climbMetres: number
+  +attribution: string
+}
+class CoursePoint {
+  +d: number
+  +x: number
+  +y: number
+  +z: number
+}
+class CourseSection {
+  +from: number
+  +to: number
+  +name: string
+  +file: string
+}
+class CoursePlace {
+  +lap: number
+  +d: number
+  +x: number
+  +y: number
+  +z: number
+  +heading: number
+  +gradientPercent: number
+}
+class CourseRules <<functions>> {
+  +checkCourse(json): CourseCheck
+  +positionAt(course, distanceM): CoursePlace
+  +climbTo(course, distanceM): number
+}
+interface CourseRepository {
+  +load(): Promise<LoadedCourse>
+}
+Course "1" *-- "2..*" CoursePoint
+Course "1" *-- "1..*" CourseSection
+CourseRules ..> Course
+CourseRules --> CoursePlace
+CourseRepository --> Course
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Race a simulated field
+Container_Boundary(b_domain, "domain library") {
+  Component(field, "createField", "Function", "Runners of a race")
+  Component(plan, "createPacePlan", "Function", "Distance at each second")
+  Component(rnd, "SeededRandom", "Class", "Repeatable numbers")
+  Component(names, "fieldNames", "Constants", "Invented names")
+  Component(engine, "RunEngine", "State machine", "Reads plans at the race time")
+}
+Container_Boundary(b_components, "components library") {
+  Component(stand, "Standings", "Angular component", "Rows with label and shape")
+}
+Container_Boundary(b_world, "world library") {
+  Component(crowd, "RunnerCrowd", "Three.js", "Figures of the field")
+}
+Rel(field, plan, "Builds each plan with")
+Rel(field, rnd, "Draws from")
+Rel(plan, rnd, "Draws from")
+Rel(field, names, "Picks from")
+Rel(engine, field, "Holds")
+Rel(stand, engine, "Shows places from")
+Rel(crowd, engine, "Places figures from")
+@enduml

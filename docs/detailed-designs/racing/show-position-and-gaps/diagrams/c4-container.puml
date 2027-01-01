@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Show position and gaps
+Person(runner, "Runner", "Glances at place, gaps and map")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Standings, tiles and course map")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Ghost points of stored runs")
+}
+Rel(runner, app, "Reads")
+Rel(app, idb, "Loads ghosts from")
+@enduml

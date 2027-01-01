@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Build the race moments
+enum MomentKind {
+  finish
+  finalStretch
+  pass
+  split
+}
+class Moment {
+  +kind: MomentKind
+  +text: string
+  +hasNumber: boolean
+  +at: number
+}
+class MomentQueue {
+  -waiting: Moment[]
+  +offer(moment): void
+  +current(now): Moment | null
+}
+class RaceEvents <<function>> {
+  +raceEvents(before, after): RaceEvent[]
+}
+class RaceResult {
+  +place: number
+  +finishMs: number
+  +field: FieldResult[]
+}
+class FieldResult {
+  +name: string
+  +finishMs: number
+  +projected: boolean
+}
+MomentQueue "1" o-- "*" Moment
+Moment --> MomentKind
+RaceEvents ..> Moment
+RaceResult *-- FieldResult
+@enduml

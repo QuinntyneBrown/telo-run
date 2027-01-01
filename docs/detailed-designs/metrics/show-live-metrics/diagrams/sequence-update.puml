@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — A reading reaches the screen
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — infrastructure library" #FFF4E5
+  participant "Band" as band
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+  participant "SnapshotLimiter" as lim
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "metricView" as view
+end box
+box "Frontend — components library" #EFF8FF
+  participant "MetricTile" as tile
+  participant "SourceDetails" as src
+end box
+band -> session : Reading(142, measured)
+session -> lim : snapshot
+lim -> view : at most twice a second (L2-026 AC3)
+view --> tile : "142", bpm, measured
+tile --> r : 142 bpm, "measured"
+r -> tile : Press "measured"
+tile -> src : Open
+src --> r : "From V35960 band" (L2-027 AC5)
+alt no valid reading
+  session -> lim : heart rate none
+  lim -> view : unknown
+  view --> tile : "—" and "Signal lost" (L2-026 AC6)
+end
+@enduml

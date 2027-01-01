@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Manage the playlist
+class Playlist {
+  +entries: PlaylistEntry[]
+}
+class PlaylistEntry {
+  +id: string
+  +videoId: string
+  +name: string
+  +unavailable: boolean
+}
+class PlaylistRules <<functions>> {
+  +add(list, videoId, name): AddResult
+  +rename(list, id, name): RenameResult
+  +move(list, id, to): Playlist
+  +remove(list, id): Removed
+  +restore(list, removed): Playlist
+}
+class VideoIdFrom <<function>> {
+  +videoIdFrom(text): VideoIdResult
+}
+class PlaylistStore {
+  +list: Signal<Playlist>
+  +add(text, name): AddResult
+  +undo(): void
+}
+interface PlaylistRepository
+Playlist "1" *-- "0..200" PlaylistEntry
+PlaylistStore --> Playlist
+PlaylistStore ..> PlaylistRules
+PlaylistStore ..> VideoIdFrom
+PlaylistStore --> PlaylistRepository
+@enduml

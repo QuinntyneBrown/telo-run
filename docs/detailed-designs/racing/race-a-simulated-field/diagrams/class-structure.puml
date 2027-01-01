@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Race a simulated field
+enum PacingStyle {
+  even
+  fading
+  strongFinish
+}
+class FieldRunner {
+  +name: string
+  +look: RunnerLook
+  +style: PacingStyle
+  +targetSeconds: number
+}
+class PacePlan {
+  -table: Float64Array
+  +distanceAt(seconds): number
+  +timeAt(distanceM): number
+}
+class SeededRandom {
+  +next(): number
+}
+class FieldFactory <<functions>> {
+  +createField(plan, seed): FieldRunner[]
+  +createPacePlan(target, distance, style, random): PacePlan
+}
+class RunnerLook
+class RunEngine
+FieldRunner *-- PacePlan
+FieldRunner --> PacingStyle
+FieldRunner --> RunnerLook
+FieldFactory --> FieldRunner
+FieldFactory ..> SeededRandom
+RunEngine "1" o-- "0..11" FieldRunner
+@enduml

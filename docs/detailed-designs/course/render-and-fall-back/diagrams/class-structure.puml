@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Render and fall back
+enum View {
+  webgpu
+  webgl2
+  simple
+}
+class ViewState {
+  +view: View
+  +reason: Reason | null
+  +losses: number
+}
+class ViewChoice <<function>> {
+  +viewChoice(state, event): ViewState
+}
+interface CourseScene {
+  +open(host, course, options): Promise<OpenResult>
+  +show(frame): void
+  +close(): void
+}
+class CourseWorld
+class SimpleView {
+  +frame: Input<RaceFrame>
+}
+class CourseView
+class RaceFrame
+CourseScene <|.. CourseWorld
+CourseView --> CourseScene
+CourseView --> SimpleView
+CourseView *-- ViewState
+ViewState --> View
+CourseView ..> ViewChoice
+CourseScene ..> RaceFrame
+SimpleView ..> RaceFrame
+@enduml

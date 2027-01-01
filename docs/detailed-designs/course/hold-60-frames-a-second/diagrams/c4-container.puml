@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Hold 60 frames a second
+Person(runner, "Runner", "Chooses automatic or a tier")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Tier table, governor and settings")
+  Container(world, "World module", "Three.js, loaded on demand", "Frame loop and layers")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Tier setting")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Frame counts and frame rates")
+}
+Rel(runner, app, "Sets quality in")
+Rel(app, world, "Gives a tier to")
+Rel(world, app, "Reports frame times to")
+Rel(app, idb, "Stores the tier in")
+Rel(checks, world, "Measures")
+@enduml

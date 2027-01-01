@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Choose and evidence the course
+Person(builder, "Builder", "Researches and scores places")
+System_Boundary(telo, "Telo Run") {
+  Container(docs, "Evidence documents", "Markdown and JSON", "Choice, scores, manifest and images")
+  Container(checks, "Repository checks", "Node.js, Vitest, Playwright", "Count and check the evidence")
+  Container(app, "Telo Run app", "Angular, TypeScript", "Course facts and credits")
+}
+System_Ext(refs, "Reference images", "Photographs and their licences")
+Rel(builder, docs, "Writes")
+Rel(builder, refs, "Researches")
+Rel(checks, docs, "Checks")
+Rel(docs, app, "Supplies credits to")
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Build the race moments
+Container_Boundary(b_domain, "domain library") {
+  Component(engine, "RunEngine", "State machine", "Snapshots and finish")
+  Component(events, "raceEvents", "Function", "What just happened")
+  Component(queue, "MomentQueue", "Class", "One message at a time")
+  Component(grid, "StartGrid", "Function", "Places at the start")
+}
+Container_Boundary(b_components, "components library") {
+  Component(banner, "MomentBanner", "Angular component", "Short message")
+  Component(fin, "FinishBanner", "Angular component", "Time and place")
+}
+Container_Boundary(b_world, "world library") {
+  Component(cam, "ChaseCamera", "Three.js", "Composed views")
+}
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Passes events on")
+}
+Rel(session, engine, "Advances")
+Rel(session, events, "Compares standings with")
+Rel(events, queue, "Offers moments to")
+Rel(banner, queue, "Shows the current one of")
+Rel(fin, session, "Shows the finish of")
+Rel(cam, session, "Follows the moments of")
+Rel(engine, grid, "Places racers with")
+@enduml

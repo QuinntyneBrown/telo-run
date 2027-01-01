@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Show live metrics
+Container_Boundary(b_run, "run application") {
+  Component(session, "RunSession", "Service", "Snapshots of the run")
+  Component(lim, "SnapshotLimiter", "Class", "Two updates a second")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(set, "metricSet", "Function", "Which metrics show")
+  Component(view, "metricView", "Function", "Text, unit and sources")
+  Component(units, "units", "Functions", "Conversion and format")
+}
+Container_Boundary(b_components, "components library") {
+  Component(met, "RunMetrics", "Angular component", "Layout of the set")
+  Component(tile, "MetricTile", "Angular component", "One value and its source")
+  Component(src, "SourceDetails", "Angular component", "Device or formula")
+  Component(det, "RunDetails", "Angular component", "Everything else")
+}
+Rel(session, lim, "Publishes to")
+Rel(lim, met, "Passes snapshots to")
+Rel(met, set, "Chooses with")
+Rel(met, view, "Words with")
+Rel(view, units, "Converts with")
+Rel(met, tile, "Shows")
+Rel(tile, src, "Opens")
+Rel(met, det, "Opens")
+@enduml

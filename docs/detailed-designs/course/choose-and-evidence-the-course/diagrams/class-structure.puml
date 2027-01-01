@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Choose and evidence the course
+class Manifest {
+  +routeMetres: number
+  +references: Reference[]
+  +absences: Absence[]
+}
+class Reference {
+  +id: string
+  +url: string
+  +author: string
+  +section: number
+  +direction: number
+  +groups: ReferenceGroup[]
+  +atChosenTime: boolean
+  +file: string | null
+}
+class Licence {
+  +name: string
+  +url: string
+}
+class Absence {
+  +section: number
+  +group: ReferenceGroup
+  +reason: string
+}
+class Place {
+  +name: string
+  +continent: string
+  +scores: Score[10]
+}
+class Score {
+  +criterion: string
+  +value: 1..5
+  +reason: string
+  +source: string
+}
+class Credit {
+  +work: string
+  +author: string
+  +licence: Licence
+}
+Manifest *-- Reference
+Manifest *-- Absence
+Reference *-- Licence
+Place *-- Score
+Credit *-- Licence
+Credit ..> Reference : built from
+@enduml

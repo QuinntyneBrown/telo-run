@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Draw the place
+interface CourseScene {
+  +open(host, course, options): Promise<OpenResult>
+  +show(frame): void
+  +close(): void
+}
+class CourseWorld {
+  -layers: SceneLayer[]
+}
+interface SceneLayer {
+  +load(files, tier): Promise<void>
+  +update(frame, camera, seconds): void
+  +applyTier(tier): void
+  +dispose(): void
+}
+class SunSkyLayer
+class AirLayer
+class WaterLayer
+class GroundLayer
+class PlantLayer
+class LandmarkLayer
+class FarLayer
+class LifeLayer
+CourseScene <|.. CourseWorld
+CourseWorld "1" *-- "*" SceneLayer
+SceneLayer <|.. SunSkyLayer
+SceneLayer <|.. AirLayer
+SceneLayer <|.. WaterLayer
+SceneLayer <|.. GroundLayer
+SceneLayer <|.. PlantLayer
+SceneLayer <|.. LandmarkLayer
+SceneLayer <|.. FarLayer
+SceneLayer <|.. LifeLayer
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — A link is pasted
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "PlaylistEditor" as ed
+end box
+box "Frontend — run application" #E0F2FE
+  participant "PlaylistStore" as store
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "videoIdFrom" as parse
+  participant "playlistRules" as rules
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "PlaylistRepository" as repo
+end box
+r -> ed : Paste link, Add
+ed -> store : add(text, name)
+store -> parse : videoIdFrom(text)
+alt a YouTube video
+  parse --> store : 11 characters (AC1)
+  store -> rules : add(list, id, name)
+  alt new
+    rules --> store : added
+    store -> repo : save(list)
+    store --> ed : Entry at the end
+  else in the list
+    rules --> store : alreadyThere (AC3)
+    store --> ed : Focus the existing entry
+  end
+else anything else
+  parse --> store : Reason (AC2)
+  store --> ed : What is accepted, text kept
+end
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Hold 60 frames a second
+enum QualityTier {
+  low
+  medium
+  high
+  ultra
+}
+class TierSettings {
+  +maxTriangles: number
+  +maxDrawCalls: number
+  +resolutionScale: number
+  +shadows: ShadowSettings
+}
+class TierGovernor {
+  -window: FrameWindow
+  -steppedDown: boolean
+  -stepsUpAfterDown: number
+  +frame(ms, at): QualityTier | null
+}
+class FrameLoop {
+  +start(): void
+  +stop(): void
+}
+class CourseWorld {
+  +applyTier(tier): Promise<void>
+}
+TierGovernor --> QualityTier
+QualityTier ..> TierSettings : looks up
+FrameLoop --> TierGovernor
+FrameLoop --> CourseWorld
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title UML sequence behaviour — Late frames step the tier down
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — world library" #F4F3FF
+  participant "FrameLoop" as loop
+  participant "CourseWorld" as world
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "TierGovernor" as gov
+end box
+loop each frame
+  loop -> gov : frame(ms, at)
+end
+gov -> gov : 90 % on time in 3 s
+gov --> loop : medium
+loop -> world : applyTier(medium)
+world -> world : Build new buffers over more than one frame
+world -> world : Swap, then dispose old ones
+alt applied
+  world --> loop : Done, no frame over 100 ms
+else fails
+  world --> loop : Back to the last good tier
+end
+opt page hidden
+  loop -> loop : Stop asking for frames (AC7)
+end
+@enduml

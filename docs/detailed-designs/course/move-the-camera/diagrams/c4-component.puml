@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Move the camera
+Container_Boundary(b_components, "components library") {
+  Component(btn, "ViewButtons", "Angular component", "Three views")
+}
+Container_Boundary(b_run, "run application") {
+  Component(page, "RunPage", "Angular component", "Passes view and moments")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(wish, "cameraWish", "Function", "Position and target")
+  Component(comp, "ComposedViews", "Class", "Start, final stretch, finish")
+}
+Container_Boundary(b_world, "world library") {
+  Component(rig, "CameraRig", "Three.js", "Damped movement")
+  Component(clear, "CameraClearance", "Three.js", "Ground, scenery, runners")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(mot, "MotionPolicy", "Service", "Reduced or full")
+}
+Rel(btn, page, "Chooses")
+Rel(page, rig, "setCamera, moment")
+Rel(rig, wish, "Asks each frame")
+Rel(rig, comp, "Asks during a moment")
+Rel(rig, clear, "Corrects with")
+Rel(rig, mot, "Reads")
+@enduml

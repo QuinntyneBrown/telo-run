@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — A race creates its field
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "createField" as field
+  participant "createPacePlan" as plan
+  participant "RunEngine" as engine
+end box
+actor Runner as r
+session -> field : createField(plan, seed 42)
+loop each runner
+  field -> plan : target, distance, style
+  plan -> plan : Style, waves, limits, scale (L2-038 AC1 to AC4)
+  opt limit broken
+    plan -> plan : Draw again
+  end
+  plan --> field : PacePlan
+end
+field --> session : 7 runners
+session -> engine : new RunEngine(plan, field)
+loop each tick
+  session -> engine : advance(now)
+  engine -> engine : distanceAt(race seconds)
+  engine --> r : Places and gaps
+end
+@enduml

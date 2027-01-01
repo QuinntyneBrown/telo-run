@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage the playlist
+Person(runner, "Runner", "Pastes, names and orders links")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Playlist editor, rules and store")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Playlist entries")
+}
+Rel(runner, app, "Edits the playlist in")
+Rel(app, idb, "Saves entries in")
+@enduml

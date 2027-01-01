@@ -41,7 +41,7 @@ Local terms:
 | Numbers in a race | 8 | Place, two gaps, pace, distance left, speed, elapsed time and heart rate |
 
 A race of more than one lap shows its lap as marks on the map, not as a ninth number
-(show position and gaps).
+([show position and gaps](../../racing/show-position-and-gaps/README.md)).
 
 ### Failure handling
 

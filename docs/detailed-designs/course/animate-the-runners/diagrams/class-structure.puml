@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Animate the runners
+class RunnerCrowd {
+  +update(states: FigureState[], seconds): void
+  +dispose(): void
+}
+class RunnerFigure {
+  -phase: number
+  -gait: Gait
+  +update(state, seconds): void
+}
+class FootLock {
+  -left: Contact | null
+  -right: Contact | null
+  +apply(skeleton, path): void
+}
+class FigureState {
+  +place: CoursePlace
+  +speedKmh: number
+  +look: RunnerLook
+  +ghost: boolean
+}
+class RunnerLook {
+  +body: 0..3
+  +skin: 0..5
+  +hair: 0..5
+  +kit: 0..7
+}
+enum Gait {
+  idle
+  walk
+  jog
+  run
+  sprint
+}
+RunnerCrowd "1" *-- "1..15" RunnerFigure
+RunnerFigure *-- FootLock
+RunnerFigure --> Gait
+RunnerFigure ..> FigureState
+FigureState --> RunnerLook
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+title UML sequence behaviour — A stored run is raced as a ghost
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — components library" #EFF8FF
+  participant "GhostPicker" as pick
+end box
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "runPointsCodec" as codec
+  participant "RunEngine" as engine
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+end box
+box "Frontend — world library" #F4F3FF
+  participant "GhostFigure" as fig
+end box
+r -> pick : Choose "4 December, 5 km, 30:00"
+pick -> session : Start with the ghost
+session -> repo : points(id)
+repo --> session : Bytes
+session -> codec : read(bytes)
+alt sound
+  codec --> session : RunPoints
+  session -> engine : Add GhostPlan
+  loop each tick
+    engine -> engine : distanceAt(t) (AC1)
+    engine -> fig : Position
+  end
+  engine -> fig : Finished, leave the course (AC4)
+else damaged
+  codec --> session : Reason
+  session --> r : "This run cannot be raced" (AC6)
+  session -> engine : Race without it
+end
+@enduml

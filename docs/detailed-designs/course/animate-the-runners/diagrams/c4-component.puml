@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Animate the runners
+Container_Boundary(b_tools, "tools") {
+  Component(py, "runner.py", "Blender, Python", "Mesh, rig and actions")
+  Component(chk, "runner_checks.py", "Blender, Python", "Fails a bad figure")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(gait, "gaitFor", "Function", "Gait with a margin")
+  Component(cad, "cadenceFor", "Function", "Steps a minute")
+  Component(look, "runnerLooks", "Function", "Unique looks")
+}
+Container_Boundary(b_world, "world library") {
+  Component(crowd, "RunnerCrowd", "Three.js", "Up to 15 figures")
+  Component(fig, "RunnerFigure", "Three.js", "Blends actions by phase")
+  Component(lock, "FootLock", "Three.js", "Holds a foot in contact")
+}
+Container_Boundary(b_components, "components library") {
+  Component(pick, "FigurePicker", "Angular component", "The runner's own look")
+}
+Rel(py, chk, "Checked by")
+Rel(crowd, fig, "Owns")
+Rel(fig, gait, "Chooses with")
+Rel(fig, cad, "Paces with")
+Rel(fig, lock, "Corrects with")
+Rel(crowd, look, "Dresses with")
+Rel(pick, look, "Chooses parts from")
+Rel(fig, py, "Plays actions built by")
+@enduml

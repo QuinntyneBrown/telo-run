@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Build and load the assets
+Container_Boundary(b_tools, "tools") {
+  Component(build, "build.py", "Blender, Python", "Builds every file")
+  Component(pack, "pack.mjs", "Node.js", "Compresses, hashes, lists")
+  Component(bud, "asset-budget.check.mjs", "Node.js", "Fails over budget")
+}
+Container_Boundary(b_world, "world library") {
+  Component(load, "CourseLoader", "Three.js", "First view, sections, release")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(store, "CourseAssetStore", "Service", "Cache first, then network")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(plan, "sectionPlan", "Function", "Sections needed at a distance")
+}
+Container_Boundary(b_components, "components library") {
+  Component(scr, "LoadingCourse", "Angular component", "Percentage and picture")
+}
+Container_Boundary(b_browser, "browser") {
+  ComponentDb(cache, "Course cache", "Cache Storage", "Files of one version")
+}
+Rel(build, pack, "Hands files to")
+Rel(bud, pack, "Checks the manifest of")
+Rel(load, plan, "Asks what is needed")
+Rel(load, store, "Gets files from")
+Rel(store, cache, "Reads and writes")
+Rel(store, pack, "Checks hashes listed by")
+Rel(scr, load, "Shows the progress of")
+@enduml

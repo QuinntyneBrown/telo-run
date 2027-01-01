@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — The runner sets an own distance
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RaceSetupPage" as page
+  participant "RaceSetupStore" as store
+  participant "RunStarter" as start
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "checkPlan" as check
+  participant "levels" as lev
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "Repositories" as repo
+end box
+r -> page : Open /race
+page -> store : load()
+store -> repo : Last plan and finished runs
+store -> lev : levelsFor(runs)
+lev --> page : Five levels, and "around my pace" (L2-037 AC2)
+r -> page : Own distance "50"
+page -> store : change(50 km)
+store -> check : checkPlan(plan)
+check --> page : 0.5 to 42.2 km, Start off (L2-036 AC2)
+r -> page : "8"
+check --> page : No problem
+store -> repo : Save plan
+r -> page : Start
+page -> start : start(plan)
+@enduml

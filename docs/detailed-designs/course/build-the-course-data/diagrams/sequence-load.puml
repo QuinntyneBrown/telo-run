@@ -1,0 +1,34 @@
+@startuml
+title UML sequence behaviour — A run loads the course
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+  participant "RunPage" as page
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "CourseRepository" as repo
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "checkCourse" as check
+end box
+actor Runner as r
+session -> repo : load()
+repo -> check : checkCourse(json)
+alt valid
+  check --> repo : Course
+  repo --> session : loaded
+  session --> page : Course view, name and climb
+  loop each tick
+    session -> session : positionAt(distance) with lap (AC2)
+  end
+else damaged or missing
+  check --> repo : Reason
+  repo --> session : damaged
+  session --> page : Simple view
+  page --> r : "The course did not load. The race goes on in the simple view."
+end
+@enduml

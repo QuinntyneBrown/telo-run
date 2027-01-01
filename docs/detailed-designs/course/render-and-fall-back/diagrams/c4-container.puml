@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Render and fall back
+Person(runner, "Runner", "Keeps running through any change")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "View choice and simple view")
+  Container(world, "World module", "Three.js, loaded on demand", "Renderer on WebGPU or WebGL2")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Preference for the simple view")
+}
+Rel(runner, app, "Watches")
+Rel(app, world, "Opens, feeds and closes")
+Rel(app, idb, "Reads the preference from")
+@enduml

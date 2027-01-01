@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Choose a race
+Container_Boundary(b_run, "run application") {
+  Component(page, "RaceSetupPage", "Angular component", "All choices and Start")
+  Component(store, "RaceSetupStore", "Signal store", "One plan")
+  Component(start, "RunStarter", "Service", "Opens the run")
+}
+Container_Boundary(b_components, "components library") {
+  Component(dist, "DistancePicker", "Angular component", "Distances and own distance")
+  Component(lev, "LevelPicker", "Angular component", "Levels with 5 km times")
+  Component(size, "FieldSizePicker", "Angular component", "3, 5, 7 or 11")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(check, "checkPlan", "Function", "First reason not to start")
+  Component(levels, "levels", "Functions", "Times and scaling")
+  Component(tgt, "fieldTargets", "Function", "Spread of a field")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "Repositories", "LocalStore clients", "Settings and runs")
+}
+Rel(page, dist, "Shows")
+Rel(page, lev, "Shows")
+Rel(page, size, "Shows")
+Rel(page, store, "Reads and changes")
+Rel(store, check, "Checks with")
+Rel(store, levels, "Offers levels from")
+Rel(levels, tgt, "Gives the level time to")
+Rel(store, repo, "Loads and saves with")
+Rel(page, start, "Starts through")
+@enduml

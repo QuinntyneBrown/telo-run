@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Estimate calories
+Container_Boundary(b_domain, "domain library") {
+  Component(engine, "RunEngine", "State machine", "Segments and time")
+  Component(counter, "CalorieCounter", "Class", "Running total")
+  Component(method, "calorieMethod", "Function", "ACSM or heart rate")
+  Component(acsm, "acsmRate", "Function", "Speed, incline, weight")
+  Component(hr, "heartRateRate", "Function", "Keytel equations")
+}
+Container_Boundary(b_components, "components library") {
+  Component(tile, "MetricTile", "Angular component", "Whole number, estimated")
+  Component(exp, "CalorieExplanation", "Angular component", "Formula, inputs, sources")
+}
+Container_Boundary(b_docs, "docs") {
+  Component(doc, "calories.md", "Markdown", "References and examples")
+}
+Rel(engine, counter, "Adds each stretch to")
+Rel(counter, method, "Chooses with")
+Rel(counter, acsm, "Uses")
+Rel(counter, hr, "Uses")
+Rel(tile, counter, "Shows the total of")
+Rel(tile, exp, "Opens")
+Rel(doc, acsm, "Documents")
+@enduml

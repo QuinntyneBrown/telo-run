@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Build and load the assets
+Person(builder, "Builder", "Runs the asset build")
+System_Boundary(telo, "Telo Run") {
+  Container(blender, "Asset build", "Blender 5.x, Python", "Builds and packs GLB files")
+  Container(app, "Telo Run app", "Angular, TypeScript", "Asset store and loading screen")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Course and runner files")
+  Container(world, "World module", "Three.js, loaded on demand", "Loads sections as the runner moves")
+}
+System_Ext(host, "Static host", "Serves hashed files")
+Rel(builder, blender, "Runs")
+Rel(blender, host, "Published to")
+Rel(app, host, "Fetches files from", "HTTPS")
+Rel(app, cache, "Keeps files in")
+Rel(world, app, "Asks for files from")
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Build the course data
+Person(builder, "Builder", "Fetches extracts once and runs the script")
+System_Boundary(telo, "Telo Run") {
+  Container(data, "Course data build", "Node.js script", "Projects, samples, smooths and closes the lap")
+  Container(dist, "Static build", "HTML, CSS, JavaScript, GLB", "Holds course.json")
+  Container(app, "Telo Run app", "Angular, TypeScript", "Checks and reads the course")
+}
+System_Ext(maps, "Map and elevation data", "Route and heights")
+Rel(builder, maps, "Downloads licensed extracts from")
+Rel(builder, data, "Runs")
+Rel(data, dist, "Writes course.json to")
+Rel(app, dist, "Loads the course from")
+@enduml

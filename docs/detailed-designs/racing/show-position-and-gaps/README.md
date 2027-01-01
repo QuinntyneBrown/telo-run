@@ -1,0 +1,98 @@
+# Show position and gaps
+
+## Overview
+
+In a race the runner wants two facts at a glance: the place, and how far away the next runner is. This
+feature works out the order and the gaps in seconds, shows the nearest rival on each side, and marks
+everyone on a small map of the course. The full list is one press away.
+
+Local terms:
+
+- **gap ahead** — time since the runner ahead passed the point where the runner is now
+- **gap behind** — time since the runner passed the point where the runner behind is now
+- **settled order** — order shown on the screen, which does not flicker between two close runners
+
+## Description
+
+### Building blocks
+
+- **`standings()`** (`domain`) — sorts the runner, field and ghosts by distance, or by finish time once
+  finished, and works out both kinds of gap.
+- **`SettledOrder`** (`domain`) — keeps the shown order. Two runners within 0.5 m swap at most once in 3
+  seconds.
+- **`RunnerTrack`** (`domain`) — the runner's own distance at each second, used for the gap behind. It has
+  the same `timeAt()` as a plan.
+- **`PlaceTile`** and **`GapTiles`** (`components`) — "3 of 8", and the names and seconds on each side.
+- **`Standings`** (`components`) — full list with place, name, kind, seconds, and metres or feet.
+- **`CourseMap`** (`components`) — route outline with elevation profile below, drawn as SVG from the course
+  data. Marks for the runner, field, ghosts and finish differ in shape.
+- **`LapMarks`** (`components`) — one small mark for each lap of the race, filled as laps are completed. It
+  uses no digit, so a race still shows eight numbers. Its name for assistive technology is "Lap 2 of 4".
+  Above 12 laps it is one bar.
+
+### Interfaces and data
+
+```ts
+interface Standing {
+  place: number; who: RacerId; name: string; kind: 'you' | 'simulated' | 'ghost';
+  gapSeconds: number | null; gapMetres: number; finishedAt: number | null;
+}
+standings(at: number, you: RunnerTrack, others: readonly RacerPlan[]): readonly Standing[];
+```
+
+The gap to a runner ahead at distance `d` is `now − timeAt(d of the runner)`. For a runner behind it is
+`now − yourTimeAt(d of that runner)`. Both read the recorded times, so a change of speed does not make a
+gap jump. The list is published at most once a second.
+
+Below 576 CSS pixels the map leaves the main screen when it does not fit, and a "Map" button opens it.
+Distance left is a metric of its own.
+
+### Failure handling
+
+- With nobody ahead the tile reads "Leading". With nobody behind it reads "Last on the course". Neither
+  is a number, and neither scolds.
+- A runner at the start line has no earlier time at a point, so the gap reads "—" for the first second.
+- A course file that failed its check gives a straight line with the distances, and the marks still move.
+
+### Security and privacy
+
+Names are invented or are dates of the runner's own runs. The map uses course data from the app's origin
+and loads no map tiles from others (L2-088).
+
+## Requirements
+
+The feature realizes the level-2 (L2) requirements below. The text is copied from
+[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
+acceptance criterion and gives its test design.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| [`L2-043`](../../../specs/L2.md#l2-043-position-and-gaps) | [`L1-012`](../../../specs/L1.md) | **Position and gaps.** |
+| [`L2-044`](../../../specs/L2.md#l2-044-where-everyone-is) | [`L1-012`](../../../specs/L1.md) | **Where everyone is.** |
+
+## Diagrams
+
+### Containers
+
+Places and gaps are worked out in the app from plans and the runner's own track. No other system
+takes part, so this view also serves as the system context.
+
+![C4 container view for show position and gaps](diagrams/c4-container.png)
+
+### Components
+
+The engine hands racers to `standings()`. Components show the settled order.
+
+![C4 component view for show position and gaps](diagrams/c4-component.png)
+
+### Class structure
+
+Every racer has `distanceAt()` and `timeAt()`. The runner's own track has them too.
+
+![Class diagram for show position and gaps](diagrams/class-structure.png)
+
+### Behaviour — two runners change places
+
+The order settles within a second and does not flicker (L2-043).
+
+![Sequence diagram: two runners change places](diagrams/sequence-pass.png)

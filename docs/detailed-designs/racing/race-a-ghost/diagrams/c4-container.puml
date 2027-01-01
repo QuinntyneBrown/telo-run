@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Race a ghost
+Person(runner, "Runner", "Races an earlier run")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Recorder, picker and ghost plans")
+  Container(world, "World module", "Three.js, loaded on demand", "Draws translucent runners")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Run points")
+}
+Rel(runner, app, "Chooses ghosts in")
+Rel(app, idb, "Writes and reads points in")
+Rel(app, world, "Sends ghost positions to")
+@enduml

@@ -32,8 +32,8 @@ Local terms:
 
 ### The model
 
-With oxygen cost `x` above rest, in ml/kg/min from estimate
-calories, the target is `62 + 133 × (1 − e^(−x ÷ 45))` bpm.
+With oxygen cost `x` above rest, in ml/kg/min from [estimate
+calories](../../metrics/estimate-calories/README.md), the target is `62 + 133 × (1 − e^(−x ÷ 45))` bpm.
 Heart rate closes the gap with a time constant of 45 seconds when rising and 75 seconds when falling, and
 never rises faster than 3 bpm a second. At 10 km/h `x` is 33.3, the target 131 bpm and the value after
 3 minutes about 130 bpm. The target always grows with effort, so a harder effort always reads higher.

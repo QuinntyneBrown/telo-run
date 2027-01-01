@@ -1,0 +1,37 @@
+@startuml
+title UML sequence behaviour — The graphics device is lost during a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+  participant "CourseView" as cv
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "viewChoice" as choice
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseWorld" as world
+end box
+box "Frontend — components library" #EFF8FF
+  participant "SimpleView" as simple
+end box
+world -> cv : lost
+cv -> simple : Show at once
+session -> simple : show(frame)
+cv -> choice : viewChoice(webgpu, lost)
+choice --> cv : webgl2
+cv -> world : close(), then open(webgl2)
+alt draws within 5 s
+  world --> cv : First frame
+  cv --> r : Course is back
+else fails
+  cv -> choice : viewChoice(webgl2, failed)
+  choice --> cv : simple
+  cv --> r : "The course cannot be drawn. The race goes on." and Try again
+end
+note over session : Clock, distance and places never stop
+@enduml

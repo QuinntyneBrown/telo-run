@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Show results
+class ResultsView {
+  +headline: string
+  +place: number | null
+  +metrics: MetricView[]
+  +field: FieldRow[]
+  +splits: Split[]
+  +newBests: NewBest[]
+  +dataSentence: string | null
+}
+class FieldRow {
+  +place: number
+  +name: string
+  +time: string
+  +gap: string
+  +projected: boolean
+}
+class Split {
+  +label: string
+  +seconds: number
+}
+class NewBest {
+  +distance: string
+  +seconds: number
+  +previousSeconds: number | null
+}
+class ResultsStore {
+  +view: Signal<ResultsView>
+  +raceThisRun(): void
+  +runAgain(): void
+}
+ResultsStore --> ResultsView
+ResultsView *-- FieldRow
+ResultsView *-- Split
+ResultsView *-- NewBest
+@enduml

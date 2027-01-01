@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Race a ghost
+Container_Boundary(b_domain, "domain library") {
+  Component(rec, "RunRecorder", "Class", "One point a second")
+  Component(codec, "runPointsCodec", "Functions", "Pack and check")
+  Component(suit, "suitableGhosts", "Function", "Which runs fit")
+  Component(gplan, "GhostPlan", "Class", "Distance at a time")
+  Component(engine, "RunEngine", "State machine", "Reads all plans")
+}
+Container_Boundary(b_components, "components library") {
+  Component(pick, "GhostPicker", "Angular component", "Up to 3 runs")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "RunRepository", "LocalStore client", "Summaries and points")
+}
+Container_Boundary(b_world, "world library") {
+  Component(fig, "GhostFigure", "Three.js", "Translucent, with a date")
+}
+Rel(engine, rec, "Records with")
+Rel(rec, codec, "Packs with")
+Rel(codec, repo, "Bytes stored by")
+Rel(pick, suit, "Lists with")
+Rel(pick, repo, "Reads summaries from")
+Rel(gplan, codec, "Reads points through")
+Rel(engine, gplan, "Reads")
+Rel(fig, engine, "Follows")
+@enduml

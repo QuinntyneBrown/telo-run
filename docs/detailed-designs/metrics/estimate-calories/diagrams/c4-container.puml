@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Estimate calories
+Person(runner, "Runner", "Reads the estimate and its explanation")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Equations, counter and explanation")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Weight, birth year and sex")
+  Container(docs, "Evidence documents", "Markdown and JSON", "Equations and references")
+}
+Rel(runner, app, "Reads")
+Rel(app, idb, "Reads body values from")
+Rel(app, docs, "Has the same worked examples as")
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Animate the runners
+Person(builder, "Builder", "Runs the figure script")
+System_Boundary(telo, "Telo Run") {
+  Container(blender, "Asset build", "Blender 5.x, Python", "Builds, rigs, bakes and checks figures")
+  Container(app, "Telo Run app", "Angular, TypeScript", "Speed, look and settings")
+  Container(world, "World module", "Three.js, loaded on demand", "Plays gaits and locks feet")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Runner files")
+}
+Rel(builder, blender, "Runs")
+Rel(blender, world, "Builds GLB files for")
+Rel(world, cache, "Loads figures from")
+Rel(app, world, "Sends place, speed and look to")
+@enduml

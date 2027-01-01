@@ -1,0 +1,30 @@
+@startuml
+title UML sequence behaviour — A stage is reviewed
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Builder as b
+box "Build tools" #F2F4F7
+  participant "review-shots.mjs" as shots
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseWorld" as world
+end box
+box "Outside the app" #FEF3F2
+  participant "docs/course/review" as rev
+end box
+b -> shots : npm run review -- stage-3
+loop 8 or more viewpoints
+  shots -> world : Place, time, seed, tier (AC5)
+  world --> shots : Frame ready
+  shots -> rev : Save beside reference and ride-one (AC1)
+end
+b -> rev : Score ten categories with reasons (AC2)
+alt every category at least 4 and above ride-one
+  rev --> b : Stage accepted (AC3)
+else a category falls short
+  rev --> b : Next improvement named, stage repeated (AC4)
+end
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — Results open and lead on
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "ResultsPage" as page
+  participant "ResultsStore" as store
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "resultsView" as view
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "RunRepository" as repo
+end box
+r -> page : Finish, or open from history
+page -> store : load(id)
+store -> repo : Run, points, earlier runs
+alt found
+  repo --> store : Stored data
+  store -> view : resultsView(...)
+  view --> page : Headline, field, splits, best
+  page --> r : "2nd of 8 in 27:34.6"
+  r -> page : Race this run
+  page --> r : Race setup with the ghost (AC3)
+else not on this device
+  repo --> store : Nothing
+  page --> r : Links to History and Home
+end
+@enduml

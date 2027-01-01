@@ -1,0 +1,223 @@
+# Acceptance tests: draw the place
+
+Each scenario shall fail for the expected reason before the code of
+[draw the place](README.md) is written. None has been written or run yet. [Test strategy](../../test-strategy.md) defines the page objects,
+fixtures, mocks and rules they share.
+
+**Expected first failure:** `review-shots.mjs` finds no viewpoint file.
+
+## Test data and page objects
+
+Review scripts use the real files with seed 42. Unit tests use the chosen place's coordinates, date and
+hour, and known sun positions of two other places from a published almanac.
+
+## [L2-054](../../../specs/L2.md#l2-054-better-than-the-reference-course): Better than the reference course
+
+### L2-054 AC1
+
+> Given at least 8 fixed viewpoints spread along the whole route, when a build stage is completed, then a picture from each is saved beside the matching reference and a picture of ride-one's Ibiza Sunset Strip under `docs/course/review/`.
+
+- **Proof:** Documented review — `docs/course/review/README.md`; Build check — `frontend/tools/checks/course-review.check.mjs`
+- **Test:** "each stage has its pictures"
+- **Arrange:** `viewpoints.json` and a finished stage.
+- **Act:** Run the script, then the check.
+- **Assert:** At least 8 viewpoints cover each quarter of the route, and each has a picture, its reference and one of Ibiza Sunset Strip.
+
+### L2-054 AC2
+
+> Given each stage, when it is reviewed, then light, atmosphere, water, vegetation, ground, distant scenery, landmarks, life, runners and camera are each scored from 1 to 5 for Telo Run and for ride-one, with a sentence of reason.
+
+- **Proof:** Documented review — `docs/course/review/README.md`; Build check — `frontend/tools/checks/course-review.check.mjs`
+- **Test:** "ten categories are scored with reasons"
+- **Arrange:** The stage's score file.
+- **Act:** Check it, and a reviewer reads it.
+- **Assert:** Ten categories have a score from 1 to 5 for both apps and a sentence each.
+
+### L2-054 AC3
+
+> Given the final stage, when scores are compared, then Telo Run has at least 4 in every category and more than ride-one in every category.
+
+- **Proof:** Documented review — `docs/course/review/README.md`; Build check — `frontend/tools/checks/course-review.check.mjs`
+- **Test:** "the final stage is better everywhere"
+- **Arrange:** The final score file.
+- **Act:** Compare scores.
+- **Assert:** Telo Run has at least 4 in each and more than ride-one in each.
+- **Failure and recovery:** A miss fails the check and names the category.
+
+### L2-054 AC4
+
+> Given a category that falls short, when the review is written, then it names the next improvement, and the stage is repeated.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "a weak category leads to more work"
+- **Arrange:** A stage with a score of 3.
+- **Act:** The reviewer writes the next improvement, and the stage is repeated.
+- **Assert:** The document holds the improvement and a later score for it.
+
+### L2-054 AC5
+
+> Given the pictures, when they are taken, then a script takes them with a fixed place, time, seed and quality tier so that stages can be compared.
+
+- **Proof:** Build check — `frontend/tools/checks/review-shots.check.mjs`
+- **Test:** "pictures can be repeated"
+- **Arrange:** One viewpoint and the same build.
+- **Act:** Take it twice.
+- **Assert:** The two pictures differ in at most 0.1 % of their pixels.
+
+## [L2-055](../../../specs/L2.md#l2-055-light-and-atmosphere): Light and atmosphere
+
+### L2-055 AC1
+
+> Given the chosen time of day, when the scene is drawn, then the sun's direction matches its real position for that place, date and hour within 5 degrees.
+
+- **Proof:** Unit test — `frontend/projects/domain/src/course/sun-position.spec.ts`
+- **Test:** "the sun stands where it really does"
+- **Arrange:** The place, date and hour, plus two known positions.
+- **Act:** `sunPosition()`, and the direction of the scene's light.
+- **Assert:** Each is within 5 degrees.
+
+### L2-055 AC2
+
+> Given the high tiers, when the scene is drawn, then it has shadows from the sun, indirect light, haze that deepens with distance, and a sky with clouds that agree with the sun.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "high tiers have full light and air"
+- **Arrange:** Pictures at high and ultra.
+- **Act:** A reviewer checks a list.
+- **Assert:** Sun shadows, indirect light, haze by distance, and clouds lit from the sun's side are present.
+
+### L2-055 AC3
+
+> Given the runner moves along the route, when light changes from open to shade, then it does so without visible flicker, and no more than 3 flashes happen in any second.
+
+- **Proof:** Unit test — `frontend/projects/world/src/light/exposure.spec.ts`; Documented review — `docs/course/review/README.md`
+- **Test:** "light changes without flicker"
+- **Arrange:** A lap at 10 km/h sampled at 30 frames a second.
+- **Act:** Measure mean brightness of each frame and count flashes as WCAG defines them.
+- **Assert:** No second has more than 3 flashes. A reviewer sees no flicker in the recorded lap.
+
+### L2-055 AC4
+
+> Given any light in the scene, when metrics lie over it, then their contrast still meets L2-102.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "metrics stay readable over the brightest view"
+- **Arrange:** Brightest and darkest viewpoints with the run screen on top.
+- **Act:** Measure contrast of each metric with its backing.
+- **Assert:** Each is at least 4.5 to 1.
+
+## [L2-056](../../../specs/L2.md#l2-056-water): Water
+
+### L2-056 AC1
+
+> Given the chosen place has water, when the scene is drawn, then it moves, reflects the sky and light, changes with depth or viewing angle, and meets the shore without a hard line.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "the water looks alive"
+- **Arrange:** The water viewpoints and a 20-second recording.
+- **Act:** A reviewer compares them with the references.
+- **Assert:** It moves, reflects sky and light, changes with depth or angle, and meets the shore softly.
+
+### L2-056 AC2
+
+> Given the low tier, when water is drawn, then it keeps its colour, movement and reflection of the sky in a cheaper form.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "low-tier water keeps its character"
+- **Arrange:** The same viewpoints at low.
+- **Act:** A reviewer compares low with high.
+- **Assert:** Colour, movement and sky reflection remain.
+
+### L2-056 AC3
+
+> Given a view across the water, when it is compared with the reference at the same place, then the review of L2-054 scores it on its own.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "a view across the water has its own score"
+- **Arrange:** One viewpoint across the water beside its reference.
+- **Act:** A reviewer scores it alone.
+- **Assert:** The score and reason are in the document.
+
+## [L2-057](../../../specs/L2.md#l2-057-vegetation-and-ground): Vegetation and ground
+
+### L2-057 AC1
+
+> Given the reference set, when the plants in the scene are listed, then at least 5 species or types that grow along the real route are present, each with at least 3 variations, placed where the references show them.
+
+- **Proof:** Documented review — `docs/course/review/README.md`; Build check — `frontend/tools/checks/plants.check.mjs`
+- **Test:** "real plants stand where they grow"
+- **Arrange:** The plant list with its references and the built files.
+- **Act:** Count kinds and variations, and compare places with the references.
+- **Assert:** At least 5 kinds with 3 variations each, and a reviewer agrees with their places.
+
+### L2-057 AC2
+
+> Given the highest tier, when a view along the route is drawn, then plants near the path are dense enough that no bare ground shows where the references show cover, and they move in the wind.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "cover is dense and moves"
+- **Arrange:** Path-side viewpoints at ultra, and a recording.
+- **Act:** A reviewer compares cover with the references.
+- **Assert:** No bare ground shows where the reference shows cover, and plants move in the wind.
+
+### L2-057 AC3
+
+> Given the path, when it is seen from the runner's height, then its surface, edges, wear, stones or markings match the references, with no visible repeat within 20 m.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "the path matches from the runner's height"
+- **Arrange:** Pictures at 1.6 m height each 500 m.
+- **Act:** A reviewer compares surface, edges, wear and markings.
+- **Assert:** They match, and no repeat shows within 20 m.
+
+### L2-057 AC4
+
+> Given plants or scenery that change detail with distance, when the runner approaches, then the change fades over at least 0.3 seconds instead of popping.
+
+- **Proof:** Build check — `frontend/tools/checks/detail-fade.check.mjs`; Documented review — `docs/course/review/README.md`
+- **Test:** "detail changes without popping"
+- **Arrange:** The fade length of each layer, and a recorded approach.
+- **Act:** Read the values and watch the recording.
+- **Assert:** Each fade takes at least 0.3 seconds, and the reviewer sees no pop.
+
+## [L2-058](../../../specs/L2.md#l2-058-landmarks-distance-and-life): Landmarks, distance and life
+
+### L2-058 AC1
+
+> Given the landmarks named in `docs/course/choice.md`, when the runner reaches the place each is visible from, then it can be seen in the right direction and proportion.
+
+- **Proof:** Documented review — `docs/course/review/README.md`; Build check — `frontend/tools/checks/landmarks.check.mjs`
+- **Test:** "landmarks stand in the right place"
+- **Arrange:** Landmarks in `choice.md` with positions, and the built positions.
+- **Act:** Compare direction and size from each named viewpoint.
+- **Assert:** Direction is within 3 degrees and apparent height within 10 %, and a reviewer recognises each.
+
+### L2-058 AC2
+
+> Given any place on the route, when the view is drawn, then there is scenery out to the horizon, with no visible edge of the world.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "the world has no edge"
+- **Arrange:** Views in 8 directions each 500 m.
+- **Act:** A reviewer looks for a gap or edge.
+- **Assert:** There is scenery to the horizon in all.
+
+### L2-058 AC3
+
+> Given the route, when the runner runs a lap, then at least 5 kinds of life or movement that suit the place, such as birds, boats, people or swaying grass, are seen, with no more than 60 seconds between them at 10 km/h.
+
+- **Proof:** Build check — `frontend/tools/checks/life-plan.check.mjs`; Documented review — `docs/course/review/README.md`
+- **Test:** "life is never far away"
+- **Arrange:** The life plan and a lap at 10 km/h.
+- **Act:** Work out when each is in view.
+- **Assert:** At least 5 kinds appear, and no gap is longer than 60 seconds. A reviewer agrees that they suit the place.
+
+### L2-058 AC4
+
+> Given people or animals in the scene, when the runner passes, then none stands in the runner's way or passes through a runner.
+
+- **Proof:** Build check — `frontend/tools/checks/life-plan.check.mjs`
+- **Test:** "nobody stands in the way"
+- **Arrange:** Paths of people and animals, and the runners' lanes.
+- **Act:** Measure the distance between them over the lap.
+- **Assert:** It is never below 0.75 m.

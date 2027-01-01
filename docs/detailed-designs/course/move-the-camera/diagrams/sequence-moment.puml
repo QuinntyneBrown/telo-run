@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — The finish gets a composed view
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunPage" as page
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CameraRig" as rig
+  participant "CameraClearance" as clear
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "ComposedViews" as comp
+  participant "cameraWish" as wish
+end box
+page -> rig : moment(finish)
+alt reduced motion
+  rig -> wish : Follow view
+  wish --> rig : Steady follow
+else full motion
+  loop up to 6 s
+    rig -> comp : wishAt(finish, t)
+    comp --> rig : Position and target
+    rig -> clear : correct(wish)
+    clear --> rig : Clear of ground and runners
+  end
+  rig -> wish : Return to chosen view
+end
+@enduml

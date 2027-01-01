@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Race a ghost
+interface Plan {
+  +distanceAt(seconds): number
+  +timeAt(distanceM): number | null
+  +endsAt: number | null
+}
+class PacePlan
+class GhostPlan {
+  +run: RunId
+  +date: string
+}
+class RunPoints {
+  +count: number
+  +at(index): RunPoint
+}
+class RunPoint {
+  +elapsedMs: number
+  +distanceM: number
+  +speedKmh: number
+  +inclinePercent: number
+  +heartRate: number | null
+  +heartRateSource: Source
+}
+class RunRecorder {
+  +record(snapshot): void
+  +finish(snapshot): RunPoints
+}
+class GhostChoice {
+  +run: RunSummary
+  +best: boolean
+  +reason: string | null
+}
+Plan <|.. PacePlan
+Plan <|.. GhostPlan
+GhostPlan --> RunPoints
+RunPoints "1" *-- "*" RunPoint
+RunRecorder --> RunPoints
+@enduml

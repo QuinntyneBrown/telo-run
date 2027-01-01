@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Show live metrics
+enum MetricSource {
+  measured
+  calculated
+  estimated
+  entered
+  simulated
+}
+class MetricView {
+  +name: MetricName
+  +text: string
+  +unit: string
+  +sources: MetricSource[]
+  +explanation: string
+}
+class MetricRules <<functions>> {
+  +metricSet(plan): MetricName[]
+  +metricView(name, snapshot, units): MetricView
+}
+class Units <<functions>> {
+  +distance(m, system): string
+  +pace(secPerKm, system): string
+  +firstUnits(locale): UnitSystem
+}
+class SnapshotLimiter {
+  +offer(snapshot, urgent): void
+}
+class RunSnapshot
+class MetricTile {
+  +view: Input<MetricView>
+}
+MetricRules ..> RunSnapshot
+MetricRules --> MetricView
+MetricRules ..> Units
+MetricView --> MetricSource
+MetricTile --> MetricView
+SnapshotLimiter --> RunSnapshot
+@enduml

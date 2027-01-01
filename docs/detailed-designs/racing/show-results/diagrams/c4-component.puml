@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Show results
+Container_Boundary(b_run, "run application") {
+  Component(page, "ResultsPage", "Angular component", "Headline, tables and actions")
+  Component(store, "ResultsStore", "Signal store", "Loads and corrects")
+  Component(start, "RunStarter", "Service", "Run again")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(view, "resultsView", "Function", "Everything the page says")
+  Component(corr, "correctedRun", "Function", "Applies a correction")
+  Component(best, "bestEfforts", "Function", "Fastest stretches")
+}
+Container_Boundary(b_components, "components library") {
+  Component(field, "FieldTable", "Angular component", "Times and gaps")
+  Component(split, "SplitsTable", "Angular component", "Kilometres or miles")
+  Component(chart, "RunChart", "Angular component", "Speed and heart rate")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "RunRepository", "LocalStore client", "Runs and points")
+}
+Rel(page, store, "Reads")
+Rel(store, repo, "Loads with")
+Rel(store, corr, "Applies")
+Rel(store, view, "Builds with")
+Rel(view, best, "Compares with")
+Rel(page, field, "Shows")
+Rel(page, split, "Shows")
+Rel(page, chart, "Shows")
+Rel(page, start, "Runs again through")
+@enduml

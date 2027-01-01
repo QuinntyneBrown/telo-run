@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Choose and evidence the course
+Container_Boundary(b_docs, "docs") {
+  Component(choice, "choice.md", "Markdown", "Comparison and decision")
+  Component(scores, "scores.json", "JSON", "Scores, reasons, sources")
+  Component(man, "manifest.json", "JSON", "Every reference")
+  Component(img, "images", "Files", "Licensed images only")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(c1, "course-choice.check.mjs", "Node.js", "Counts and completeness")
+  Component(c2, "references.check.mjs", "Node.js", "Groups, sections, licences")
+  Component(cred, "build-credits.mjs", "Node.js", "Credits for the app")
+}
+Container_Boundary(b_run, "run application") {
+  Component(page, "CreditsPage", "Angular component", "Authors and licences")
+}
+Container_Boundary(b_components, "components library") {
+  Component(facts, "CourseFacts", "Angular component", "Name, country, length, climb")
+}
+Rel(choice, scores, "Summarises")
+Rel(c1, scores, "Checks")
+Rel(c2, man, "Checks")
+Rel(c2, img, "Finds files without an entry")
+Rel(cred, man, "Reads")
+Rel(cred, page, "Writes credits.json for")
+Rel(facts, page, "Links to")
+@enduml

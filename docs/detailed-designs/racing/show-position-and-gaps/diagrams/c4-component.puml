@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Show position and gaps
+Container_Boundary(b_domain, "domain library") {
+  Component(engine, "RunEngine", "State machine", "Racers and time")
+  Component(stand, "standings", "Function", "Order and gaps")
+  Component(order, "SettledOrder", "Class", "No flicker")
+  Component(track, "RunnerTrack", "Class", "Where the runner was, when")
+}
+Container_Boundary(b_components, "components library") {
+  Component(place, "PlaceTile", "Angular component", "3 of 8")
+  Component(gaps, "GapTiles", "Angular component", "Nearest on each side")
+  Component(list, "Standings", "Angular component", "Full field")
+  Component(map, "CourseMap", "Angular component", "Marks on the route")
+  Component(laps, "LapMarks", "Angular component", "Laps without digits")
+}
+Rel(engine, track, "Records in")
+Rel(engine, stand, "Asks once a second")
+Rel(stand, track, "Reads times from")
+Rel(stand, order, "Settles with")
+Rel(place, engine, "Shows")
+Rel(gaps, engine, "Shows")
+Rel(list, engine, "Shows")
+Rel(map, engine, "Shows positions of")
+Rel(map, laps, "Holds")
+@enduml

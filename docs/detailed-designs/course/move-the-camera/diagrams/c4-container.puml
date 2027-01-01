@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Move the camera
+Person(runner, "Runner", "Changes the view")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "View buttons and motion setting")
+  Container(world, "World module", "Three.js, loaded on demand", "Camera rig and clearance")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Chosen view")
+}
+Rel(runner, app, "Chooses a view in")
+Rel(app, world, "Sends view and moments to")
+Rel(app, idb, "Stores the view in")
+@enduml

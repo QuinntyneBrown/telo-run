@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Build the course data
+Container_Boundary(b_tools, "tools") {
+  Component(build, "build-course-data.mjs", "Node.js", "Inputs to course.json")
+  Component(inp, "inputs", "Files", "Saved extracts")
+  Component(cmp, "course-data.check.mjs", "Node.js", "Compares with the sources")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(schema, "checkCourse", "Function", "Schema and rising distances")
+  Component(pos, "CoursePosition", "Functions", "Distance to place")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "HttpCourseRepository", "Service", "Loads and checks")
+}
+Container_Boundary(b_components, "components library") {
+  Component(map, "CourseMap", "Angular component", "Outline and profile")
+  Component(att, "Attribution", "Angular component", "Map data credit")
+}
+Container_Boundary(b_world, "world library") {
+  Component(path, "PathFrame", "Three.js", "Places figures and camera")
+}
+Rel(build, inp, "Reads")
+Rel(build, schema, "Checks its output with")
+Rel(cmp, build, "Compares output of")
+Rel(repo, schema, "Checks with")
+Rel(pos, repo, "Reads the course from")
+Rel(map, pos, "Draws with")
+Rel(path, pos, "Places with")
+Rel(map, att, "Opens")
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Choose a race
+class RunPlan {
+  +distanceM: number | null
+  +field: FieldPlan | null
+  +ghosts: RunId[]
+  +speedKmh: number | null
+}
+class FieldPlan {
+  +size: 3 | 5 | 7 | 11
+  +level: Level
+}
+class Level {
+  +name: LevelName
+  +fiveKmSeconds: number
+}
+class RaceSetupStore {
+  +plan: Signal<RunPlan>
+  +problem: Signal<PlanProblem | null>
+  +change(part): void
+}
+class LevelRules <<functions>> {
+  +levelsFor(runs, today): Level[]
+  +aroundMyPace(runs, today): Level | null
+  +scaleTime(t1, d1, d2): number
+  +fieldTargets(level, size, distanceM): number[]
+}
+RunPlan *-- "0..1" FieldPlan
+FieldPlan *-- Level
+RaceSetupStore --> RunPlan
+RaceSetupStore ..> LevelRules
+@enduml

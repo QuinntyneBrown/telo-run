@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Race a simulated field
+Person(runner, "Runner", "Races the field")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Field, pace plans and standings")
+  Container(world, "World module", "Three.js, loaded on demand", "Draws each runner at its distance")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Seed and plan of a race")
+}
+Rel(runner, app, "Races in")
+Rel(app, world, "Sends positions to")
+Rel(app, idb, "Stores the seed in")
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Estimate calories
+class CalorieCounter {
+  +kcal: number | null
+  +stretches: MethodStretch[]
+  +add(input, ms): void
+}
+class CalorieInput {
+  +speedKmh: number
+  +inclinePercent: number
+  +heartRate: HeartRateView
+}
+class Body {
+  +kg: number
+  +birthYear: number | null
+  +sex: 'female' | 'male' | null
+}
+class Equations <<functions>> {
+  +oxygenCost(speedKmh, inclinePercent): number
+  +acsmRate(vo2, kg): number
+  +heartRateRate(bpm, body, year): number
+  +calorieMethod(body, heartRate): CalorieMethod
+}
+class MethodStretch {
+  +method: CalorieMethod
+  +fromMs: number
+}
+CalorieCounter --> Body
+CalorieCounter ..> CalorieInput
+CalorieCounter ..> Equations
+CalorieCounter *-- MethodStretch
+@enduml

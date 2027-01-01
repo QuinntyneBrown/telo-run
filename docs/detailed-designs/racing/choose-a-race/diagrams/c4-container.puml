@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Choose a race
+Person(runner, "Runner", "Picks distance, opponents and level")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Race setup and level rules")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Last plan and best efforts")
+}
+Rel(runner, app, "Chooses a race in")
+Rel(app, idb, "Reads runs and saves the plan in")
+@enduml

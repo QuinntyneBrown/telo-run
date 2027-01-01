@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Draw the place
+Container_Boundary(b_world, "world library") {
+  Component(world, "CourseWorld", "Three.js", "Owns layers and frame loop")
+  Component(sky, "SunSkyLayer and AirLayer", "Three.js", "Sun, sky, haze")
+  Component(water, "WaterLayer", "Three.js", "Waves, depth, shore")
+  Component(land, "GroundLayer and PlantLayer", "Three.js", "Path, ground, plants")
+  Component(marks, "LandmarkLayer and FarLayer", "Three.js", "Landmarks to the horizon")
+  Component(life, "LifeLayer", "Three.js", "Birds, boats, people")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(sun, "sunPosition", "Function", "Real direction of the sun")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(files, "CourseAssetStore", "Service", "Cached files")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(shots, "review-shots.mjs", "Node.js, Playwright", "Fixed review pictures")
+}
+Container_Boundary(b_docs, "docs") {
+  Component(rev, "review", "Markdown, images", "Scores and reasons")
+}
+Rel(world, sky, "Updates")
+Rel(world, water, "Updates")
+Rel(world, land, "Updates")
+Rel(world, marks, "Updates")
+Rel(world, life, "Updates")
+Rel(sky, sun, "Places the sun with")
+Rel(world, files, "Loads from")
+Rel(shots, world, "Photographs")
+Rel(shots, rev, "Saves to")
+@enduml

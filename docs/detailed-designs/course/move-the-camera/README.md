@@ -1,0 +1,93 @@
+# Move the camera
+
+## Overview
+
+The camera decides how the race feels. It follows the runner smoothly, keeps the path ahead in view, and
+composes a special view at the start, the final stretch and the finish. The runner can change to a view
+from their own eyes or a wide one at any time. With reduced motion it only follows.
+
+Local terms:
+
+- **view** — follow, eyes or wide
+- **composed view** — short camera movement for a moment of the race
+- **clearance** — smallest distance between the camera and anything solid
+
+## Description
+
+### Building blocks
+
+- **`CameraRig`** (`world`) — owns the camera. It asks the current view for a wish and moves toward it
+  with a critically damped spring, so it never overshoots.
+- **`cameraWish()`** (`domain`) — pure function from the runner's place, the path ahead and the view to a
+  position and a target. It is tested without a scene.
+- **`CameraClearance`** (`world`) — keeps the wish at least 0.5 m above ground and away from scenery and
+  runners. It uses simple shapes from the course file, not the drawn meshes.
+- **`ComposedViews`** (`domain`) — timed movements for `start`, `finalStretch` and `finish`, each returning
+  to the chosen view within 6 seconds.
+- **`ViewButtons`** (`components`) — "Follow", "Eyes" and "Wide", one press each. The choice is stored.
+- **`MotionPolicy`** (`api`) — says whether motion is reduced
+  (include every runner).
+
+| View | Place | Looks at |
+| --- | --- | --- |
+| Follow | 4.5 m behind, 2.2 m up | 6 m ahead of the runner |
+| Eyes | 1.6 m up at the runner, whose figure is hidden | 12 m ahead |
+| Wide | 9 m behind, 4 m up and to the side with more room | 4 m ahead |
+
+### Interfaces and data
+
+```ts
+type CameraView = 'follow' | 'eyes' | 'wide';
+interface CameraWish { position: Vec3; target: Vec3; fieldOfView: number; }
+cameraWish(place: CoursePlace, ahead: CoursePlace, view: CameraView): CameraWish;
+```
+
+Under reduced motion `ComposedViews` returns nothing, the spring is replaced by a steady follow along the
+path, and there is no bob, shake or zoom (L2-104). Field of view never changes during a run.
+
+### Failure handling
+
+- With no clear place behind the runner, the camera rises and moves closer instead of passing through.
+- A composed view that finds no clearance is skipped.
+- After a hidden tab the camera is placed at the wish at once, so it does not race over the course.
+
+### Security and privacy
+
+The camera only reads positions. No device camera is used, and the Permissions Policy denies it.
+
+## Requirements
+
+The feature realizes the level-2 (L2) requirements below. The text is copied from
+[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
+acceptance criterion and gives its test design.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| [`L2-059`](../../../specs/L2.md#l2-059-cinematic-camera) | [`L1-014`](../../../specs/L1.md) | **Cinematic camera.** |
+
+## Diagrams
+
+### Containers
+
+The app sends the chosen view and the moments. The world module moves the camera. No other system
+takes part, so this view also serves as the system context.
+
+![C4 container view for move the camera](diagrams/c4-container.png)
+
+### Components
+
+Rules for where the camera wants to be are pure. The rig handles smoothness and clearance.
+
+![C4 component view for move the camera](diagrams/c4-component.png)
+
+### Class structure
+
+`CameraRig` combines a wish, a composed view and a clearance.
+
+![Class diagram for move the camera](diagrams/class-structure.png)
+
+### Behaviour — the finish gets a composed view
+
+The view returns within 6 seconds. Reduced motion skips it (L2-059 AC3, AC4).
+
+![Sequence diagram: the finish gets a composed view](diagrams/sequence-moment.png)

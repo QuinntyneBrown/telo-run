@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Build the race moments
+Person(runner, "Runner", "Feels the race build")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Events, queue, banners and results")
+  Container(world, "World module", "Three.js, loaded on demand", "Start grid, finish line and composed views")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Race result")
+}
+Rel(runner, app, "Races in")
+Rel(app, world, "Sends moments to")
+Rel(app, idb, "Stores the result in")
+@enduml

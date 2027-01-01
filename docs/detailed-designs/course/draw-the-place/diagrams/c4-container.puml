@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Draw the place
+Person(runner, "Runner", "Sees the place while running")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Sends race frames")
+  Container(world, "World module", "Three.js, loaded on demand", "Layers of light, water, plants and life")
+  ContainerDb(cache, "Course cache", "Cache Storage", "Course files")
+  Container(docs, "Evidence documents", "Markdown and JSON", "Review pictures and scores")
+}
+Rel(runner, app, "Runs in")
+Rel(app, world, "Sends race frames to")
+Rel(world, cache, "Loads models from")
+Rel(docs, world, "Compares pictures of")
+@enduml

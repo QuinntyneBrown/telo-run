@@ -1,0 +1,34 @@
+@startuml
+title UML sequence behaviour — The last stretch and the finish
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "RunEngine" as engine
+  participant "MomentQueue" as queue
+end box
+box "Frontend — components library" #EFF8FF
+  participant "MomentBanner" as ban
+  participant "FinishBanner" as fin
+end box
+box "Frontend — world library" #F4F3FF
+  participant "ChaseCamera" as cam
+end box
+engine -> session : 400 m left
+session -> queue : offer(final stretch)
+queue --> ban : Final stretch, 1.8 s to Amara (L2-045 AC2)
+session -> cam : finalStretch
+session -> engine : advance(now)
+engine -> engine : Distance reached between ticks (L2-047 AC1)
+engine --> session : finished 27:34.6, place 2
+session -> fin : Show line, time and place
+session -> cam : finish
+fin --> r : 5 seconds
+session --> r : Results, "Slow the belt at the console" (L2-047 AC2)
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — Two runners change places
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — domain library" #ECFDF3
+  participant "RunEngine" as engine
+  participant "standings" as stand
+  participant "SettledOrder" as order
+end box
+box "Frontend — components library" #EFF8FF
+  participant "PlaceTile" as place
+  participant "GapTiles" as gaps
+  participant "CourseMap" as map
+end box
+actor Runner as r
+engine -> stand : standings(t)
+stand -> stand : Sort by distance, find gaps (AC3)
+stand -> order : settle(t, sorted)
+alt more than 0.5 m apart, or 3 s since the last swap
+  order --> stand : New order
+  stand --> place : "2 of 8" (within 1 s, AC4)
+  stand --> gaps : "Amara, 1.4 s ahead"
+else close and just swapped
+  order --> stand : Order kept (AC5)
+end
+engine -> map : Positions
+map --> r : Marks move
+r -> gaps : Press "Full field"
+gaps --> r : Every runner with place and gap (AC6)
+@enduml

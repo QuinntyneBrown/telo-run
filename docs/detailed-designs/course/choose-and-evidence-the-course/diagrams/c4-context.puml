@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Choose and evidence the course
+Person(runner, "Runner", "One person on a treadmill at home")
+System(telo, "Telo Run", "Static web app that turns a treadmill run into a race")
+System_Ext(refs, "Reference images", "Licensed photographs and links")
+System_Ext(maps, "Map and elevation data", "Licensed route and terrain sources")
+Rel(runner, telo, "Reads where the course is in")
+Rel(telo, refs, "Cites and credits")
+Rel(telo, maps, "Judges the availability of")
+@enduml

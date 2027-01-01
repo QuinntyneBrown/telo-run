@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Move the camera
+class CameraRig {
+  -view: CameraView
+  +setView(view): void
+  +moment(kind, at): void
+  +update(frame, seconds): void
+}
+class CameraWish {
+  +position: Vec3
+  +target: Vec3
+  +fieldOfView: number
+}
+class ComposedViews {
+  +wishAt(kind, seconds, base): CameraWish | null
+}
+class CameraClearance {
+  +correct(wish): CameraWish
+}
+interface MotionPolicy {
+  +reduced: Signal<boolean>
+}
+CameraRig --> CameraWish
+CameraRig *-- ComposedViews
+CameraRig *-- CameraClearance
+CameraRig --> MotionPolicy
+@enduml

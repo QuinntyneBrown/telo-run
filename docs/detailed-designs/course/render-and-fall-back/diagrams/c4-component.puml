@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Render and fall back
+Container_Boundary(b_run, "run application") {
+  Component(cv, "CourseView", "Angular component", "Hosts one view")
+  Component(session, "RunSession", "Service", "Publishes frames")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(choice, "viewChoice", "Function", "Next view and reason")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(probe, "GraphicsProbe", "Service", "What the browser can draw")
+}
+Container_Boundary(b_world, "world library") {
+  Component(world, "CourseWorld", "Three.js", "WebGPU or WebGL2")
+}
+Container_Boundary(b_components, "components library") {
+  Component(simple, "SimpleView", "Angular component", "Flat route")
+  Component(msg, "CourseMessage", "Angular component", "Reason and retry")
+}
+Rel(cv, choice, "Asks")
+Rel(cv, probe, "Checks with")
+Rel(cv, world, "Opens and feeds")
+Rel(cv, simple, "Shows and feeds")
+Rel(cv, msg, "Explains with")
+Rel(session, cv, "Sends frames to")
+@enduml

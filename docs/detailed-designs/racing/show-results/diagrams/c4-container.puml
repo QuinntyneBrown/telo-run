@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Show results
+Person(runner, "Runner", "Reads how the run went")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Results page and view rule")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Run, points and earlier runs")
+}
+Rel(runner, app, "Reviews a run in")
+Rel(app, idb, "Loads the run from")
+@enduml

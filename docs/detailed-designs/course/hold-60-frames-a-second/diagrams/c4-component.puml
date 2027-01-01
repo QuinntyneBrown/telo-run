@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Hold 60 frames a second
+Container_Boundary(b_world, "world library") {
+  Component(loop, "FrameLoop", "Three.js", "Measures, stops when hidden")
+  Component(world, "CourseWorld", "Three.js", "Applies a tier to each layer")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(gov, "TierGovernor", "Class", "When to step")
+  Component(tiers, "tiers", "Constants", "Settings of each tier")
+}
+Container_Boundary(b_run, "run application") {
+  Component(set, "SettingsStore", "Signal store", "Automatic or fixed")
+}
+Container_Boundary(b_components, "components library") {
+  Component(pick, "QualityPicker", "Angular component", "Five choices")
+}
+Container_Boundary(b_tools, "tools") {
+  Component(cnt, "frame-counts.check.mjs", "Node.js", "Triangles and draw calls")
+  Component(fps, "frame-rate.check.mjs", "Node.js", "Speed on the build computer")
+}
+Rel(loop, gov, "frame(ms)")
+Rel(gov, tiers, "Reads")
+Rel(loop, world, "applyTier")
+Rel(pick, set, "Chooses in")
+Rel(set, gov, "Sets automatic or fixed")
+Rel(cnt, world, "Counts in")
+Rel(fps, loop, "Times")
+@enduml

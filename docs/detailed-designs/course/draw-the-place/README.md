@@ -1,0 +1,131 @@
+# Draw the place
+
+## Overview
+
+The course looks and feels like the chosen place at its best time of day: its light, air, water,
+plants, ground, landmarks, far scenery and life. "Ten times better than ride-one" is judged by eye, so this
+feature also defines the review that compares every stage with the references and with ride-one.
+
+The scene is drawn by the `world` library with Three.js. It reads positions and draws them. It decides
+nothing about the race.
+
+Local terms:
+
+- **stage** — state of the scene after one block of work, such as light or water
+- **viewpoint** — fixed place, direction, time and seed from which review pictures are taken
+- **layer** — part of the scene with its own object and quality settings
+
+## Description
+
+### Building blocks
+
+- **`CourseWorld`** (`world`) — implements `CourseScene`. It builds the layers, updates them each frame and
+  disposes of them.
+- **`SceneLayer`** (`world`) — interface each layer implements: `load()`, `update()`, `applyTier()`,
+  `dispose()`.
+
+| Layer | What it draws | Low tier keeps |
+| --- | --- | --- |
+| `SunSkyLayer` | Sun at its real place, sky, clouds that agree with the sun, image light | Sky and one light |
+| `AirLayer` | Haze that deepens with distance and warms toward the sun | Haze by distance |
+| `WaterLayer` | Waves, sky reflection, depth colour, soft shore and foam | Colour, movement, sky reflection |
+| `GroundLayer` | Path surface, edges, wear, stones and markings, blended by masks | Same maps at half size |
+| `PlantLayer` | At least 5 kinds with 3 variations, instanced, moving in wind | Fewer, no far wind |
+| `LandmarkLayer` | Named landmarks | Lower detail |
+| `FarLayer` | Scenery to the horizon | Same |
+| `LifeLayer` | At least 5 kinds of life on planned paths | Fewer at once |
+
+- **`sunPosition()`** (`domain`) — direction of the sun from latitude, longitude, date and hour.
+- **`detailFade()`** (`world`) — fades between levels of detail over 0.4 seconds with a dither pattern.
+- **`lifePlan`** (course data) — kind, place, time and path of each living thing. It keeps them off the
+  path and leaves no gap above 60 seconds at 10 km/h.
+- **`review-shots.mjs`** (`frontend/tools/review/`) — takes pictures at fixed viewpoints, time, seed and
+  tier.
+- **`docs/course/review/`** — for each stage: pictures beside the reference and ride-one, scores and
+  reasons.
+
+### Principles of the picture
+
+- Shadows, indirect light and exposure come from one sun. No layer has its own light.
+- Exposure is fixed for the lap. Shade is reached through light, so nothing flickers.
+- Textures repeat at sizes that do not divide each other, with large masks over them, so no repeat shows
+  within 20 m.
+- Metrics keep their contrast through a backing of their own, not by changing the scene (L2-102).
+
+### The review
+
+At least 8 viewpoints spread over the route are stored in `viewpoints.json`. After each stage the script
+takes the pictures. A reviewer scores light, atmosphere, water, vegetation, ground, distant scenery,
+landmarks, life, runners and camera from 1 to 5, for Telo Run and for ride-one, each with a reason. The
+final stage needs at least 4 in each and more than ride-one in each. A category that falls short names its
+next improvement, and the stage is repeated (U-02).
+
+### Interfaces and data
+
+```ts
+interface SceneLayer {
+  load(files: CourseFiles, tier: QualityTier): Promise<void>;
+  update(frame: RaceFrame, camera: Camera, seconds: number): void;
+  applyTier(tier: QualityTier): void;
+  dispose(): void;
+}
+```
+
+### Failure handling
+
+- A layer that cannot load is left out, logged and tried once more. Ground and path are required: without
+  them the simple view shows (L2-066).
+- A layer that throws in `update()` is switched off for the run. The rest is drawn.
+
+### Security and privacy
+
+Models and textures come from the app's origin and are data, not code. Life and landmarks show no real
+person or brand.
+
+## Requirements
+
+The feature realizes the level-2 (L2) requirements below. The text is copied from
+[`docs/specs/L2.md`](../../../specs/L2.md). [Acceptance tests](acceptance-tests.md) quotes every
+acceptance criterion and gives its test design.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| [`L2-054`](../../../specs/L2.md#l2-054-better-than-the-reference-course) | [`L1-014`](../../../specs/L1.md) | **Better than the reference course.** The brief asks for ten times better than ride-one. U-02 says how that is judged. |
+| [`L2-055`](../../../specs/L2.md#l2-055-light-and-atmosphere) | [`L1-014`](../../../specs/L1.md) | **Light and atmosphere.** |
+| [`L2-056`](../../../specs/L2.md#l2-056-water) | [`L1-014`](../../../specs/L1.md) | **Water.** |
+| [`L2-057`](../../../specs/L2.md#l2-057-vegetation-and-ground) | [`L1-014`](../../../specs/L1.md) | **Vegetation and ground.** |
+| [`L2-058`](../../../specs/L2.md#l2-058-landmarks-distance-and-life) | [`L1-014`](../../../specs/L1.md) | **Landmarks, distance and life.** |
+
+## Diagrams
+
+### Containers
+
+Built files reach the world module through the course cache. The review compares pictures in the
+repository. No other system takes part, so this view also serves as the system context.
+
+![C4 container view for draw the place](diagrams/c4-container.png)
+
+### Components
+
+`CourseWorld` owns the layers. Each one loads, updates, changes tier and is disposed in the same
+way.
+
+![C4 component view for draw the place](diagrams/c4-component.png)
+
+### Class structure
+
+Every layer implements one interface, so tiers and disposal are handled in one place.
+
+![Class diagram for draw the place](diagrams/class-structure.png)
+
+### Behaviour — a stage is reviewed
+
+Pictures are repeatable, so two stages differ only by the work done (L2-054).
+
+![Sequence diagram: a stage is reviewed](diagrams/sequence-stage.png)
+
+### Behaviour — one frame of the course
+
+A failing layer is switched off, and the others go on.
+
+![Sequence diagram: one frame of the course](diagrams/sequence-frame.png)

@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Build and load the assets
+class AssetManifest {
+  +version: string
+  +files: AssetFile[]
+}
+class AssetFile {
+  +path: string
+  +bytes: number
+  +sha256: string
+  +part: 'firstView' | 'section' | 'runner'
+  +section: number | null
+}
+class CourseAssetStore {
+  +get(path, progress): Promise<ArrayBuffer>
+  +missing(): Promise<AssetFile[]>
+  +removeAll(): Promise<void>
+}
+class CourseLoader {
+  +firstView(): Promise<LoadResult>
+  +follow(distanceM): void
+  +dispose(): void
+}
+class SectionPlan <<function>> {
+  +sectionPlan(distanceM, course): SectionNeed
+}
+AssetManifest "1" *-- "*" AssetFile
+CourseAssetStore --> AssetManifest
+CourseLoader --> CourseAssetStore
+CourseLoader ..> SectionPlan
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+title UML sequence behaviour — A reference is added and credited
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Builder as b
+box "Build tools" #F2F4F7
+  participant "manifest.json" as man
+  participant "references.check.mjs" as check
+  participant "build-credits.mjs" as cred
+end box
+box "Frontend — run application" #E0F2FE
+  participant "CreditsPage" as page
+end box
+b -> man : Add entry: address, author, licence, section, group
+alt accepted licence
+  b -> man : Add file and attribution
+else other licence
+  b -> man : Link only (AC2)
+end
+b -> check : npm run check -- references
+check -> man : Read entries and list files
+alt complete
+  check --> b : Groups, sections and licences pass
+  cred -> man : Read used works
+  cred -> page : credits.json (AC4)
+else missing entry or licence
+  check --> b : Fails, names the file (AC3)
+end
+@enduml

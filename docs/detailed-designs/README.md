@@ -49,6 +49,51 @@ Speed, safety, the clock, and the life of a run.
 | [Recover an interrupted run](run/recover-an-interrupted-run/README.md) | `L2-035` | [5 scenarios](run/recover-an-interrupted-run/acceptance-tests.md) |
 | [Keep the run clock true](run/keep-the-run-clock-true/README.md) | `L2-094` `L2-095` | [7 scenarios](run/keep-the-run-clock-true/acceptance-tests.md) |
 
+### Metrics
+
+Live numbers, their sources, units and calories.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Show live metrics](metrics/show-live-metrics/README.md) | `L2-026` `L2-027` `L2-028` | [16 scenarios](metrics/show-live-metrics/acceptance-tests.md) |
+| [Estimate calories](metrics/estimate-calories/README.md) | `L2-029` `L2-030` `L2-031` | [15 scenarios](metrics/estimate-calories/acceptance-tests.md) |
+
+### Racing
+
+Fields, ghosts, places, moments and results.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Choose a race](racing/choose-a-race/README.md) | `L2-036` `L2-037` | [10 scenarios](racing/choose-a-race/acceptance-tests.md) |
+| [Race a simulated field](racing/race-a-simulated-field/README.md) | `L2-038` `L2-039` | [9 scenarios](racing/race-a-simulated-field/acceptance-tests.md) |
+| [Race a ghost](racing/race-a-ghost/README.md) | `L2-040` `L2-041` `L2-042` | [14 scenarios](racing/race-a-ghost/acceptance-tests.md) |
+| [Show position and gaps](racing/show-position-and-gaps/README.md) | `L2-043` `L2-044` | [9 scenarios](racing/show-position-and-gaps/acceptance-tests.md) |
+| [Build the race moments](racing/build-the-race-moments/README.md) | `L2-045` `L2-046` `L2-047` | [12 scenarios](racing/build-the-race-moments/acceptance-tests.md) |
+| [Show results](racing/show-results/README.md) | `L2-048` | [5 scenarios](racing/show-results/acceptance-tests.md) |
+
+### Course
+
+The one real place: evidence, data, look, figures, files and frame rate.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | `L2-049` `L2-050` `L2-051` | [12 scenarios](course/choose-and-evidence-the-course/acceptance-tests.md) |
+| [Build the course data](course/build-the-course-data/README.md) | `L2-052` `L2-053` | [10 scenarios](course/build-the-course-data/acceptance-tests.md) |
+| [Draw the place](course/draw-the-place/README.md) | `L2-054` `L2-055` `L2-056` `L2-057` `L2-058` | [20 scenarios](course/draw-the-place/acceptance-tests.md) |
+| [Move the camera](course/move-the-camera/README.md) | `L2-059` | [4 scenarios](course/move-the-camera/acceptance-tests.md) |
+| [Animate the runners](course/animate-the-runners/README.md) | `L2-060` `L2-061` `L2-062` | [16 scenarios](course/animate-the-runners/acceptance-tests.md) |
+| [Build and load the assets](course/build-and-load-the-assets/README.md) | `L2-063` `L2-064` | [8 scenarios](course/build-and-load-the-assets/acceptance-tests.md) |
+| [Render and fall back](course/render-and-fall-back/README.md) | `L2-065` `L2-066` | [7 scenarios](course/render-and-fall-back/acceptance-tests.md) |
+| [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) | `L2-067` | [7 scenarios](course/hold-60-frames-a-second/acceptance-tests.md) |
+
+### Music
+
+YouTube, within its terms.
+
+| Feature | Requirements | Tests |
+| --- | --- | --- |
+| [Manage the playlist](music/manage-the-playlist/README.md) | `L2-069` `L2-070` | [12 scenarios](music/manage-the-playlist/acceptance-tests.md) |
+
 ## Coverage of L2 requirements
 
 Each L2 requirement belongs to one design. "Proof" lists the kinds of test its scenarios use.
@@ -80,51 +125,51 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-023](../specs/L2.md#l2-023-band-battery) | Band battery | L1-005 | [Read heart rate](band/read-heart-rate/README.md) | [3](band/read-heart-rate/acceptance-tests.md#l2-023-band-battery) | Playwright, Unit |
 | [L2-024](../specs/L2.md#l2-024-simulated-band) | Simulated band | L1-006 | [Simulate a band](band/simulate-a-band/README.md) | [6](band/simulate-a-band/acceptance-tests.md#l2-024-simulated-band) | Playwright, Unit |
 | [L2-025](../specs/L2.md#l2-025-simulated-data-is-labelled) | Simulated data is labelled | L1-006 | [Simulate a band](band/simulate-a-band/README.md) | [4](band/simulate-a-band/acceptance-tests.md#l2-025-simulated-data-is-labelled) | Playwright |
-| [L2-026](../specs/L2.md#l2-026-live-metrics) | Live metrics | L1-007 | Not written yet | 0 | |
-| [L2-027](../specs/L2.md#l2-027-the-source-of-every-metric) | The source of every metric | L1-007 | Not written yet | 0 | |
-| [L2-028](../specs/L2.md#l2-028-units) | Units | L1-007 | Not written yet | 0 | |
-| [L2-029](../specs/L2.md#l2-029-calories-from-speed-incline-and-weight) | Calories from speed, incline and weight | L1-008 | Not written yet | 0 | |
-| [L2-030](../specs/L2.md#l2-030-calories-from-a-real-heart-rate) | Calories from a real heart rate | L1-008 | Not written yet | 0 | |
-| [L2-031](../specs/L2.md#l2-031-calories-shown-as-an-estimate) | Calories shown as an estimate | L1-008 | Not written yet | 0 | |
+| [L2-026](../specs/L2.md#l2-026-live-metrics) | Live metrics | L1-007 | [Show live metrics](metrics/show-live-metrics/README.md) | [7](metrics/show-live-metrics/acceptance-tests.md#l2-026-live-metrics) | Playwright, Unit |
+| [L2-027](../specs/L2.md#l2-027-the-source-of-every-metric) | The source of every metric | L1-007 | [Show live metrics](metrics/show-live-metrics/README.md) | [5](metrics/show-live-metrics/acceptance-tests.md#l2-027-the-source-of-every-metric) | Playwright, Unit |
+| [L2-028](../specs/L2.md#l2-028-units) | Units | L1-007 | [Show live metrics](metrics/show-live-metrics/README.md) | [4](metrics/show-live-metrics/acceptance-tests.md#l2-028-units) | Playwright, Unit |
+| [L2-029](../specs/L2.md#l2-029-calories-from-speed-incline-and-weight) | Calories from speed, incline and weight | L1-008 | [Estimate calories](metrics/estimate-calories/README.md) | [6](metrics/estimate-calories/acceptance-tests.md#l2-029-calories-from-speed-incline-and-weight) | Playwright, Unit |
+| [L2-030](../specs/L2.md#l2-030-calories-from-a-real-heart-rate) | Calories from a real heart rate | L1-008 | [Estimate calories](metrics/estimate-calories/README.md) | [5](metrics/estimate-calories/acceptance-tests.md#l2-030-calories-from-a-real-heart-rate) | Unit |
+| [L2-031](../specs/L2.md#l2-031-calories-shown-as-an-estimate) | Calories shown as an estimate | L1-008 | [Estimate calories](metrics/estimate-calories/README.md) | [4](metrics/estimate-calories/acceptance-tests.md#l2-031-calories-shown-as-an-estimate) | Playwright, Review |
 | [L2-032](../specs/L2.md#l2-032-starting-a-run) | Starting a run | L1-009 | [Start, pause and end a run](run/start-pause-and-end/README.md) | [4](run/start-pause-and-end/acceptance-tests.md#l2-032-starting-a-run) | Playwright, Unit |
 | [L2-033](../specs/L2.md#l2-033-pausing-and-resuming) | Pausing and resuming | L1-009 | [Start, pause and end a run](run/start-pause-and-end/README.md) | [5](run/start-pause-and-end/acceptance-tests.md#l2-033-pausing-and-resuming) | Playwright, Unit |
 | [L2-034](../specs/L2.md#l2-034-ending-a-run) | Ending a run | L1-009 | [Start, pause and end a run](run/start-pause-and-end/README.md) | [4](run/start-pause-and-end/acceptance-tests.md#l2-034-ending-a-run) | Playwright, Unit |
 | [L2-035](../specs/L2.md#l2-035-recovering-an-interrupted-run) | Recovering an interrupted run | L1-009 | [Recover an interrupted run](run/recover-an-interrupted-run/README.md) | [5](run/recover-an-interrupted-run/acceptance-tests.md#l2-035-recovering-an-interrupted-run) | Playwright, Unit |
-| [L2-036](../specs/L2.md#l2-036-choosing-a-run) | Choosing a run | L1-010 | Not written yet | 0 | |
-| [L2-037](../specs/L2.md#l2-037-levels-of-the-field) | Levels of the field | L1-010 | Not written yet | 0 | |
-| [L2-038](../specs/L2.md#l2-038-believable-pacing) | Believable pacing | L1-010 | Not written yet | 0 | |
-| [L2-039](../specs/L2.md#l2-039-telling-the-field-apart) | Telling the field apart | L1-010 | Not written yet | 0 | |
-| [L2-040](../specs/L2.md#l2-040-recording-a-run-to-race-later) | Recording a run to race later | L1-011 | Not written yet | 0 | |
-| [L2-041](../specs/L2.md#l2-041-choosing-ghosts) | Choosing ghosts | L1-011 | Not written yet | 0 | |
-| [L2-042](../specs/L2.md#l2-042-replaying-the-recorded-pace) | Replaying the recorded pace | L1-011 | Not written yet | 0 | |
-| [L2-043](../specs/L2.md#l2-043-position-and-gaps) | Position and gaps | L1-012 | Not written yet | 0 | |
-| [L2-044](../specs/L2.md#l2-044-where-everyone-is) | Where everyone is | L1-012 | Not written yet | 0 | |
-| [L2-045](../specs/L2.md#l2-045-moments-of-tension) | Moments of tension | L1-012 | Not written yet | 0 | |
-| [L2-046](../specs/L2.md#l2-046-race-start) | Race start | L1-012 | Not written yet | 0 | |
-| [L2-047](../specs/L2.md#l2-047-race-finish) | Race finish | L1-012 | Not written yet | 0 | |
-| [L2-048](../specs/L2.md#l2-048-results) | Results | L1-012 | Not written yet | 0 | |
-| [L2-049](../specs/L2.md#l2-049-choosing-the-course-by-research) | Choosing the course by research | L1-013 | Not written yet | 0 | |
-| [L2-050](../specs/L2.md#l2-050-the-reference-set) | The reference set | L1-013 | Not written yet | 0 | |
-| [L2-051](../specs/L2.md#l2-051-sources-and-licences) | Sources and licences | L1-013 | Not written yet | 0 | |
-| [L2-052](../specs/L2.md#l2-052-real-route-and-elevation) | Real route and elevation | L1-013 | Not written yet | 0 | |
-| [L2-053](../specs/L2.md#l2-053-course-data-and-laps) | Course data and laps | L1-013 | Not written yet | 0 | |
-| [L2-054](../specs/L2.md#l2-054-better-than-the-reference-course) | Better than the reference course | L1-014 | Not written yet | 0 | |
-| [L2-055](../specs/L2.md#l2-055-light-and-atmosphere) | Light and atmosphere | L1-014 | Not written yet | 0 | |
-| [L2-056](../specs/L2.md#l2-056-water) | Water | L1-014 | Not written yet | 0 | |
-| [L2-057](../specs/L2.md#l2-057-vegetation-and-ground) | Vegetation and ground | L1-014 | Not written yet | 0 | |
-| [L2-058](../specs/L2.md#l2-058-landmarks-distance-and-life) | Landmarks, distance and life | L1-014 | Not written yet | 0 | |
-| [L2-059](../specs/L2.md#l2-059-cinematic-camera) | Cinematic camera | L1-014 | Not written yet | 0 | |
-| [L2-060](../specs/L2.md#l2-060-runner-figures) | Runner figures | L1-015 | Not written yet | 0 | |
-| [L2-061](../specs/L2.md#l2-061-walking-jogging-running-and-sprinting) | Walking, jogging, running and sprinting | L1-015 | Not written yet | 0 | |
-| [L2-062](../specs/L2.md#l2-062-a-varied-field) | A varied field | L1-015 | Not written yet | 0 | |
-| [L2-063](../specs/L2.md#l2-063-repeatable-asset-builds) | Repeatable asset builds | L1-016 | Not written yet | 0 | |
-| [L2-064](../specs/L2.md#l2-064-compact-lazy-files) | Compact, lazy files | L1-016 | Not written yet | 0 | |
-| [L2-065](../specs/L2.md#l2-065-webgpu-with-webgl2-fallback) | WebGPU with WebGL2 fallback | L1-016 | Not written yet | 0 | |
-| [L2-066](../specs/L2.md#l2-066-simple-view-without-3d) | Simple view without 3D | L1-016 | Not written yet | 0 | |
-| [L2-067](../specs/L2.md#l2-067-60-fps-with-quality-tiers) | 60 fps with quality tiers | L1-016 | Not written yet | 0 | |
+| [L2-036](../specs/L2.md#l2-036-choosing-a-run) | Choosing a run | L1-010 | [Choose a race](racing/choose-a-race/README.md) | [6](racing/choose-a-race/acceptance-tests.md#l2-036-choosing-a-run) | Playwright |
+| [L2-037](../specs/L2.md#l2-037-levels-of-the-field) | Levels of the field | L1-010 | [Choose a race](racing/choose-a-race/README.md) | [4](racing/choose-a-race/acceptance-tests.md#l2-037-levels-of-the-field) | Playwright, Unit |
+| [L2-038](../specs/L2.md#l2-038-believable-pacing) | Believable pacing | L1-010 | [Race a simulated field](racing/race-a-simulated-field/README.md) | [6](racing/race-a-simulated-field/acceptance-tests.md#l2-038-believable-pacing) | Unit |
+| [L2-039](../specs/L2.md#l2-039-telling-the-field-apart) | Telling the field apart | L1-010 | [Race a simulated field](racing/race-a-simulated-field/README.md) | [3](racing/race-a-simulated-field/acceptance-tests.md#l2-039-telling-the-field-apart) | Playwright |
+| [L2-040](../specs/L2.md#l2-040-recording-a-run-to-race-later) | Recording a run to race later | L1-011 | [Race a ghost](racing/race-a-ghost/README.md) | [3](racing/race-a-ghost/acceptance-tests.md#l2-040-recording-a-run-to-race-later) | Playwright, Unit |
+| [L2-041](../specs/L2.md#l2-041-choosing-ghosts) | Choosing ghosts | L1-011 | [Race a ghost](racing/race-a-ghost/README.md) | [5](racing/race-a-ghost/acceptance-tests.md#l2-041-choosing-ghosts) | Playwright |
+| [L2-042](../specs/L2.md#l2-042-replaying-the-recorded-pace) | Replaying the recorded pace | L1-011 | [Race a ghost](racing/race-a-ghost/README.md) | [6](racing/race-a-ghost/acceptance-tests.md#l2-042-replaying-the-recorded-pace) | Playwright, Unit |
+| [L2-043](../specs/L2.md#l2-043-position-and-gaps) | Position and gaps | L1-012 | [Show position and gaps](racing/show-position-and-gaps/README.md) | [6](racing/show-position-and-gaps/acceptance-tests.md#l2-043-position-and-gaps) | Playwright, Unit |
+| [L2-044](../specs/L2.md#l2-044-where-everyone-is) | Where everyone is | L1-012 | [Show position and gaps](racing/show-position-and-gaps/README.md) | [3](racing/show-position-and-gaps/acceptance-tests.md#l2-044-where-everyone-is) | Playwright |
+| [L2-045](../specs/L2.md#l2-045-moments-of-tension) | Moments of tension | L1-012 | [Build the race moments](racing/build-the-race-moments/README.md) | [6](racing/build-the-race-moments/acceptance-tests.md#l2-045-moments-of-tension) | Playwright |
+| [L2-046](../specs/L2.md#l2-046-race-start) | Race start | L1-012 | [Build the race moments](racing/build-the-race-moments/README.md) | [2](racing/build-the-race-moments/acceptance-tests.md#l2-046-race-start) | Playwright |
+| [L2-047](../specs/L2.md#l2-047-race-finish) | Race finish | L1-012 | [Build the race moments](racing/build-the-race-moments/README.md) | [4](racing/build-the-race-moments/acceptance-tests.md#l2-047-race-finish) | Playwright, Unit |
+| [L2-048](../specs/L2.md#l2-048-results) | Results | L1-012 | [Show results](racing/show-results/README.md) | [5](racing/show-results/acceptance-tests.md#l2-048-results) | Playwright |
+| [L2-049](../specs/L2.md#l2-049-choosing-the-course-by-research) | Choosing the course by research | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [4](course/choose-and-evidence-the-course/acceptance-tests.md#l2-049-choosing-the-course-by-research) | Build check, Review |
+| [L2-050](../specs/L2.md#l2-050-the-reference-set) | The reference set | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [4](course/choose-and-evidence-the-course/acceptance-tests.md#l2-050-the-reference-set) | Build check, Review |
+| [L2-051](../specs/L2.md#l2-051-sources-and-licences) | Sources and licences | L1-013 | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | [4](course/choose-and-evidence-the-course/acceptance-tests.md#l2-051-sources-and-licences) | Build check |
+| [L2-052](../specs/L2.md#l2-052-real-route-and-elevation) | Real route and elevation | L1-013 | [Build the course data](course/build-the-course-data/README.md) | [5](course/build-the-course-data/acceptance-tests.md#l2-052-real-route-and-elevation) | Unit, Build check, Review |
+| [L2-053](../specs/L2.md#l2-053-course-data-and-laps) | Course data and laps | L1-013 | [Build the course data](course/build-the-course-data/README.md) | [5](course/build-the-course-data/acceptance-tests.md#l2-053-course-data-and-laps) | Playwright, Unit |
+| [L2-054](../specs/L2.md#l2-054-better-than-the-reference-course) | Better than the reference course | L1-014 | [Draw the place](course/draw-the-place/README.md) | [5](course/draw-the-place/acceptance-tests.md#l2-054-better-than-the-reference-course) | Build check, Review |
+| [L2-055](../specs/L2.md#l2-055-light-and-atmosphere) | Light and atmosphere | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-055-light-and-atmosphere) | Unit, Review |
+| [L2-056](../specs/L2.md#l2-056-water) | Water | L1-014 | [Draw the place](course/draw-the-place/README.md) | [3](course/draw-the-place/acceptance-tests.md#l2-056-water) | Review |
+| [L2-057](../specs/L2.md#l2-057-vegetation-and-ground) | Vegetation and ground | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-057-vegetation-and-ground) | Build check, Review |
+| [L2-058](../specs/L2.md#l2-058-landmarks-distance-and-life) | Landmarks, distance and life | L1-014 | [Draw the place](course/draw-the-place/README.md) | [4](course/draw-the-place/acceptance-tests.md#l2-058-landmarks-distance-and-life) | Build check, Review |
+| [L2-059](../specs/L2.md#l2-059-cinematic-camera) | Cinematic camera | L1-014 | [Move the camera](course/move-the-camera/README.md) | [4](course/move-the-camera/acceptance-tests.md#l2-059-cinematic-camera) | Playwright, Unit, Review |
+| [L2-060](../specs/L2.md#l2-060-runner-figures) | Runner figures | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [5](course/animate-the-runners/acceptance-tests.md#l2-060-runner-figures) | Build check, Review |
+| [L2-061](../specs/L2.md#l2-061-walking-jogging-running-and-sprinting) | Walking, jogging, running and sprinting | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [6](course/animate-the-runners/acceptance-tests.md#l2-061-walking-jogging-running-and-sprinting) | Unit, Build check, Review |
+| [L2-062](../specs/L2.md#l2-062-a-varied-field) | A varied field | L1-015 | [Animate the runners](course/animate-the-runners/README.md) | [5](course/animate-the-runners/acceptance-tests.md#l2-062-a-varied-field) | Unit, Review |
+| [L2-063](../specs/L2.md#l2-063-repeatable-asset-builds) | Repeatable asset builds | L1-016 | [Build and load the assets](course/build-and-load-the-assets/README.md) | [4](course/build-and-load-the-assets/acceptance-tests.md#l2-063-repeatable-asset-builds) | Build check |
+| [L2-064](../specs/L2.md#l2-064-compact-lazy-files) | Compact, lazy files | L1-016 | [Build and load the assets](course/build-and-load-the-assets/README.md) | [4](course/build-and-load-the-assets/acceptance-tests.md#l2-064-compact-lazy-files) | Playwright, Build check |
+| [L2-065](../specs/L2.md#l2-065-webgpu-with-webgl2-fallback) | WebGPU with WebGL2 fallback | L1-016 | [Render and fall back](course/render-and-fall-back/README.md) | [4](course/render-and-fall-back/acceptance-tests.md#l2-065-webgpu-with-webgl2-fallback) | Playwright, Unit |
+| [L2-066](../specs/L2.md#l2-066-simple-view-without-3d) | Simple view without 3D | L1-016 | [Render and fall back](course/render-and-fall-back/README.md) | [3](course/render-and-fall-back/acceptance-tests.md#l2-066-simple-view-without-3d) | Playwright |
+| [L2-067](../specs/L2.md#l2-067-60-fps-with-quality-tiers) | 60 fps with quality tiers | L1-016 | [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) | [7](course/hold-60-frames-a-second/acceptance-tests.md#l2-067-60-fps-with-quality-tiers) | Unit, Build check, Hardware |
 | [L2-068](../specs/L2.md#l2-068-video-audio-or-none) | Video, audio or none | L1-017 | Not written yet | 0 | |
-| [L2-069](../specs/L2.md#l2-069-managing-the-playlist) | Managing the playlist | L1-017 | Not written yet | 0 | |
-| [L2-070](../specs/L2.md#l2-070-accepting-youtube-links) | Accepting YouTube links | L1-017 | Not written yet | 0 | |
+| [L2-069](../specs/L2.md#l2-069-managing-the-playlist) | Managing the playlist | L1-017 | [Manage the playlist](music/manage-the-playlist/README.md) | [7](music/manage-the-playlist/acceptance-tests.md#l2-069-managing-the-playlist) | Playwright, Unit |
+| [L2-070](../specs/L2.md#l2-070-accepting-youtube-links) | Accepting YouTube links | L1-017 | [Manage the playlist](music/manage-the-playlist/README.md) | [5](music/manage-the-playlist/acceptance-tests.md#l2-070-accepting-youtube-links) | Playwright, Unit |
 | [L2-071](../specs/L2.md#l2-071-music-within-one-or-two-taps) | Music within one or two taps | L1-017 | Not written yet | 0 | |
 | [L2-072](../specs/L2.md#l2-072-when-youtube-cannot-play) | When YouTube cannot play | L1-017 | Not written yet | 0 | |
 | [L2-073](../specs/L2.md#l2-073-youtubes-terms) | YouTube's terms | L1-017 | Not written yet | 0 | |
@@ -177,17 +222,17 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L1-004](../specs/L1.md#l1-004-treadmill-safety-and-honesty) | Treadmill safety and honesty | [Keep the runner safe](run/keep-the-runner-safe/README.md), [Read the FitPro band](band/read-the-fitpro-band/README.md) |
 | [L1-005](../specs/L1.md#l1-005-heart-rate-and-band) | Heart rate and band | [Read heart rate](band/read-heart-rate/README.md), [Read the FitPro band](band/read-the-fitpro-band/README.md), [Connect a band](band/connect-a-band/README.md) |
 | [L1-006](../specs/L1.md#l1-006-simulated-band) | Simulated band | [Simulate a band](band/simulate-a-band/README.md) |
-| [L1-007](../specs/L1.md#l1-007-live-metrics-with-honest-sources) | Live metrics with honest sources | Not written yet |
-| [L1-008](../specs/L1.md#l1-008-calorie-estimate) | Calorie estimate | Not written yet |
+| [L1-007](../specs/L1.md#l1-007-live-metrics-with-honest-sources) | Live metrics with honest sources | [Show live metrics](metrics/show-live-metrics/README.md) |
+| [L1-008](../specs/L1.md#l1-008-calorie-estimate) | Calorie estimate | [Estimate calories](metrics/estimate-calories/README.md) |
 | [L1-009](../specs/L1.md#l1-009-run-control) | Run control | [Start, pause and end a run](run/start-pause-and-end/README.md), [Recover an interrupted run](run/recover-an-interrupted-run/README.md) |
-| [L1-010](../specs/L1.md#l1-010-racing-simulated-runners) | Racing simulated runners | Not written yet |
-| [L1-011](../specs/L1.md#l1-011-racing-previous-runs) | Racing previous runs | Not written yet |
-| [L1-012](../specs/L1.md#l1-012-race-experience-and-results) | Race experience and results | Not written yet |
-| [L1-013](../specs/L1.md#l1-013-the-course-and-its-evidence) | The course and its evidence | Not written yet |
-| [L1-014](../specs/L1.md#l1-014-the-courses-look) | The course's look | Not written yet |
-| [L1-015](../specs/L1.md#l1-015-runners-on-the-course) | Runners on the course | Not written yet |
-| [L1-016](../specs/L1.md#l1-016-course-production-loading-and-drawing) | Course production, loading and drawing | Not written yet |
-| [L1-017](../specs/L1.md#l1-017-music) | Music | Not written yet |
+| [L1-010](../specs/L1.md#l1-010-racing-simulated-runners) | Racing simulated runners | [Choose a race](racing/choose-a-race/README.md), [Race a simulated field](racing/race-a-simulated-field/README.md) |
+| [L1-011](../specs/L1.md#l1-011-racing-previous-runs) | Racing previous runs | [Race a ghost](racing/race-a-ghost/README.md) |
+| [L1-012](../specs/L1.md#l1-012-race-experience-and-results) | Race experience and results | [Show position and gaps](racing/show-position-and-gaps/README.md), [Build the race moments](racing/build-the-race-moments/README.md), [Show results](racing/show-results/README.md) |
+| [L1-013](../specs/L1.md#l1-013-the-course-and-its-evidence) | The course and its evidence | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md), [Build the course data](course/build-the-course-data/README.md) |
+| [L1-014](../specs/L1.md#l1-014-the-courses-look) | The course's look | [Draw the place](course/draw-the-place/README.md), [Move the camera](course/move-the-camera/README.md) |
+| [L1-015](../specs/L1.md#l1-015-runners-on-the-course) | Runners on the course | [Animate the runners](course/animate-the-runners/README.md) |
+| [L1-016](../specs/L1.md#l1-016-course-production-loading-and-drawing) | Course production, loading and drawing | [Build and load the assets](course/build-and-load-the-assets/README.md), [Render and fall back](course/render-and-fall-back/README.md), [Hold 60 frames a second](course/hold-60-frames-a-second/README.md) |
+| [L1-017](../specs/L1.md#l1-017-music) | Music | [Manage the playlist](music/manage-the-playlist/README.md) |
 | [L1-018](../specs/L1.md#l1-018-height-weight-and-weight-loss) | Height, weight and weight loss | Not written yet |
 | [L1-019](../specs/L1.md#l1-019-running-performance-over-time) | Running performance over time | Not written yet |
 | [L1-020](../specs/L1.md#l1-020-the-runners-data) | The runner's data | Not written yet |

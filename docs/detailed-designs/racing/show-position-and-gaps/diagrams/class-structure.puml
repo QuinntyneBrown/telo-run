@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+title Class structure — Show position and gaps
+interface Plan {
+  +distanceAt(seconds): number
+  +timeAt(distanceM): number | null
+}
+class RunnerTrack {
+  -distances: Float64Array
+}
+class Standing {
+  +place: number
+  +name: string
+  +kind: 'you' | 'simulated' | 'ghost'
+  +gapSeconds: number | null
+  +gapMetres: number
+  +finishedAt: number | null
+}
+class SettledOrder {
+  -lastSwap: Map<Pair, number>
+  +settle(at, sorted): RacerId[]
+}
+class StandingsRule <<function>> {
+  +standings(at, you, others): Standing[]
+}
+class CourseMapView {
+  +outline: SvgPath
+  +profile: SvgPath
+  +marks: MapMark[]
+}
+Plan <|.. RunnerTrack
+StandingsRule ..> Plan
+StandingsRule --> Standing
+StandingsRule ..> SettledOrder
+CourseMapView ..> Standing : one mark each
+@enduml

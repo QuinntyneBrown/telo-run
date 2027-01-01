@@ -1,0 +1,29 @@
+@startuml
+title UML sequence behaviour — A figure speeds up from a jog to a run
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — world library" #F4F3FF
+  participant "RunnerCrowd" as crowd
+  participant "RunnerFigure" as fig
+  participant "FootLock" as lock
+end box
+box "Frontend — domain library" #ECFDF3
+  participant "gaitFor" as gait
+  participant "cadenceFor" as cad
+end box
+crowd -> fig : update(10.4 km/h, dt)
+fig -> gait : gaitFor(10.4, jog)
+gait --> fig : run (limit 10 passed by 0.3) (AC2)
+fig -> cad : cadenceFor(10.4, 175)
+cad --> fig : 163 steps a minute (AC3)
+fig -> fig : Advance phase, blend jog into run over 0.7 s
+fig -> lock : apply(skeleton, path)
+alt foot in contact
+  lock --> fig : Foot held at its landing point (AC4)
+else foot in the air
+  lock --> fig : No correction
+end
+@enduml

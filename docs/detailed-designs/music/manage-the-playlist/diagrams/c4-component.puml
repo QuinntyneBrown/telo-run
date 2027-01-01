@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage the playlist
+Container_Boundary(b_components, "components library") {
+  Component(ed, "PlaylistEditor", "Angular component", "List and actions")
+  Component(undo, "UndoMessage", "Angular component", "Eight seconds to undo")
+}
+Container_Boundary(b_run, "run application") {
+  Component(store, "PlaylistStore", "Signal store", "List and last removed")
+}
+Container_Boundary(b_domain, "domain library") {
+  Component(parse, "videoIdFrom", "Function", "Identifier or reason")
+  Component(rules, "playlistRules", "Functions", "New list or reason")
+}
+Container_Boundary(b_infra, "infrastructure library") {
+  Component(repo, "PlaylistRepository", "LocalStore client", "Stored entries")
+}
+Container_Boundary(b_music, "music library") {
+  Component(ctl, "MusicController", "Service", "What is playing")
+}
+Rel(ed, store, "Sends actions to")
+Rel(ed, undo, "Shows")
+Rel(store, parse, "Reads links with")
+Rel(store, rules, "Applies")
+Rel(store, repo, "Saves with")
+Rel(store, ctl, "Tells of changes")
+@enduml

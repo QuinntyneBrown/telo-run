@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Show live metrics
+Person(runner, "Runner", "Reads the run at a glance")
+System_Boundary(telo, "Telo Run") {
+  Container(app, "Telo Run app", "Angular, TypeScript", "Metric rules and tiles")
+  ContainerDb(idb, "telo-run database", "IndexedDB", "Units and stored runs")
+}
+System_Ext(band, "Fitness band", "Heart rate, steps and calories")
+Rel(runner, app, "Reads")
+Rel(app, band, "Subscribes to", "Web Bluetooth")
+Rel(app, idb, "Reads units from")
+@enduml

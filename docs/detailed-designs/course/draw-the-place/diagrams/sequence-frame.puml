@@ -1,0 +1,24 @@
+@startuml
+title UML sequence behaviour — One frame of the course
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — run application" #E0F2FE
+  participant "RunSession" as session
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseWorld" as world
+  participant "SceneLayer" as layer
+end box
+session -> world : show(race frame)
+loop each layer
+  world -> layer : update(frame, camera, seconds)
+  opt layer throws
+    world -> layer : dispose()
+    world -> world : Leave it out and log
+  end
+end
+world -> world : Draw
+@enduml

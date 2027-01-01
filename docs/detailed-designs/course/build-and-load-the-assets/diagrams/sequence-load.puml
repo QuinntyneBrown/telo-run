@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — The first view loads, then sections follow
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Runner as r
+box "Frontend — run application" #E0F2FE
+  participant "RunPage" as page
+end box
+box "Frontend — world library" #F4F3FF
+  participant "CourseLoader" as load
+end box
+box "Frontend — infrastructure library" #FFF4E5
+  participant "CourseAssetStore" as store
+end box
+box "Browser" #F2F4F7
+  database "Course cache" as dbc
+end box
+box "Outside the app" #FEF3F2
+  participant "Static host" as host
+end box
+r -> page : Open race setup, then Start
+page -> load : firstView()
+load -> store : get(files of the first view)
+store -> dbc : match(path)
+alt cached
+  dbc --> store : File
+else not cached
+  store -> host : GET hashed file
+  host --> store : Bytes, progress (AC4)
+  store -> store : Check hash
+  store -> dbc : put
+end
+store --> load : Files
+load --> page : First view drawn (AC3)
+loop runner moves
+  page -> load : follow(distance)
+  load -> store : Section 700 m ahead
+  load -> load : Release section 300 m behind
+end
+opt file fails three times
+  load --> page : Plain path or simple view
+end
+@enduml
