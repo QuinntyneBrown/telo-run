@@ -87,3 +87,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [031 — Choose units and body details, and estimate calories](031-settings-and-calories.md)
 - [032 — Connect a real band or monitor from the band page](032-connect-a-real-band.md)
 - [033 — Save a diagnostic recording from the band page](033-save-a-diagnostic-recording.md)
+- [034 — Choose the race](034-race-setup.md)

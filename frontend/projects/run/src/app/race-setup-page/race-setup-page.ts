@@ -1,0 +1,89 @@
+import type { OnInit } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LOCAL_STORE } from '@telo-run/api';
+import { Button } from '@telo-run/components';
+import { parseDecimal, type FieldSize, type Level } from '@telo-run/domain';
+import { RunStarter } from '../session/run-starter';
+
+const distances = [
+  { key: '1mile', name: '1 mile', metres: 1609.344 },
+  { key: '5k', name: '5 km', metres: 5000 },
+  { key: '10k', name: '10 km', metres: 10_000 },
+  { key: 'half', name: 'Half marathon', metres: 21_097.5 },
+  { key: 'own', name: 'My own', metres: 0 },
+];
+const levels: readonly { level: Level; name: string }[] = [
+  { level: 'easy', name: 'Easy, 5 km in 45:00' },
+  { level: 'steady', name: 'Steady, 5 km in 35:00' },
+  { level: 'brisk', name: 'Brisk, 5 km in 28:00' },
+  { level: 'fast', name: 'Fast, 5 km in 22:00' },
+  { level: 'elite', name: 'Elite, 5 km in 16:00' },
+];
+const sizes: readonly FieldSize[] = [3, 5, 7, 11];
+
+/** Distance, level and field, one press deeper than Home (L2-036). */
+@Component({
+  selector: 'tr-race-setup-page',
+  imports: [Button, RouterLink],
+  templateUrl: './race-setup-page.html',
+  styleUrl: './race-setup-page.scss',
+})
+export class RaceSetupPage implements OnInit {
+  private readonly store = inject(LOCAL_STORE);
+  private readonly starter = inject(RunStarter);
+
+  protected readonly distances = distances;
+  protected readonly levels = levels;
+  protected readonly sizes = sizes;
+  protected readonly distance = signal('5k');
+  protected readonly own = signal('');
+  protected readonly level = signal<Level>('steady');
+  protected readonly size = signal<FieldSize>(7);
+  protected readonly speed = signal('8');
+  protected readonly failed = signal(false);
+
+  private readonly metres = computed(() => {
+    if (this.distance() !== 'own')
+      return distances.find((item) => item.key === this.distance())?.metres ?? 5000;
+    const km = parseDecimal(this.own());
+    return km !== undefined && km >= 0.5 && km <= 42.2 ? km * 1000 : null;
+  });
+  private readonly speedKmh = computed(() => {
+    const kmh = parseDecimal(this.speed());
+    return kmh !== undefined && kmh > 0 && kmh <= 30 ? kmh : null;
+  });
+  protected readonly problem = computed(() => {
+    if (this.failed()) return 'The run did not open. Press start again.';
+    if (this.metres() === null) return 'Enter a distance from 0.5 to 42.2 km.';
+    return this.speedKmh() === null ? 'Enter a speed above 0, up to 30 km/h.' : '';
+  });
+
+  async ngOnInit(): Promise<void> {
+    const kept = await this.store.read<Record<string, unknown>>('settings', 'race');
+    if (!kept) return;
+    if (distances.some((item) => item.key === kept['distance']))
+      this.distance.set(kept['distance'] as string);
+    if (typeof kept['own'] === 'string') this.own.set(kept['own'].slice(0, 8));
+    if (levels.some((item) => item.level === kept['level'])) this.level.set(kept['level'] as Level);
+    if (sizes.includes(kept['size'] as FieldSize)) this.size.set(kept['size'] as FieldSize);
+    if (typeof kept['speed'] === 'string') this.speed.set(kept['speed'].slice(0, 8));
+  }
+
+  protected async start(): Promise<void> {
+    const distanceM = this.metres();
+    const speedKmh = this.speedKmh();
+    if (distanceM === null || speedKmh === null) return;
+    const choices = {
+      distance: this.distance(),
+      own: this.own(),
+      level: this.level(),
+      size: this.size(),
+      speed: this.speed(),
+    };
+    await this.store.transact(['settings'], (writer) => writer.put('settings', 'race', choices));
+    this.failed.set(false);
+    const race = { distanceM, level: this.level(), size: this.size() };
+    this.failed.set(!(await this.starter.start(speedKmh, race)));
+  }
+}

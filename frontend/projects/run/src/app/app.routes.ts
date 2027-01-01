@@ -47,6 +47,10 @@ export const routes: Routes = [
     loadComponent: () => import('./settings-page/settings-page').then((m) => m.SettingsPage),
   },
   {
+    path: 'race',
+    loadComponent: () => import('./race-setup-page/race-setup-page').then((m) => m.RaceSetupPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },

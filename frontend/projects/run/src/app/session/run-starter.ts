@@ -34,12 +34,13 @@ export class RunStarter {
   }
 
   /** Opens the ready race at this speed. Answers false when the run screen did not open. */
-  async start(speedKmh: number): Promise<boolean> {
+  async start(
+    speedKmh: number,
+    race: FieldRequest & { distanceM: number } = { distanceM: 5000, size: 7, level: 'steady' },
+  ): Promise<boolean> {
     const body = await this.body().catch(() => null);
     this.chosen = {
-      distanceM: 5000,
-      size: 7,
-      level: 'steady',
+      ...race,
       speedKmh,
       seed: this.seed(),
       body,

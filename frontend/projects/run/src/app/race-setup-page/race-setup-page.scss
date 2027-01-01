@@ -1,0 +1,50 @@
+.race-setup-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.race-setup-page__links {
+  justify-self: end;
+}
+
+.race-setup-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}
+
+.race-setup-page__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.race-setup-page__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control);
+}
+
+.race-setup-page__field {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.race-setup-page__input {
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-title);
+}
+
+.race-setup-page__problem {
+  font-weight: var(--weight-strong);
+}

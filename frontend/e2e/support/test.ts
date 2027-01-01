@@ -6,6 +6,7 @@ import { InformationPage } from '../pages/information.page';
 import { MusicPage } from '../pages/music.page';
 import { NotFoundPage } from '../pages/not-found.page';
 import { ProgressPage } from '../pages/progress.page';
+import { RaceSetupPage } from '../pages/race-setup.page';
 import { RunPage } from '../pages/run.page';
 import { RunsPage } from '../pages/runs.page';
 import { SettingsPage } from '../pages/settings.page';
@@ -17,6 +18,7 @@ export interface App {
   run: RunPage;
   band: BandPage;
   data: DataPage;
+  raceSetup: RaceSetupPage;
   settings: SettingsPage;
   progress: ProgressPage;
   runs: RunsPage;
@@ -71,6 +73,7 @@ export const test = base.extend<Fixtures>({
       run: new RunPage(page),
       band: new BandPage(page),
       data: new DataPage(page),
+      raceSetup: new RaceSetupPage(page),
       settings: new SettingsPage(page),
       progress: new ProgressPage(page),
       runs: new RunsPage(page),

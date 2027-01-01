@@ -34,7 +34,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 export class RunPage {
   protected readonly session = inject(RunSession);
   protected readonly run = this.session.snapshot;
-  protected readonly raceKm = this.session.distanceM / 1000;
+  protected readonly raceKm = Number((this.session.distanceM / 1000).toFixed(2));
   protected readonly asking = signal(false);
   protected readonly showsField = signal(false);
 

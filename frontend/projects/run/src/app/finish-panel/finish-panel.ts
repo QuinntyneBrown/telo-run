@@ -33,7 +33,8 @@ export class FinishPanel {
     );
   });
   protected readonly ran = computed(
-    () => `${kilometresText(this.run().distanceM)} km of ${this.distanceM() / 1000} km`,
+    () =>
+      `${kilometresText(this.run().distanceM)} km of ${Number((this.distanceM() / 1000).toFixed(2))} km`,
   );
   protected readonly facts = computed(() => {
     const { runningMs, pausedMs, averagePaceSeconds, kcal } = this.run();
