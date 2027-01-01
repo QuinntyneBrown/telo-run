@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { straightCourse } from '../testing/straight-course';
 import { CoursePath } from '../place/course-path';
-import { otherSide, SHOTS, shotWish } from './shots';
+import { otherSide, overHill, SHOTS, shotWish } from './shots';
 
 const flat = new CoursePath(straightCourse({ length: 1000, rise: 0 }));
 const climb = new CoursePath(straightCourse({ length: 1000, rise: 0.12 }));
@@ -139,6 +139,23 @@ describe('L2-059 the shots', () => {
       expect(seen(500 + gap, beside)).toBeLessThan(0.7);
     },
   );
+
+  it.each([1, -1])('films Sky from the open side when a hill stands on the other (AC1)', (hill) => {
+    const subject = {
+      path: flat,
+      distance: 500,
+      lateral: 0,
+      height: 1.75,
+      rival: null,
+      aspect: 16 / 9,
+    };
+    // Steep ground on one side, as high as the camera at 9 m from the path.
+    const ground = (x: number): number => Math.max(x * hill, 0) * 0.9;
+    const mirrored = overHill(subject, ground);
+    const [x, y] = shotWish('sky', { ...subject, mirrored }).position;
+    expect(mirrored).toBe(hill > 0);
+    expect(y - ground(x)).toBeGreaterThan(5);
+  });
 
   it('looks past the rival in a Duel, with the path ahead in view', () => {
     const wish = shotWish('duel', {

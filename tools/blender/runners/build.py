@@ -152,9 +152,17 @@ for g in garments:
 open_ = occlusion(solid, poses, skeleton)
 log("occlusion")
 
+# Skin under the brows is a little darker, so that a face keeps its brows where the cards are left out.
+browed = np.zeros(len(skin.points))
+brow_tree = K.tree(parts["brows"].points, parts["brows"].tris)
+for i in np.flatnonzero(np.abs(skin.points[:, 2] - joints["joint-l-eye"][2]) < 0.05):
+    far = brow_tree.find_nearest(Vector(skin.points[i]), 0.02)[3]
+    if far is not None:
+        browed[i] = np.clip(1 - (far - 0.001) / 0.003, 0, 1) * 0.2 * (abs(skin.points[i, 0]) > 0.014)
+
 bib = P.load(f"{B.LOOK}bib-{name}.png")
 pictures = dict(
-    skin=P.skin(look, shown, open_[0], np.maximum(hair.roots, beard.roots * 0.6 if beard else 0)[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
+    skin=P.skin(look, shown, open_[0], np.maximum.reduce([hair.roots, browed, beard.roots * 0.6 if beard else browed])[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
     shoe=P.shoe(look, footwear, open_[3], S.LAYOUT))
 files = {}
 for part, maps in pictures.items():

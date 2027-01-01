@@ -244,7 +244,7 @@ export function hairMaterial(
     layer.sub(soft),
     layer.add(soft),
     reach.mul(inside.mul(0.55).add(0.5)),
-  ).mul(smoothstep(chance.a.mul(0.36), chance.a.mul(0.36).add(0.1), inside));
+  ).mul(smoothstep(chance.a.mul(0.42), chance.a.mul(0.42).add(0.14), inside));
   m.opacityNode = keep;
   m.alphaToCoverage = true;
   m.alphaTestNode = float(0.34);

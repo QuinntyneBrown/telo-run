@@ -278,12 +278,12 @@ export class MeadowLayer {
     const marks = this.shape.marks(at);
     const pick = hash(head.w.mul(7717));
     // Drifts of it follow the path, where walkers have kept the grass short.
-    const drift = smoothstep(0.1, 0.26, mx_noise_float(at.mul(0.13).add(31)))
-      .mul(smoothstep(15, 7, marks.z))
+    const drift = smoothstep(0.1, 0.19, mx_noise_float(at.mul(0.13).add(31)))
+      .mul(smoothstep(22, 9, marks.z))
       .mul(plants.r);
-    const pink = smoothstep(0.1, 0.5, plants.g.max(drift).sub(head.w.mul(0.45)));
+    const pink = smoothstep(0.06, 0.4, plants.g.mul(0.72).max(drift).sub(head.w.mul(0.36)));
     const wild = plants.r.mul(smoothstep(0.9, 0.93, pick)).mul(float(1).sub(pink));
-    const size = mix(float(0.019), float(0.034), hash(head.w.mul(331))).mul([1, 1.7, 3.3][n]!);
+    const size = mix(float(0.022), float(0.038), hash(head.w.mul(331))).mul([1, 2.2, 4.2][n]!);
     const corners = positionGeometry.xy as unknown as Vec2;
     m.positionNode = Fn(() => {
       const off = smoothstep(1.45, 1.8, marks.z);

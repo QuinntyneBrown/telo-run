@@ -114,6 +114,98 @@ def cut(human, bones, name, keep, outside, ease, relax, surface, finer=1):
     return part
 
 
+def _hang(part, full, fade, drop, legs=None):
+    """Let cloth span the hollows of the body and fall straight from its widest place, where the first cut lies on every curve.
+
+    It does so whole below the height `full` and not at all above `fade`. `drop` is how far above itself a point looks for that place. Below `legs` each leg has cloth of its own."""
+    p = part.points
+    trunk = np.abs(p[:, 0]) < 0.25  # sleeves keep their shape
+    angles = np.linspace(-math.pi, math.pi, 96, endpoint=False)
+    way = np.stack([np.cos(angles), np.sin(angles)], 1)
+    out = p.copy()
+    for i in np.flatnonzero(trunk & (p[:, 2] < fade)):
+        z = p[i, 2]
+        near = p[trunk & (p[:, 2] > z - 0.012) & (p[:, 2] < z + drop)][:, :2]
+        middle = np.array([0.0, (near[:, 1].max() + near[:, 1].min()) / 2])
+        flat = p[i, :2] - middle
+        size = math.hypot(*flat)
+        facing = way @ (flat / size)
+        ahead = facing > 0.2
+        reach = (((near - middle) @ way[ahead].T).max(0) / facing[ahead]).min()
+        share = min(max((fade - z) / (fade - full), 0), 1)
+        if legs is not None:
+            share *= min(max((z - legs) / 0.05, 0), 1)
+        out[i, :2] = middle + flat / size * (size + max(reach - size, 0) * share * 0.94)
+    part.points = out
+
+
+def _relax(part, fade, rounds=40):
+    """Spread the points evenly below `fade`. Where cloth now spans a hollow, they were cut close together and partly folded."""
+    edges = np.concatenate([part.tris[:, [0, 1]], part.tris[:, [1, 2]], part.tris[:, [2, 0]]])
+    edges = np.unique(np.sort(edges, 1), axis=0)
+    rim = boundary(part.tris)
+    on_rim = np.zeros(len(part.points), bool)
+    on_rim[rim] = True
+    inner = edges[~(on_rim[edges[:, 0]] & on_rim[edges[:, 1]])]
+    share = np.clip((fade - part.points[:, 2]) / 0.05, 0, 1) * (np.abs(part.points[:, 0]) < 0.25)
+
+    def spread(values, pairs, who):
+        total, count = np.zeros_like(values), np.zeros(len(values))
+        for a, b in (pairs.T, pairs.T[::-1]):
+            np.add.at(total, a, values[b])
+            np.add.at(count, a, 1)
+        ready = who & (count > 0)
+        out = values.copy()
+        out[ready] += (total[ready] / count[ready][:, None] - values[ready]) * 0.5 * share[ready][:, None]
+        return out
+
+    weights = part.weights
+    for _ in range(rounds):
+        part.points = spread(spread(part.points, inner, ~on_rim), rim, on_rim)
+        weights = spread(spread(weights, inner, ~on_rim), rim, on_rim)
+    bones, values = limit_weights(weights)
+    part.weights = np.zeros_like(weights)
+    np.put_along_axis(part.weights, bones, values, 1)
+
+
+def _drape(part, top, share=0.65):
+    """Let a loose shirt fall from the chest and shoulder blades to the hips, and not follow the waist between them."""
+    p = part.points
+    trunk = np.flatnonzero((np.abs(p[:, 0]) < 0.25) & (p[:, 2] < top))
+    middle = np.array([0.0, p[trunk, 1].mean()])
+    flat = p[trunk, :2] - middle
+    size = np.linalg.norm(flat, axis=1)
+    turn = np.arctan2(flat[:, 1], flat[:, 0])
+    z = p[trunk, 2]
+    out = size.copy()
+    for i in range(len(trunk)):
+        near = np.abs(np.angle(np.exp(1j * (turn - turn[i])))) < 0.16
+        # The lowest straight line over everything above and below this point, seen from the side.
+        line = np.inf
+        for slope in np.linspace(-0.5, 0.5, 21):
+            line = min(line, (size[near] - slope * (z[near] - z[i])).max())
+        fade = min((top - z[i]) / 0.10, 1)
+        out[i] += max(line - size[i], 0) * share * fade
+    part.points[trunk, :2] = middle + flat / size[:, None] * out[:, None]
+
+
+def _smooth_rims(g):
+    """Draw collar, armholes and hems as one soft line, in the middle shape and in every change of it."""
+    rim = boundary(g.part.tris)
+    points = np.unique(rim)
+    place = np.full(len(g.part.points), -1)
+    place[points] = np.arange(len(points))
+    a, b = place[rim[:, 0]], place[rim[:, 1]]
+    share = np.eye(len(points)) * 0.5
+    np.add.at(share, (a, b), 0.25)
+    np.add.at(share, (b, a), 0.25)
+    share /= share.sum(1, keepdims=True)
+    share = np.linalg.matrix_power(share, 12)
+    g.part.points[points] = share @ g.part.points[points]
+    for shape in g.shapes:
+        shape[points] = share @ shape[points]
+
+
 def _soft_weights(weights, tris, rounds):
     """Cloth turns a corner more slowly than skin: spread the weights over its neighbours."""
     edges = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
@@ -240,7 +332,7 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
         bend_degree = np.maximum(np.bincount(bends.ravel(), minlength=count), 1)[:, None]
         held = np.clip(pins[g.name](part.points), 0, 1)[:, None]
         free = 1 - held
-        slack = np.maximum(g.ease - 0.0035, 0.0)[:, None]  # how far cloth may sink towards the skin
+        slack = np.clip(g.ease - 0.0035, 0.0, 0.012)[:, None]  # how far cloth may sink towards the skin
         most = (0.010 + (0.044 if g.name == "top" else 0.040) * free * np.clip(g.hang, 0, 1)[:, None])  # and how far it may leave its anchor
         now, last = anchors[0].copy(), anchors[-1].copy()
         phase = np.random.default_rng(seed).random(3) * 6.28
@@ -291,7 +383,7 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
         for k in range(steps):
             at = np.einsum("vc,vci->vi", touch, blend(body.points, body.weights, moves[k])[0][lay])
             at = np.einsum("vij,vj->vi", backs[k][:, :3, :3], at) + backs[k][:, :3, 3]
-            least[k] = np.maximum(((at - rest) * normal).sum(1) + 0.0045, -slack[:, 0])
+            least[k] = np.maximum(((at - rest) * normal).sum(1) + 0.0045 + 0.004 * np.clip(1 - g.edge / 0.03, 0, 1), -slack[:, 0])
         if under is None:  # shorts lie over the legs themselves
             legs = body.tris[(body.points[body.tris][:, :, 2] < rest[:, 2].max() + 0.02).all(1) & (body.weights[:, arms].sum(1)[body.tris] < 0.1).all(1)]
             under = legs, np.array([blend(body.points, body.weights, m)[0] for m in moves])
@@ -329,9 +421,10 @@ def simulate(garments, skeleton, body, below, poses, seconds, speed, pins, seed)
             lift += step + normal * np.maximum(short - (step * normal).sum(1), 0)[:, None]
         if g.name == "top":
             lift += _even_hem(g, lift)
-        g.report["lifted"] = float(np.linalg.norm(lift, axis=1).max())
         part.points = part.points + lift
-        under = part.tris, np.array([blend(seen[k] + lift, part.weights, moves[k])[0] for k in range(steps)])
+        _smooth_rims(g)
+        g.report["lifted"] = float(np.linalg.norm(lift, axis=1).max())
+        under = part.tris, np.array([blend(part.points + np.einsum("s,svi->vi", g.mix[k], g.shapes), part.weights, moves[k])[0] for k in range(steps)])
 
 
 def _even_hem(g, lift):
@@ -422,7 +515,8 @@ def add_hems(g, thickness=0.0032):
     on_rim = np.zeros(len(part.points), bool)
     on_rim[rim] = True
     reach = on_rim.copy()
-    for _ in range(3):
+    # A shirt lies on the shoulders: a lining there would cut through them, and its turned edge is enough.
+    for _ in range(0 if g.name == "top" else 3):
         touched = reach[part.tris].any(1)
         reach[part.tris[touched]] = True
     inside = np.flatnonzero(reach)
@@ -486,6 +580,8 @@ def _bottom(human, bones, surface, marks, spec):
         return 0.006 + 0.024 * wide * _ramp(waist - c.z, 0.03, waist - hem) ** 1.2
 
     part = cut(human, bones, "bottom", keep, outside, ease, 3 if tight else 9, surface, 1)
+    if not tight:
+        _hang(part, hip + 0.02, band + 0.04, 0.03, hip - 0.05)
     g = Garment("bottom", part, None, edge_distance(part))
     g.tight, g.cut, g.hem, g.waist = tight, spec["cut"], hem, waist
     return g
@@ -540,6 +636,11 @@ def _top(human, bones, surface, marks, spec):
         return base
 
     part = cut(human, bones, "top", keep, outside, ease, 4 if tight else 14, surface, 1)
+    if not tight:
+        _hang(part, waist + 0.02, waist + 0.14, 0.12)
+        _relax(part, waist + 0.06)
+        _hang(part, waist + 0.02, waist + 0.14, 0.12)
+        _drape(part, shoulder[2] - 0.13)
     g = Garment("top", part, None, edge_distance(part))
     g.tight, g.cut, g.hem, g.waist, g.sleeve, g.low = tight, cut_, low, waist, sleeve, low
     return g

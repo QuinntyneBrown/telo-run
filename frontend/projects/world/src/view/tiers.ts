@@ -25,8 +25,8 @@ export interface TierFacts {
 export const TIER_FACTS: Record<Tier, TierFacts> = {
   low: {
     pixels: 1,
-    meadow: 0.055,
-    trees: 0.2,
+    meadow: 0.045,
+    trees: 0.18,
     stones: 0.08,
     ground: 24,
     shadows: { size: 1536, maps: 1, far: 20 },

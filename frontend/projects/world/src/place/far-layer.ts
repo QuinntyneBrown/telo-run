@@ -54,12 +54,22 @@ export class FarLayer {
     const patches = mx_noise_float(positionWorld.mul(0.011))
       .mul(0.16)
       .add(mx_noise_float(positionWorld.mul(0.05)).mul(0.2))
-      .add(mx_noise_float(positionWorld.mul(0.16)).mul(0.22))
+      .add(mx_noise_float(positionWorld.mul(0.16)).mul(0.24))
+      .add(mx_noise_float(positionWorld.mul(0.42)).mul(0.2))
       .mul(close)
       .add(1);
-    const root = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 4).rgb).mul(
+    const taken = soft(texture(files.horizon, at).rgb, texture(files.horizon, at, 4).rgb).mul(
       patches,
     );
+    // Softly taken, a wood is a dark stain. Single crowns with light ground between them make it a wood again.
+    const dark = smoothstep(0.36, 0.2, taken.dot(vec3(0.3, 0.6, 0.1))).mul(close);
+    const crowns = smoothstep(
+      -0.42,
+      0.12,
+      mx_noise_float(positionWorld.mul(vec3(0.21, 0.07, 0.21))),
+    );
+    const wood = mix(vec3(0.33, 0.37, 0.22), vec3(0.2, 0.29, 0.16), crowns).mul(patches);
+    const root = mix(taken, wood, dark.mul(0.85));
     const light = soft(texture(files.horizonLight, at), texture(files.horizonLight, at, 3));
     const sun = light.r.mul(light.r);
     m.colorNode = root

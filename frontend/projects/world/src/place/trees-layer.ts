@@ -184,7 +184,7 @@ export class TreesLayer {
       return colour
         .mul(vec3(1, 1.3, 0.5))
         .mul(lightColor)
-        .mul(through.mul(near ? 0.3 : 0.45).add(0.06))
+        .mul(through.mul(near ? 0.4 : 0.45).add(near ? 0.2 : 0.06))
         .mul(float(1).sub(bark))
         .mul(0.318) as unknown as Vec3;
     };

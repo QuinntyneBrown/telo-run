@@ -16,7 +16,7 @@ TARGETS = os.path.join(os.path.dirname(TargetService.target_full_path("nose-hump
 
 # A runner at work: lips parted, eyes a little narrowed against the light, brows down, no stare.
 EFFORT = {
-    "mouth-open": 0.13, "mouth-parling": 0.35, "mouth-retraction": 0.18, "eye-left-slit": 0.20, "eye-right-slit": 0.20,
+    "mouth-open": 0.03, "mouth-parling": 0.14, "mouth-retraction": 0.18, "eye-left-slit": 0.34, "eye-right-slit": 0.34,
     "eyebrows-left-down": 0.30, "eyebrows-right-down": 0.30, "nose-left-dilatation": 0.35, "nose-right-dilatation": 0.35,
 }
 RIG_GROUPS = (
@@ -39,6 +39,40 @@ def load_targets(human, ancestry, detail, effort):
         TargetService.load_target(human, path, weight=weight * effort, name=name)
 
 
+def _lay_thumb(rig, side, across):
+    """Bend the thumb until its tip lies on the curled index finger. Turns are tried a little at a time, from large to small."""
+    bones = [rig.pose.bones[f"finger1-{k}.{side}"] for k in (1, 2, 3)]
+    index = rig.pose.bones[f"finger2-2.{side}"]
+    target = index.head.lerp(index.tail, 0.45) - across * 0.016
+    for b in bones:
+        b.rotation_mode = "XYZ"
+    most = [(0.75, 0.5, 0.75), (0.85, 0.1, 0.25), (1.0, 0.05, 0.15)]
+    turns = [0.0] * 9
+
+    def miss(values):
+        for k, b in enumerate(bones):
+            b.rotation_euler = values[k * 3:k * 3 + 3]
+        bpy.context.view_layer.update()
+        # A short way round is a natural one.
+        return (bones[2].tail - target).length + 0.004 * sum(v * v for v in values)
+
+    best, step = miss(turns), 0.4
+    while step > 0.02:
+        better = False
+        for i in range(9):
+            limit = most[i // 3][i % 3]
+            for way in (step, -step):
+                tried = list(turns)
+                tried[i] = max(-limit, min(limit, tried[i] + way))
+                value = miss(tried)
+                if value < best - 1e-6:
+                    best, turns, better = value, tried, True
+        if not better:
+            step /= 2
+    miss(turns)
+    print("thumb", side, "misses by %.1f mm" % ((bones[2].tail - target).length * 1000), [round(math.degrees(v)) for v in turns])
+
+
 def curl_fingers(human):
     """Curl the fingers loosely, as a runner holds them, before anything is fitted."""
     rig = HumanService.add_builtin_rig(human, "default")
@@ -57,13 +91,15 @@ def curl_fingers(human):
         first, last = bones[f"finger2-1.{side}"].head_local, bones[f"finger5-1.{side}"].head_local
         across = (last - first).normalized()
         along = (first - bones[f"wrist.{side}"].head_local).normalized()
-        for finger, bends in ((2, (68, 92, 54)), (3, (68, 92, 52)), (4, (72, 92, 52)), (5, (74, 88, 52)), (1, (26, 46, 62))):
+        for finger, bends in ((2, (68, 92, 54)), (3, (68, 92, 52)), (4, (72, 92, 52)), (5, (74, 88, 52))):
             for joint, bend in enumerate(bends):
                 pose = rig.pose.bones[f"finger{finger}-{joint + 1}.{side}"]
                 axis = across if finger > 1 else (across + along * 0.9).normalized()
                 pose.rotation_mode = "QUATERNION"
                 turn = math.radians(bend) * (1 if side == "L" else -1)
                 pose.rotation_quaternion = Quaternion(pose.bone.matrix_local.to_3x3().inverted() @ axis, turn)
+        bpy.context.view_layer.update()
+        _lay_thumb(rig, side, across)
     bpy.context.view_layer.update()
     after = shape()
     mask.show_viewport = True

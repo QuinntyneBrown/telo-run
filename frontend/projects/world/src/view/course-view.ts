@@ -28,7 +28,7 @@ import {
 } from 'three/webgpu';
 import type { CameraWish, Point, Shot } from '../camera/shots';
 import { clearWish } from '../camera/clear-view';
-import { otherSide, shotWish } from '../camera/shots';
+import { otherSide, overHill, shotWish } from '../camera/shots';
 import { loadRunner } from '../figure/runner-files';
 import type { RunnerFacts } from '../figure/runner-figure';
 import { RunnerFigure } from '../figure/runner-figure';
@@ -232,7 +232,7 @@ export class CourseView {
       if (o instanceof Mesh)
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
-          envMapIntensity: (o.material as Material).name === 'skin' ? 2 : 1.3,
+          envMapIntensity: { skin: 2, shoe: 2.2 }[(o.material as Material).name] ?? 1.3,
         });
     });
     this.plainEdges(figure.object);
@@ -326,17 +326,21 @@ export class CourseView {
       .filter((r) => r.id !== you.id && r.metres > you.metres)
       .sort((a, b) => a.metres - b.metres)[0];
     const near = ahead && ahead.metres - you.metres < 14 ? ahead : null;
-    // Chosen once for each shot: to change sides in the middle would sweep across the runner.
-    if (moment.shot !== this.shot) this.mirrored = otherSide(moment.shot, you.lateral, near);
-    const plain = shotWish(moment.shot, {
+    const subject = {
       path: this.path,
       distance: you.metres,
       lateral: you.lateral,
       height,
-      mirrored: this.mirrored,
       rival: near ? { distance: near.metres, lateral: near.lateral } : null,
       aspect: this.camera.aspect,
-    });
+    };
+    // Chosen once for each shot: to change sides in the middle would sweep across the runner.
+    if (moment.shot !== this.shot)
+      this.mirrored =
+        moment.shot === 'sky'
+          ? overHill(subject, (x, z) => this.files.heightAt(x, z))
+          : otherSide(moment.shot, you.lateral, near);
+    const plain = shotWish(moment.shot, { ...subject, mirrored: this.mirrored });
     const stand = this.path.beside(you.metres, you.lateral);
     const others = moment.runners
       .filter((r) => r.id !== you.id && Math.abs(r.metres - you.metres) < 20)
@@ -381,7 +385,8 @@ export class CourseView {
     }
     camera.position.y = Math.max(
       camera.position.y,
-      this.files.heightAt(camera.position.x, camera.position.z) + 0.2,
+      this.files.heightAt(camera.position.x, camera.position.z) +
+        (moment.shot === 'sky' ? 2.5 : 0.2),
     );
     camera.lookAt(target.set(...now.target));
     if (Math.abs(now.fieldOfView - this.lens) > 0.01) {

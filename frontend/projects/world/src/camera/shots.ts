@@ -93,9 +93,9 @@ const FRAMES: Record<Shot, Frame> = {
     ahead: -9.5,
     right: 9.5,
     up: 7.8,
-    lookAhead: 6.5,
-    lookRight: -1.5,
-    lookUp: 0.3,
+    lookAhead: 10.5,
+    lookRight: -2.4,
+    lookUp: 1.1,
     lens: 30,
     whole: true,
   },
@@ -122,6 +122,16 @@ export function otherSide(
 ): boolean {
   if (!rival) return false;
   return (shot === 'duel' || shot === 'chase' || shot === 'ground') && rival.lateral < lateral;
+}
+
+/** Whether Sky must be filmed from the left: a hill on the right stands where the camera would fly, and the left is more open. */
+export function overHill(subject: ShotSubject, ground: (x: number, z: number) => number): boolean {
+  const clear = (mirrored: boolean): number => {
+    const [x, y, z] = shotWish('sky', { ...subject, mirrored }).position;
+    return y - ground(x, z);
+  };
+  const right = clear(false);
+  return right < 2.8 && clear(true) > right;
 }
 
 /** Where the camera would like to be. It steps back until the whole runner is in the picture, whatever its shape. */
