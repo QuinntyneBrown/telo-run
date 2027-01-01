@@ -18,11 +18,11 @@ Local terms:
 
 - **`CameraRig`** (`world`) — owns the camera. It asks the current view for a wish and moves toward it
   with a critically damped spring, so it never overshoots.
-- **`cameraWish()`** (`domain`) — pure function from the runner's place, the path ahead and the view to a
+- **`cameraWish()`** (`world`) — pure function from the runner's place, the path ahead and the view to a
   position and a target. It is tested without a scene.
 - **`CameraClearance`** (`world`) — keeps the wish at least 0.5 m above ground and away from scenery and
   runners. It uses simple shapes from the course file, not the drawn meshes.
-- **`ComposedViews`** (`domain`) — timed movements for `start`, `finalStretch` and `finish`, each returning
+- **`ComposedViews`** (`world`) — timed movements for `start`, `finalStretch` and `finish`, each returning
   to the chosen view within 6 seconds.
 - **`ViewButtons`** (`components`) — "Follow", "Eyes" and "Wide", one press each. The choice is stored.
 - **`MotionPolicy`** (`api`) — says whether motion is reduced
@@ -36,7 +36,7 @@ Local terms:
 
 ### The director
 
-**`Director`** (`domain`) is a pure function from the race and the time in the current shot to the next shot. It
+**`Director`** and `shotWish()` (`world/src/camera`) are pure and need no scene. `Director` goes from the race and the time in the current shot to the next shot. It
 is used until the runner holds a view, and again when they let go. The figures come from
 [the camera study](../../../design-rounds/runner-and-cameras/README.md).
 
