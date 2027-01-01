@@ -319,6 +319,7 @@ V={'race':(race,lambda:look((px(-1.6,.25),-1.6,gz(px(-1.6,0),-1.6)+2.35),(px(9,.
  'ghost':(ghostrace,lambda:look((px(-1.6,.25),-1.6,gz(px(-1.6,0),-1.6)+2.35),(px(9,.75),12,gz(px(12,0),12)+1.35),26))}
 V['eyes']=(race,lambda:look((px(3.4,.05),4.6,gz(px(4.6,0),4.6)+1.62),(px(14,.6),16,gz(px(14,0),16)+1.25),26))
 V['wide']=(race,lambda:look((px(-3,-7.5),-4,gz(px(-4,-7.5),-4)+3.9),(px(14,1.5),15,gz(px(14,0),15)+.4),25))
+V['solo']=(lambda:runner(px(3.4,.05),3.4,5.75,'#ff5f8a','#143a42',SK[1],'#3a241a','tail'),V['race'][1])
 V[VIEW][0](); V[VIEW][1]()
 sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',True) for d in pr.devices]; sc.cycles.device='GPU'
 sc.cycles.samples=S; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=8

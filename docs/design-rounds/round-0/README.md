@@ -4,7 +4,7 @@ Assets for the first design of Telo Run. The designs are indexed in [designs.md]
 
 | Folder | Contents | Source and licence |
 | --- | --- | --- |
-| [art/](art/) | Eight still pictures of a coastal path, used behind the designs | Made for this project with Blender 5.3 by [coast-concept.py](art/coast-concept.py). MIT, like the repository |
+| [art/](art/) | Nine still pictures of a coastal path, used behind the designs | Made for this project with Blender 5.3 by [coast-concept.py](art/coast-concept.py). MIT, like the repository |
 | [brand/](brand/) | Logo, wordmark and app icon as SVG | Drawn for this project. MIT, like the repository |
 
 **The place in the pictures is invented.** The real course has not been chosen yet
@@ -18,5 +18,5 @@ To draw one again, from the repository root:
 blender -b -P docs/design-rounds/round-0/art/coast-concept.py -- race /tmp 1800 1260 110
 ```
 
-The views are `race`, `race_tall`, `hero`, `start`, `finish`, `ghost`, `eyes` and `wide`. The script writes a PNG.
+The views are `race`, `race_tall`, `hero`, `start`, `finish`, `ghost`, `eyes`, `wide` and `solo`. The script writes a PNG.
 The files here are JPEG copies.
