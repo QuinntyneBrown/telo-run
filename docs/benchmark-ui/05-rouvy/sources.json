@@ -455,6 +455,122 @@
       "page": "https://rouvy.com/telo-missing-page",
       "collected": "2026-12-31",
       "bytes": 125103
+    },
+    {
+      "file": "features-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 640,
+      "height": 428,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 40830,
+      "image": "https://images.rouvy.com/zsUeI3n5gqf5DHu-gpgawEFwXNs=/640x428/center/middle/filters:format(avif):quality(65)/%2Fcms%2FHP_Features1_388725a934%2FHP_Features1_388725a934.png"
+    },
+    {
+      "file": "features-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 640,
+      "height": 428,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 29837,
+      "image": "https://images.rouvy.com/mrNROWTib9FzuwsYLoaDIBq5e4Y=/640x428/center/middle/filters:format(avif):quality(65)/%2Fcms%2FHP_Features2_5b93ebded5%2FHP_Features2_5b93ebded5.png"
+    },
+    {
+      "file": "features-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 640,
+      "height": 428,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 47670,
+      "image": "https://images.rouvy.com/dK69HGPGykRgyBDfrbF3gQLILXE=/640x428/center/middle/filters:format(avif):quality(65)/%2Fcms%2FHP_Features4_7e3c9c0bb4%2FHP_Features4_7e3c9c0bb4.png"
+    },
+    {
+      "file": "features-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 640,
+      "height": 428,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 20091,
+      "image": "https://images.rouvy.com/jps1BE8TmxaXSZrZNgf9sIi9cd4=/640x428/center/middle/filters:format(avif):quality(65)/%2Fcms%2Ffeature_4_routes_poster_c951a5ca15%2Ffeature_4_routes_poster_c951a5ca15.jpg"
+    },
+    {
+      "file": "group-ride-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1999,
+      "height": 1042,
+      "page": "https://rouvy.com/blog/how-to-ride-with-friends-on-rouvy",
+      "collected": "2026-12-31",
+      "bytes": 384460,
+      "image": "https://images.rouvy.com/CtCSRVKJ6YnXuA2lFRm1hxoqSnw=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_Riders_Portal_Search_20f71f4543%2FBlog_How_to_ride_with_friends_Riders_Portal_Search_20f71f4543.png",
+      "alt": "How to find group rides on ROUVY: Searching in Riders Portal"
+    },
+    {
+      "file": "group-ride-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1999,
+      "height": 1248,
+      "page": "https://rouvy.com/blog/how-to-ride-with-friends-on-rouvy",
+      "collected": "2026-12-31",
+      "bytes": 182238,
+      "image": "https://images.rouvy.com/UdJAFp24l5EukQmZ7eUJ5SeIjrM=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_In_app_Search_bc2459b871%2FBlog_How_to_ride_with_friends_In_app_Search_bc2459b871.png",
+      "alt": "How to find group rides on ROUVY: searching in the app"
+    },
+    {
+      "file": "group-ride-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1999,
+      "height": 1020,
+      "page": "https://rouvy.com/blog/how-to-ride-with-friends-on-rouvy",
+      "collected": "2026-12-31",
+      "bytes": 153312,
+      "image": "https://images.rouvy.com/CE7an3JuWGmiasM_QCxVeqlsODI=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_Event_detail_8c1c16f8f1%2FBlog_How_to_ride_with_friends_Event_detail_8c1c16f8f1.png",
+      "alt": "How to join a group ride on ROUVY"
+    },
+    {
+      "file": "group-ride-05.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1999,
+      "height": 1252,
+      "page": "https://rouvy.com/blog/how-to-ride-with-friends-on-rouvy",
+      "collected": "2026-12-31",
+      "bytes": 75367,
+      "image": "https://images.rouvy.com/nHo8R88t-2faQgXg3TzgPk3n_VU=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_Create_event_93017bbc40%2FBlog_How_to_ride_with_friends_Create_event_93017bbc40.png",
+      "alt": "Creating a group ride on ROUVY: step-by-step guide"
+    },
+    {
+      "file": "group-ride-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1342,
+      "height": 784,
+      "page": "https://rouvy.com/blog/how-to-ride-with-friends-on-rouvy",
+      "collected": "2026-12-31",
+      "bytes": 64173,
+      "image": "https://images.rouvy.com/nNDOI9UF0A_J7hC2yLVcYC7GRYw=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_Joining_a_friend_a7f39c0ee8%2FBlog_How_to_ride_with_friends_Joining_a_friend_a7f39c0ee8.png",
+      "alt": "Joining a friend already riding on ROUVY"
+    },
+    {
+      "file": "group-ride-07.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1999,
+      "height": 1270,
+      "page": "https://rouvy.com/blog/how-to-ride-with-friends-on-rouvy",
+      "collected": "2026-12-31",
+      "bytes": 219600,
+      "image": "https://images.rouvy.com/Xyfi2ZNtZZUlhxJRKJdPxgtexeY=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_Clubs_Communities_244b9dc1ad%2FBlog_How_to_ride_with_friends_Clubs_Communities_244b9dc1ad.png",
+      "alt": "How to ride with friends on ROUVY: Clubs and Communities"
     }
   ]
 }

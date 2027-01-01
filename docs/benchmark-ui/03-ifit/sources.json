@@ -427,6 +427,145 @@
       "page": "https://www.ifit.com/join",
       "collected": "2026-12-31",
       "bytes": 46375
+    },
+    {
+      "file": "equipment-app-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 1200,
+      "page": "https://www.ifit.com/apps/ifit-for-equipment",
+      "collected": "2026-12-31",
+      "bytes": 313793,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fblt1a32984fc58555d2%2F69368ccc44238e1cb0f12673%2Fimg_10kwkts.png&w=1200&q=75"
+    },
+    {
+      "file": "equipment-app-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 684,
+      "height": 684,
+      "page": "https://www.ifit.com/apps/ifit-for-equipment",
+      "collected": "2026-12-31",
+      "bytes": 99339,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fbltf22331e3ff1519b2%2F69368cd162e49b0a5fa1aa60%2FFrame_2134243974.png&w=1200&q=75"
+    },
+    {
+      "file": "equipment-app-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 828,
+      "height": 627,
+      "page": "https://www.ifit.com/apps/ifit-for-equipment",
+      "collected": "2026-12-31",
+      "bytes": 77293,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fblt5d0a1b48837d9720%2F694ae3a66d068fc6db31051c%2Fcard.png&w=828&q=75",
+      "alt": "iFIT Pro"
+    },
+    {
+      "file": "equipment-app-18.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 912,
+      "page": "https://www.ifit.com/apps/ifit-for-equipment",
+      "collected": "2026-12-31",
+      "bytes": 148376,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fbltdf8d5a447c3ebb24%2F69368bcab2eedcf2ed8ee550%2FFrame_2134243972.png&w=1200&q=75"
+    },
+    {
+      "file": "tailor-update-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.ifit.com/blog/how-to-update-ifit-equipment-tailor",
+      "collected": "2026-12-31",
+      "bytes": 60343,
+      "image": "https://images.contentstack.io/v3/assets/blta8f1d7388bd18005/blt1d426a95831d385a/6b1b51278f499e1360f76940/image_(24).png",
+      "alt": "This screen appears while your equipment sets up the new iFIT experience. A few quick questions follow, so Tailor gets to know you."
+    },
+    {
+      "file": "tailor-update-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.ifit.com/blog/how-to-update-ifit-equipment-tailor",
+      "collected": "2026-12-31",
+      "bytes": 115337,
+      "image": "https://images.contentstack.io/v3/assets/blta8f1d7388bd18005/bltfdbef5bc4e8037a0/6b1b62917a8218bf93d2d1cd/image.png",
+      "alt": "image.png"
+    },
+    {
+      "file": "tailor-update-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 2048,
+      "height": 1152,
+      "page": "https://www.ifit.com/blog/how-to-update-ifit-equipment-tailor",
+      "collected": "2026-12-31",
+      "bytes": 82819,
+      "image": "https://images.contentstack.io/v3/assets/blta8f1d7388bd18005/blt3d0fea67054947c5/6b1b5fe4f6fa06711dc38035/image_(19).png",
+      "alt": "Go to Settings, then Your account, and select Restore the old iFIT experience to go back to the previous iFIT experience on your equipment."
+    },
+    {
+      "file": "tailor-update-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 2048,
+      "height": 1152,
+      "page": "https://www.ifit.com/blog/how-to-update-ifit-equipment-tailor",
+      "collected": "2026-12-31",
+      "bytes": 66601,
+      "image": "https://images.contentstack.io/v3/assets/blta8f1d7388bd18005/bltf86be79e19b2fdc7/6b1b5fe4f3143917218401d2/image_(20).png",
+      "alt": "Before you revert, iFIT confirms the change: your machine restarts, and your workouts, stats, and history come with you. Plans and Tailor stay in the new experience."
+    },
+    {
+      "file": "tailor-update-05.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 2048,
+      "height": 1152,
+      "page": "https://www.ifit.com/blog/how-to-update-ifit-equipment-tailor",
+      "collected": "2026-12-31",
+      "bytes": 62762,
+      "image": "https://images.contentstack.io/v3/assets/blta8f1d7388bd18005/blt160fe12b7fffbfdd/6b1b5fe47e35bb0c59834649/image_(21).png",
+      "alt": "Choose the main reason you're going back to the old iFIT experience, add optional comments, and select Submit to continue."
+    },
+    {
+      "file": "tailor-update-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 2048,
+      "height": 1152,
+      "page": "https://www.ifit.com/blog/how-to-update-ifit-equipment-tailor",
+      "collected": "2026-12-31",
+      "bytes": 186730,
+      "image": "https://images.contentstack.io/v3/assets/blta8f1d7388bd18005/bltfadd81edcd5084fe/6b1b5fe57a8218d418d2d1c3/image_(22).png",
+      "alt": "After you submit, your equipment downloads updates, which might take several minutes, while a QR code lets you share more feedback."
+    },
+    {
+      "file": "site-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 828,
+      "height": 828,
+      "page": "https://www.ifit.com/",
+      "collected": "2026-12-31",
+      "bytes": 113918,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fblt4bb01d9ad0a7e6f9%2F6ae8f60f7b2fd245e87a8a32%2Fhome_oneapp_1.png&w=828&q=75"
+    },
+    {
+      "file": "site-16.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 912,
+      "page": "https://www.ifit.com/",
+      "collected": "2026-12-31",
+      "bytes": 100414,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fbltd847a6bc2f600cbc%2F6af6737b0d6ca674961d8fa9%2Fnew_ui.png&w=1200&q=75"
     }
   ]
 }

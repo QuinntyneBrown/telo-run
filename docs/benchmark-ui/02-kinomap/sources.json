@@ -420,6 +420,122 @@
       "collected": "2026-12-31",
       "bytes": 234259,
       "time": 37.0
+    },
+    {
+      "file": "get-started-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 314,
+      "height": 329,
+      "page": "https://www.kinomap.com/en-us/get-started",
+      "collected": "2026-12-31",
+      "bytes": 20595,
+      "image": "https://www.kinomap.com/assets/images/get-started/start-the-kinomap-experience/1-scenic-video/Photo-1.jpg",
+      "alt": "motions.title"
+    },
+    {
+      "file": "get-started-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 314,
+      "height": 370,
+      "page": "https://www.kinomap.com/en-us/get-started",
+      "collected": "2026-12-31",
+      "bytes": 32058,
+      "image": "https://www.kinomap.com/assets/images/get-started/start-the-kinomap-experience/3-multiplayer-sessions/Photo-1.jpg",
+      "alt": "multiplayer.title"
+    },
+    {
+      "file": "get-started-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 314,
+      "height": 329,
+      "page": "https://www.kinomap.com/en-us/get-started",
+      "collected": "2026-12-31",
+      "bytes": 23761,
+      "image": "https://www.kinomap.com/assets/images/get-started/start-the-kinomap-experience/4-free-ride/Photo-1.jpg",
+      "alt": "freeride.title"
+    },
+    {
+      "file": "get-started-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 314,
+      "height": 329,
+      "page": "https://www.kinomap.com/en-us/get-started",
+      "collected": "2026-12-31",
+      "bytes": 25476,
+      "image": "https://www.kinomap.com/assets/images/get-started/start-the-kinomap-experience/6-gps-tracks/Photo-1.jpg",
+      "alt": "homepage.carousel.map.title"
+    },
+    {
+      "file": "get-started-07.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1086,
+      "height": 610,
+      "page": "https://www.kinomap.com/en-us/get-started",
+      "collected": "2026-12-31",
+      "bytes": 62635,
+      "image": "https://www.kinomap.com/assets/images/advantage/displayYourVideo.png",
+      "alt": "features.display.title_image"
+    },
+    {
+      "file": "get-started-10.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1086,
+      "height": 610,
+      "page": "https://www.kinomap.com/en-us/get-started",
+      "collected": "2026-12-31",
+      "bytes": 111053,
+      "image": "https://www.kinomap.com/assets/images/get-started/discover-the-training-features/Visuel-Charlotte-Site-Web.jpg",
+      "alt": "features.download.title_image"
+    },
+    {
+      "file": "corporate-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1608,
+      "height": 1222,
+      "page": "https://corporatewellness.kinomap.com/en-us/explore-kinomap-us/",
+      "collected": "2026-12-31",
+      "bytes": 346089,
+      "image": "https://i0.wp.com/corporatewellness.kinomap.com/wp-content/uploads/2023/01/Kinomap_Mockup_Tablette_Running_Parcourir-1.png?w=1608&ssl=1"
+    },
+    {
+      "file": "corporate-05.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 800,
+      "height": 600,
+      "page": "https://corporatewellness.kinomap.com/en-us/explore-kinomap-us/",
+      "collected": "2026-12-31",
+      "bytes": 49570,
+      "image": "https://i0.wp.com/corporatewellness.kinomap.com/wp-content/uploads/2023/01/Capture-decran-2021-09-13-a-18.41.27.png?resize=800%2C600&ssl=1"
+    },
+    {
+      "file": "corporate-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 400,
+      "height": 300,
+      "page": "https://corporatewellness.kinomap.com/en-us/explore-kinomap-us/",
+      "collected": "2026-12-31",
+      "bytes": 22711,
+      "image": "https://i0.wp.com/corporatewellness.kinomap.com/wp-content/uploads/2023/01/A-utiliser-1.jpg?resize=400%2C300&ssl=1"
+    },
+    {
+      "file": "corporate-08.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 800,
+      "height": 600,
+      "page": "https://corporatewellness.kinomap.com/en-us/explore-kinomap-us/",
+      "collected": "2026-12-31",
+      "bytes": 76446,
+      "image": "https://i0.wp.com/corporatewellness.kinomap.com/wp-content/uploads/2023/01/Capture-decran-2022-09-22-a-09.38.51.png?resize=800%2C600&ssl=1"
     }
   ]
 }

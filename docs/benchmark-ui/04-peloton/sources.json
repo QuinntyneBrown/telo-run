@@ -453,6 +453,66 @@
       "collected": "2026-12-31",
       "bytes": 193999,
       "time": 19.0
+    },
+    {
+      "file": "blog-2026-treadmill-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 600,
+      "height": 475,
+      "page": "https://www.onepeloton.com/blog/whats-new-2026-treadmill-updates",
+      "collected": "2026-12-31",
+      "bytes": 37197,
+      "image": "https://images.ctfassets.net/6ilvqec50fal/3Rapgp258su57ccEUSZFCW/d746ee9fdeb8c1326c519de19e424770/sled-mode.gif",
+      "alt": "A person powering a Peloton slat-belt Peloton Tread+ Vision treadmill with just their legs and an overlay showing additional resistance being added to the belt"
+    },
+    {
+      "file": "blog-features-2025-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 800,
+      "page": "https://www.onepeloton.com/blog/new-membership-features-2025",
+      "collected": "2026-12-31",
+      "bytes": 54837,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/58HSXU5fxGEZz3qbIZuaVD/e963172e86cc2c3301c3274cf00654e3/new-personalized-plans.png",
+      "alt": "Phone screen shows how to enroll in a Peloton Personalized Plan"
+    },
+    {
+      "file": "blog-features-2025-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 800,
+      "page": "https://www.onepeloton.com/blog/new-membership-features-2025",
+      "collected": "2026-12-31",
+      "bytes": 56530,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/01lac5K4BGCu5IFl4HMS8x/55e6c1c075f56b5b9bd138babfa4e096/new-membership-features-club-peloton.png",
+      "alt": "Phone screen shows Club Peloton feature"
+    },
+    {
+      "file": "blog-jan-2026-06.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 440,
+      "height": 440,
+      "page": "https://www.onepeloton.com/blog/whats-new-january-2026",
+      "collected": "2026-12-31",
+      "bytes": 28437,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/c_fill,dpr_2.0,w_220,h_220,x_110,y_115/f_auto/q_auto/https://images.ctfassets.net/6ilvqec50fal/4BpK6EBCOcnQW6P3XuHYGs/e86c1f6778370147552ae18ec85cd4aa/apps.png",
+      "alt": "peloton-app-devices"
+    },
+    {
+      "file": "blog-garmin-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 800,
+      "page": "https://www.onepeloton.com/blog/sync-with-garmin-connect",
+      "collected": "2026-12-31",
+      "bytes": 151309,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/4I5Rg67CGiV6mfAfQkLdOo/898dd7c875797b4eedf7e9525eb7385c/1800x1200__1_.jpg",
+      "alt": "Peloton Tread with Garmin Connect app and watch"
     }
   ]
 }
