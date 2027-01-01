@@ -14,12 +14,16 @@ interface Choices {
 }
 
 /** Draws nothing costly, and records what the run shows it. */
-function standInScene(opens: boolean, still: boolean): CourseScene {
+// 'none' cannot draw; 'slow' is still loading until the test lets it finish.
+function standInScene(course: string | undefined, still: boolean): CourseScene {
+  const opens = course !== 'none';
   const box = document.createElement('div');
   box.dataset['testid'] = 'course-scene';
   box.dataset['motion'] = still ? 'reduced' : 'full';
   return {
     open: async (host) => {
+      if (course === 'slow')
+        await new Promise<void>((done) => Object.assign(window, { courseLoaded: done }));
       if (opens) host.append(box);
       return opens;
     },
@@ -39,8 +43,7 @@ export function provideTestHooks(): (Provider | EnvironmentProviders)[] {
       : [
           {
             provide: COURSE_SCENE,
-            useValue: async (_tier: string, still: boolean) =>
-              standInScene(choices.course !== 'none', still),
+            useValue: async (_tier: string, still: boolean) => standInScene(choices.course, still),
           },
         ]),
     { provide: RACE_SEED, useValue: () => choices.seed ?? 42 },

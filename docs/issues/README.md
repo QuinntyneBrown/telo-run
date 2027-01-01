@@ -189,3 +189,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [171 — Help with a silent band and show its battery](171-help-with-a-silent-band.md)
 - [172 — Download the course and say when it is ready offline](172-ready-offline.md)
 - [173 — Work out the first run's calories from a later weight](173-weight-after-the-first-run.md)
+- [174 — Start a run while the course loads](174-start-while-the-course-loads.md)

@@ -59,3 +59,20 @@ test('a runner who prefers the simple view gets no course', async ({ app, clock,
   await expect(page.getByTestId('course-scene')).toHaveCount(0);
   await expect(page.getByText('The course cannot be drawn')).toBeHidden();
 });
+
+// Traces to: L2-032
+test('a run starts while the course still loads, and the course joins it', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as unknown as { teloRunTest: { course: string } }).teloRunTest.course = 'slow';
+  });
+  await start(app);
+  await clock.run({ minutes: 1 });
+  await expect(page.getByTestId('distance-left')).toHaveText('4.85');
+  await expect(page.getByTestId('course-scene')).toHaveCount(0);
+  await page.evaluate(() => (window as unknown as { courseLoaded: () => void }).courseLoaded());
+  await expect(page.getByTestId('course-scene')).toHaveCount(1);
+});

@@ -1,6 +1,6 @@
 | Name | Description | Estimate (days) | % Completed |
 | --- | --- | ---: | ---: |
-| J01: Start a first race | A new runner enters the console speed and starts at once. | 12 | 55% |
+| J01: Start a first race | A new runner enters the console speed and starts at once. | 12 | 70% |
 | J02: Keep speed matched to the console | Match each belt change with large buttons; distance follows. | 6 | 60% |
 | J03: Read live metrics at a glance | See pace, distance, time, heart rate and calories, with sources. | 7 | 45% |
 | J04: Race simulated runners | Choose distance, level and field, then chase places to the finish. | 17 | 55% |
