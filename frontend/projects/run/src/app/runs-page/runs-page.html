@@ -33,6 +33,12 @@
         <span>{{ run.distance }}</span>
         <span>{{ run.time }}</span>
         <span>{{ run.pace }}</span>
+        <a
+          trButton
+          [routerLink]="['/runs', run.id]"
+          [attr.aria-label]="'Results of the run of ' + run.date"
+          >Results</a
+        >
         <button trButton type="button" (click)="race(run.id)">Race it</button>
         @if (run.corrected) {
           <span>Distance corrected by you</span>

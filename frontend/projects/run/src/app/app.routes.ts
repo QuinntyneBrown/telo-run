@@ -40,6 +40,11 @@ export const routes: Routes = [
     loadComponent: () => import('./runs-page/runs-page').then((m) => m.RunsPage),
   },
   {
+    path: 'runs/:id',
+    loadComponent: () =>
+      import('./run-details-page/run-details-page').then((m) => m.RunDetailsPage),
+  },
+  {
     path: 'progress',
     loadComponent: () => import('./progress-page/progress-page').then((m) => m.ProgressPage),
   },

@@ -1,0 +1,45 @@
+<main class="run-details-page">
+  <nav class="run-details-page__links">
+    <a trButton routerLink="/runs">Runs</a>
+    <a trButton routerLink="/">Home</a>
+  </nav>
+  @if (missing()) {
+    <h1>That run is not on this device.</h1>
+  }
+  @if (run(); as run) {
+    <h1>{{ run.title }}</h1>
+    <button trButton="start" type="button" (click)="race()">Race this run</button>
+    <dl>
+      @for (fact of run.facts; track fact.name) {
+        <div class="run-details-page__fact">
+          <dt>{{ fact.name }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+    @if (run.corrected) {
+      <p>Distance corrected by you.</p>
+    }
+    <h2>Speed</h2>
+    <tr-line-chart [label]="run.speedLabel" [values]="run.speed" [trend]="run.speed" />
+    <p>{{ run.heartText }}</p>
+    @if (run.heart.length) {
+      <tr-line-chart
+        label="Heart rate over the run, in bpm, by minute"
+        [values]="run.heart"
+        [trend]="run.heart"
+      />
+    }
+    <p>Speed: entered by you. Distance and pace: worked out from it.</p>
+    @if (run.splits.length) {
+      <h2>Splits</h2>
+      <ol aria-label="Splits">
+        @for (split of run.splits; track $index) {
+          <li>
+            {{ split.distance }} <strong>{{ split.time }}</strong>
+          </li>
+        }
+      </ol>
+    }
+  }
+</main>

@@ -106,3 +106,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [050 — Choose music from the run screen](050-choose-music-from-the-run.md)
 - [051 — Use the approved colours, typeface and logo, by day and night](051-approved-colours-typeface-logo-and-night.md)
 - [052 — Reconnect or forget a remembered band](052-reconnect-or-forget-a-band.md)
+- [053 — Open a past run's results](053-open-a-past-run.md)
