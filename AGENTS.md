@@ -47,7 +47,7 @@ These decisions match the brief:
   values worked out from it. Never present a simulated or estimated value as measured. Show calories
   as an estimate and document the formula and sources.
 - **Never wait for hardware.** Build and test with the mock band. Record what only the owner can
-  check on the real band in `docs/hardware-checks.md` (planned), and never mark those checks as
+  check on the real band in [docs/hardware-checks.md](docs/hardware-checks.md), and never mark those checks as
   verified.
 - **Keep data on the device.** No account, analytics or medical claims. Offer export, import and
   delete.
@@ -96,6 +96,7 @@ There is no CI yet.
 | [docs/design-system/](docs/design-system/README.md) | Design system: tokens, components and patterns taken from the mocks, which load them. Open `index.html` |
 | [docs/design-rounds/](docs/design-rounds/) | Brand files and pictures of the [approved version](docs/design-rounds/approved/README.md), the superseded rounds, and the [scoreboard](docs/design-rounds/scoreboard.md) |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
+| [docs/hardware-checks.md](docs/hardware-checks.md) | Checks only the owner can do with real hardware |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |
 | [tools/mocks/](tools/mocks/) | Browser tests of the mocks, and their comparison with the approved design |
@@ -109,12 +110,6 @@ There is no CI yet.
 | [docs/assets/](docs/assets/) | Template logos, not used by the README |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
-
-Planned locations. The skills expect most of these paths, so use them as written:
-
-| Planned path | Contents |
-| --- | --- |
-| `docs/hardware-checks.md` | Checks only the owner can do with the real band |
 
 ## Commands
 
@@ -235,7 +230,7 @@ details and must agree with this list.
 8. For UI work, design, mock and app have zero differing pixels in every affected state, size and theme.
 9. Requirement, journey and issue statuses are current, and the pushed commit is verified on GitHub.
 
-Real-device checks do not block an issue. List them in `docs/hardware-checks.md` (planned) as
+Real-device checks do not block an issue. List them in [docs/hardware-checks.md](docs/hardware-checks.md) as
 unverified.
 
 ## Skills
