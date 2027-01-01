@@ -4,7 +4,11 @@ import type { BandTotals, ConnectionState, Reading } from '@telo-run/domain';
 import type { Observable } from 'rxjs';
 
 export type Battery = { kind: 'level'; percent: number } | { kind: 'notReported' };
-export type ConnectResult = { kind: 'connected' } | { kind: 'cancelled' };
+export type ConnectResult =
+  | { kind: 'connected' }
+  | { kind: 'cancelled' }
+  /** The device did not answer, or refused. */
+  | { kind: 'noAnswer' };
 
 /** A fitness band. Every reading says whether the simulated band made it (L2-025). */
 export interface Band {

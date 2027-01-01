@@ -1,0 +1,204 @@
+import { signal } from '@angular/core';
+import type { Band, Battery, ConnectResult, MonotonicClock, Release } from '@telo-run/api';
+import {
+  acknowledgement,
+  cleanDeviceName,
+  decode,
+  FITPRO_FACTS,
+  FitProAssembler,
+  gate,
+  heartRateCommand,
+  pieces,
+  retryDelay,
+  startUpCommands,
+  stepsCommand,
+  type BandTotals,
+  type ConnectionState,
+  type Reading,
+} from '@telo-run/domain';
+import { Subject } from 'rxjs';
+
+/** One chosen device. The browser's GATT objects stay behind it. */
+export interface FitProLink {
+  readonly name: string | undefined;
+  /** Opens the service and subscribes. `onLost` reports a drop that the app did not ask for. */
+  connect(
+    onData: (data: Uint8Array) => void,
+    onLost: () => void,
+  ): Promise<{ battery: number | undefined }>;
+  /** Writes one piece of at most 20 bytes to the write characteristic. */
+  write(data: Uint8Array): Promise<void>;
+  close(): void;
+}
+
+const SECOND = 1000;
+const NO_ANSWER_MS = 15_000;
+const SILENCE_MS = 30_000;
+const OUTSIDE_A_RUN_MS = 120_000;
+
+/** The FitPro band over Web Bluetooth. Every write passes the command gate (L2-017). */
+export class FitProBand implements Band {
+  readonly state = signal<ConnectionState>('notConnected');
+  readonly battery = signal<Battery>({ kind: 'notReported' });
+  readonly heartRate = new Subject<Reading<number>>();
+  readonly totals = new Subject<Reading<BandTotals>>();
+
+  private link: FitProLink | null = null;
+  private assembler = new FitProAssembler();
+  private writing: Promise<void> = Promise.resolve();
+  private release: Release = () => undefined;
+  private retry: Release = () => undefined;
+  private heardAt = 0;
+  private askedAt = 0;
+  private startUpSent = false;
+  /** Changes on each connect or disconnect, so a late answer from an old attempt is ignored. */
+  private session = 0;
+
+  constructor(
+    private readonly clock: MonotonicClock,
+    private readonly choose: () => Promise<FitProLink | null>,
+    private readonly inARun: () => boolean = () => false,
+  ) {}
+
+  get name(): string {
+    return cleanDeviceName(this.link?.name);
+  }
+
+  async connect(): Promise<ConnectResult> {
+    this.disconnect();
+    const session = ++this.session;
+    this.state.set('connecting');
+    const link = await this.choose().catch(() => null);
+    if (session !== this.session) return { kind: 'cancelled' };
+    if (!link) {
+      this.state.set('notConnected');
+      return { kind: 'cancelled' };
+    }
+    this.link = link;
+    const opened = await this.open(session);
+    if (session !== this.session) return { kind: 'cancelled' };
+    if (opened) return { kind: 'connected' };
+    link.close();
+    this.state.set('failed');
+    return { kind: 'noAnswer' };
+  }
+
+  disconnect(): void {
+    this.session++;
+    this.release();
+    this.retry();
+    const link = this.link;
+    if (link && this.state() === 'connected') {
+      // A failed "off" does not stop the disconnection.
+      void this.send(heartRateCommand(false)).finally(() => link.close());
+    } else link?.close();
+    this.state.set('notConnected');
+    this.battery.set({ kind: 'notReported' });
+  }
+
+  /** One attempt, limited to 15 seconds. True when the band is ready. */
+  private open(session: number): Promise<boolean> {
+    const link = this.link;
+    if (!link) return Promise.resolve(false);
+    return new Promise((done) => {
+      let settled = false;
+      const deadline = this.clock.every(NO_ANSWER_MS, () => finish(false));
+      const finish = (ready: boolean) => {
+        if (settled) return;
+        settled = true;
+        deadline();
+        done(ready);
+      };
+      link
+        .connect(
+          (data) => this.received(data),
+          () => this.lost(session),
+        )
+        .then(({ battery }) => {
+          if (settled || session !== this.session) return finish(false);
+          this.ready(battery);
+          finish(true);
+        })
+        .catch(() => finish(false));
+    });
+  }
+
+  private ready(battery: number | undefined): void {
+    this.assembler = new FitProAssembler();
+    this.startUpSent = false;
+    this.heardAt = this.askedAt = this.clock.now();
+    this.state.set('connected');
+    this.battery.set(
+      battery === undefined ? { kind: 'notReported' } : { kind: 'level', percent: battery },
+    );
+    this.release();
+    this.release = this.clock.every(SECOND, () => this.second());
+    void this.send(heartRateCommand(true));
+  }
+
+  private second(): void {
+    const now = this.clock.now();
+    if (now - this.heardAt < SILENCE_MS || now - this.askedAt < SILENCE_MS) return;
+    this.askedAt = now;
+    if (!this.startUpSent) {
+      this.startUpSent = true;
+      for (const request of [...startUpCommands(), stepsCommand()]) void this.send(request);
+    }
+    void this.send(heartRateCommand(true));
+  }
+
+  private received(data: Uint8Array): void {
+    for (const frame of this.assembler.push(data)) {
+      const message = decode(frame);
+      if (message?.kind === 'heartRate') {
+        this.heardAt = this.clock.now();
+        this.heartRate.next(this.reading(message.bpm));
+      } else if (message?.kind === 'totals')
+        this.totals.next(this.reading({ steps: message.steps, calories: message.calories }));
+      if (frame[3] === FITPRO_FACTS.group.activity)
+        void this.send(acknowledgement(frame[3], frame.length - 3));
+    }
+  }
+
+  private lost(session: number): void {
+    if (session !== this.session) return;
+    this.release();
+    this.state.set('reconnecting');
+    this.battery.set({ kind: 'notReported' });
+    this.schedule(session, 1, this.clock.now());
+  }
+
+  /** Waits 1, 2, 4, 8 and then 15 seconds between attempts; for 2 minutes outside a run (L2-008). */
+  private schedule(session: number, attempt: number, droppedAt: number): void {
+    const wait = retryDelay(attempt);
+    if (!this.inARun() && this.clock.now() + wait - droppedAt > OUTSIDE_A_RUN_MS) {
+      this.state.set('failed');
+      return;
+    }
+    this.retry = this.clock.every(wait, () => {
+      this.retry();
+      void this.open(session).then((ready) => {
+        if (!ready && session === this.session) {
+          this.link?.close();
+          this.schedule(session, attempt + 1, droppedAt);
+        }
+      });
+    });
+  }
+
+  /** Writes are cut into pieces and sent one at a time. A refused or failed write keeps the band connected. */
+  private send(frame: Uint8Array): Promise<void> {
+    const link = this.link;
+    if (!link || gate(FITPRO_FACTS.writeCharacteristic, frame) === 'refused') return this.writing;
+    this.writing = this.writing
+      .then(async () => {
+        for (const piece of pieces(frame)) await link.write(piece);
+      })
+      .catch(() => undefined);
+    return this.writing;
+  }
+
+  private reading<T>(value: T): Reading<T> {
+    return { value, at: this.clock.now(), device: this.name, simulated: false };
+  }
+}
