@@ -59,6 +59,13 @@ export class RunStarter {
       seed: this.seed(),
       body,
     };
+    // Kept for "repeat last run". A failed write costs only that.
+    const { distanceM, size, level, own5kSeconds, alone } = this.chosen;
+    const last = { distanceM, speedKmh, size, level, own5kSeconds, alone };
+    if (!race.ghosts?.length)
+      await this.store
+        ?.transact(['settings'], (writer) => writer.put('settings', 'last-race', last))
+        .catch(() => undefined);
     return this.open();
   }
 

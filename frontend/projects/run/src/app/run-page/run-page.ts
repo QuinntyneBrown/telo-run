@@ -2,9 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button, CourseLine, RunnerTable, SpeedControl } from '@telo-run/components';
 import {
-  kilometresText,
+  distanceText,
   nextRival,
-  paceText,
+  paceInUnits,
   placeSuffix,
   type HeartRateView,
   type Standing,
@@ -12,6 +12,7 @@ import {
 import { EndQuestion } from '../end-question/end-question';
 import { FinishPanel } from '../finish-panel/finish-panel';
 import { RunSession } from '../session/run-session';
+import { UnitsChoice } from '../session/units-choice';
 
 const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> = {
   notConnected: 'Not connected',
@@ -23,7 +24,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 @Component({
   selector: 'tr-run-page',
   imports: [Button, CourseLine, EndQuestion, FinishPanel, RouterLink, RunnerTable, SpeedControl],
-  providers: [RunSession],
+  providers: [RunSession, UnitsChoice],
   templateUrl: './run-page.html',
   styleUrl: './run-page.scss',
   host: {
@@ -35,14 +36,23 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 export class RunPage {
   protected readonly session = inject(RunSession);
   protected readonly run = this.session.snapshot;
-  protected readonly raceKm = Number((this.session.distanceM / 1000).toFixed(2));
+  private readonly units = inject(UnitsChoice).units;
+  protected readonly miles = computed(() => this.units() === 'imperial');
+  protected readonly raceName = computed(() => {
+    const [value, unit] = distanceText(this.session.distanceM, this.units()).split(' ');
+    return `${Number(value)} ${unit} race`;
+  });
   protected readonly asking = signal(false);
   protected readonly showsField = signal(false);
 
   protected readonly over = computed(() => ['finished', 'ended'].includes(this.run().state));
   protected readonly speed = computed(() => this.run().speedKmh.toFixed(1));
-  protected readonly pace = computed(() => paceText(this.run().paceSeconds));
-  protected readonly left = computed(() => kilometresText(this.run().distanceLeftM ?? 0));
+  protected readonly pace = computed(
+    () => paceInUnits(this.run().paceSeconds, this.units()).split(' ')[0],
+  );
+  protected readonly left = computed(
+    () => distanceText(this.run().distanceLeftM ?? 0, this.units()).split(' ')[0],
+  );
   protected readonly place = computed(() => {
     const place = this.run().standings.find(({ kind }) => kind === 'you')?.place ?? 1;
     return { place, suffix: placeSuffix(place), size: this.run().standings.length };

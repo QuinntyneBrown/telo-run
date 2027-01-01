@@ -14,7 +14,7 @@
     @if (run().state === 'countdown') {
       <h1 class="run-page__instruction">Bring the belt up to {{ speed() }} km/h at the console</h1>
     } @else if (!over()) {
-      <h1 data-spoken>{{ raceKm }} km race</h1>
+      <h1 data-spoken>{{ raceName() }}</h1>
     }
     @if (showsField() && !over()) {
       <section id="field" class="run-page__field" aria-label="Full field">
@@ -63,11 +63,11 @@
           <div class="run-page__metrics">
             <p>
               <span class="run-page__value" data-testid="pace">{{ pace() }}</span>
-              <span class="run-page__label">Pace /km</span>
+              <span class="run-page__label">Pace /{{ miles() ? 'mi' : 'km' }}</span>
             </p>
             <p>
               <span class="run-page__value" data-testid="distance-left">{{ left() }}</span>
-              <span class="run-page__label">Km left</span>
+              <span class="run-page__label">{{ miles() ? 'Mi' : 'Km' }} left</span>
             </p>
             <p data-testid="heart-rate">
               <span class="run-page__value">{{ heartRate().value }}</span>

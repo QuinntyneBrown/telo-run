@@ -27,6 +27,12 @@
         <button trButton type="button" (click)="discard()">Discard it</button>
       </section>
     }
+    @if (last(); as last) {
+      <button trButton="main" type="button" (click)="repeat(last)">
+        Repeat last run: {{ last.km }} km at {{ last.speedKmh }} km/h
+      </button>
+      <button trButton type="button" (click)="raceGhost()">Race it as a ghost</button>
+    }
     @if (changing()) {
       <tr-speed-control
         [speedKmh]="speedKmh()"

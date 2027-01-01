@@ -1,9 +1,11 @@
+import { LOCAL_STORE } from '@telo-run/api';
 import type { OnInit } from '@angular/core';
 import { Component, inject, Injector, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button, SpeedControl } from '@telo-run/components';
 import { stepSpeed } from '@telo-run/domain';
 import { RunStarter } from '../session/run-starter';
+import { LastRace, type RaceChoice } from '../session/last-race';
 import { Recovery } from '../session/recovery';
 import { RunLock } from '../session/run-lock';
 import { UnfinishedRun, type SavedRun } from '../session/unfinished-run';
@@ -21,6 +23,7 @@ export class HomePage implements OnInit {
   protected readonly saved = signal<SavedRun | null>(null);
   private readonly lock = inject(RunLock);
   protected readonly elsewhere = signal(false);
+  protected readonly last = signal<(RaceChoice & { km: number }) | null>(null);
 
   protected readonly starts = [
     { name: 'Walk', speedKmh: 5 },
@@ -34,6 +37,11 @@ export class HomePage implements OnInit {
   async ngOnInit(): Promise<void> {
     this.elsewhere.set(await this.lock.elsewhere());
     if (this.elsewhere()) return;
+    // Asked for only with a store: repeating and racing need it.
+    if (this.injector.get(LOCAL_STORE, null)) {
+      const last = await this.injector.get(LastRace).read();
+      if (last) this.last.set({ ...last, km: Number((last.distanceM / 1000).toFixed(2)) });
+    }
     this.saved.set(await this.unfinished.read().catch(() => null));
   }
 
@@ -51,6 +59,16 @@ export class HomePage implements OnInit {
   protected async discard(): Promise<void> {
     await this.unfinished.clear();
     this.saved.set(null);
+  }
+
+  protected async repeat(last: RaceChoice): Promise<void> {
+    this.failed.set(false);
+    this.failed.set(!(await this.injector.get(LastRace).repeat(last)));
+  }
+
+  protected async raceGhost(): Promise<void> {
+    this.failed.set(false);
+    this.failed.set(!(await this.injector.get(LastRace).ghost()));
   }
 
   protected step(kmh: number): void {

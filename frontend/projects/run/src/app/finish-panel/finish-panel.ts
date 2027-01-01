@@ -1,15 +1,16 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button, RunnerTable } from '@telo-run/components';
 import {
   clockText,
   finishText,
-  kilometresText,
-  paceText,
+  distanceText,
+  paceInUnits,
   placeSuffix,
   type ResultRow,
   type RunSnapshot,
 } from '@telo-run/domain';
+import { UnitsChoice } from '../session/units-choice';
 
 /** The end of a run on the run screen: a place and a time, or the distance of a race that was not finished. */
 @Component({
@@ -25,6 +26,7 @@ export class FinishPanel {
   readonly distanceM = input.required<number>();
   readonly again = output();
 
+  private readonly units = inject(UnitsChoice).units;
   protected readonly showsDetails = signal(false);
   protected readonly you = computed(() => {
     const row = this.result().find(({ kind }) => kind === 'you');
@@ -32,16 +34,17 @@ export class FinishPanel {
       row && { place: row.place, suffix: placeSuffix(row.place), time: finishText(row.seconds) }
     );
   });
-  protected readonly ran = computed(
-    () =>
-      `${kilometresText(this.run().distanceM)} km of ${Number((this.distanceM() / 1000).toFixed(2))} km`,
-  );
+  protected readonly ran = computed(() => {
+    const units = this.units();
+    const [goal, unit] = distanceText(this.distanceM(), units).split(' ');
+    return `${distanceText(this.run().distanceM, units).split(' ')[0]} ${unit} of ${Number(goal)} ${unit}`;
+  });
   protected readonly facts = computed(() => {
     const { runningMs, pausedMs, averagePaceSeconds, kcal } = this.run();
     return [
       { name: 'Running time', value: clockText(runningMs) },
       { name: 'Paused', value: clockText(pausedMs) },
-      { name: 'Average pace', value: `${paceText(averagePaceSeconds)} /km` },
+      { name: 'Average pace', value: paceInUnits(averagePaceSeconds, this.units()) },
       { name: 'Calories', value: kcal === null ? '—' : `${Math.round(kcal)} kcal, estimated` },
     ];
   });
