@@ -7,6 +7,7 @@
   }
   @if (loaded() && runs().length === 0) {
     <p>No runs yet. Your first one appears here.</p>
+    <a trButton="main" routerLink="/">Start a run</a>
   }
 
   @if (bests().length) {
@@ -28,6 +29,7 @@
     @for (run of runs(); track run.id) {
       <li class="runs-page__run">
         <span>{{ run.date }}</span>
+        <span>{{ run.raced }}</span>
         <span>{{ run.distance }}</span>
         <span>{{ run.time }}</span>
         <span>{{ run.pace }}</span>

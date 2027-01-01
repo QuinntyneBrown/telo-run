@@ -38,6 +38,8 @@ export interface StoredRun {
   kcal?: number | null;
   /** Set when the runner corrected the distance: what was recorded, and what every point is multiplied by. */
   recordedM?: number;
+  /** What was raced, as it was raced. Left out: kept before this was stored. */
+  race?: { distanceM: number | null; place?: number; size?: number };
   correction?: number;
   /** Where each metric came from, so that no value is shown as measured when it was not. */
   sources: { speed: string[]; heartRate: string[] };

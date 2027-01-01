@@ -114,6 +114,17 @@ const words = (value: unknown): string[] | undefined =>
     ? value.map(String)
     : undefined;
 
+function checkRace(value: unknown): StoredRun['race'] {
+  const found = asRecord(value);
+  if (!found) return undefined;
+  const { distanceM, place, size } = found;
+  if (distanceM !== null && !between(distanceM, 0, 200_000)) return undefined;
+  return {
+    distanceM,
+    ...(between(place, 1, 99) && between(size, 1, 99) && { place, size }),
+  };
+}
+
 export const checkRun: Checker<StoredRun> = (value) => {
   const found = asRecord(value);
   const sources = asRecord(found?.['sources']);
@@ -137,6 +148,7 @@ export const checkRun: Checker<StoredRun> = (value) => {
         ...(between(recordedM, 1, 200_000) &&
           between(correction, 0.001, 1000) && { recordedM, correction }),
         sources: { speed, heartRate },
+        ...(checkRace(found['race']) && { race: checkRace(found['race']) }),
       }
     : undefined;
 };

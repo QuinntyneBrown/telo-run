@@ -18,7 +18,7 @@
 | J16: Add height and weight | Enter or skip body details, in either unit, now or later. | 2 | 50% |
 | J17: Follow weight toward a goal | Log weights and see the trend, goal and change beside running. | 5 | 60% |
 | J18: Build a playlist | Paste YouTube links, then rename, reorder, remove or restore entries. | 4 | 55% |
-| J19: Review past runs and bests | Browse, open, race or delete runs; see bests and race results. | 5 | 50% |
+| J19: Review past runs and bests | Browse, open, race or delete runs; see bests and race results. | 5 | 55% |
 | J20: Keep running when the band drops | Carry on while heart rate reconnects by itself. | 3 | 30% |
 | J21: Run a full two hours | Finish a long run with true time, steady drawing and lit screen. | 6 | 30% |
 | J22: Correct distance to the console | Enter the console distance; pace, bests and ghosts follow. | 3 | 50% |

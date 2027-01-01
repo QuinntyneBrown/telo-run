@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { LOCAL_STORE } from '@telo-run/api';
-import { newBests, type RunRecorder } from '@telo-run/domain';
+import { newBests, type RunRecorder, type StoredRun } from '@telo-run/domain';
 import { RunRepositoryOnStore } from '@telo-run/infrastructure';
 import { runPoints } from './ghosts';
 
@@ -10,10 +10,17 @@ export class RunHistory {
   private readonly store = inject(LOCAL_STORE, { optional: true });
 
   /** The id of the stored run, nothing when there was none to store, or null when storing failed. */
-  async keep(recorder: RunRecorder, startedAt: string): Promise<string | null | undefined> {
+  async keep(
+    recorder: RunRecorder,
+    startedAt: string,
+    race?: StoredRun['race'],
+  ): Promise<string | null | undefined> {
     if (!this.store || !recorder.moved) return undefined;
     const { run, rows } = recorder.run(crypto.randomUUID(), startedAt);
-    const result = await new RunRepositoryOnStore(this.store).save(run, rows);
+    const result = await new RunRepositoryOnStore(this.store).save(
+      { ...run, ...(race && { race }) },
+      rows,
+    );
     return result.kind === 'saved' ? run.id : null;
   }
 

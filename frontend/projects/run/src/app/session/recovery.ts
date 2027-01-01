@@ -30,6 +30,11 @@ export class Recovery {
     engine.end(now);
     recorder.note(engine.snapshot(now), none);
     // A run that could not be stored stays as the unfinished one.
-    if ((await this.history.keep(recorder, startedAt)) !== null) await this.unfinished.clear();
+    if (
+      (await this.history.keep(recorder, startedAt, {
+        distanceM: plan.free ? null : distanceM,
+      })) !== null
+    )
+      await this.unfinished.clear();
   }
 }

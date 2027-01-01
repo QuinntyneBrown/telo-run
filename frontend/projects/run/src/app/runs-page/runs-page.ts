@@ -14,6 +14,7 @@ import {
   parseDecimal,
   undoCorrection,
   paceInUnits,
+  placeSuffix,
   type Units,
 } from '@telo-run/domain';
 import { RunRepositoryOnStore, SettingsRepository } from '@telo-run/infrastructure';
@@ -28,7 +29,16 @@ const day = (instant: string): string =>
     year: 'numeric',
   });
 
+/** "5.00 km race, 2nd of 8", or "Free run". Nothing for a run kept before this was stored. */
+const raced = ({ race }: StoredRun, units: Units): string => {
+  if (!race) return '';
+  if (race.distanceM === null) return 'Free run';
+  const name = `${distanceText(race.distanceM, units)} race`;
+  return race.place ? `${name}, ${race.place}${placeSuffix(race.place)} of ${race.size}` : name;
+};
+
 const listed = (run: StoredRun, units: Units) => ({
+  raced: raced(run, units),
   corrected: run.correction !== undefined,
   id: run.id,
   date: day(run.startedAt),

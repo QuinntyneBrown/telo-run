@@ -89,3 +89,20 @@ test('a faster run is named a new best, with sources and heart rate', async ({
   await expect(details).toContainText('Speed: entered by you');
   await expect(details).toContainText('Heart rate: none');
 });
+
+// Traces to: L2-078, L2-080
+test('the history names the race and place, and offers a start when empty', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await app.runs.open();
+  await expect(page.getByRole('link', { name: 'Start a run' })).toBeVisible();
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await expect(app.run.finishTime).toBeVisible();
+  await app.runs.open();
+  await expect(app.runs.runs).toContainText(/5\.00 km race, \d(st|nd|rd|th) of 8/);
+});

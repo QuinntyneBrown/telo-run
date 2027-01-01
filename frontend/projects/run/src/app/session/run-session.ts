@@ -110,7 +110,12 @@ export class RunSession implements OnDestroy {
   readonly notStored = signal(false);
 
   async keep(): Promise<void> {
-    const id = await this.history.keep(this.recorder, this.startedAt);
+    const result = this.result();
+    const you = result.find(({ kind }) => kind === 'you');
+    const id = await this.history.keep(this.recorder, this.startedAt, {
+      distanceM: this.distanceM,
+      ...(you && result.length > 1 && { place: you.place, size: result.length }),
+    });
     this.notStored.set(id === null);
     if (id === null) return;
     this.keptId.set(id ?? '');
