@@ -14,14 +14,14 @@ export class HomePage {
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1, name: '5 km race' });
-    this.field = page.getByText('7 steady simulated runners');
+    this.field = page.getByText('seven simulated runners');
     this.safety = page.getByRole('note', { name: 'Safety' });
     this.problem = page.getByRole('alert');
     this.fields = page.getByRole('textbox');
     this.speed = new SpeedControl(page);
     this.change = page.getByRole('button', { name: 'Change' });
     this.start = page.getByRole('button', { name: 'Start', exact: true });
-    this.bandLink = page.getByRole('link', { name: 'Band' });
+    this.bandLink = page.getByRole('link', { name: 'Band', exact: true });
   }
 
   async open(): Promise<void> {

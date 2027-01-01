@@ -40,6 +40,11 @@ export class HomePage implements OnInit {
   protected readonly elsewhere = signal(false);
   protected readonly last = signal<(RaceChoice & { km: number }) | null>(null);
 
+  protected readonly title = computed(() => {
+    const last = this.last();
+    return last ? `${last.km} km race` : '5 km race';
+  });
+
   protected readonly starts = [
     { name: 'Walk', speedKmh: 5 },
     { name: 'Jog', speedKmh: 8 },

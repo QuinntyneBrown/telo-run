@@ -178,3 +178,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [160 — Choose the simple view and the course quality](160-choose-simple-view-and-quality.md)
 - [161 — Use the approved navigation](161-approved-navigation.md)
 - [162 — Say when a run cannot be saved as it goes](162-say-when-a-run-cannot-be-saved.md)
+- [163 — Lay out Home as its mock does](163-home-to-its-mock.md)

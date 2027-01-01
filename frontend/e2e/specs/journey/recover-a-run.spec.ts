@@ -37,6 +37,7 @@ test('discards it for good', async ({ app, clock, page }) => {
   await page.getByRole('button', { name: 'Discard it' }).click();
   await expect(page.getByRole('heading', { name: 'A run was not finished' })).toBeHidden();
   await page.reload();
-  await expect(app.home.quickStart('Run 10')).toBeVisible();
+  // The race was started once, so Home offers it again.
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'A run was not finished' })).toBeHidden();
 });

@@ -14,7 +14,8 @@
           "/*.ico",
           "/**/*.svg",
           "/**/*.woff2",
-          "/assets/world/place/place.json"
+          "/assets/world/place/place.json",
+          "/pictures/*.jpg"
         ]
       }
     },

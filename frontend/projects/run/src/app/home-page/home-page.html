@@ -1,18 +1,38 @@
 <main class="home-page">
-  <nav class="home-page__links">
-    <a trButton routerLink="/race">Race setup</a>
-  </nav>
-  <header>
-    <h1 class="home-page__race">5 km race</h1>
-    <p>Against 7 steady simulated runners. How fast is your belt, in km/h?</p>
-  </header>
-  @if (failed()) {
-    <p class="home-page__problem" role="alert">The run did not open. Press start again.</p>
-  }
-  @if (elsewhere()) {
-    <p class="home-page__problem">A run is in progress in another tab. Finish it there first.</p>
-  } @else {
-    @if (saved(); as saved) {
+  <picture>
+    <source
+      media="(max-width: 47.99rem) and (orientation: portrait)"
+      srcset="pictures/home-tall.jpg"
+    />
+    <source media="(min-aspect-ratio: 16/9)" srcset="pictures/home-wide.jpg" />
+    <img
+      class="home-page__scene"
+      src="pictures/home.jpg"
+      alt="The coastal path, with cliffs, mountains and the sea ahead, and you running along it"
+    />
+  </picture>
+  <section class="home-page__band" aria-label="Your next run">
+    <svg
+      class="home-page__profile"
+      viewBox="0 0 1000 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        class="home-page__land"
+        d="M0.0 44.6L12.5 41.9L25.0 39.5L37.5 37.4L50.0 35.7L62.5 34.2L75.0 33.1L87.5 32.3L100.0 31.8L112.5 31.7L125.0 31.8L137.5 32.2L150.0 32.8L162.5 33.7L175.0 34.8L187.5 36.0L200.0 37.3L212.5 38.7L225.0 40.1L237.5 41.6L250.0 43.0L262.5 44.4L275.0 45.6L287.5 46.8L300.0 47.8L312.5 48.7L325.0 49.3L337.5 49.8L350.0 50.2L362.5 50.3L375.0 50.3L387.5 50.1L400.0 49.7L412.5 49.2L425.0 48.6L437.5 48.0L450.0 47.2L462.5 46.5L475.0 45.8L487.5 45.1L500.0 44.6L512.5 44.1L525.0 43.8L537.5 43.7L550.0 43.8L562.5 44.1L575.0 44.7L587.5 45.5L600.0 46.7L612.5 48.1L625.0 49.8L637.5 51.8L650.0 54.1L662.5 56.6L675.0 59.4L687.5 62.3L700.0 65.5L712.5 68.8L725.0 72.1L737.5 75.6L750.0 79.1L762.5 82.5L775.0 85.9L787.5 89.1L800.0 92.0L812.5 92.0L825.0 92.0L837.5 92.0L850.0 92.0L862.5 92.0L875.0 92.0L887.5 92.0L900.0 92.0L912.5 92.0L925.0 92.0L937.5 92.0L950.0 92.0L962.5 92.0L975.0 92.0L987.5 92.0L1000.0 92.0V101H0z"
+      />
+      <path
+        class="home-page__ahead"
+        d="M0.0 44.6L12.5 41.9L25.0 39.5L37.5 37.4L50.0 35.7L62.5 34.2L75.0 33.1L87.5 32.3L100.0 31.8L112.5 31.7L125.0 31.8L137.5 32.2L150.0 32.8L162.5 33.7L175.0 34.8L187.5 36.0L200.0 37.3L212.5 38.7L225.0 40.1L237.5 41.6L250.0 43.0L262.5 44.4L275.0 45.6L287.5 46.8L300.0 47.8L312.5 48.7L325.0 49.3L337.5 49.8L350.0 50.2L362.5 50.3L375.0 50.3L387.5 50.1L400.0 49.7L412.5 49.2L425.0 48.6L437.5 48.0L450.0 47.2L462.5 46.5L475.0 45.8L487.5 45.1L500.0 44.6L512.5 44.1L525.0 43.8L537.5 43.7L550.0 43.8L562.5 44.1L575.0 44.7L587.5 45.5L600.0 46.7L612.5 48.1L625.0 49.8L637.5 51.8L650.0 54.1L662.5 56.6L675.0 59.4L687.5 62.3L700.0 65.5L712.5 68.8L725.0 72.1L737.5 75.6L750.0 79.1L762.5 82.5L775.0 85.9L787.5 89.1L800.0 92.0L812.5 92.0L825.0 92.0L837.5 92.0L850.0 92.0L862.5 92.0L875.0 92.0L887.5 92.0L900.0 92.0L912.5 92.0L925.0 92.0L937.5 92.0L950.0 92.0L962.5 92.0L975.0 92.0L987.5 92.0L1000.0 92.0"
+      />
+    </svg>
+    @if (failed()) {
+      <p class="home-page__problem" role="alert">The run did not open. Press start again.</p>
+    }
+    @if (elsewhere()) {
+      <p class="home-page__problem">A run is in progress in another tab. Finish it there first.</p>
+    } @else if (saved(); as saved) {
       <section aria-labelledby="unfinished">
         <h2 id="unfinished">A run was not finished</h2>
         <p>It is saved on this device. It goes on paused.</p>
@@ -21,48 +41,80 @@
         <button trButton type="button" (click)="discard()">Discard it</button>
       </section>
     }
-    @if (last(); as last) {
-      <button trButton="main" type="button" (click)="repeat(last)">
-        Repeat last run: {{ last.km }} km at {{ last.speedKmh }} km/h
-      </button>
-      <button trButton type="button" (click)="raceGhost()">Race it as a ghost</button>
-    }
-    @if (changing()) {
-      <tr-speed-control
-        [speedKmh]="speedKmh()"
-        (stepped)="step($event)"
-        (chosen)="speedKmh.set($event)"
-      />
-      <button
-        trButton="start"
-        type="button"
-        [disabled]="speedKmh() === 0"
-        (click)="start(speedKmh())"
-      >
-        Start
-      </button>
-    } @else {
-      <div class="home-page__starts">
-        @for (quick of starts; track quick.name) {
-          <button
-            trButton="start"
-            type="button"
-            class="home-page__start"
-            (click)="start(quick.speedKmh)"
-          >
-            {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
-          </button>
-        }
+    <div class="home-page__ask">
+      <div>
+        <h1 class="home-page__race">{{ title() }}</h1>
+        <p class="home-page__sub">
+          @if (last(); as last) {
+            {{ last.speedKmh }} km/h, seven simulated runners
+          } @else {
+            Against seven simulated runners. How fast is your belt, in km/h?
+          }
+          <a class="home-page__band-state" routerLink="/band">{{ bandState() }}</a>
+        </p>
       </div>
-      <button trButton type="button" (click)="changing.set(true)">Change</button>
+      @if (!elsewhere()) {
+        <div class="home-page__acts">
+          @if (!changing()) {
+            @if (last(); as last) {
+              <button trButton="start" type="button" class="home-page__go" (click)="repeat(last)">
+                Start
+              </button>
+            } @else {
+              <div class="home-page__starts" role="group" aria-label="Start at a speed, km/h">
+                @for (quick of starts; track quick.name) {
+                  <button
+                    trButton="start"
+                    type="button"
+                    class="home-page__start"
+                    (click)="start(quick.speedKmh)"
+                  >
+                    {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
+                  </button>
+                }
+              </div>
+            }
+          }
+          <button
+            trButton
+            type="button"
+            [attr.aria-expanded]="changing()"
+            (click)="changing.set(!changing())"
+          >
+            Change
+          </button>
+        </div>
+      }
+    </div>
+    @if (changing() && !elsewhere()) {
+      <div class="home-page__change">
+        <tr-speed-control
+          [speedKmh]="speedKmh()"
+          (stepped)="step($event)"
+          (chosen)="speedKmh.set($event)"
+        />
+        <button
+          trButton="start"
+          type="button"
+          [disabled]="speedKmh() === 0"
+          (click)="start(speedKmh())"
+        >
+          Start
+        </button>
+        @if (last()) {
+          <button trButton type="button" (click)="raceGhost()">Race it as a ghost</button>
+        }
+        <a trButton routerLink="/race">Race setup</a>
+      </div>
     }
-  }
-  <p>{{ bandState() }}</p>
-  @if (noBody()) {
-    <a trButton routerLink="/settings">Add height and weight</a>
-  }
-  <p role="note" aria-label="Safety">
-    You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on the
-    safety key. The safety key and the console always win.
-  </p>
+    @if (noBody()) {
+      <a class="home-page__band-state" routerLink="/settings">Add height and weight</a>
+    }
+    @if (!last()) {
+      <p class="home-page__safety" role="note" aria-label="Safety">
+        You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on
+        the safety key. The safety key and the console always win.
+      </p>
+    }
+  </section>
 </main>

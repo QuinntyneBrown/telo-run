@@ -17,12 +17,15 @@ test('Home repeats the last race in one press, or races it as a ghost', async ({
   await expect(app.run.finishTime).toBeVisible();
 
   await app.home.open();
-  await page.getByRole('button', { name: 'Repeat last run: 1.61 km at 12 km/h' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('1.61 km race');
+  await expect(page.getByRole('main')).toContainText('12 km/h, seven simulated runners');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 9 });
   await expect(app.run.result).toContainText('of 4');
 
   await app.home.open();
+  await page.getByRole('button', { name: 'Change' }).click();
   await page.getByRole('button', { name: 'Race it as a ghost' }).click();
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 9 });
