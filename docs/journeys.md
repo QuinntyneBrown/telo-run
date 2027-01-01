@@ -4,7 +4,7 @@
 | J02: Keep speed matched to the console | Match each belt change with large buttons; distance follows. | 6 | 60% |
 | J03: Read live metrics at a glance | See pace, distance, time, heart rate and calories, with sources. | 7 | 45% |
 | J04: Race simulated runners | Choose distance, level and field, then chase places to the finish. | 17 | 55% |
-| J05: Run through the real course | Run a beautiful real place with living scenery, lap after lap. | 50 | 15% |
+| J05: Run through the real course | Run a beautiful real place with living scenery, lap after lap. | 50 | 30% |
 | J06: Pause, resume or end a run | Hold the whole race, continue after a countdown, or end safely. | 2 | 60% |
 | J07: See race results | See place, time, splits, field, bests and the next step. | 4 | 55% |
 | J08: Race a past run | Chase up to three of your own runs, replayed as ghosts. | 5 | 55% |
@@ -26,7 +26,7 @@
 | J24: Run with a screen reader | Hear race events and complete every task without sight. | 4 | 15% |
 | J25: Run with only a keyboard | Complete everything by keys, with shortcuts listed in help. | 2 | 45% |
 | J26: Run without a connection | Use everything except YouTube offline after the course downloads. | 3 | 60% |
-| J27: Keep running without 3D | Race on a simple map when the course fails or by choice. | 4 | 0% |
+| J27: Keep running without 3D | Race on a simple map when the course fails or by choice. | 4 | 20% |
 | J28: Keep running when something fails | Get a plain message and carry on without losing data. | 3 | 35% |
 | J29: Try the simulated band | Explore heart rate without hardware, always labelled as simulated. | 3 | 55% |
 | J30: Run where Bluetooth cannot connect | Learn why this browser cannot connect, then run without the band. | 1 | 60% |

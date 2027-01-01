@@ -7,7 +7,23 @@
       "installMode": "prefetch",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/index.html", "/*.css", "/*.js", "/*.ico", "/**/*.svg", "/**/*.woff2"]
+        "files": [
+          "/index.html",
+          "/*.css",
+          "/*.js",
+          "/*.ico",
+          "/**/*.svg",
+          "/**/*.woff2",
+          "/assets/world/place/place.json"
+        ]
+      }
+    },
+    {
+      "name": "course",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/assets/world/**"]
       }
     }
   ]

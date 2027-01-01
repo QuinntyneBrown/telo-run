@@ -8,6 +8,7 @@ import {
 import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import {
+  COURSE_SCENE,
   EFFORT_SOURCE,
   FITPRO_BAND,
   HEART_RATE_MONITOR,
@@ -98,6 +99,11 @@ export const appConfig: ApplicationConfig = {
           () => chooseHeartRateMonitor(webBluetooth()),
           () => location.pathname === '/run',
         ),
+    },
+    // The 3D course comes in its own file, and only a run asks for it.
+    {
+      provide: COURSE_SCENE,
+      useValue: async () => new (await import('@telo-run/world')).CourseWorld(),
     },
     { provide: SCREEN_AWAKE, useFactory: () => new WakeLockScreen() },
     ...provideTestHooks(),

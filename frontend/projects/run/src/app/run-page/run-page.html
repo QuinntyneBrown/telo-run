@@ -1,5 +1,8 @@
 <main class="run-page" [class.run-page--over]="over()">
   <div class="run-page__stage">
+    @if (!over()) {
+      <tr-course-view [frame]="session.frameNow" />
+    }
     <p
       class="run-page__message"
       role="status"

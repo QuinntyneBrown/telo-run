@@ -47,6 +47,8 @@ export class RunSession implements OnDestroy {
   private readonly view = signal(this.read());
   readonly snapshot = computed(() => this.view().snapshot);
   readonly frame = computed(() => this.view().frame);
+  /** The race at this instant, for a picture that is drawn more often than the numbers change. */
+  readonly frameNow = () => this.engine.frame(this.clock.now());
   readonly result = computed(() => raceResult(this.snapshot(), this.field, this.plan.distanceM));
   readonly heartRate = this.monitor.heartRate;
   /** Null: a free run. */

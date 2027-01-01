@@ -1,0 +1,29 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.course-view__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.course-view__credit {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  max-width: var(--column-speed);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background: var(--ground);
+  text-align: end;
+  pointer-events: auto;
+
+  summary {
+    min-height: var(--control);
+    cursor: pointer;
+    line-height: var(--control);
+  }
+}

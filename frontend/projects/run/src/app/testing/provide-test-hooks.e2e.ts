@@ -1,6 +1,6 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
 import { ErrorHandler, inject, provideEnvironmentInitializer } from '@angular/core';
-import { MONOTONIC_CLOCK, SIMULATED_BAND } from '@telo-run/api';
+import { COURSE_SCENE, MONOTONIC_CLOCK, SIMULATED_BAND, type CourseScene } from '@telo-run/api';
 import { BrowserClock, ManualClock, openStore, SimulatedBand } from '@telo-run/infrastructure';
 import { RACE_SEED } from '../session/run-starter';
 
@@ -9,6 +9,22 @@ interface Choices {
   seed?: number;
   /** `manual`: time passes only when the test calls `pass`. */
   clock?: 'manual' | 'real';
+  /** The 3D course: a stand-in that draws one box, unless `real` or a device that cannot draw it. */
+  course?: 'stand-in' | 'real' | 'none';
+}
+
+/** Draws nothing costly, and records what the run shows it. */
+function standInScene(opens: boolean): CourseScene {
+  const box = document.createElement('div');
+  box.dataset['testid'] = 'course-scene';
+  return {
+    open: async (host) => {
+      if (opens) host.append(box);
+      return opens;
+    },
+    show: (frame) => void (box.dataset['metres'] = String(Math.round(frame.you.metres))),
+    close: () => box.remove(),
+  };
 }
 
 /** Lets a test decide chance, time and the band's failures. Only the `e2e` build holds this file. */
@@ -17,6 +33,14 @@ export function provideTestHooks(): (Provider | EnvironmentProviders)[] {
   const choices = page.teloRunTest ?? {};
   const clock = choices.clock === 'manual' ? new ManualClock() : new BrowserClock();
   return [
+    ...(choices.course === 'real'
+      ? []
+      : [
+          {
+            provide: COURSE_SCENE,
+            useValue: async () => standInScene(choices.course !== 'none'),
+          },
+        ]),
     { provide: RACE_SEED, useValue: () => choices.seed ?? 42 },
     { provide: MONOTONIC_CLOCK, useValue: clock },
     provideEnvironmentInitializer(() => {

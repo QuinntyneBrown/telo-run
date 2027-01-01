@@ -31,6 +31,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/run/public"
+              },
+              {
+                "glob": "{place,runners}/**/*",
+                "input": "projects/world/assets",
+                "output": "assets/world"
               }
             ],
             "styles": [

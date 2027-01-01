@@ -19,6 +19,7 @@ import {
   type HeartRateView,
   type Standing,
 } from '@telo-run/domain';
+import { CourseView } from '../course-view/course-view';
 import { EndQuestion } from '../end-question/end-question';
 import { FinishPanel } from '../finish-panel/finish-panel';
 import { RunMusic } from '../run-music/run-music';
@@ -38,6 +39,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
   imports: [
     Button,
     CourseLine,
+    CourseView,
     EndQuestion,
     FinishPanel,
     RouterLink,

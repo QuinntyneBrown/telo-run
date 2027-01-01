@@ -1,0 +1,7 @@
+<div #scene class="course-view__scene" aria-hidden="true"></div>
+@if (credit()) {
+  <details class="course-view__credit">
+    <summary>Map credits</summary>
+    <p>{{ credit() }}</p>
+  </details>
+}

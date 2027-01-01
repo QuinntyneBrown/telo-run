@@ -1,3 +1,4 @@
+import { InjectionToken } from '@angular/core';
 import type { RaceFrame } from '@telo-run/domain';
 
 /**
@@ -12,3 +13,6 @@ export interface CourseScene {
   /** Releases everything the scene holds. */
   close(): void;
 }
+
+/** Makes a scene, loading the 3D code only when it is first asked for. */
+export const COURSE_SCENE = new InjectionToken<() => Promise<CourseScene>>('CourseScene');

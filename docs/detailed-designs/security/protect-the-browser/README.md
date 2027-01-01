@@ -29,7 +29,7 @@ Local terms:
 
 | Header | Value |
 | --- | --- |
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; worker-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | `bluetooth=(self), screen-wake-lock=(self), fullscreen=(self "https://www.youtube-nocookie.com"), camera=(), microphone=(), geolocation=()` |
@@ -38,6 +38,9 @@ Local terms:
 Angular adds component styles as `<style>` elements. A static host cannot give each answer a fresh nonce, so styles
 need `'unsafe-inline'`. Scripts never have it. ride-one made the same choice in its ADR 0018. All styles still come from
 the app's own files. An ADR records the choice, and a hash or nonce replaces it if Angular gains static support.
+
+The 3D loader reads the textures inside a model through `blob:` addresses that the page itself makes, so
+`connect-src` allows them.
 
 Critical CSS inlining is off in the build, because it adds an inline script handler. `'wasm-unsafe-eval'` stays only if a
 mesh or texture decoder needs it.
