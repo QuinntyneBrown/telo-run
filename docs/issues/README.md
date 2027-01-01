@@ -68,3 +68,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [012 — Play one YouTube entry and report what goes wrong](012-youtube-player-adapter.md)
 - [013 — Keep data in the browser, and cope when it cannot](013-store-on-the-device.md)
 - [014 — Keep a local error log, and fuzz the decoders](014-error-log-and-decoder-fuzzing.md)
+- [015 — Keep the profile, weights, playlist, settings and devices](015-repositories.md)

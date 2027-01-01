@@ -8,3 +8,4 @@ export * from './clock/manual-clock';
 export * from './storage/indexed-db-store';
 export * from './storage/memory-store';
 export * from './log/error-log';
+export * from './repositories/repositories';
