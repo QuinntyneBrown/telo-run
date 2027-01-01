@@ -20,6 +20,8 @@ import { ghostChoice, runPoints } from '../session/ghosts';
 import { RunStarter } from '../session/run-starter';
 
 const distances = [
+  // A free run has no goal. The distance only paces the simulated runners.
+  { key: 'free', name: 'Free run', metres: 42_195 },
   { key: '1mile', name: '1 mile', metres: 1609.344 },
   { key: '5k', name: '5 km', metres: 5000 },
   { key: '10k', name: '10 km', metres: 10_000 },
@@ -69,8 +71,10 @@ export class RaceSetupPage implements OnInit {
     const units = this.units();
     const rows = this.kept().map(({ run, points }) => {
       // Half a metre allows for the rounding of a stored distance.
-      const covers = metres !== null && run.distanceM >= metres - 0.5;
-      const best = covers ? bestStretch(points, Math.min(metres, run.distanceM))?.ms : undefined;
+      const free = this.distance() === 'free';
+      const covers = free || (metres !== null && run.distanceM >= metres - 0.5);
+      const best =
+        covers && !free ? bestStretch(points, Math.min(metres ?? 0, run.distanceM))?.ms : undefined;
       const pace = run.distanceM > 0 ? run.runningMs / run.distanceM : null;
       const text = [
         new Date(run.startedAt).toLocaleDateString('en-GB', { dateStyle: 'long' }),
@@ -78,11 +82,11 @@ export class RaceSetupPage implements OnInit {
         clockText(run.runningMs),
         paceInUnits(pace, units),
       ].join(', ');
-      return { id: run.id, text, covers, best: best ?? Number.POSITIVE_INFINITY };
+      return { id: run.id, text, covers, best: best ?? null };
     });
-    const fastest = Math.min(...rows.map(({ best }) => best));
+    const fastest = Math.min(...rows.map(({ best }) => best ?? Number.POSITIVE_INFINITY));
     // Only one run is marked, the newest of any that tie.
-    const marked = rows.find((row) => row.covers && row.best === fastest);
+    const marked = rows.find((row) => row.best === fastest);
     return rows.map((row) => ({ ...row, isBest: row === marked }));
   });
   /** The runner's own 5 km time, or null before a run of 1 km. */
@@ -161,6 +165,7 @@ export class RaceSetupPage implements OnInit {
     const own = level === 'mine' ? this.myPace() : null;
     const race = {
       distanceM,
+      free: this.distance() === 'free',
       level: level === 'mine' ? ('steady' as const) : level,
       ...(own !== null && { own5kSeconds: own }),
       size: this.size(),

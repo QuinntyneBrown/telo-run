@@ -67,7 +67,9 @@
             </p>
             <p>
               <span class="run-page__value" data-testid="distance-left">{{ left() }}</span>
-              <span class="run-page__label">{{ miles() ? 'Mi' : 'Km' }} left</span>
+              <span class="run-page__label"
+                >{{ miles() ? 'Mi' : 'Km' }} {{ free ? 'run' : 'left' }}</span
+              >
             </p>
             <p data-testid="heart-rate">
               <span class="run-page__value">{{ heartRate().value }}</span>

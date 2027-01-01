@@ -37,8 +37,10 @@ export class RunPage {
   protected readonly session = inject(RunSession);
   protected readonly run = this.session.snapshot;
   private readonly units = inject(UnitsChoice).units;
+  protected readonly free = this.session.distanceM === null;
   protected readonly miles = computed(() => this.units() === 'imperial');
   protected readonly raceName = computed(() => {
+    if (this.session.distanceM === null) return 'Free run';
     const [value, unit] = distanceText(this.session.distanceM, this.units()).split(' ');
     return `${Number(value)} ${unit} race`;
   });
@@ -51,7 +53,8 @@ export class RunPage {
     () => paceInUnits(this.run().paceSeconds, this.units()).split(' ')[0],
   );
   protected readonly left = computed(
-    () => distanceText(this.run().distanceLeftM ?? 0, this.units()).split(' ')[0],
+    () =>
+      distanceText(this.run().distanceLeftM ?? this.run().distanceM, this.units()).split(' ')[0],
   );
   protected readonly place = computed(() => {
     const place = this.run().standings.find(({ kind }) => kind === 'you')?.place ?? 1;

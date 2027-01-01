@@ -7,7 +7,7 @@ import { RunStarter, type RunPlan } from './run-starter';
 /** What was chosen for the last race, without its seed, weight or ghosts. */
 export type RaceChoice = Pick<
   RunPlan,
-  'distanceM' | 'speedKmh' | 'size' | 'level' | 'own5kSeconds' | 'alone'
+  'distanceM' | 'speedKmh' | 'size' | 'level' | 'own5kSeconds' | 'alone' | 'free'
 >;
 
 /** Starting the same again, from Home (L2-002). */

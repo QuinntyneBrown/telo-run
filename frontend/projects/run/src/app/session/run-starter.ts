@@ -18,6 +18,8 @@ export interface RunPlan extends FieldRequest {
   body: Body | null;
   /** Earlier runs to race (L2-041). */
   ghosts?: GhostChoice[];
+  /** No finish line. The distance then only paces the simulated runners. */
+  free?: boolean;
   /** Left out: simulated runners join. */
   alone?: boolean;
   /** Set when a saved run goes on. */
@@ -46,7 +48,7 @@ export class RunStarter {
   /** Opens the ready race at this speed. Answers false when the run screen did not open. */
   async start(
     speedKmh: number,
-    race: FieldRequest & Pick<RunPlan, 'distanceM' | 'ghosts' | 'alone'> = {
+    race: FieldRequest & Pick<RunPlan, 'distanceM' | 'ghosts' | 'alone' | 'free'> = {
       distanceM: 5000,
       size: 7,
       level: 'steady',
@@ -60,8 +62,8 @@ export class RunStarter {
       body,
     };
     // Kept for "repeat last run". A failed write costs only that.
-    const { distanceM, size, level, own5kSeconds, alone } = this.chosen;
-    const last = { distanceM, speedKmh, size, level, own5kSeconds, alone };
+    const { distanceM, size, level, own5kSeconds, alone, free } = this.chosen;
+    const last = { distanceM, speedKmh, size, level, own5kSeconds, alone, free };
     if (!race.ghosts?.length)
       await this.store
         ?.transact(['settings'], (writer) => writer.put('settings', 'last-race', last))

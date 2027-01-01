@@ -95,3 +95,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [039 — Repeat the last run, and see miles while running](039-repeat-the-last-run.md)
 - [040 — Correct a run's distance to the console](040-correct-a-runs-distance.md)
 - [041 — Show credits and map sources](041-credits.md)
+- [042 — Run freely without a race](042-run-freely.md)

@@ -47,7 +47,8 @@ export class RunSession implements OnDestroy {
   readonly frame = computed(() => this.view().frame);
   readonly result = computed(() => raceResult(this.snapshot(), this.field, this.plan.distanceM));
   readonly heartRate = this.monitor.heartRate;
-  readonly distanceM = this.plan.distanceM;
+  /** Null: a free run. */
+  readonly distanceM = this.plan.free ? null : this.plan.distanceM;
 
   constructor() {
     this.lock.hold();
@@ -171,7 +172,8 @@ export class RunSession implements OnDestroy {
   }
 
   private newEngine(): RunEngine {
-    const { distanceM, speedKmh, body } = this.plan;
+    const { speedKmh, body, free } = this.plan;
+    const distanceM = free ? null : this.plan.distanceM;
     const year = new Date().getFullYear();
     return new RunEngine({ distanceM, speedKmh, field: this.field, body, year });
   }

@@ -16,7 +16,13 @@ export class Recovery {
     const { distanceM, speedKmh, body } = plan;
     const field = planField(plan);
     const year = new Date(startedAt).getFullYear();
-    const engine = new RunEngine({ distanceM, speedKmh, field, body, year });
+    const engine = new RunEngine({
+      distanceM: plan.free ? null : distanceM,
+      speedKmh,
+      field,
+      body,
+      year,
+    });
     const recorder = new RunRecorder();
     const now = this.clock.now();
     const none = { kind: 'none', reason: 'notConnected' } as const;

@@ -23,7 +23,7 @@ export class FinishPanel {
   readonly run = input.required<RunSnapshot>();
   /** Empty when the race was not finished. */
   readonly result = input.required<readonly ResultRow[]>();
-  readonly distanceM = input.required<number>();
+  readonly distanceM = input.required<number | null>();
   readonly again = output();
 
   private readonly units = inject(UnitsChoice).units;
@@ -36,8 +36,10 @@ export class FinishPanel {
   });
   protected readonly ran = computed(() => {
     const units = this.units();
-    const [goal, unit] = distanceText(this.distanceM(), units).split(' ');
-    return `${distanceText(this.run().distanceM, units).split(' ')[0]} ${unit} of ${Number(goal)} ${unit}`;
+    const [value, unit] = distanceText(this.run().distanceM, units).split(' ');
+    const goal = this.distanceM();
+    if (goal === null) return `${value} ${unit}`;
+    return `${value} ${unit} of ${Number(distanceText(goal, units).split(' ')[0])} ${unit}`;
   });
   protected readonly facts = computed(() => {
     const { runningMs, pausedMs, averagePaceSeconds, kcal } = this.run();
