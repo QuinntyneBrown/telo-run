@@ -54,3 +54,19 @@ test('recording is off until chosen, and saves the band bytes with a note', asyn
   expect(file).toContain('heartRate 71 bpm');
   expect(file).toContain('note\tthe band shows 72');
 });
+
+// Traces to: L2-007
+test('a connected band is offered again by name, and can be forgotten', async ({ app, page }) => {
+  await fakeBluetooth(page, 'band');
+  await app.band.open();
+  await app.band.connectBand.click();
+  await expect(app.band.state).toHaveText('Band 5 connected');
+  await app.band.open();
+  await page.getByRole('button', { name: 'Reconnect Band 5' }).click();
+  await expect(app.band.state).toHaveText('Band 5 connected');
+  await app.band.disconnect();
+  await page.getByRole('button', { name: 'Forget Band 5' }).click();
+  await app.band.open();
+  await expect(app.band.connectBand).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reconnect Band 5' })).toBeHidden();
+});

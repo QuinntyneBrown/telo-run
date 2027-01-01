@@ -27,6 +27,7 @@ import {
   openStore,
   WakeLockScreen,
   recordedLink,
+  rememberedFitPro,
   SimulatedBand,
   webBluetooth,
 } from '@telo-run/infrastructure';
@@ -78,7 +79,11 @@ export const appConfig: ApplicationConfig = {
         return new FitProBand(
           clock,
           async () => {
-            const link = await chooseFitPro(webBluetooth(), search.mode);
+            const link = search.remembered
+              ? await rememberedFitPro(webBluetooth(), search.remembered)
+              : await chooseFitPro(webBluetooth(), search.mode);
+            search.chosen =
+              link && 'id' in link ? { id: String(link.id), name: link.name ?? '' } : null;
             return link && recordedLink(link, diagnostics, () => Math.round(clock.now()));
           },
           inARun,

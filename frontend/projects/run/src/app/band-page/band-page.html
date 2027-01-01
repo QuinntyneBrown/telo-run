@@ -13,6 +13,12 @@
   @if (off()) {
     @if (support() === 'ready') {
       <p>Disconnect the band from the FitPro2 phone app first: it talks to one device at a time.</p>
+      @for (device of remembered(); track device.id) {
+        <button trButton="main" type="button" (click)="connect('band', 'supported', device.id)">
+          Reconnect {{ device.name }}
+        </button>
+        <button trButton type="button" (click)="forget(device.id)">Forget {{ device.name }}</button>
+      }
       <button trButton="main" type="button" (click)="connect('band')">Connect a band</button>
       @if (searchedAll()) {
         <button trButton type="button" (click)="connect('band', 'all')">

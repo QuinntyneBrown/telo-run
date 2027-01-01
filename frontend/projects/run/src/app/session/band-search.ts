@@ -4,4 +4,8 @@ import { Injectable } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class BandSearch {
   mode: 'supported' | 'all' = 'supported';
+  /** Set to connect a remembered band, and left empty to ask the chooser. */
+  remembered = '';
+  /** The band last chosen, so that it can be remembered once it answers. */
+  chosen: { id: string; name: string } | null = null;
 }

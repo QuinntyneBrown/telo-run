@@ -37,6 +37,10 @@ class WebBluetoothLink implements FitProLink {
 
   constructor(private readonly device: BluetoothDevice) {}
 
+  get id(): string {
+    return this.device.id;
+  }
+
   get name(): string | undefined {
     return this.device.name;
   }
@@ -72,6 +76,24 @@ class WebBluetoothLink implements FitProLink {
     this.release();
     this.device.gatt?.disconnect();
   }
+}
+
+/** The ids of devices this browser still permits, or none where it cannot say (L2-007). */
+export async function permittedIds(bluetooth: WebBluetooth | undefined): Promise<string[]> {
+  const list = (bluetooth as Partial<Bluetooth> | undefined)?.getDevices;
+  if (!list) return [];
+  const devices = await list.call(bluetooth).catch(() => []);
+  return devices.map((device) => device.id);
+}
+
+/** A band connected before, without the chooser. */
+export async function rememberedFitPro(
+  bluetooth: WebBluetooth,
+  id: string,
+): Promise<WebBluetoothLink | null> {
+  const devices = await (bluetooth as Bluetooth).getDevices().catch(() => []);
+  const device = devices.find((item) => item.id === id);
+  return device ? new WebBluetoothLink(device) : null;
 }
 
 /** The chooser for a standard monitor. It is only read from (L2-017). */

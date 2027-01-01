@@ -32,7 +32,7 @@
 | J30: Run where Bluetooth cannot connect | Learn why this browser cannot connect, then run without the band. | 1 | 60% |
 | J31: Carry on when YouTube fails | Skip unavailable videos or retry while the run continues. | 2 | 55% |
 | J32: Leave a run without losing it | Going back, closing or a second tab never loses the run. | 3 | 50% |
-| J33: Reconnect or forget a device | Reconnect a remembered device in one press, or forget it. | 1 | 0% |
+| J33: Reconnect or forget a device | Reconnect a remembered device in one press, or forget it. | 1 | 45% |
 | J34: Back up and move data | Export everything, then merge or replace it on another device. | 5 | 55% |
 | J35: Keep data when storage fails | Retry, export or free space when saving is blocked or full. | 2 | 40% |
 | J36: Run with reduced motion | Follow a steady course without sweeps, and keep all race information. | 1 | 0% |

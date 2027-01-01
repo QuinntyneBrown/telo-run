@@ -1,10 +1,15 @@
 import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MONOTONIC_CLOCK } from '@telo-run/api';
+import { LOCAL_STORE, MONOTONIC_CLOCK } from '@telo-run/api';
 import { Button } from '@telo-run/components';
 import type { BluetoothSupport } from '@telo-run/domain';
-import { browserBluetooth } from '@telo-run/infrastructure';
+import {
+  browserBluetooth,
+  DeviceRepository,
+  permittedIds,
+  webBluetooth,
+} from '@telo-run/infrastructure';
 import { BandMonitor, type SourceKind } from '../session/band-monitor';
 import { BandSearch } from '../session/band-search';
 import { Diagnostics } from '../session/diagnostics';
@@ -30,6 +35,9 @@ export class BandPage implements OnInit {
   private readonly search = inject(BandSearch);
   private readonly diagnostics = inject(Diagnostics);
   private readonly clock = inject(MONOTONIC_CLOCK);
+  private readonly devices = new DeviceRepository(inject(LOCAL_STORE));
+  /** Bands connected before that this browser still lets the app reach. */
+  protected readonly remembered = signal<readonly { id: string; name: string }[]>([]);
   protected readonly recording = signal(this.diagnostics.on);
 
   protected readonly support = signal<BluetoothSupport | null>(null);
@@ -84,17 +92,37 @@ export class BandPage implements OnInit {
     return this.check();
   }
 
+  protected async forget(id: string): Promise<void> {
+    await this.devices.forget(id);
+    await this.recall();
+  }
+
+  private async recall(): Promise<void> {
+    const known = await this.devices.all().catch(() => []);
+    const permitted = await permittedIds(known.length ? webBluetooth() : undefined);
+    this.remembered.set(known.filter(({ id }) => permitted.includes(id)));
+  }
+
   protected async check(): Promise<void> {
     this.support.set(await browserBluetooth());
+    await this.recall();
   }
 
   protected async connect(
     kind: SourceKind,
     mode: 'supported' | 'all' = 'supported',
+    remembered = '',
   ): Promise<void> {
     this.message.set('');
     this.search.mode = mode;
+    this.search.remembered = remembered;
+    this.search.chosen = null;
     const result = await this.monitor.connect(kind);
+    const chosen = this.search.chosen as { id: string; name: string } | null;
+    if (result.kind === 'connected' && kind === 'band' && chosen) {
+      await this.devices.remember({ ...chosen, kind: 'band' });
+      await this.recall();
+    }
     if (result.kind === 'cancelled') {
       this.message.set(
         'No device was chosen. It may be asleep, out of range or connected elsewhere.',

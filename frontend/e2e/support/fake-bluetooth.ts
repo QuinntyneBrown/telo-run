@@ -28,6 +28,7 @@ export async function fakeBluetooth(page: Page, choose: 'band' | 'nothing'): Pro
       getPrimaryService: async () => ({ getCharacteristic: async () => characteristic }),
     };
     const device = {
+      id: 'band-5-id',
       name: 'Band 5',
       gatt: { connect: async () => server, disconnect: () => undefined },
       addEventListener: () => undefined,
@@ -36,6 +37,7 @@ export async function fakeBluetooth(page: Page, choose: 'band' | 'nothing'): Pro
     Object.defineProperty(navigator, 'bluetooth', {
       value: {
         getAvailability: async () => true,
+        getDevices: async () => (choice === 'band' ? [device] : []),
         requestDevice: async () => {
           if (choice === 'nothing') throw new DOMException('cancelled', 'NotFoundError');
           return device;
