@@ -51,3 +51,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 ## Index
 
 - [001 — Browse issues in a local viewer](001-issues-viewer.md)
+- [002 — Start a race from Home and finish it](002-first-running-slice.md)
