@@ -1,0 +1,1852 @@
+{
+  "project": "Telo Run",
+  "design": {
+    "file": "https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N",
+    "version": "Telo Run App · Approved",
+    "states": 407
+  },
+  "screens": [
+    {
+      "id": "home",
+      "kind": "page",
+      "title": "Home",
+      "route": "/",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-004",
+        "L2-005",
+        "L2-010",
+        "L2-028",
+        "L2-037",
+        "L2-041",
+        "L2-087",
+        "L2-092",
+        "L2-098",
+        "L2-100",
+        "L2-112"
+      ],
+      "states": [
+        "change",
+        "change-new",
+        "change-ghost",
+        "change-free",
+        "default",
+        "empty",
+        "loading",
+        "error",
+        "miles",
+        "miles+change",
+        "miles+change-new",
+        "miles+change-ghost",
+        "miles+change-free",
+        "miles+empty",
+        "miles+loading",
+        "miles+error"
+      ],
+      "design": {
+        "change": "run/change",
+        "change-new": "run/change-new",
+        "change-ghost": "run/change-ghost",
+        "change-free": "run/change-free",
+        "default": "run/returning",
+        "empty": "run/new",
+        "loading": "run/loading",
+        "error": "run/course-error",
+        "miles": "run/miles",
+        "miles+change": "run/miles+change",
+        "miles+change-new": "run/miles+change-new",
+        "miles+change-ghost": "run/miles+change-ghost",
+        "miles+change-free": "run/miles+change-free",
+        "miles+empty": "run/miles+new",
+        "miles+loading": "run/miles+loading",
+        "miles+error": "run/miles+course-error"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "height-and-weight",
+      "kind": "dialog",
+      "title": "Height and weight, from Home",
+      "opens_from": "home",
+      "requirements": [
+        "L2-028",
+        "L2-074",
+        "L2-075",
+        "L2-082",
+        "L2-105"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "imperial",
+        "more",
+        "miles+invalid",
+        "miles+more"
+      ],
+      "design": {
+        "default": "run/height-weight",
+        "invalid": "run/height-weight-error",
+        "imperial": "run/height-weight-imperial",
+        "more": "run/height-weight-more",
+        "miles+invalid": "run/miles+height-weight-error",
+        "miles+more": "run/miles+height-weight-more"
+      },
+      "not_applicable": {
+        "busy": "Saving from Home finishes at once. Settings shows the saving state."
+      }
+    },
+    {
+      "id": "recover-run",
+      "kind": "dialog",
+      "title": "Your run is safe",
+      "opens_from": "home",
+      "requirements": [
+        "L2-003",
+        "L2-035"
+      ],
+      "states": [
+        "default",
+        "miles"
+      ],
+      "design": {
+        "default": "run/recover",
+        "miles": "run/miles+recover"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Nothing is typed here, so there is nothing to get wrong."
+      }
+    },
+    {
+      "id": "home-messages",
+      "kind": "notification",
+      "title": "Messages on Home",
+      "opens_from": "home",
+      "requirements": [
+        "L2-002",
+        "L2-008",
+        "L2-035",
+        "L2-066",
+        "L2-074",
+        "L2-086",
+        "L2-096",
+        "L2-097",
+        "L2-105"
+      ],
+      "states": [
+        "returning-no-profile",
+        "update-ready",
+        "band-dropped",
+        "info",
+        "success",
+        "warning",
+        "miles+returning-no-profile",
+        "miles+update-ready",
+        "miles+band-dropped",
+        "miles+info",
+        "miles+success",
+        "miles+warning"
+      ],
+      "design": {
+        "returning-no-profile": "run/returning-no-profile",
+        "update-ready": "run/update-ready",
+        "band-dropped": "run/band-dropped",
+        "info": "run/offline",
+        "success": "run/profile-saved",
+        "warning": "run/storage-blocked",
+        "miles+returning-no-profile": "run/miles+returning-no-profile",
+        "miles+update-ready": "run/miles+update-ready",
+        "miles+band-dropped": "run/miles+band-dropped",
+        "miles+info": "run/miles+offline",
+        "miles+success": "run/miles+profile-saved",
+        "miles+warning": "run/miles+storage-blocked"
+      },
+      "not_applicable": {
+        "danger": "No failure on Home stops a start. A missing course, blocked storage and a lost band are warnings, and Start still works."
+      }
+    },
+    {
+      "id": "race-setup",
+      "kind": "page",
+      "title": "Race setup",
+      "route": "/race",
+      "requirements": [
+        "L2-010",
+        "L2-011",
+        "L2-028",
+        "L2-036",
+        "L2-037",
+        "L2-039",
+        "L2-041",
+        "L2-053",
+        "L2-105",
+        "L2-112"
+      ],
+      "states": [
+        "distance",
+        "runners",
+        "ghost-chosen",
+        "own-distance",
+        "free-run",
+        "free-ghosts",
+        "no-speed",
+        "default",
+        "loading",
+        "empty",
+        "invalid",
+        "miles",
+        "miles+distance",
+        "miles+runners",
+        "miles+ghost-chosen",
+        "miles+own-distance",
+        "miles+free-run",
+        "miles+free-ghosts",
+        "miles+no-speed",
+        "miles+empty",
+        "miles+invalid"
+      ],
+      "design": {
+        "distance": "setup/distance",
+        "runners": "setup/runners",
+        "ghost-chosen": "setup/ghost-chosen",
+        "own-distance": "setup/own-distance",
+        "free-run": "setup/free-run",
+        "free-ghosts": "setup/free-ghosts",
+        "no-speed": "setup/no-speed",
+        "default": "setup/default",
+        "loading": "setup/loading",
+        "empty": "setup/first-time",
+        "invalid": "setup/own-distance-error",
+        "miles": "setup/miles",
+        "miles+distance": "setup/miles+distance",
+        "miles+runners": "setup/miles+runners",
+        "miles+ghost-chosen": "setup/miles+ghost-chosen",
+        "miles+own-distance": "setup/miles+own-distance",
+        "miles+free-run": "setup/miles+free-run",
+        "miles+free-ghosts": "setup/miles+free-ghosts",
+        "miles+no-speed": "setup/miles+no-speed",
+        "miles+empty": "setup/miles+first-time",
+        "miles+invalid": "setup/miles+own-distance-error"
+      },
+      "not_applicable": {
+        "error": "Setup reads only what this device holds. A past run that cannot be read is the warning in \"Messages on Race setup\", and the rest still works."
+      }
+    },
+    {
+      "id": "race-setup-messages",
+      "kind": "notification",
+      "title": "Messages on Race setup",
+      "opens_from": "race-setup",
+      "requirements": [
+        "L2-041",
+        "L2-086",
+        "L2-105"
+      ],
+      "states": [
+        "info",
+        "warning",
+        "miles+info",
+        "miles+warning"
+      ],
+      "design": {
+        "info": "setup/no-ghosts",
+        "warning": "setup/ghost-damaged",
+        "miles+info": "setup/miles+no-ghosts",
+        "miles+warning": "setup/miles+ghost-damaged"
+      },
+      "not_applicable": {
+        "success": "Start is the success: it opens the countdown.",
+        "danger": "Nothing here stops a start. A damaged run is a warning."
+      }
+    },
+    {
+      "id": "countdown",
+      "kind": "page",
+      "title": "Countdown",
+      "route": "/run",
+      "requirements": [
+        "L2-010",
+        "L2-015",
+        "L2-028",
+        "L2-032",
+        "L2-033",
+        "L2-046",
+        "L2-099"
+      ],
+      "states": [
+        "countdown-8",
+        "countdown-ghost",
+        "countdown-alone",
+        "countdown-free",
+        "resuming",
+        "default",
+        "miles",
+        "miles+countdown-5",
+        "ghost+resuming",
+        "miles+countdown-ghost",
+        "miles+countdown-alone",
+        "miles+countdown-free",
+        "miles+resuming"
+      ],
+      "design": {
+        "countdown-8": "race/countdown-8",
+        "countdown-ghost": "race/countdown-ghost",
+        "countdown-alone": "race/countdown-alone",
+        "countdown-free": "race/countdown-free",
+        "resuming": "race/resuming",
+        "default": "race/countdown",
+        "miles": "race/miles+countdown",
+        "miles+countdown-5": "race/miles+countdown-5",
+        "ghost+resuming": "race/ghost+resuming",
+        "miles+countdown-ghost": "race/miles+countdown-ghost",
+        "miles+countdown-alone": "race/miles+countdown-alone",
+        "miles+countdown-free": "race/miles+countdown-free",
+        "miles+resuming": "race/miles+resuming"
+      },
+      "not_applicable": {
+        "loading": "The countdown starts at once. A course that is still loading gives way to the simple map.",
+        "empty": "There is always a speed to start at.",
+        "error": "Nothing is fetched here, so nothing can fail. A course failure shows in the run."
+      }
+    },
+    {
+      "id": "run",
+      "kind": "page",
+      "title": "Run",
+      "route": "/run",
+      "requirements": [
+        "L2-003",
+        "L2-011",
+        "L2-015",
+        "L2-022",
+        "L2-024",
+        "L2-025",
+        "L2-026",
+        "L2-027",
+        "L2-028",
+        "L2-033",
+        "L2-043",
+        "L2-044",
+        "L2-045",
+        "L2-059",
+        "L2-066",
+        "L2-068",
+        "L2-071",
+        "L2-094",
+        "L2-095",
+        "L2-098",
+        "L2-099",
+        "L2-100",
+        "L2-106",
+        "L2-112",
+        "L2-113"
+      ],
+      "states": [
+        "leading",
+        "audio",
+        "first-8",
+        "split",
+        "final-stretch",
+        "final-ghost",
+        "final-alone",
+        "ghost",
+        "alone",
+        "free",
+        "paused",
+        "slept",
+        "recovered",
+        "video",
+        "simple-view",
+        "shot-front",
+        "shot-ground",
+        "shot-sky",
+        "held-side",
+        "view-eyes",
+        "view-wide",
+        "ghost+paused",
+        "ghost+held-side",
+        "ghost+held-front",
+        "ghost+held-duel",
+        "ghost+held-ground",
+        "ghost+held-sky",
+        "ghost+held-eyes",
+        "ghost+held-wide",
+        "ghost+video",
+        "alone+paused",
+        "free+held-front",
+        "free+held-ground",
+        "free+held-sky",
+        "free+held-eyes",
+        "free+held-wide",
+        "video+paused",
+        "held-duel",
+        "default",
+        "error",
+        "miles",
+        "miles+first-5",
+        "miles+leading",
+        "miles+split",
+        "miles+final-stretch",
+        "miles+final-ghost",
+        "miles+final-alone",
+        "miles+ghost",
+        "miles+alone",
+        "miles+free",
+        "miles+paused",
+        "miles+recovered",
+        "miles+video"
+      ],
+      "design": {
+        "leading": "race/leading",
+        "audio": "race/audio",
+        "first-8": "race/first-8",
+        "split": "race/split",
+        "final-stretch": "race/final-stretch",
+        "final-ghost": "race/final-ghost",
+        "final-alone": "race/final-alone",
+        "ghost": "race/ghost",
+        "alone": "race/alone",
+        "free": "race/free",
+        "paused": "race/paused",
+        "slept": "race/slept",
+        "recovered": "race/recovered",
+        "video": "race/video",
+        "simple-view": "race/simple-view",
+        "shot-front": "race/shot-front",
+        "shot-ground": "race/shot-ground",
+        "shot-sky": "race/shot-sky",
+        "held-side": "race/held-side",
+        "view-eyes": "race/view-eyes",
+        "view-wide": "race/view-wide",
+        "ghost+paused": "race/ghost+paused",
+        "ghost+held-side": "race/ghost+held-side",
+        "ghost+held-front": "race/ghost+held-front",
+        "ghost+held-duel": "race/ghost+held-duel",
+        "ghost+held-ground": "race/ghost+held-ground",
+        "ghost+held-sky": "race/ghost+held-sky",
+        "ghost+held-eyes": "race/ghost+held-eyes",
+        "ghost+held-wide": "race/ghost+held-wide",
+        "ghost+video": "race/ghost+video",
+        "alone+paused": "race/alone+paused",
+        "free+held-front": "race/free+held-front",
+        "free+held-ground": "race/free+held-ground",
+        "free+held-sky": "race/free+held-sky",
+        "free+held-eyes": "race/free+held-eyes",
+        "free+held-wide": "race/free+held-wide",
+        "video+paused": "race/video+paused",
+        "held-duel": "race/held-duel",
+        "default": "race/race",
+        "error": "race/course-failed",
+        "miles": "race/miles",
+        "miles+first-5": "race/miles+first-5",
+        "miles+leading": "race/miles+leading",
+        "miles+split": "race/miles+split",
+        "miles+final-stretch": "race/miles+final-stretch",
+        "miles+final-ghost": "race/miles+final-ghost",
+        "miles+final-alone": "race/miles+final-alone",
+        "miles+ghost": "race/miles+ghost",
+        "miles+alone": "race/miles+alone",
+        "miles+free": "race/miles+free",
+        "miles+paused": "race/miles+paused",
+        "miles+recovered": "race/miles+recovered",
+        "miles+video": "race/miles+video"
+      },
+      "not_applicable": {
+        "loading": "The countdown covers the wait, and the simple map stands in until the course is ready.",
+        "empty": "A run always has a runner, a speed and a clock. Without a band, heart rate shows a dash: see \"Messages during a run\"."
+      }
+    },
+    {
+      "id": "finish",
+      "kind": "page",
+      "title": "Finish",
+      "route": "/run",
+      "requirements": [
+        "L2-001",
+        "L2-015",
+        "L2-034",
+        "L2-041",
+        "L2-047",
+        "L2-048",
+        "L2-059",
+        "L2-098"
+      ],
+      "states": [
+        "finish-first",
+        "finish-ghost",
+        "finish-behind",
+        "finish-alone",
+        "default",
+        "miles+finish-first",
+        "miles+finish-ghost",
+        "miles+finish-behind",
+        "miles+finish-alone",
+        "miles"
+      ],
+      "design": {
+        "finish-first": "race/finish-first",
+        "finish-ghost": "race/finish-ghost",
+        "finish-behind": "race/finish-behind",
+        "finish-alone": "race/finish-alone",
+        "default": "race/finish",
+        "miles+finish-first": "race/miles+finish-first",
+        "miles+finish-ghost": "race/miles+finish-ghost",
+        "miles+finish-behind": "race/miles+finish-behind",
+        "miles+finish-alone": "race/miles+finish-alone",
+        "miles": "race/miles+finish"
+      },
+      "not_applicable": {
+        "loading": "The result is ready the moment you cross the line.",
+        "empty": "A finish always has a result.",
+        "error": "A run that could not be saved says so on Results: see \"Messages on Results\"."
+      }
+    },
+    {
+      "id": "speed-panel",
+      "kind": "dialog",
+      "title": "Speed on your console",
+      "opens_from": "run",
+      "requirements": [
+        "L2-010",
+        "L2-011",
+        "L2-013",
+        "L2-015",
+        "L2-027",
+        "L2-028",
+        "L2-099"
+      ],
+      "states": [
+        "default",
+        "ghost",
+        "free",
+        "miles",
+        "miles+free"
+      ],
+      "design": {
+        "default": "race/speed",
+        "ghost": "race/ghost+speed",
+        "free": "race/free+speed",
+        "miles": "race/miles+speed",
+        "miles+free": "race/miles+free+speed"
+      },
+      "not_applicable": {
+        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
+        "invalid": "Only speeds and inclines a treadmill can have are offered."
+      }
+    },
+    {
+      "id": "field-panel",
+      "kind": "dialog",
+      "title": "The whole field",
+      "opens_from": "run",
+      "requirements": [
+        "L2-028",
+        "L2-039",
+        "L2-043",
+        "L2-044",
+        "L2-099"
+      ],
+      "states": [
+        "default",
+        "ghost",
+        "leading",
+        "final-stretch",
+        "passed-ghost",
+        "final-ghost",
+        "miles",
+        "miles+leading",
+        "miles+ghost",
+        "miles+passed-ghost",
+        "miles+final-stretch",
+        "miles+final-ghost"
+      ],
+      "design": {
+        "default": "race/field",
+        "ghost": "race/ghost+field",
+        "leading": "race/leading+field",
+        "final-stretch": "race/final-stretch+field",
+        "passed-ghost": "race/passed-ghost+field",
+        "final-ghost": "race/final-ghost+field",
+        "miles": "race/miles+field",
+        "miles+leading": "race/miles+leading+field",
+        "miles+ghost": "race/miles+ghost+field",
+        "miles+passed-ghost": "race/miles+passed-ghost+field",
+        "miles+final-stretch": "race/miles+final-stretch+field",
+        "miles+final-ghost": "race/miles+final-ghost+field"
+      },
+      "not_applicable": {
+        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
+        "invalid": "Every choice in the panel is valid, so there is nothing to correct."
+      }
+    },
+    {
+      "id": "more-panel",
+      "kind": "dialog",
+      "title": "More about this run",
+      "opens_from": "run",
+      "requirements": [
+        "L2-013",
+        "L2-025",
+        "L2-026",
+        "L2-027",
+        "L2-028",
+        "L2-029",
+        "L2-031",
+        "L2-033",
+        "L2-034",
+        "L2-071",
+        "L2-100"
+      ],
+      "states": [
+        "default",
+        "ghost",
+        "ghost+held-sky",
+        "final-stretch",
+        "alone",
+        "free",
+        "lap",
+        "first-8",
+        "audio",
+        "video",
+        "held-sky",
+        "miles",
+        "miles+ghost",
+        "miles+final-stretch",
+        "miles+lap",
+        "miles+first-5",
+        "miles+free"
+      ],
+      "design": {
+        "default": "race/more",
+        "ghost": "race/ghost+more",
+        "ghost+held-sky": "race/ghost+held-sky+more",
+        "final-stretch": "race/final-stretch+more",
+        "alone": "race/alone+more",
+        "free": "race/free+more",
+        "lap": "race/lap+more",
+        "first-8": "race/first-8+more",
+        "audio": "race/audio+more",
+        "video": "race/video+more",
+        "held-sky": "race/held-sky+more",
+        "miles": "race/miles+more",
+        "miles+ghost": "race/miles+ghost+more",
+        "miles+final-stretch": "race/miles+final-stretch+more",
+        "miles+lap": "race/miles+lap+more",
+        "miles+first-5": "race/miles+first-5+more",
+        "miles+free": "race/miles+free+more"
+      },
+      "not_applicable": {
+        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
+        "invalid": "Every choice in the panel is valid, so there is nothing to correct."
+      }
+    },
+    {
+      "id": "music-panel",
+      "kind": "dialog",
+      "title": "Music during a run",
+      "opens_from": "run",
+      "requirements": [
+        "L2-068",
+        "L2-070",
+        "L2-071",
+        "L2-072",
+        "L2-073",
+        "L2-096"
+      ],
+      "states": [
+        "default",
+        "ghost",
+        "video",
+        "failed"
+      ],
+      "design": {
+        "default": "race/music",
+        "ghost": "race/ghost+music",
+        "video": "race/video+music",
+        "failed": "race/music-offline"
+      },
+      "not_applicable": {
+        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
+        "invalid": "Links are added on the Music page, not during a run."
+      }
+    },
+    {
+      "id": "camera-panel",
+      "kind": "dialog",
+      "title": "Camera",
+      "opens_from": "run",
+      "requirements": [
+        "L2-059",
+        "L2-100",
+        "L2-104"
+      ],
+      "states": [
+        "default",
+        "ghost",
+        "video"
+      ],
+      "design": {
+        "default": "race/views",
+        "ghost": "race/ghost+views",
+        "video": "race/video+views"
+      },
+      "not_applicable": {
+        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
+        "invalid": "Every choice in the panel is valid, so there is nothing to correct."
+      }
+    },
+    {
+      "id": "source-panel",
+      "kind": "dialog",
+      "title": "Where a number comes from",
+      "opens_from": "run",
+      "requirements": [
+        "L2-024",
+        "L2-025",
+        "L2-027",
+        "L2-029",
+        "L2-031"
+      ],
+      "states": [
+        "default",
+        "heart",
+        "calories",
+        "video",
+        "miles"
+      ],
+      "design": {
+        "default": "race/source-pace",
+        "heart": "race/source-heart",
+        "calories": "race/source-calories",
+        "video": "race/video+source-pace",
+        "miles": "race/miles+source-pace"
+      },
+      "not_applicable": {
+        "busy": "The panel opens at once over a run that goes on. It waits for nothing.",
+        "invalid": "Every choice in the panel is valid, so there is nothing to correct."
+      }
+    },
+    {
+      "id": "end-run",
+      "kind": "dialog",
+      "title": "End the run?",
+      "opens_from": "run",
+      "requirements": [
+        "L2-015",
+        "L2-028",
+        "L2-034",
+        "L2-040"
+      ],
+      "states": [
+        "end-free",
+        "end-short",
+        "default",
+        "ghost",
+        "alone",
+        "miles",
+        "miles+end-free"
+      ],
+      "design": {
+        "end-free": "race/end-free",
+        "end-short": "race/end-short",
+        "default": "race/end-race",
+        "ghost": "race/ghost+end-race",
+        "alone": "race/alone+end-free",
+        "miles": "race/miles+end-race",
+        "miles+end-free": "race/miles+end-free"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Nothing is typed here, so there is nothing to get wrong."
+      }
+    },
+    {
+      "id": "leave-run",
+      "kind": "dialog",
+      "title": "Leave and end this run?",
+      "opens_from": "run",
+      "requirements": [
+        "L2-003",
+        "L2-034",
+        "L2-035"
+      ],
+      "states": [
+        "default"
+      ],
+      "design": {
+        "default": "race/leave"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Nothing is typed here, so there is nothing to get wrong."
+      }
+    },
+    {
+      "id": "run-messages",
+      "kind": "notification",
+      "title": "Messages during a run",
+      "opens_from": "run",
+      "requirements": [
+        "L2-008",
+        "L2-014",
+        "L2-023",
+        "L2-028",
+        "L2-035",
+        "L2-041",
+        "L2-042",
+        "L2-043",
+        "L2-045",
+        "L2-053",
+        "L2-066",
+        "L2-072",
+        "L2-086",
+        "L2-095",
+        "L2-105",
+        "L2-106"
+      ],
+      "states": [
+        "overtaken",
+        "ghost-passed",
+        "passed-ghost",
+        "rival",
+        "lap",
+        "no-band",
+        "band-lost",
+        "music-unavailable",
+        "screen-sleep",
+        "video+band-lost",
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "passed",
+        "miles+passed-ghost",
+        "miles+rival",
+        "miles+lap",
+        "miles+no-band",
+        "miles+band-lost",
+        "miles+info"
+      ],
+      "design": {
+        "overtaken": "race/overtaken",
+        "ghost-passed": "race/ghost-passed",
+        "passed-ghost": "race/passed-ghost",
+        "rival": "race/rival",
+        "lap": "race/lap",
+        "no-band": "race/no-band",
+        "band-lost": "race/band-lost",
+        "music-unavailable": "race/music-unavailable",
+        "screen-sleep": "race/screen-sleep",
+        "video+band-lost": "race/video+band-lost",
+        "info": "race/match-console",
+        "success": "race/band-back",
+        "warning": "race/battery-low",
+        "danger": "race/saves-failing",
+        "passed": "race/passed",
+        "miles+passed-ghost": "race/miles+passed-ghost",
+        "miles+rival": "race/miles+rival",
+        "miles+lap": "race/miles+lap",
+        "miles+no-band": "race/miles+no-band",
+        "miles+band-lost": "race/miles+band-lost",
+        "miles+info": "race/miles+match-console"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "results",
+      "kind": "page",
+      "title": "Results",
+      "route": "/results/:runId",
+      "requirements": [
+        "L2-001",
+        "L2-012",
+        "L2-025",
+        "L2-027",
+        "L2-028",
+        "L2-029",
+        "L2-031",
+        "L2-041",
+        "L2-047",
+        "L2-048",
+        "L2-074",
+        "L2-078",
+        "L2-080"
+      ],
+      "states": [
+        "details",
+        "ghost-beaten",
+        "ghost-beaten-details",
+        "ghost-ahead",
+        "ghost-ahead-details",
+        "alone",
+        "first-run",
+        "not-finished",
+        "free-run",
+        "from-history",
+        "no-weight",
+        "default",
+        "loading",
+        "error",
+        "miles",
+        "miles+details",
+        "miles+ghost-beaten",
+        "miles+ghost-beaten-details",
+        "miles+ghost-ahead",
+        "miles+ghost-ahead-details",
+        "miles+alone",
+        "miles+first-run",
+        "miles+not-finished",
+        "miles+free-run",
+        "miles+from-history",
+        "miles+no-weight"
+      ],
+      "design": {
+        "details": "results/details",
+        "ghost-beaten": "results/ghost-beaten",
+        "ghost-beaten-details": "results/ghost-beaten-details",
+        "ghost-ahead": "results/ghost-ahead",
+        "ghost-ahead-details": "results/ghost-ahead-details",
+        "alone": "results/alone",
+        "first-run": "results/first-run",
+        "not-finished": "results/not-finished",
+        "free-run": "results/free-run",
+        "from-history": "results/from-history",
+        "no-weight": "results/no-weight",
+        "default": "results/race",
+        "loading": "results/loading",
+        "error": "results/error",
+        "miles": "results/miles",
+        "miles+details": "results/miles+details",
+        "miles+ghost-beaten": "results/miles+ghost-beaten",
+        "miles+ghost-beaten-details": "results/miles+ghost-beaten-details",
+        "miles+ghost-ahead": "results/miles+ghost-ahead",
+        "miles+ghost-ahead-details": "results/miles+ghost-ahead-details",
+        "miles+alone": "results/miles+alone",
+        "miles+first-run": "results/miles+first-run",
+        "miles+not-finished": "results/miles+not-finished",
+        "miles+free-run": "results/miles+free-run",
+        "miles+from-history": "results/miles+from-history",
+        "miles+no-weight": "results/miles+no-weight"
+      },
+      "not_applicable": {
+        "empty": "Results only open for a run that exists. A missing one is the error state."
+      }
+    },
+    {
+      "id": "first-height-and-weight",
+      "kind": "dialog",
+      "title": "Height and weight, after the first run",
+      "opens_from": "results",
+      "requirements": [
+        "L2-001",
+        "L2-028",
+        "L2-074",
+        "L2-082"
+      ],
+      "states": [
+        "default",
+        "miles"
+      ],
+      "design": {
+        "default": "results/first-run-body",
+        "miles": "results/miles+first-run-body"
+      },
+      "not_applicable": {
+        "busy": "Saving finishes at once here. Settings shows the saving state.",
+        "invalid": "The same form and the same errors as \"Height and weight, from Home\"."
+      }
+    },
+    {
+      "id": "calories-source",
+      "kind": "dialog",
+      "title": "How calories are estimated",
+      "opens_from": "results",
+      "requirements": [
+        "L2-027",
+        "L2-028",
+        "L2-029",
+        "L2-030",
+        "L2-031"
+      ],
+      "states": [
+        "default",
+        "miles"
+      ],
+      "design": {
+        "default": "results/source",
+        "miles": "results/miles+source"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Nothing is typed here, so there is nothing to get wrong."
+      }
+    },
+    {
+      "id": "match-console",
+      "kind": "dialog",
+      "title": "What does your console say?",
+      "opens_from": "results",
+      "requirements": [
+        "L2-012",
+        "L2-028",
+        "L2-105"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "check",
+        "miles",
+        "miles+invalid",
+        "miles+check"
+      ],
+      "design": {
+        "default": "results/match-console",
+        "invalid": "results/match-console-error",
+        "check": "results/match-console-check",
+        "miles": "results/miles+match-console",
+        "miles+invalid": "results/miles+match-console-error",
+        "miles+check": "results/miles+match-console-check"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state."
+      }
+    },
+    {
+      "id": "results-messages",
+      "kind": "notification",
+      "title": "Messages on Results",
+      "opens_from": "results",
+      "requirements": [
+        "L2-008",
+        "L2-012",
+        "L2-025",
+        "L2-048",
+        "L2-074",
+        "L2-082",
+        "L2-086",
+        "L2-105"
+      ],
+      "states": [
+        "mixed-sources",
+        "first-run-saved",
+        "info",
+        "success",
+        "danger",
+        "miles+mixed-sources",
+        "miles+first-run-saved",
+        "miles+info",
+        "miles+success",
+        "miles+danger"
+      ],
+      "design": {
+        "mixed-sources": "results/mixed-sources",
+        "first-run-saved": "results/first-run-saved",
+        "info": "results/band-lost",
+        "success": "results/corrected",
+        "danger": "results/not-saved",
+        "miles+mixed-sources": "results/miles+mixed-sources",
+        "miles+first-run-saved": "results/miles+first-run-saved",
+        "miles+info": "results/miles+band-lost",
+        "miles+success": "results/miles+corrected",
+        "miles+danger": "results/miles+not-saved"
+      },
+      "not_applicable": {
+        "warning": "The two facts about the band are information, and a run that is not stored is a failure. Nothing is in between."
+      }
+    },
+    {
+      "id": "progress",
+      "kind": "page",
+      "title": "Progress",
+      "route": "/progress",
+      "requirements": [
+        "L2-025",
+        "L2-028",
+        "L2-076",
+        "L2-077",
+        "L2-079",
+        "L2-081",
+        "L2-101",
+        "L2-112"
+      ],
+      "states": [
+        "more",
+        "table",
+        "one-run",
+        "real-heart-rate",
+        "weight-hidden",
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "miles",
+        "miles+more",
+        "miles+table",
+        "miles+one-run",
+        "miles+real-heart-rate",
+        "miles+weight-hidden"
+      ],
+      "design": {
+        "more": "progress/more",
+        "table": "progress/table",
+        "one-run": "progress/one-run",
+        "real-heart-rate": "progress/real-heart-rate",
+        "weight-hidden": "progress/weight-hidden",
+        "default": "progress/default",
+        "loading": "progress/loading",
+        "empty": "progress/empty",
+        "error": "progress/error",
+        "miles": "progress/miles",
+        "miles+more": "progress/miles+more",
+        "miles+table": "progress/miles+table",
+        "miles+one-run": "progress/miles+one-run",
+        "miles+real-heart-rate": "progress/miles+real-heart-rate",
+        "miles+weight-hidden": "progress/miles+weight-hidden"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "runs",
+      "kind": "page",
+      "title": "Runs and bests",
+      "route": "/history",
+      "requirements": [
+        "L2-028",
+        "L2-040",
+        "L2-041",
+        "L2-078",
+        "L2-080",
+        "L2-112"
+      ],
+      "states": [
+        "older",
+        "bests",
+        "many",
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "miles",
+        "miles+older",
+        "miles+bests",
+        "miles+many"
+      ],
+      "design": {
+        "older": "runs/older",
+        "bests": "runs/bests",
+        "many": "runs/many",
+        "default": "runs/default",
+        "loading": "runs/loading",
+        "empty": "runs/empty",
+        "error": "runs/error",
+        "miles": "runs/miles",
+        "miles+older": "runs/miles+older",
+        "miles+bests": "runs/miles+bests",
+        "miles+many": "runs/miles+many"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "runs-messages",
+      "kind": "notification",
+      "title": "Messages on Runs and bests",
+      "opens_from": "runs",
+      "requirements": [
+        "L2-078",
+        "L2-086",
+        "L2-090",
+        "L2-105"
+      ],
+      "states": [
+        "success",
+        "warning",
+        "miles+success",
+        "miles+warning"
+      ],
+      "design": {
+        "success": "runs/deleted",
+        "warning": "runs/set-aside",
+        "miles+success": "runs/miles+deleted",
+        "miles+warning": "runs/miles+set-aside"
+      },
+      "not_applicable": {
+        "info": "The list itself says everything else.",
+        "danger": "A list that cannot be read at all is the page’s error state."
+      }
+    },
+    {
+      "id": "weight",
+      "kind": "page",
+      "title": "Weight",
+      "route": "/progress",
+      "requirements": [
+        "L2-028",
+        "L2-075",
+        "L2-076",
+        "L2-077",
+        "L2-081",
+        "L2-112"
+      ],
+      "states": [
+        "history",
+        "no-goal",
+        "one-weight",
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "miles",
+        "miles+history",
+        "miles+no-goal",
+        "miles+one-weight"
+      ],
+      "design": {
+        "history": "weight/history",
+        "no-goal": "weight/no-goal",
+        "one-weight": "weight/one-weight",
+        "default": "weight/default",
+        "loading": "weight/loading",
+        "empty": "weight/empty",
+        "error": "weight/error",
+        "miles": "weight/miles",
+        "miles+history": "weight/miles+history",
+        "miles+no-goal": "weight/miles+no-goal",
+        "miles+one-weight": "weight/miles+one-weight"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "add-weight",
+      "kind": "dialog",
+      "title": "Add a weight",
+      "opens_from": "weight",
+      "requirements": [
+        "L2-028",
+        "L2-075",
+        "L2-082",
+        "L2-105"
+      ],
+      "states": [
+        "same-date",
+        "default",
+        "invalid",
+        "future",
+        "miles+same-date",
+        "miles",
+        "miles+invalid",
+        "miles+future"
+      ],
+      "design": {
+        "same-date": "weight/same-date",
+        "default": "weight/add",
+        "invalid": "weight/add-range",
+        "future": "weight/add-future",
+        "miles+same-date": "weight/miles+same-date",
+        "miles": "weight/miles+add",
+        "miles+invalid": "weight/miles+add-range",
+        "miles+future": "weight/miles+add-future"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state."
+      }
+    },
+    {
+      "id": "edit-weight",
+      "kind": "dialog",
+      "title": "Change this weight",
+      "opens_from": "weight",
+      "requirements": [
+        "L2-028",
+        "L2-075",
+        "L2-082"
+      ],
+      "states": [
+        "default",
+        "miles"
+      ],
+      "design": {
+        "default": "weight/edit",
+        "miles": "weight/miles+edit"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "The same fields and errors as \"Add a weight\"."
+      }
+    },
+    {
+      "id": "goal-weight",
+      "kind": "dialog",
+      "title": "Your goal weight",
+      "opens_from": "weight",
+      "requirements": [
+        "L2-028",
+        "L2-076",
+        "L2-077",
+        "L2-105"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "miles",
+        "miles+invalid"
+      ],
+      "design": {
+        "default": "weight/goal",
+        "invalid": "weight/goal-range",
+        "miles": "weight/miles+goal",
+        "miles+invalid": "weight/miles+goal-range"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state."
+      }
+    },
+    {
+      "id": "weight-messages",
+      "kind": "notification",
+      "title": "Messages on Weight",
+      "opens_from": "weight",
+      "requirements": [
+        "L2-075",
+        "L2-082",
+        "L2-105"
+      ],
+      "states": [
+        "deleted",
+        "success",
+        "miles+deleted",
+        "miles+success"
+      ],
+      "design": {
+        "deleted": "weight/deleted",
+        "success": "weight/added",
+        "miles+deleted": "weight/miles+deleted",
+        "miles+success": "weight/miles+added"
+      },
+      "not_applicable": {
+        "info": "What the page needs to say is part of it.",
+        "warning": "A date that already has a weight is asked about in the dialog.",
+        "danger": "Weights that cannot be read are the page’s error state."
+      }
+    },
+    {
+      "id": "music",
+      "kind": "page",
+      "title": "Music",
+      "route": "/music",
+      "requirements": [
+        "L2-068",
+        "L2-069",
+        "L2-070",
+        "L2-072",
+        "L2-073",
+        "L2-105",
+        "L2-112"
+      ],
+      "states": [
+        "video",
+        "playlist",
+        "how",
+        "first-time",
+        "duplicate",
+        "full",
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "invalid"
+      ],
+      "design": {
+        "video": "music/video",
+        "playlist": "music/playlist",
+        "how": "music/how",
+        "first-time": "music/first-time",
+        "duplicate": "music/duplicate",
+        "full": "music/full",
+        "default": "music/audio",
+        "loading": "music/loading",
+        "empty": "music/empty",
+        "error": "music/error",
+        "invalid": "music/bad-link"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "youtube-consent",
+      "kind": "dialog",
+      "title": "Play from YouTube?",
+      "opens_from": "music",
+      "requirements": [
+        "L2-073",
+        "L2-088"
+      ],
+      "states": [
+        "default"
+      ],
+      "design": {
+        "default": "music/consent"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Nothing is typed here, so there is nothing to get wrong."
+      }
+    },
+    {
+      "id": "rename-entry",
+      "kind": "dialog",
+      "title": "Rename this entry",
+      "opens_from": "music",
+      "requirements": [
+        "L2-069",
+        "L2-090",
+        "L2-105"
+      ],
+      "states": [
+        "default",
+        "invalid"
+      ],
+      "design": {
+        "default": "music/rename",
+        "invalid": "music/rename-error"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state."
+      }
+    },
+    {
+      "id": "music-messages",
+      "kind": "notification",
+      "title": "Messages on Music",
+      "opens_from": "music",
+      "requirements": [
+        "L2-069",
+        "L2-072",
+        "L2-096",
+        "L2-105"
+      ],
+      "states": [
+        "removed",
+        "cannot-play",
+        "offline",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "design": {
+        "removed": "music/removed",
+        "cannot-play": "music/cannot-play",
+        "offline": "music/offline",
+        "info": "music/sound-blocked",
+        "success": "music/added",
+        "warning": "music/unavailable",
+        "danger": "music/all-failed"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "band",
+      "kind": "page",
+      "title": "Heart rate band",
+      "route": "/band",
+      "requirements": [
+        "L2-005",
+        "L2-006",
+        "L2-007",
+        "L2-014",
+        "L2-018",
+        "L2-021",
+        "L2-022",
+        "L2-023",
+        "L2-024",
+        "L2-025",
+        "L2-112"
+      ],
+      "states": [
+        "connecting",
+        "connected",
+        "battery-unknown",
+        "monitor",
+        "no-skin-contact",
+        "no-bluetooth",
+        "iphone-ipad",
+        "not-secure",
+        "bluetooth-off",
+        "recording",
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "design": {
+        "connecting": "band/connecting",
+        "connected": "band/connected",
+        "battery-unknown": "band/battery-unknown",
+        "monitor": "band/monitor",
+        "no-skin-contact": "band/no-skin-contact",
+        "no-bluetooth": "band/no-bluetooth",
+        "iphone-ipad": "band/iphone-ipad",
+        "not-secure": "band/not-secure",
+        "bluetooth-off": "band/bluetooth-off",
+        "recording": "band/recording",
+        "default": "band/simulated",
+        "loading": "band/loading",
+        "empty": "band/not-connected",
+        "error": "band/failed"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "recording-note",
+      "kind": "dialog",
+      "title": "Add a note to the recording",
+      "opens_from": "band",
+      "requirements": [
+        "L2-009",
+        "L2-091"
+      ],
+      "states": [
+        "default"
+      ],
+      "design": {
+        "default": "band/recording-note"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Any note is accepted, and none is needed."
+      }
+    },
+    {
+      "id": "band-messages",
+      "kind": "notification",
+      "title": "Messages on Heart rate band",
+      "opens_from": "band",
+      "requirements": [
+        "L2-006",
+        "L2-007",
+        "L2-008",
+        "L2-021",
+        "L2-022",
+        "L2-023",
+        "L2-105"
+      ],
+      "states": [
+        "not-in-list",
+        "remembered",
+        "silent",
+        "battery-low",
+        "reconnecting",
+        "info",
+        "success",
+        "warning"
+      ],
+      "design": {
+        "not-in-list": "band/not-in-list",
+        "remembered": "band/remembered",
+        "silent": "band/silent",
+        "battery-low": "band/battery-low",
+        "reconnecting": "band/reconnecting",
+        "info": "band/chooser-closed",
+        "success": "band/forgotten",
+        "warning": "band/unsupported-device"
+      },
+      "not_applicable": {
+        "danger": "A band that does not answer is the page’s error state."
+      }
+    },
+    {
+      "id": "settings",
+      "kind": "page",
+      "title": "Settings",
+      "route": "/settings",
+      "requirements": [
+        "L2-010",
+        "L2-028",
+        "L2-074",
+        "L2-082",
+        "L2-087",
+        "L2-095",
+        "L2-096",
+        "L2-097",
+        "L2-098",
+        "L2-104",
+        "L2-112"
+      ],
+      "states": [
+        "you",
+        "runner",
+        "app",
+        "data",
+        "imperial",
+        "during-run",
+        "downloading",
+        "default",
+        "loading",
+        "error",
+        "miles"
+      ],
+      "design": {
+        "you": "settings/you",
+        "runner": "settings/runner",
+        "app": "settings/app",
+        "data": "settings/data",
+        "imperial": "settings/imperial",
+        "during-run": "settings/during-run",
+        "downloading": "settings/downloading",
+        "default": "settings/default",
+        "loading": "settings/loading",
+        "error": "settings/error",
+        "miles": "settings/miles"
+      },
+      "not_applicable": {
+        "empty": "Every setting has a value from the start."
+      }
+    },
+    {
+      "id": "settings-height-and-weight",
+      "kind": "dialog",
+      "title": "Height and weight, from Settings",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-028",
+        "L2-074",
+        "L2-082"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "miles",
+        "miles+busy"
+      ],
+      "design": {
+        "default": "settings/height-weight",
+        "busy": "settings/saving",
+        "miles": "settings/miles+height-weight",
+        "miles+busy": "settings/miles+saving"
+      },
+      "not_applicable": {
+        "invalid": "The same form and the same errors as \"Height and weight, from Home\"."
+      }
+    },
+    {
+      "id": "export-data",
+      "kind": "dialog",
+      "title": "Export your data",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-083",
+        "L2-091"
+      ],
+      "states": [
+        "default"
+      ],
+      "design": {
+        "default": "settings/export"
+      },
+      "not_applicable": {
+        "busy": "It works on this device and finishes at once, so the design has no waiting state.",
+        "invalid": "Nothing is typed here, so there is nothing to get wrong."
+      }
+    },
+    {
+      "id": "import-data",
+      "kind": "dialog",
+      "title": "Bring in a file",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-084",
+        "L2-090",
+        "L2-105"
+      ],
+      "states": [
+        "default",
+        "same-dates",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "settings/import",
+        "same-dates": "settings/import-same-dates",
+        "busy": "settings/importing",
+        "failed": "settings/import-failed"
+      },
+      "not_applicable": {
+        "invalid": "A file that cannot be used is the failed state."
+      }
+    },
+    {
+      "id": "delete-data",
+      "kind": "dialog",
+      "title": "Delete everything",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-082",
+        "L2-085"
+      ],
+      "states": [
+        "default",
+        "confirm",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "settings/delete",
+        "confirm": "settings/delete-confirm",
+        "busy": "settings/deleting",
+        "failed": "settings/delete-failed"
+      },
+      "not_applicable": {
+        "invalid": "The second question takes the place of a typed word."
+      }
+    },
+    {
+      "id": "settings-messages",
+      "kind": "notification",
+      "title": "Messages on Settings",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-082",
+        "L2-083",
+        "L2-084",
+        "L2-086",
+        "L2-096",
+        "L2-097",
+        "L2-105"
+      ],
+      "states": [
+        "imported",
+        "update-ready",
+        "update-failed",
+        "info",
+        "success",
+        "warning"
+      ],
+      "design": {
+        "imported": "settings/imported",
+        "update-ready": "settings/update-ready",
+        "update-failed": "settings/update-failed",
+        "info": "settings/download-stopped",
+        "success": "settings/exported",
+        "warning": "settings/storage-not-granted"
+      },
+      "not_applicable": {
+        "danger": "Failures of import and delete are told in their dialogs, and unreadable settings are the page’s error state."
+      }
+    },
+    {
+      "id": "safety-and-help",
+      "kind": "page",
+      "title": "Safety and help",
+      "route": "/help",
+      "requirements": [
+        "L2-015",
+        "L2-029",
+        "L2-031",
+        "L2-051",
+        "L2-091",
+        "L2-100",
+        "L2-112"
+      ],
+      "states": [
+        "shortcuts",
+        "calories",
+        "credits",
+        "log",
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "design": {
+        "shortcuts": "help/shortcuts",
+        "calories": "help/calories",
+        "credits": "help/credits",
+        "log": "help/log",
+        "default": "help/safety",
+        "loading": "help/loading",
+        "empty": "help/log-empty",
+        "error": "help/error"
+      },
+      "not_applicable": {}
+    },
+    {
+      "id": "help-messages",
+      "kind": "notification",
+      "title": "Messages on Safety and help",
+      "opens_from": "safety-and-help",
+      "requirements": [
+        "L2-091"
+      ],
+      "states": [
+        "success"
+      ],
+      "design": {
+        "success": "help/log-copied"
+      },
+      "not_applicable": {
+        "info": "The page is information already.",
+        "warning": "Nothing here can half fail.",
+        "danger": "A log that cannot be read is the page’s error state."
+      }
+    },
+    {
+      "id": "privacy",
+      "kind": "page",
+      "title": "Privacy",
+      "route": "/privacy",
+      "requirements": [
+        "L2-087",
+        "L2-088",
+        "L2-091"
+      ],
+      "states": [
+        "default"
+      ],
+      "design": {
+        "default": "privacy/default"
+      },
+      "not_applicable": {
+        "loading": "Part of the app, with nothing to fetch.",
+        "empty": "The same text for everyone, so there is always something to read.",
+        "error": "Part of the app, so it cannot fail alone."
+      }
+    },
+    {
+      "id": "problems",
+      "kind": "page",
+      "title": "Problems",
+      "route": "any",
+      "requirements": [
+        "L2-003",
+        "L2-005",
+        "L2-035",
+        "L2-065",
+        "L2-082",
+        "L2-086",
+        "L2-092",
+        "L2-097",
+        "L2-105",
+        "L2-106"
+      ],
+      "states": [
+        "run-elsewhere",
+        "app-too-old",
+        "update-data-failed",
+        "default",
+        "error",
+        "loading"
+      ],
+      "design": {
+        "run-elsewhere": "problem/run-elsewhere",
+        "app-too-old": "problem/app-too-old",
+        "update-data-failed": "problem/update-data-failed",
+        "default": "problem/not-found",
+        "error": "problem/unexpected",
+        "loading": "problem/opening"
+      },
+      "not_applicable": {
+        "empty": "Each problem has something to say."
+      }
+    }
+  ]
+}

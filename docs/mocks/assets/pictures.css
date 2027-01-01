@@ -1,0 +1,194 @@
+/* pictures.css: every course picture in the mocks, in one place. They are the approved still pictures, kept once in docs/design-rounds/,
+   and stand in for the live course. When the app's own frames are accepted (L2-114 AC5), only this file changes.
+   ui.css chooses the shape: wide, tall for upright screens, and a low strip for phones held sideways. */
+.pic--behind-ghost {
+  --pic: url('../../design-rounds/approved/art/behind-ghost.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/behind-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/behind-ghost-tall.jpg');
+  --pic-strip: url('../../design-rounds/approved/art/behind-ghost-strip.jpg');
+}
+.pic--count {
+  --pic: url('../../design-rounds/round-1/art/count.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/count-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/count-tall.jpg');
+}
+.pic--count-ghost {
+  --pic: url('../../design-rounds/round-1/art/count-ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/count-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/count-ghost-tall.jpg');
+}
+.pic--count-solo {
+  --pic: url('../../design-rounds/approved/art/count-solo.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/count-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/count-solo-tall.jpg');
+}
+.pic--duel {
+  --pic: url('../../design-rounds/round-1/art/duel.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/duel-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/duel-tall.jpg');
+}
+.pic--duel-ghost {
+  --pic: url('../../design-rounds/round-1/art/duel-ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/duel-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/duel-ghost-tall.jpg');
+}
+.pic--eyes {
+  --pic: url('../../design-rounds/round-1/art/eyes.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/eyes-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/eyes-tall.jpg');
+}
+.pic--eyes-ghost {
+  --pic: url('../../design-rounds/round-1/art/eyes-ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/eyes-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/eyes-ghost-tall.jpg');
+}
+.pic--eyes-solo {
+  --pic: url('../../design-rounds/round-1/art/eyes-solo.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/eyes-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/eyes-solo-tall.jpg');
+}
+.pic--final {
+  --pic: url('../../design-rounds/round-1/art/final.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/final-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/final-tall.jpg');
+  --pic-strip: url('../../design-rounds/round-1/art/final-strip.jpg');
+}
+.pic--final-ghost {
+  --pic: url('../../design-rounds/approved/art/final-ghost.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/final-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/final-ghost-tall.jpg');
+  --pic-strip: url('../../design-rounds/approved/art/final-ghost-strip.jpg');
+}
+.pic--final-solo {
+  --pic: url('../../design-rounds/approved/art/final-solo.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/final-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/final-solo-tall.jpg');
+  --pic-strip: url('../../design-rounds/approved/art/final-solo-strip.jpg');
+}
+.pic--finish {
+  --pic: url('../../design-rounds/round-1/art/finish.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/finish-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/finish-tall.jpg');
+  --pic-strip: url('../../design-rounds/round-1/art/finish-strip.jpg');
+}
+.pic--finish-ghost {
+  --pic: url('../../design-rounds/approved/art/finish-ghost.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/finish-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/finish-ghost-tall.jpg');
+  --pic-strip: url('../../design-rounds/approved/art/finish-ghost-strip.jpg');
+}
+.pic--finish-solo {
+  --pic: url('../../design-rounds/approved/art/finish-solo.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/finish-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/finish-solo-tall.jpg');
+  --pic-strip: url('../../design-rounds/approved/art/finish-solo-strip.jpg');
+}
+.pic--front {
+  --pic: url('../../design-rounds/round-1/art/front.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/front-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/front-tall.jpg');
+}
+.pic--front-solo {
+  --pic: url('../../design-rounds/round-1/art/front-solo.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/front-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/front-solo-tall.jpg');
+}
+.pic--ghost {
+  --pic: url('../../design-rounds/round-1/art/ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/ghost-tall.jpg');
+}
+.pic--ground {
+  --pic: url('../../design-rounds/round-1/art/ground.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/ground-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/ground-tall.jpg');
+}
+.pic--ground-ghost {
+  --pic: url('../../design-rounds/round-1/art/ground-ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/ground-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/ground-ghost-tall.jpg');
+}
+.pic--ground-solo {
+  --pic: url('../../design-rounds/round-1/art/ground-solo.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/ground-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/ground-solo-tall.jpg');
+}
+.pic--home {
+  --pic: url('../../design-rounds/round-1/art/home.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/home-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/home-tall.jpg');
+}
+.pic--passed {
+  --pic: url('../../design-rounds/round-1/art/passed.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/passed-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/passed-tall.jpg');
+}
+.pic--passed-ghost {
+  --pic: url('../../design-rounds/approved/art/passed-ghost.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/passed-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/passed-ghost-tall.jpg');
+}
+.pic--race {
+  --pic: url('../../design-rounds/round-1/art/race.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/race-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/race-tall.jpg');
+}
+.pic--race-passed {
+  --pic: url('../../design-rounds/approved/art/race-passed.jpg');
+  --pic-wide: url('../../design-rounds/approved/art/race-passed-wide.jpg');
+  --pic-tall: url('../../design-rounds/approved/art/race-passed-tall.jpg');
+}
+.pic--side {
+  --pic: url('../../design-rounds/round-1/art/side.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/side-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/side-tall.jpg');
+}
+.pic--sky {
+  --pic: url('../../design-rounds/round-1/art/sky.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/sky-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/sky-tall.jpg');
+}
+.pic--sky-ghost {
+  --pic: url('../../design-rounds/round-1/art/sky-ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/sky-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/sky-ghost-tall.jpg');
+}
+.pic--sky-solo {
+  --pic: url('../../design-rounds/round-1/art/sky-solo.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/sky-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/sky-solo-tall.jpg');
+}
+.pic--solo {
+  --pic: url('../../design-rounds/round-1/art/solo.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/solo-tall.jpg');
+  --pic-strip: url('../../design-rounds/round-1/art/solo-strip.jpg');
+}
+.pic--wide {
+  --pic: url('../../design-rounds/round-1/art/wide.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/wide-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/wide-tall.jpg');
+}
+.pic--wide-ghost {
+  --pic: url('../../design-rounds/round-1/art/wide-ghost.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/wide-ghost-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/wide-ghost-tall.jpg');
+}
+.pic--wide-solo {
+  --pic: url('../../design-rounds/round-1/art/wide-solo.jpg');
+  --pic-wide: url('../../design-rounds/round-1/art/wide-solo-wide.jpg');
+  --pic-tall: url('../../design-rounds/round-1/art/wide-solo-tall.jpg');
+}
+
+/* The same place from above, behind a video on an upright screen */
+.pic-far--sky {
+  --pic-far: url('../../design-rounds/round-1/art/sky-tall.jpg');
+}
+.pic-far--sky-ghost {
+  --pic-far: url('../../design-rounds/round-1/art/sky-ghost-tall.jpg');
+}
+
+/* Beside Race setup */
+.telo .pic-bg--home {
+  background-image: url('../../design-rounds/round-1/art/home.jpg');
+}

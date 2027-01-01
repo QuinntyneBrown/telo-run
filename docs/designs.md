@@ -48,7 +48,7 @@ Its source files in Magic Patterns are in `shared/approved/`. To see one state, 
 | [Privacy](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=vuYmdrHWbRphZD6AoTArLW) | What is kept and who receives what | [1](design-rounds/approved/states.md#privacy) | In Magic Patterns |
 | [Problems](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kqU3TbhXLexdrKyWRHzL12) | Missing page, crash, second tab, old app, first load | [6](design-rounds/approved/states.md#problems) | [opening](design-rounds/approved/frames/opening.jpg) |
 
-[Every state](design-rounds/approved/states.md) lists all 407 by name. In Run, a plus joins the race, the camera that is held and what is
+[Every state](design-rounds/approved/states.md) lists all 407 by name, and the [HTML mocks](mocks/README.md) show each one without an account. In Run, a plus joins the race, the camera that is held and what is
 open: `ghost+held-sky+more`. `miles` joins any of them in the same way, and the
 other screens that show units.
 
@@ -182,8 +182,10 @@ Two independent reviewers compared the logos and the versions without knowing wh
 
 ## Known faults
 
-None contradicts a requirement that the checks above cover. The list is for whoever builds the screens:
+Apart from the first, none contradicts a requirement that the checks above cover. The list is for whoever builds the screens:
 
+- At 360 pixels in a run, figures run into each other when a panel is open, and "+0.5" ends up to 10 pixels past the edge. Found while
+  building [the mocks](mocks/README.md#open-questions-and-known-gaps). Not repaired: it needs the owner's approval.
 - On narrow screens the camera strip scrolls under its Close button, and the figures in More scroll inside their panel.
 - While a video plays on a phone, a message with a button covers the gap until it is answered.
 - At 992 × 744, an open panel narrows the video to 377 × 270 pixels. That is above YouTube's minimum of 200 × 200.

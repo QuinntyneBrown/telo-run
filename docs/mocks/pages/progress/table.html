@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Progress · table — Telo Run mocks</title>
+    <meta name="mock:kind" content="page" />
+    <meta name="mock:screen" content="progress" />
+    <meta name="mock:state" content="table" />
+    <meta name="mock:requirements" content="L2-025 L2-028 L2-076 L2-077 L2-079 L2-081 L2-101 L2-112" />
+    <meta name="mock:design" content="progress/table" />
+    <meta name="description" content="Progress, table: 44 s faster per km." />
+    <link rel="stylesheet" href="../../assets/tokens.css" />
+    <link rel="stylesheet" href="../../assets/ui.css" />
+    <link rel="stylesheet" href="../../assets/pictures.css" />
+    <link rel="stylesheet" href="../../assets/mock.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="telo"
+      ><div class="page page--nav"
+        ><header class="bar"
+          ><a class="bar__home" href="../../pages/home/default.html"
+            ><svg width="168" height="30.413793103448278" viewBox="0 0 580 105" role="img" aria-label="Telo Run">
+              <g transform="scale(1.625)">
+                <path
+                  class="mark__last"
+                  fill="currentColor"
+                  d="M2.700 20L0 33.300L13.800 33.300L8.300 61L21.700 61L24.300 47.600L29.800 20L16 20z"
+                ></path>
+                <path
+                  class="mark__you"
+                  fill="var(--you)"
+                  d="M23 3L64 3L61.300 16.400L47.500 16.400L42 44L28.600 44L34.100 16.400L20.300 16.400z"
+                ></path>
+              </g>
+              <g transform="translate(122 0)">
+                <g transform="skewX(-11.300) translate(20.800 0)">
+                  <path fill="currentColor" d="M0 2h122v18H53v84H35V20H0zM72 66h48v13H72zM141 0h18v104H141z"></path>
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="18"
+                    d="M121.500 79V72A27 23.500 0 1 0 110 91M175 72a27 23.500 0 0 1 54 0a27 23.500 0 0 1-54 0zM266 104V75c0-18 9-26.500 27-26.500M310 40v30c0 17 8 25.500 24.500 25.500S359 87 359 70V40M386 104V74c0-17 8-25.500 24.500-25.500S435 57 435 74v30"
+                  ></path>
+                </g>
+              </g></svg
+            ><span class="sr">, go to Run</span></a
+          ><nav class="bar__nav" aria-label="Main"
+            ><a class="bar__link" href="../../pages/home/default.html"
+              ><svg class="mark" width="22" height="22" viewBox="0 0 64 64" role="img" aria-label="Telo Run logo">
+                <path
+                  class="mark__last"
+                  fill="currentColor"
+                  d="M2.700 20L0 33.300L13.800 33.300L8.300 61L21.700 61L24.300 47.600L29.800 20L16 20z"
+                ></path>
+                <path
+                  class="mark__you"
+                  fill="currentColor"
+                  d="M23 3L64 3L61.300 16.400L47.500 16.400L42 44L28.600 44L34.100 16.400L20.300 16.400z"
+                ></path></svg
+              ><span>Run</span></a
+            ><a class="bar__link" href="../../pages/progress/default.html" aria-current="page"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chart-line"
+                aria-hidden="true"
+              >
+                <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path></svg
+              ><span>Progress</span></a
+            ><a class="bar__link" href="../../pages/music/default.html"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-music"
+                aria-hidden="true"
+              >
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle></svg
+              ><span>Music</span></a
+            ><a class="bar__link" href="../../pages/band/default.html"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-watch"
+                aria-hidden="true"
+              >
+                <path d="M12 10v2.2l1.6 1"></path>
+                <path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"></path>
+                <path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"></path>
+                <circle cx="12" cy="12" r="6"></circle></svg
+              ><span>Band</span></a
+            ><a class="bar__link" href="../../pages/settings/default.html"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-settings"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle></svg
+              ><span>Settings</span></a
+            ></nav
+          ></header
+        ><main class="main" id="main"
+          ><nav class="subnav" aria-label="Progress"
+            ><a href="../../pages/progress/default.html" aria-current="page">Overview</a
+            ><a href="../../pages/runs/default.html">Runs and bests</a><a href="../../pages/weight/default.html">Weight</a></nav
+          ><div class="stack stack--lg"
+            ><div class="head"
+              ><div class="head__text"><h1>44 s faster per km</h1></div></div
+            ><figure class="chart"
+              ><h2 class="sr">Your pace</h2
+              ><div
+                class="chart__plot"
+                data-chart='{"title":"Your pace","says":"Your pace improved in most weeks, from 6:48 to 6:04 a kilometre. You did not run in the week of 26 October.","bare":true,"labels":["12 Oct","19 Oct","26 Oct","2 Nov","9 Nov","16 Nov","23 Nov","30 Nov","7 Dec","14 Dec","21 Dec","28 Dec"],"lanes":[{"name":"Average pace","axis":"per km, faster is higher","kind":"line","color":"run","flip":true,"data":[408,401,null,396,392,389,385,381,378,376,370,364],"text":["6:48","6:41","no run","6:36","6:32","6:29","6:25","6:21","6:18","6:16","6:10","6:04"],"ticks":[360,390,420],"tickText":["6:00","6:30","7:00"]}]}'
+                ><svg
+                  viewBox="0 0 1098 366"
+                  role="group"
+                  aria-label="Your pace. Your pace improved in most weeks, from 6:48 to 6:04 a kilometre. You did not run in the week of 26 October."
+                >
+                  <g>
+                    <g>
+                      <path d="M62 30H990" stroke="var(--line)"></path>
+                      <text x="52" y="35" text-anchor="end">6:00</text>
+                    </g>
+                    <g>
+                      <path d="M62 180H990" stroke="var(--line)"></path>
+                      <text x="52" y="185" text-anchor="end">6:30</text>
+                    </g>
+                    <g>
+                      <path d="M62 330H990" stroke="var(--line)"></path>
+                      <text x="52" y="335" text-anchor="end">7:00</text>
+                    </g>
+                    <path
+                      d="M100.66666666666666 270L178 235M332.66666666666663 210L410 190L487.3333333333333 175L564.6666666666666 155L642 135L719.3333333333333 120L796.6666666666666 110L874 80L951.3333333333333 50"
+                      fill="none"
+                      stroke="var(--chart-run)"
+                      stroke-width="3"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                    ></path>
+                    <circle cx="951.3333333333333" cy="50" r="7" fill="var(--chart-run)" stroke="var(--surface)" stroke-width="2"></circle>
+                    <text class="chart__end" x="964.3333333333333" y="55">6:04</text>
+                  </g>
+                  <text x="100.66666666666666" y="358" text-anchor="middle">12 Oct</text>
+                  <text x="332.66666666666663" y="358" text-anchor="middle">2 Nov</text>
+                  <text x="564.6666666666666" y="358" text-anchor="middle">23 Nov</text>
+                  <text x="796.6666666666666" y="358" text-anchor="middle">14 Dec</text>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 12 Oct: Average pace 6:48"
+                    x="61.99999999999999"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 19 Oct: Average pace 6:41"
+                    x="139.33333333333334"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 26 Oct: Average pace no run"
+                    x="216.66666666666666"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 2 Nov: Average pace 6:36"
+                    x="293.99999999999994"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 9 Nov: Average pace 6:32"
+                    x="371.3333333333333"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 16 Nov: Average pace 6:29"
+                    x="448.66666666666663"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 23 Nov: Average pace 6:25"
+                    x="526"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 30 Nov: Average pace 6:21"
+                    x="603.3333333333334"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 7 Dec: Average pace 6:18"
+                    x="680.6666666666666"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 14 Dec: Average pace 6:16"
+                    x="758"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 21 Dec: Average pace 6:10"
+                    x="835.3333333333334"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect>
+                  <rect
+                    class="chart__hit"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Week of 28 Dec: Average pace 6:04"
+                    x="912.6666666666666"
+                    y="20"
+                    width="77.33333333333333"
+                    height="316"
+                  ></rect></svg></div></figure
+            ><div
+              ><button type="button" class="btn btn--quiet" aria-expanded="true" data-go="../../pages/progress/default.html"
+                >Less
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-chevron-down"
+                  aria-hidden="true"
+                  style="rotate: 180deg"
+                >
+                  <path d="m6 9 6 6 6-6"></path></svg></button></div
+            ><fieldset class="pick"
+              ><legend class="sr">Period</legend><label class="pick__opt"><input type="radio" name="field-1" value="4w" />4 weeks</label
+              ><label class="pick__opt"><input type="radio" name="field-1" value="3m" checked="" />3 months</label
+              ><label class="pick__opt"><input type="radio" name="field-1" value="1y" />Year</label
+              ><label class="pick__opt"><input type="radio" name="field-1" value="all" />All time</label></fieldset
+            ><dl class="figures"
+              ><div class="figure"
+                ><dt>Distance</dt
+                ><dd
+                  ><div class="figure__value num">143.1<small> km</small></div
+                  ><span class="sr">, calculated</span></dd
+                ></div
+              ><div class="figure"
+                ><dt>Time</dt
+                ><dd
+                  ><div class="figure__value num">15:16<small> h</small></div
+                  ><span class="sr">, measured</span></dd
+                ></div
+              ><div class="figure"
+                ><dt>Calories</dt
+                ><dd
+                  ><div class="figure__value num">12,480<small> kcal</small></div
+                  ><span class="src"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-calculator"
+                      aria-hidden="true"
+                    >
+                      <rect width="16" height="20" x="4" y="2" rx="2"></rect>
+                      <line x1="8" x2="16" y1="6" y2="6"></line>
+                      <line x1="16" x2="16" y1="14" y2="18"></line>
+                      <path d="M16 10h.01"></path>
+                      <path d="M12 10h.01"></path>
+                      <path d="M8 10h.01"></path>
+                      <path d="M12 14h.01"></path>
+                      <path d="M8 14h.01"></path>
+                      <path d="M12 18h.01"></path>
+                      <path d="M8 18h.01"></path></svg
+                    >estimated</span
+                  ></dd
+                ></div
+              ></dl
+            ><section class="panel"
+              ><figure class="chart"
+                ><div class="row row--between"
+                  ><h2 class="chart__title">Weight and pace together</h2
+                  ><button type="button" class="btn" aria-pressed="true" data-go="../../pages/progress/more.html"
+                    ><svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-chart-line"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                      <path d="m19 9-5 5-4-4-3 3"></path></svg
+                    >Show chart</button
+                  ></div
+                ><p
+                  >Both moved steadily over 12 weeks. Your weekly average weight went from 82.6 to 78.4 kg, and your pace from 6:48 to 6:04
+                  a kilometre.</p
+                ><table class="table"
+                  ><caption class="sr">Weight and pace together</caption
+                  ><thead
+                    ><tr><th scope="col">Week of</th><th scope="col">Weight</th><th scope="col">Average pace</th></tr></thead
+                  ><tbody
+                    ><tr><th scope="row">12 Oct</th><td>82.6 kg</td><td>6:48</td></tr
+                    ><tr><th scope="row">19 Oct</th><td>82 kg</td><td>6:41</td></tr
+                    ><tr><th scope="row">26 Oct</th><td>81.7 kg</td><td>No run</td></tr
+                    ><tr><th scope="row">2 Nov</th><td>81.1 kg</td><td>6:36</td></tr
+                    ><tr><th scope="row">9 Nov</th><td>80.9 kg</td><td>6:32</td></tr
+                    ><tr><th scope="row">16 Nov</th><td>80.5 kg</td><td>6:29</td></tr
+                    ><tr><th scope="row">23 Nov</th><td>80.2 kg</td><td>6:25</td></tr
+                    ><tr><th scope="row">30 Nov</th><td>79.9 kg</td><td>6:21</td></tr
+                    ><tr><th scope="row">7 Dec</th><td>79.5 kg</td><td>6:18</td></tr
+                    ><tr><th scope="row">14 Dec</th><td>79.4 kg</td><td>6:16</td></tr
+                    ><tr><th scope="row">21 Dec</th><td>79 kg</td><td>6:10</td></tr
+                    ><tr><th scope="row">28 Dec</th><td>78.4 kg</td><td>6:04</td></tr></tbody
+                  ></table
+                ></figure
+              ></section
+            ><div class="split"
+              ><section class="panel"
+                ><figure class="chart"
+                  ><div class="row row--between"
+                    ><h2 class="chart__title">Distance</h2
+                    ><button type="button" class="btn" aria-pressed="false"
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-table2 lucide-table-2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+                        ></path></svg
+                      >Show table</button
+                    ></div
+                  ><p>Your longest week was 17.5 km, just before the holidays.</p
+                  ><div
+                    class="chart__plot"
+                    data-chart='{"title":"Distance","says":"Your longest week was 17.5 km, just before the holidays.","bare":false,"labels":["12 Oct","19 Oct","26 Oct","2 Nov","9 Nov","16 Nov","23 Nov","30 Nov","7 Dec","14 Dec","21 Dec","28 Dec"],"lanes":[{"name":"Distance","axis":"km a week, calculated","kind":"bars","color":"run","flip":false,"data":[8.2,10.5,null,12.1,13.4,11,15.2,14.1,16.3,9.8,17.5,15],"text":["8.2 km","10.5 km","no run","12.1 km","13.4 km","11 km","15.2 km","14.1 km","16.3 km","9.8 km","17.5 km","15 km"],"ticks":[0,10,20],"tickText":["0","10","20"]}]}'
+                    ><svg
+                      viewBox="0 0 545 216"
+                      role="group"
+                      aria-label="Distance. Your longest week was 17.5 km, just before the holidays."
+                    >
+                      <g>
+                        <text x="0" y="14" style="fill: var(--fg); font-weight: 650">
+                          Distance
+                          <tspan style="fill: var(--muted); font-weight: 450">, km a week, calculated</tspan>
+                        </text>
+                        <g>
+                          <path d="M62 180H437" stroke="var(--line)"></path>
+                          <text x="52" y="185" text-anchor="end">0</text>
+                        </g>
+                        <g>
+                          <path d="M62 105H437" stroke="var(--line)"></path>
+                          <text x="52" y="110" text-anchor="end">10</text>
+                        </g>
+                        <g>
+                          <path d="M62 30H437" stroke="var(--line)"></path>
+                          <text x="52" y="35" text-anchor="end">20</text>
+                        </g>
+                        <path d="M66.625 180V122.50000000000001q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M97.875 180V105.25q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M160.375 180V93.25q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M191.625 180V83.5q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M222.875 180V101.5q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M254.125 180V70q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M285.375 180V78.25q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M316.625 180V61.74999999999999q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M347.875 180V110.5q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M379.125 180V52.75q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M410.375 180V71.5q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <text class="chart__end" x="434.375" y="72.5">15 km</text>
+                      </g>
+                      <text x="77.625" y="208" text-anchor="middle">12 Oct</text>
+                      <text x="171.375" y="208" text-anchor="middle">2 Nov</text>
+                      <text x="265.125" y="208" text-anchor="middle">23 Nov</text>
+                      <text x="358.875" y="208" text-anchor="middle">14 Dec</text>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 12 Oct: Distance 8.2 km"
+                        x="62"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 19 Oct: Distance 10.5 km"
+                        x="93.25"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 26 Oct: Distance no run"
+                        x="124.5"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 2 Nov: Distance 12.1 km"
+                        x="155.75"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 9 Nov: Distance 13.4 km"
+                        x="187"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 16 Nov: Distance 11 km"
+                        x="218.25"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 23 Nov: Distance 15.2 km"
+                        x="249.5"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 30 Nov: Distance 14.1 km"
+                        x="280.75"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 7 Dec: Distance 16.3 km"
+                        x="312"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 14 Dec: Distance 9.8 km"
+                        x="343.25"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 21 Dec: Distance 17.5 km"
+                        x="374.5"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 28 Dec: Distance 15 km"
+                        x="405.75"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect></svg></div></figure></section
+              ><section class="panel"
+                ><figure class="chart"
+                  ><div class="row row--between"
+                    ><h2 class="chart__title">Time</h2
+                    ><button type="button" class="btn" aria-pressed="false"
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-table2 lucide-table-2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+                        ></path></svg
+                      >Show table</button
+                    ></div
+                  ><p>You ran for about 83 minutes in a usual week.</p
+                  ><div
+                    class="chart__plot"
+                    data-chart='{"title":"Time","says":"You ran for about 83 minutes in a usual week.","bare":false,"labels":["12 Oct","19 Oct","26 Oct","2 Nov","9 Nov","16 Nov","23 Nov","30 Nov","7 Dec","14 Dec","21 Dec","28 Dec"],"lanes":[{"name":"Time","axis":"minutes a week, measured","kind":"bars","color":"run","flip":false,"data":[56,70,null,80,88,71,98,90,103,61,108,91],"text":["56 min","70 min","no run","80 min","88 min","71 min","98 min","90 min","103 min","61 min","108 min","91 min"],"ticks":[0,60,120],"tickText":["0","60","120"]}]}'
+                    ><svg viewBox="0 0 389 216" role="group" aria-label="Time. You ran for about 83 minutes in a usual week.">
+                      <g>
+                        <text x="0" y="14" style="fill: var(--fg); font-weight: 650">
+                          Time
+                          <tspan style="fill: var(--muted); font-weight: 450">, minutes a week, measured</tspan>
+                        </text>
+                        <g>
+                          <path d="M48 180H301" stroke="var(--line)"></path>
+                          <text x="38" y="185" text-anchor="end">0</text>
+                        </g>
+                        <g>
+                          <path d="M48 105H301" stroke="var(--line)"></path>
+                          <text x="38" y="110" text-anchor="end">60</text>
+                        </g>
+                        <g>
+                          <path d="M48 30H301" stroke="var(--line)"></path>
+                          <text x="38" y="35" text-anchor="end">120</text>
+                        </g>
+                        <path
+                          d="M50.95166666666667 180V114q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <path d="M72.035 180V96.5q0-4 4-4h7.179999999999998q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path
+                          d="M114.20166666666665 180V84q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <path d="M135.285 180V74q0-4 4-4h7.179999999999998q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path
+                          d="M156.3683333333333 180V95.25q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <path
+                          d="M177.45166666666665 180V61.5q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <path d="M198.535 180V71.5q0-4 4-4h7.179999999999998q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path
+                          d="M219.6183333333333 180V55.25000000000001q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <path
+                          d="M240.70166666666665 180V107.75q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <path d="M261.785 180V49q0-4 4-4h7.179999999999998q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path
+                          d="M282.86833333333334 180V70.25q0-4 4-4h7.179999999999998q4 0 4 4V180z"
+                          fill="var(--chart-run)"
+                          opacity="1"
+                        ></path>
+                        <text class="chart__end" x="303.4583333333333" y="71.25">91 min</text>
+                      </g>
+                      <text x="58.541666666666664" y="208" text-anchor="middle">12 Oct</text>
+                      <text x="142.875" y="208" text-anchor="middle">9 Nov</text>
+                      <text x="227.20833333333331" y="208" text-anchor="middle">7 Dec</text>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 12 Oct: Time 56 min"
+                        x="48"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 19 Oct: Time 70 min"
+                        x="69.08333333333333"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 26 Oct: Time no run"
+                        x="90.16666666666666"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 2 Nov: Time 80 min"
+                        x="111.24999999999999"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 9 Nov: Time 88 min"
+                        x="132.33333333333334"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 16 Nov: Time 71 min"
+                        x="153.41666666666666"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 23 Nov: Time 98 min"
+                        x="174.5"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 30 Nov: Time 90 min"
+                        x="195.58333333333334"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 7 Dec: Time 103 min"
+                        x="216.66666666666666"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 14 Dec: Time 61 min"
+                        x="237.75"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 21 Dec: Time 108 min"
+                        x="258.8333333333333"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 28 Dec: Time 91 min"
+                        x="279.91666666666663"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect></svg></div></figure></section
+              ><section class="panel"
+                ><figure class="chart"
+                  ><div class="row row--between"
+                    ><h2 class="chart__title">Calories</h2
+                    ><button type="button" class="btn" aria-pressed="false"
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-table2 lucide-table-2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+                        ></path></svg
+                      >Show table</button
+                    ></div
+                  ><p>Estimated from your speed, incline and weight.</p
+                  ><div
+                    class="chart__plot"
+                    data-chart='{"title":"Calories","says":"Estimated from your speed, incline and weight.","bare":false,"labels":["12 Oct","19 Oct","26 Oct","2 Nov","9 Nov","16 Nov","23 Nov","30 Nov","7 Dec","14 Dec","21 Dec","28 Dec"],"lanes":[{"name":"Calories","axis":"kcal a week, estimated","kind":"bars","color":"run","flip":false,"data":[735,940,null,1070,1180,965,1325,1225,1410,845,1500,1285],"text":["735 kcal","940 kcal","no run","1,070 kcal","1,180 kcal","965 kcal","1,325 kcal","1,225 kcal","1,410 kcal","845 kcal","1,500 kcal","1,285 kcal"],"ticks":[0,800,1600],"tickText":["0","800","1,600"]}]}'
+                    ><svg viewBox="0 0 545 216" role="group" aria-label="Calories. Estimated from your speed, incline and weight.">
+                      <g>
+                        <text x="0" y="14" style="fill: var(--fg); font-weight: 650">
+                          Calories
+                          <tspan style="fill: var(--muted); font-weight: 450">, kcal a week, estimated</tspan>
+                        </text>
+                        <g>
+                          <path d="M62 180H437" stroke="var(--line)"></path>
+                          <text x="52" y="185" text-anchor="end">0</text>
+                        </g>
+                        <g>
+                          <path d="M62 105H437" stroke="var(--line)"></path>
+                          <text x="52" y="110" text-anchor="end">800</text>
+                        </g>
+                        <g>
+                          <path d="M62 30H437" stroke="var(--line)"></path>
+                          <text x="52" y="35" text-anchor="end">1,600</text>
+                        </g>
+                        <path d="M66.625 180V115.09375q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M97.875 180V95.875q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M160.375 180V83.6875q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M191.625 180V73.375q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M222.875 180V93.53125q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M254.125 180V59.78125q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M285.375 180V69.15625q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M316.625 180V51.8125q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M347.875 180V104.78125q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M379.125 180V43.375q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <path d="M410.375 180V63.53125q0-4 4-4h14q4 0 4 4V180z" fill="var(--chart-run)" opacity="1"></path>
+                        <text class="chart__end" x="434.375" y="64.53125">1,285 kcal</text>
+                      </g>
+                      <text x="77.625" y="208" text-anchor="middle">12 Oct</text>
+                      <text x="171.375" y="208" text-anchor="middle">2 Nov</text>
+                      <text x="265.125" y="208" text-anchor="middle">23 Nov</text>
+                      <text x="358.875" y="208" text-anchor="middle">14 Dec</text>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 12 Oct: Calories 735 kcal"
+                        x="62"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 19 Oct: Calories 940 kcal"
+                        x="93.25"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 26 Oct: Calories no run"
+                        x="124.5"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 2 Nov: Calories 1,070 kcal"
+                        x="155.75"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 9 Nov: Calories 1,180 kcal"
+                        x="187"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 16 Nov: Calories 965 kcal"
+                        x="218.25"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 23 Nov: Calories 1,325 kcal"
+                        x="249.5"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 30 Nov: Calories 1,225 kcal"
+                        x="280.75"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 7 Dec: Calories 1,410 kcal"
+                        x="312"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 14 Dec: Calories 845 kcal"
+                        x="343.25"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 21 Dec: Calories 1,500 kcal"
+                        x="374.5"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 28 Dec: Calories 1,285 kcal"
+                        x="405.75"
+                        y="20"
+                        width="31.25"
+                        height="166"
+                      ></rect></svg></div></figure></section
+              ><section class="panel"
+                ><figure class="chart"
+                  ><div class="row row--between"
+                    ><h2 class="chart__title">Heart rate</h2
+                    ><button type="button" class="btn" aria-pressed="false"
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-table2 lucide-table-2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+                        ></path></svg
+                      >Show table</button
+                    ></div
+                  ><p>All of these values are simulated, because you ran with the simulated band.</p
+                  ><div
+                    class="chart__plot"
+                    data-chart='{"title":"Heart rate","says":"All of these values are simulated, because you ran with the simulated band.","bare":false,"labels":["12 Oct","19 Oct","26 Oct","2 Nov","9 Nov","16 Nov","23 Nov","30 Nov","7 Dec","14 Dec","21 Dec","28 Dec"],"lanes":[{"name":"Average heart rate","axis":"bpm, simulated","kind":"line","color":"weight","flip":false,"data":[151,150,null,150,149,149,148,148,147,148,147,147],"text":["151 bpm","150 bpm","no run","150 bpm","149 bpm","149 bpm","148 bpm","148 bpm","147 bpm","148 bpm","147 bpm","147 bpm"],"ticks":[140,150,160],"tickText":["140","150","160"]}]}'
+                    ><svg
+                      viewBox="0 0 389 216"
+                      role="group"
+                      aria-label="Heart rate. All of these values are simulated, because you ran with the simulated band."
+                    >
+                      <g>
+                        <text x="0" y="14" style="fill: var(--fg); font-weight: 650">
+                          Average heart rate
+                          <tspan style="fill: var(--muted); font-weight: 450">, bpm, simulated</tspan>
+                        </text>
+                        <g>
+                          <path d="M48 180H301" stroke="var(--line)"></path>
+                          <text x="38" y="185" text-anchor="end">140</text>
+                        </g>
+                        <g>
+                          <path d="M48 105H301" stroke="var(--line)"></path>
+                          <text x="38" y="110" text-anchor="end">150</text>
+                        </g>
+                        <g>
+                          <path d="M48 30H301" stroke="var(--line)"></path>
+                          <text x="38" y="35" text-anchor="end">160</text>
+                        </g>
+                        <path
+                          d="M58.541666666666664 97.5L79.625 105M121.79166666666666 105L142.875 112.5L163.95833333333331 112.5L185.04166666666666 120L206.125 120L227.20833333333331 127.5L248.29166666666666 120L269.375 127.5L290.4583333333333 127.5"
+                          fill="none"
+                          stroke="var(--chart-weight)"
+                          stroke-width="3"
+                          stroke-linejoin="round"
+                          stroke-linecap="round"
+                        ></path>
+                        <circle
+                          cx="290.4583333333333"
+                          cy="127.5"
+                          r="7"
+                          fill="var(--chart-weight)"
+                          stroke="var(--surface)"
+                          stroke-width="2"
+                        ></circle>
+                        <text class="chart__end" x="303.4583333333333" y="132.5">147 bpm</text>
+                      </g>
+                      <text x="58.541666666666664" y="208" text-anchor="middle">12 Oct</text>
+                      <text x="142.875" y="208" text-anchor="middle">9 Nov</text>
+                      <text x="227.20833333333331" y="208" text-anchor="middle">7 Dec</text>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 12 Oct: Average heart rate 151 bpm"
+                        x="48"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 19 Oct: Average heart rate 150 bpm"
+                        x="69.08333333333333"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 26 Oct: Average heart rate no run"
+                        x="90.16666666666666"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 2 Nov: Average heart rate 150 bpm"
+                        x="111.24999999999999"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 9 Nov: Average heart rate 149 bpm"
+                        x="132.33333333333334"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 16 Nov: Average heart rate 149 bpm"
+                        x="153.41666666666666"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 23 Nov: Average heart rate 148 bpm"
+                        x="174.5"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 30 Nov: Average heart rate 148 bpm"
+                        x="195.58333333333334"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 7 Dec: Average heart rate 147 bpm"
+                        x="216.66666666666666"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 14 Dec: Average heart rate 148 bpm"
+                        x="237.75"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 21 Dec: Average heart rate 147 bpm"
+                        x="258.8333333333333"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect>
+                      <rect
+                        class="chart__hit"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Week of 28 Dec: Average heart rate 147 bpm"
+                        x="279.91666666666663"
+                        y="20"
+                        width="21.083333333333332"
+                        height="166"
+                      ></rect></svg></div></figure></section></div></div></main></div
+    ></div>
+    <nav class="mock-bar" aria-label="Mock navigation">
+      <details
+        ><summary>Progress · table</summary>
+        <div class="mock-bar__menu">
+          <p class="mock-bar__row"><a href="../../index.html">All mocks</a><button type="button" data-theme-toggle>Theme</button></p>
+          <p class="mock-note"
+            >Each week in the chart can be reached with Tab and says its value. Show table gives the same figures as text.</p
+          >
+          <ul class="mock-bar__states"
+            ><li><a href="more.html">more</a></li
+            ><li><a href="table.html" aria-current="page">table</a></li
+            ><li><a href="one-run.html">one-run</a></li
+            ><li><a href="real-heart-rate.html">real-heart-rate</a></li
+            ><li><a href="weight-hidden.html">weight-hidden</a></li
+            ><li><a href="default.html">default</a></li
+            ><li><a href="loading.html">loading</a></li
+            ><li><a href="empty.html">empty</a></li
+            ><li><a href="error.html">error</a></li
+            ><li><a href="miles.html">miles</a></li
+            ><li><a href="miles+more.html">miles+more</a></li
+            ><li><a href="miles+table.html">miles+table</a></li
+            ><li><a href="miles+one-run.html">miles+one-run</a></li
+            ><li><a href="miles+real-heart-rate.html">miles+real-heart-rate</a></li
+            ><li><a href="miles+weight-hidden.html">miles+weight-hidden</a></li></ul
+          >
+        </div></details
+      >
+    </nav>
+    <script src="../../assets/mock.js"></script>
+  </body>
+</html>

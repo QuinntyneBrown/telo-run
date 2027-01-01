@@ -1,0 +1,214 @@
+/* tokens.css: the design tokens of the approved Telo Run design, by day and at night.
+   The only place where colours, type sizes, spacing steps and durations are set. The names are the design's own.
+   Source: shared/approved/telo.css in the Telo Run file in Magic Patterns (see docs/designs.md). */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  src: url('fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  src: url('fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: normal;
+  /* Primitives */
+  --ink-900: #0c1f24;
+  --ink-800: #10292f;
+  --ink-700: #142e35;
+  --ink-600: #2c4a51;
+  /* Owner's rule: no beige or cream. Pure white and neutral grey only. */
+  --paper-50: #ffffff;
+  --paper-100: #ffffff;
+  --paper-200: #f5f5f5;
+  --dawn-500: #ff4272;
+  --dawn-400: #ff6d92;
+  --dawn-700: #b01e4b;
+
+  /* Meaning: day */
+  --bg: var(--paper-100);
+  --surface: var(--paper-50);
+  --sunken: var(--paper-200);
+  --fg: var(--ink-800);
+  --muted: #555555;
+  --line: #e5e5e5;
+  --edge: #757575;
+  --you: var(--dawn-500);
+  --on-you: var(--ink-800);
+  --you-text: var(--dawn-700);
+  --focus: var(--ink-800);
+  --focus-gap: var(--paper-50);
+  --good: #1d664b;
+  --good-bg: #dcebdf;
+  --warn: #7a4f00;
+  --warn-bg: #fff0b8;
+  --bad: #9a2f16;
+  --bad-bg: #fde7e7;
+  --info: #22586f;
+  --info-bg: #d9e8ec;
+  --chart-weight: #1c75a8;
+  --chart-run: #c2335f;
+
+  /* Type */
+  --font: 'Archivo', 'Arial Nova', Arial, sans-serif;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+
+  /* Space, shape, motion */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --r1: 6px;
+  --r2: 12px;
+  --r3: 20px;
+  --fast: 120ms;
+  --base: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow: 0 18px 50px rgb(12 31 36 / 0.22);
+
+  /* One colour each, the same by day and at night */
+  --veil: rgb(12 31 36 / 0.62); /* Behind a dialog */
+  --sky-empty: #b9cdd6; /* The sky, until its picture arrives */
+  --player-line: rgb(255 255 255 / 0.24); /* The line inside the music player */
+  --scroll-shade: rgb(16 42 47 / 0.28); /* At the foot of a panel that scrolls */
+  --map-empty: #dfe8e2; /* Behind the simple map */
+  --player-play: #8a8a8a; /* Play, on the music player */
+  --player: #0f0f0f; /* The music player */
+  --place-empty: #dddddd; /* Where a picture of the place will be */
+
+  /* The runners' kits, on the line, in the field and on the simple map */
+  --kit-violet: #6b3fa8;
+  --kit-teal: #1c8f96;
+  --kit-deep-teal: #0f6f75;
+  --kit-amber: #f0b323;
+  --kit-silver: #d8e2e4;
+  --kit-plum: #7a3b52;
+  --kit-steel: #5d7fa3;
+  --kit-copper: #c9774f;
+  --kit-map-land: #e9eeec;
+  --kit-map-sea: #8fb4b8;
+  --kit-map-run: #c2335f;
+
+  /* Movement that repeats, and the logo running in */
+  --spin: 900ms;
+  --spin-slow: 3s;
+  --shimmer: 1.6s;
+  --logo: 520ms;
+  --logo-wait: 110ms;
+}
+
+/* Night: chosen in Settings, in the mock bar or with ?theme=dark */
+[data-theme='dark'] {
+  --bg: var(--ink-900);
+  --surface: var(--ink-700);
+  --sunken: #091a1e;
+  --fg: var(--paper-100);
+  --muted: #afc2c4;
+  --line: #2f4d54;
+  --edge: #7d989d;
+  --you-text: #ff9db4;
+  --focus: var(--paper-50);
+  --focus-gap: var(--ink-900);
+  --good: #9fdcbd;
+  --good-bg: #153f33;
+  --warn: #f6cf7c;
+  --warn-bg: #443312;
+  --bad: #ffb59f;
+  --bad-bg: #4c2318;
+  --info: #a9d5e6;
+  --info-bg: #17404f;
+  --chart-weight: #3e97c9;
+  --chart-run: #e85b80;
+}
+
+/* Night follows the device when nothing was chosen and no script runs */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: var(--ink-900);
+    --surface: var(--ink-700);
+    --sunken: #091a1e;
+    --fg: var(--paper-100);
+    --muted: #afc2c4;
+    --line: #2f4d54;
+    --edge: #7d989d;
+    --you-text: #ff9db4;
+    --focus: var(--paper-50);
+    --focus-gap: var(--ink-900);
+    --good: #9fdcbd;
+    --good-bg: #153f33;
+    --warn: #f6cf7c;
+    --warn-bg: #443312;
+    --bad: #ffb59f;
+    --bad-bg: #4c2318;
+    --info: #a9d5e6;
+    --info-bg: #17404f;
+    --chart-weight: #3e97c9;
+    --chart-run: #e85b80;
+  }
+}
+
+/* Names that the gallery (index.html) and the mock bar use. They add no value of their own. */
+:root,
+[data-theme='dark'] {
+  --color-bg-canvas: var(--bg);
+  --color-bg-surface: var(--surface);
+  --color-bg-surface-sunken: var(--sunken);
+  --color-bg-subtle: var(--sunken);
+  --color-fg-default: var(--fg);
+  --color-fg-muted: var(--muted);
+  --color-fg-subtle: var(--muted);
+  --color-fg-link: var(--fg);
+  --color-fg-accent: var(--fg);
+  --color-accent-subtle: var(--sunken);
+  --color-accent-subtle-hover: var(--line);
+  --color-border-default: var(--line);
+  --color-border-strong: var(--edge);
+  --color-focus-ring: var(--focus);
+  --color-danger-bg: var(--bad-bg);
+  --color-danger-fg: var(--bad);
+  --space-1: var(--s1);
+  --space-2: var(--s2);
+  --space-3: var(--s3);
+  --space-4: var(--s4);
+  --space-6: var(--s5);
+  --space-8: var(--s6);
+  --layout-margin: var(--s5);
+  --layout-gutter: var(--s5);
+  --layout-container-max: 90rem;
+  --radius-sm: var(--r1);
+  --radius-md: var(--r1);
+  --radius-lg: var(--r2);
+  --radius-full: 999px;
+  --shadow-1: none;
+  --target-min: 28px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --text-body: 450 var(--text-md) / 1.5 var(--font);
+  --text-body-sm: 450 var(--text-sm) / 1.5 var(--font);
+  --text-h2: 760 var(--text-xl) / 1.12 var(--font);
+  --text-h3: 760 var(--text-xl) / 1.12 var(--font);
+  --text-h4: 760 var(--text-lg) / 1.2 var(--font);
+  --text-label: 600 1rem / 1.25 var(--font);
+  --text-caption: 450 0.9375rem / 1.4 var(--font);
+  --text-code: 450 0.9375rem / 1.4 ui-monospace, Menlo, Consolas, monospace;
+}
