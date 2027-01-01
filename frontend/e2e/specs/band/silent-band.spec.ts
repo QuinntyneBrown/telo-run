@@ -29,3 +29,17 @@ test('a silent band gets advice after a minute, with another try and a recording
   await clock.run({ seconds: 5 });
   await expect(app.band.heartRate).toContainText('bpm');
 });
+
+// Traces to: L2-020
+test('the band screen shows the steps and calories the band counts', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await app.band.open();
+  await app.band.useSimulatedBand();
+  await clock.run({ seconds: 30 });
+  await expect(page.getByTestId('totals')).toContainText(
+    /\d+ steps today, counted by the simulated band/,
+  );
+});

@@ -7,7 +7,7 @@ import {
   type ConnectResult,
   type Release,
 } from '@telo-run/api';
-import { currentHeartRate, isHeartRate, type Reading } from '@telo-run/domain';
+import { currentHeartRate, isHeartRate, type BandTotals, type Reading } from '@telo-run/domain';
 
 const SECOND = 1000;
 /** A connected band that has given nothing for this long needs help (L2-021). */
@@ -26,6 +26,8 @@ export class BandMonitor {
   };
   private readonly last = signal<Reading<number> | null>(null);
   private readonly now = signal(0);
+  /** Today's steps and calories as the band counts them, or null before it says. */
+  readonly totals = signal<BandTotals | null>(null);
   private release: Release = () => undefined;
   private connectedAt = 0;
 
@@ -49,6 +51,10 @@ export class BandMonitor {
       source?.heartRate.subscribe((reading) => {
         if (kind === this.kind() && isHeartRate(reading.value)) this.last.set(reading);
       });
+    for (const kind of ['simulated', 'band'] as const)
+      this.sources[kind]?.totals.subscribe(({ value }) => {
+        if (kind === this.kind()) this.totals.set(value);
+      });
   }
 
   async connect(kind: SourceKind = 'simulated'): Promise<ConnectResult> {
@@ -66,5 +72,6 @@ export class BandMonitor {
     this.release();
     this.source().disconnect();
     this.last.set(null);
+    this.totals.set(null);
   }
 }

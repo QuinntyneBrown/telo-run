@@ -85,4 +85,22 @@ describe('chooseFitPro', () => {
       { acceptAllDevices: true, optionalServices: [FITPRO_FACTS.service, 'battery_service'] },
     ]);
   });
+
+  it('writes without a reply where the characteristic takes only that', async () => {
+    const { device, log } = fakeDevice();
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(FITPRO_FACTS.service);
+    Object.assign(await service.getCharacteristic(FITPRO_FACTS.writeCharacteristic), {
+      properties: { write: false },
+      writeValueWithoutResponse: async () => void log.push('write without reply'),
+    });
+    const bluetooth = { requestDevice: async () => device };
+    const link = await chooseFitPro(bluetooth as unknown as WebBluetooth, 'supported');
+    await link!.connect(
+      () => undefined,
+      () => undefined,
+    );
+    await link!.write(Uint8Array.of(1));
+    expect(log).toContain('write without reply');
+  });
 });

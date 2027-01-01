@@ -8,7 +8,7 @@
 | J06: Pause, resume or end a run | Hold the whole race, continue after a countdown, or end safely. | 2 | 70% |
 | J07: See race results | See place, time, splits, field, bests and the next step. | 4 | 55% |
 | J08: Race a past run | Chase up to three of your own runs, replayed as ghosts. | 5 | 55% |
-| J09: See live heart rate from the band | Connect the Brookstone band and watch real heart rate and battery. | 10 | 45% |
+| J09: See live heart rate from the band | Connect the Brookstone band and watch real heart rate and battery. | 10 | 50% |
 | J10: Run among lifelike runners | Share the course with varied runners who move naturally. | 18 | 50% |
 | J11: Repeat the last run | A returning runner starts the last race with one press. | 1 | 60% |
 | J12: Play music during a run | Choose video, audio or none; skip within two taps. | 7 | 55% |

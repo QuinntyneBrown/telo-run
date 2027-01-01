@@ -31,6 +31,13 @@
       <button trButton type="button" (click)="record(true)">Record what the band sends</button>
     </section>
   }
+  @if (monitor.totals(); as totals) {
+    <p data-testid="totals">
+      {{ totals.steps }} steps today, counted by the
+      {{ monitor.kind() === 'simulated' ? 'simulated band' : 'band' }}. {{ totals.calories }} kcal,
+      estimated by it.
+    </p>
+  }
   <p data-testid="notice">{{ cannot() || message() }}</p>
   @if (off()) {
     @if (support() === 'ready') {

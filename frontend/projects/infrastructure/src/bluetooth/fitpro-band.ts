@@ -126,6 +126,8 @@ export class FitProBand implements Band {
     this.release();
     this.release = this.clock.every(SECOND, () => this.second());
     void this.send(heartRateCommand(true));
+    // Steps and calories, which a band that is already sending heart rate may not give unasked.
+    void this.send(stepsCommand());
   }
 
   private second(): void {

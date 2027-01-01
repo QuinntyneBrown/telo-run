@@ -1,7 +1,13 @@
 // Acceptance Test
 // Traces to: L2-020, L2-017, L2-008
 // Description: the FitPro driver connects, streams, asks again, reconnects and disconnects through the gate
-import { command, FITPRO_FACTS, heartRateCommand, type Reading } from '@telo-run/domain';
+import {
+  command,
+  FITPRO_FACTS,
+  stepsCommand,
+  heartRateCommand,
+  type Reading,
+} from '@telo-run/domain';
 import { ManualClock } from '../clock/manual-clock';
 import { FitProBand, type FitProLink } from './fitpro-band';
 
@@ -79,7 +85,9 @@ describe('FitProBand', () => {
     expect(band.state()).toBe('connected');
     expect(band.name).toBe('Band X');
     expect(band.battery()).toEqual({ kind: 'level', percent: 90 });
-    expect(link.writes).toEqual([on]);
+    // Live heart rate on, then real-time steps, which are written one after the other.
+    await flush();
+    expect(link.writes).toEqual([on, [...stepsCommand()]]);
     band.disconnect();
     await flush();
     expect(link.writes.at(-1)).toEqual(off);

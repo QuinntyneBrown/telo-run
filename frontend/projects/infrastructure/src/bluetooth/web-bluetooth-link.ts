@@ -69,7 +69,10 @@ class WebBluetoothLink implements FitProLink {
   }
 
   async write(data: Uint8Array): Promise<void> {
-    await this.writing?.writeValueWithResponse(data as BufferSource);
+    const to = this.writing;
+    // Some bands take writes only without a reply, and refuse the other kind.
+    if (to?.properties?.write === false) await to.writeValueWithoutResponse(data as BufferSource);
+    else await to?.writeValueWithResponse(data as BufferSource);
   }
 
   close(): void {
