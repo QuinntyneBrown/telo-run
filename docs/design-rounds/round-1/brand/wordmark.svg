@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 108" role="img" aria-label="Telo Run">
+<path fill="#FF6F91" d="M0 4h118v17H0z"/><path fill="#10292F" d="M27 27h18c0 30 4 48 22 77H9C24 77 27 57 27 27z"/>
+<g fill="none" stroke="#10292F" stroke-width="17"><path d="M130.500 72A27.500 24.500 0 1 0 123 89"/><path d="M159 4V76c0 13 5.500 19.500 16 19.500"/><ellipse cx="215" cy="71.500" rx="27.500" ry="24.500"/><path d="M284 104V72c0-16 9-24.500 25-24.500"/><path d="M330 39V71c0 16 8 24.500 22.500 24.500S375 87 375 71V39"/><path d="M407 104V72c0-16 8-24.500 22.500-24.500S452 56 452 72v32"/></g><path fill="#10292F" d="M82 67H134V71H139V80H82z"/>
+</svg>
