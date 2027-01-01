@@ -26,6 +26,8 @@ const data: ExportData = {
     repeat: 'one',
     youtubeAccepted: '2026-12-01',
     motion: 'device',
+    courseView: 'live',
+    quality: 'medium',
     theme: 'dark',
     shortcuts: false,
     hideWeight: true,

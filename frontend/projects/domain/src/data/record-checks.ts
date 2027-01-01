@@ -20,6 +20,8 @@ export const DEFAULT_SETTINGS: Settings = {
   shortcuts: true,
   hideWeight: false,
   theme: 'device',
+  courseView: 'live',
+  quality: 'medium',
 };
 
 export const asRecord = (value: unknown): Record<string, unknown> | undefined =>
@@ -96,6 +98,10 @@ export function readSettings(value: unknown): Settings {
     hideWeight: hideWeight === true,
     motion: oneOf(motion, ['device', 'reduced'] as const) ? motion : DEFAULT_SETTINGS.motion,
     theme: oneOf(theme, ['device', 'light', 'dark'] as const) ? theme : DEFAULT_SETTINGS.theme,
+    courseView: found['courseView'] === 'simple' ? 'simple' : 'live',
+    quality: oneOf(found['quality'], ['low', 'medium', 'high', 'ultra'] as const)
+      ? found['quality']
+      : DEFAULT_SETTINGS.quality,
   };
 }
 

@@ -31,7 +31,10 @@ test('a device that cannot draw it runs on the simple view', async ({ app, clock
   await start(app);
   await clock.run({ minutes: 1 });
   await expect(page.getByTestId('course-scene')).toHaveCount(0);
+  await expect(page.getByText('The course cannot be drawn')).toBeVisible();
   await expect(page.getByTestId('distance-left')).toHaveText('4.85');
+  await page.getByRole('button', { name: 'Try the course again' }).click();
+  await expect(page.getByText('The course cannot be drawn')).toBeVisible();
 });
 
 test('the real course draws without an error and names the map makers', async ({ app, page }) => {
@@ -43,4 +46,16 @@ test('the real course draws without an error and names the map makers', async ({
   await expect(page.locator('tr-course-view canvas')).toBeVisible({ timeout: 60_000 });
   await page.getByText('Map credits').click();
   await expect(page.getByText('© swisstopo')).toBeVisible();
+});
+
+// Traces to: L2-066
+test('a runner who prefers the simple view gets no course', async ({ app, clock, page }) => {
+  await app.settings.open();
+  await page.getByRole('radio', { name: 'Simple view' }).check();
+  await expect(page.getByRole('status')).toHaveText('Saved.');
+  await start(app);
+  await clock.run({ minutes: 1 });
+  await expect(page.getByTestId('distance-left')).toHaveText('4.85');
+  await expect(page.getByTestId('course-scene')).toHaveCount(0);
+  await expect(page.getByText('The course cannot be drawn')).toBeHidden();
 });

@@ -1,7 +1,8 @@
 import type { AfterViewInit, ElementRef, OnDestroy } from '@angular/core';
-import { Component, inject, input, signal, viewChild } from '@angular/core';
-import { COURSE_SCENE, type CourseScene } from '@telo-run/api';
+import { Component, inject, input, output, signal, viewChild } from '@angular/core';
+import { COURSE_SCENE, LOCAL_STORE, type CourseScene } from '@telo-run/api';
 import type { RaceFrame } from '@telo-run/domain';
+import { SettingsRepository } from '@telo-run/infrastructure';
 
 /**
  * The live course behind the run. It reads the race once for each frame the screen draws, and never changes it.
@@ -17,6 +18,9 @@ export class CourseView implements AfterViewInit, OnDestroy {
   readonly frame = input.required<() => RaceFrame>();
 
   private readonly makeScene = inject(COURSE_SCENE, { optional: true });
+  private readonly store = inject(LOCAL_STORE);
+  /** The scene could not start, so the run is on the simple view without having asked for it. */
+  readonly failed = output();
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('scene');
   protected readonly credit = signal('');
 
@@ -27,10 +31,14 @@ export class CourseView implements AfterViewInit, OnDestroy {
   async ngAfterViewInit(): Promise<void> {
     if (!this.makeScene) return;
     try {
-      const scene = await this.makeScene();
+      const { courseView, quality } = await new SettingsRepository(this.store).read();
+      if (courseView === 'simple' || this.closed) return;
+      const scene = await this.makeScene(quality);
       const host = this.host().nativeElement;
-      if (this.closed || !(await scene.open(host)) || this.closed) {
+      const opened = !this.closed && (await scene.open(host));
+      if (!opened || this.closed) {
         scene.close();
+        if (!this.closed) this.failed.emit();
         return;
       }
       this.scene = scene;
@@ -38,6 +46,7 @@ export class CourseView implements AfterViewInit, OnDestroy {
       void this.readCredit();
     } catch {
       // The 3D code did not load. The run goes on without a picture.
+      if (!this.closed) this.failed.emit();
     }
   }
 

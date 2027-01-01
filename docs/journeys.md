@@ -26,7 +26,7 @@
 | J24: Run with a screen reader | Hear race events and complete every task without sight. | 4 | 15% |
 | J25: Run with only a keyboard | Complete everything by keys, with shortcuts listed in help. | 2 | 45% |
 | J26: Run without a connection | Use everything except YouTube offline after the course downloads. | 3 | 60% |
-| J27: Keep running without 3D | Race on a simple map when the course fails or by choice. | 4 | 20% |
+| J27: Keep running without 3D | Race on a simple map when the course fails or by choice. | 4 | 45% |
 | J28: Keep running when something fails | Get a plain message and carry on without losing data. | 3 | 35% |
 | J29: Try the simulated band | Explore heart rate without hardware, always labelled as simulated. | 3 | 55% |
 | J30: Run where Bluetooth cannot connect | Learn why this browser cannot connect, then run without the band. | 1 | 60% |
@@ -47,7 +47,7 @@
 | J45: Hide weight | Remove weight, goal and change from every screen until wanted. | 1 | 50% |
 | J46: Choose your runner | Pick body, skin tone, hair and kit for your own figure. | 2 | 0% |
 | J47: Update the app | Apply a new version with one press, never during a run. | 2 | 55% |
-| J48: Set course quality | Keep automatic drawing quality, or choose one of four levels. | 1 | 0% |
+| J48: Set course quality | Keep automatic drawing quality, or choose one of four levels. | 1 | 35% |
 | J49: Read and copy the error log | Find, copy or clear recent problems; nothing is sent. | 1 | 60% |
 | J50: See credits and map sources | Read authors and licences for the map, models and images. | 1 | 50% |
 | J51: Record the band for diagnosis | The owner saves raw band messages and notes to a file. | 3 | 50% |

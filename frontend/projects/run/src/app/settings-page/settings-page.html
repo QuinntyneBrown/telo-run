@@ -49,6 +49,36 @@
     }
   </fieldset>
 
+  <fieldset class="settings-page__choice">
+    <legend>During a run</legend>
+    @for (item of courseViews; track item.value) {
+      <label class="settings-page__option">
+        <input
+          type="radio"
+          name="course-view"
+          [checked]="courseView() === item.value"
+          (change)="chooseCourse({ courseView: item.value })"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
+
+  <fieldset class="settings-page__choice">
+    <legend>Course quality</legend>
+    @for (item of qualities; track item.value) {
+      <label class="settings-page__option">
+        <input
+          type="radio"
+          name="quality"
+          [checked]="quality() === item.value"
+          (change)="chooseCourse({ quality: item.value })"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
+
   <form #form class="settings-page__form" (submit)="$event.preventDefault(); save(form)">
     <h2>You</h2>
     <p>Weight gives the calorie estimate. Height and weight stay on this device.</p>

@@ -1,5 +1,7 @@
 import { InjectionToken } from '@angular/core';
-import type { RaceFrame } from '@telo-run/domain';
+import type { RaceFrame, Settings } from '@telo-run/domain';
+
+type Quality = Settings['quality'];
 
 /**
  * The live course. The `world` library implements it, and only a dynamic import reaches it. The scene reads frames and
@@ -15,4 +17,6 @@ export interface CourseScene {
 }
 
 /** Makes a scene, loading the 3D code only when it is first asked for. */
-export const COURSE_SCENE = new InjectionToken<() => Promise<CourseScene>>('CourseScene');
+export const COURSE_SCENE = new InjectionToken<(tier: Quality) => Promise<CourseScene>>(
+  'CourseScene',
+);

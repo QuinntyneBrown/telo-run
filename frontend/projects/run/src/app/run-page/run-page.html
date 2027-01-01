@@ -1,7 +1,15 @@
 <main class="run-page" [class.run-page--over]="over()">
   <div class="run-page__stage">
     @if (!over()) {
-      <tr-course-view [frame]="session.frameNow" />
+      @for (attempt of [tries()]; track attempt) {
+        <tr-course-view [frame]="session.frameNow" (failed)="noCourse.set(true)" />
+      }
+    }
+    @if (noCourse() && !over()) {
+      <div class="run-page__no-course">
+        <p>The course cannot be drawn on this device. Your run is not affected.</p>
+        <button trButton type="button" (click)="tryCourse()">Try the course again</button>
+      </div>
     }
     <p
       class="run-page__message"

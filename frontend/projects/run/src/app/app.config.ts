@@ -32,6 +32,7 @@ import {
   SimulatedBand,
   webBluetooth,
 } from '@telo-run/infrastructure';
+import type { Settings } from '@telo-run/domain';
 import { loadYouTubeApi, YouTubePlayer } from '@telo-run/music';
 import { routes } from './app.routes';
 import { BandSearch } from './session/band-search';
@@ -103,7 +104,8 @@ export const appConfig: ApplicationConfig = {
     // The 3D course comes in its own file, and only a run asks for it.
     {
       provide: COURSE_SCENE,
-      useValue: async () => new (await import('@telo-run/world')).CourseWorld(),
+      useValue: async (tier: Settings['quality']) =>
+        new (await import('@telo-run/world')).CourseWorld({ tier }),
     },
     { provide: SCREEN_AWAKE, useFactory: () => new WakeLockScreen() },
     ...provideTestHooks(),

@@ -21,6 +21,9 @@ export interface Settings {
   /** No weight, goal or change is shown until the runner asks (L2-077). */
   hideWeight: boolean;
   theme: 'device' | 'light' | 'dark';
+  /** The live course behind a run, or the course as one line and nothing to load (L2-066). */
+  courseView: 'live' | 'simple';
+  quality: 'low' | 'medium' | 'high' | 'ultra';
 }
 
 export interface RememberedDevice {

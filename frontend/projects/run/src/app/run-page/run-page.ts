@@ -76,6 +76,14 @@ export class RunPage {
   protected readonly asking = signal(false);
   protected readonly showsField = signal(false);
   protected readonly showsMusic = signal(false);
+  protected readonly noCourse = signal(false);
+  /** Each try makes a new scene. */
+  protected readonly tries = signal(0);
+
+  protected tryCourse(): void {
+    this.noCourse.set(false);
+    this.tries.update((count) => count + 1);
+  }
 
   protected readonly over = computed(() => ['finished', 'ended'].includes(this.run().state));
   protected readonly speed = computed(() => this.run().speedKmh.toFixed(1));

@@ -40,6 +40,18 @@ export class SettingsPage implements OnInit {
     { value: 'light', name: 'Day' },
     { value: 'dark', name: 'Night' },
   ] as const;
+  protected readonly courseViews = [
+    { value: 'live', name: 'Live course' },
+    { value: 'simple', name: 'Simple view' },
+  ] as const;
+  protected readonly qualities = [
+    { value: 'low', name: 'Low' },
+    { value: 'medium', name: 'Medium' },
+    { value: 'high', name: 'High' },
+    { value: 'ultra', name: 'Ultra' },
+  ] as const;
+  protected readonly courseView = signal<Settings['courseView']>('live');
+  protected readonly quality = signal<Settings['quality']>('medium');
   private readonly settings = new SettingsRepository(this.store);
   private readonly profiles = new ProfileRepository(this.store);
   private readonly weights = new WeightRepository(this.store);
@@ -59,7 +71,9 @@ export class SettingsPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    const { units, shortcuts } = await this.settings.read();
+    const { units, shortcuts, courseView, quality } = await this.settings.read();
+    this.courseView.set(courseView);
+    this.quality.set(quality);
     this.units.set(units);
     this.shortcuts.set(shortcuts);
     this.profile = (await this.profiles.read()) ?? this.profile;
@@ -80,6 +94,17 @@ export class SettingsPage implements OnInit {
     const result = await this.settings.save({ ...(await this.settings.read()), theme });
     if (!this.saved(result)) return;
     this.theme.apply(theme);
+    this.say('Saved.');
+  }
+
+  protected async chooseCourse(
+    choice: Partial<Pick<Settings, 'courseView' | 'quality'>>,
+  ): Promise<void> {
+    this.say('');
+    const next = { ...(await this.settings.read()), ...choice };
+    if (!this.saved(await this.settings.save(next))) return;
+    this.courseView.set(next.courseView);
+    this.quality.set(next.quality);
     this.say('Saved.');
   }
 
