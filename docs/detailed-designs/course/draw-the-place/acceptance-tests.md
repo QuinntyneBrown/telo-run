@@ -138,6 +138,16 @@ hour, and known sun positions of two other places from a published almanac.
 - **Act:** A reviewer scores it alone.
 - **Assert:** The score and reason are in the document.
 
+### L2-056 AC4
+
+> Given the chosen place, when its water is listed, then Leisee, Stellisee, Grindjisee, Grünsee and Mosjesee and the Findelbach are in their real places and shapes, with Mosjesee pale turquoise and the other four darker, as the references show.
+
+- **Proof:** Build check — `frontend/tools/checks/landmarks.check.mjs`; Documented review — `docs/course/review/README.md`
+- **Test:** "the five lakes are the real ones"
+- **Arrange:** The lakes and the stream in the scene, and the map's outlines.
+- **Act:** Compare places and outlines, and each lake's colour with its references.
+- **Assert:** Each shore is within 10 m of the map, and a reviewer agrees with the colours.
+
 ## [L2-057](../../../specs/L2.md#l2-057-vegetation-and-ground): Vegetation and ground
 
 ### L2-057 AC1
@@ -180,6 +190,16 @@ hour, and known sun positions of two other places from a published almanac.
 - **Act:** Read the values and watch the recording.
 - **Assert:** Each fade takes at least 0.3 seconds, and the reviewer sees no pop.
 
+### L2-057 AC5
+
+> Given the plants of the scene, when they are compared with the chosen place, then they include European larch, Swiss stone pine, common juniper, alpenrose and cobweb houseleek, and at least 3 of the meadow flowers that `docs/course/choice.md` names.
+
+- **Proof:** Build check — `frontend/tools/checks/plants.check.mjs`
+- **Test:** "the plants are those of the Five Lakes"
+- **Arrange:** The plant list of the scene and the plants in `choice.md`.
+- **Act:** Compare the two.
+- **Assert:** The five named plants and at least 3 of the flowers are present.
+
 ## [L2-058](../../../specs/L2.md#l2-058-landmarks-distance-and-life): Landmarks, distance and life
 
 ### L2-058 AC1
@@ -221,6 +241,16 @@ hour, and known sun positions of two other places from a published almanac.
 - **Arrange:** Paths of people and animals, and the runners' lanes.
 - **Act:** Measure the distance between them over the lap.
 - **Assert:** It is never below 0.75 m.
+
+### L2-058 AC5
+
+> Given the chosen place, when a lap is run, then the Matterhorn is the tallest thing ahead after Stellisee, the barns of Findeln stand beside the last climb, and the animals shown are ones that `docs/course/choice.md` names.
+
+- **Proof:** Build check — `frontend/tools/checks/landmarks.check.mjs`; Documented review — `docs/course/review/README.md`
+- **Test:** "the lap shows its own landmarks and animals"
+- **Arrange:** The landmarks and the life plan, with `choice.md`.
+- **Act:** Compare them, and look at the views after Stellisee and at Findeln.
+- **Assert:** Both landmarks are where the map has them, and every animal is on the list.
 
 ## [L2-113](../../../specs/L2.md#l2-113-variety-along-the-run): Variety along the run
 

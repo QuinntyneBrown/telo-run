@@ -1,5 +1,7 @@
 # Views for the course: first look
 
+**Done:** the research is finished and another place won. See [the choice](../course/choice.md).
+
 A first shortlist for the course research (L2-049), made on 31 December 2026 from web searches. It is a start, not
 the choice. Only the search summaries were read, not each page. Check every figure against map data.
 

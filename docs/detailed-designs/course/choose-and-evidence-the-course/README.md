@@ -6,8 +6,8 @@ The course is the heart of the product, and there is only one. It is a real plac
 research that anyone can read again: a scored comparison, a large set of reference images covering the
 whole route, and a licence for everything that is used.
 
-The place is not chosen yet (U-03). This design fixes how it is chosen and what evidence it leaves. It
-names no place.
+The place is the [Five Lakes lap above Zermatt](../../../course/choice.md). This design fixes how it was chosen and what
+evidence it leaves.
 
 Local terms:
 
@@ -22,10 +22,12 @@ Local terms:
 - **`docs/course/choice.md`** — comparison of at least 10 places on at least 4 continents, the choice, and
   its case against the two next best.
 - **`docs/course/scores.json`** — the scores behind the comparison, so a check can count them.
+- **`docs/course/views.json`** — peaks and lakes in view from each 500 m, worked out from the terrain.
 - **`docs/course/references/manifest.json`** — the reference set.
 - **`docs/course/references/images/`** — only files with an accepted licence.
-- **`course-choice.check.mjs`** — counts places, continents, criteria, reasons and sources.
-- **`references.check.mjs`** — counts groups and sections, checks licences and finds files without entries.
+- **`course-choice.check.mjs`** (`tools/course/`) — counts places, continents, criteria, reasons and sources, and tests the
+  route's climbs and views.
+- **`references.check.mjs`** (`tools/course/`) — counts groups and sections, checks licences and finds files without entries.
 - **`credits.json`** (`run` assets) — built from the manifest and the data sources, and shown by
   **`CreditsPage`**.
 - **`CourseFacts`** (`components`) — name, country, route length and climb in race setup, from the course

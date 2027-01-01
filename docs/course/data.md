@@ -1,6 +1,7 @@
 # Course data: Five Lakes, Zermatt
 
-Where the route and heights come from, and how to make them again.
+Where the route and heights come from, and how to make them again. [choice.md](choice.md) explains why this
+place was chosen.
 
 | Fact | Value |
 | --- | --- |
@@ -48,6 +49,7 @@ python -I tools/course/fetch-route.py <cache folder>
 python -I tools/course/fetch-terrain.py <cache folder> <output folder>
 node tools/course/build-course-data.mjs
 python -I tools/course/make-scene-data.py <cache folder> <output folder>
+python -I tools/course/summarise-views.py <output folder>
 ```
 
 The grids are too large for the repository, so they stay out of it: 1 m ground and tree height within 400 m of the path,

@@ -37,10 +37,9 @@ Checked on 2026-12-31.
 ## U-03: Which place the course is
 **Affects:** [L2-049](L2.md#l2-049-choosing-the-course-by-research), [L2-050](L2.md#l2-050-the-reference-set), [L2-052](L2.md#l2-052-real-route-and-elevation), [L2-056](L2.md#l2-056-water), [L2-057](L2.md#l2-057-vegetation-and-ground), [L2-058](L2.md#l2-058-landmarks-distance-and-life)
 
-- **Open:** the place, route length, lap, water, plants and landmarks are unknown until the research is
-  done. The requirements state what any choice must meet.
-- **For now:** no place is assumed. A [first look at views](../research/course-views.md) finds the Tre Cime loop the strongest lead. One lap is whatever length the chosen real route has.
-- **To settle:** complete `docs/course/choice.md`, then add the place's own details to these requirements.
+- **Settled on 1 January 2027:** the course is the [Five Lakes lap above Zermatt](../course/choice.md), Switzerland:
+  9.8 km, 521 m of climb, run in early July from 08:00. Its water, plants, landmarks and animals are now in the three
+  requirements about them. This entry stays because earlier design rounds link to it.
 
 ## U-04: The FitPro band's bytes
 **Affects:** [L2-020](L2.md#l2-020-fitpro-band-driver), [L2-023](L2.md#l2-023-band-battery), [L2-022](L2.md#l2-022-valid-and-stale-heart-rate), [L2-006](L2.md#l2-006-finding-and-connecting-a-device)

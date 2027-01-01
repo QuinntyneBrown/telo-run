@@ -1,0 +1,954 @@
+{
+  "measured": "2027-01-01",
+  "choice": {
+    "place": "zermatt",
+    "route": "The Five Lakes lap: Leisee, Stellisee, Grindjisee, Grünsee, Mosjesee, Findeln and back to Leisee",
+    "direction": "Leisee to Stellisee first, then down past the other lakes",
+    "season": "Early July (10 July)",
+    "timeOfDay": "Morning, with the start at 08:00"
+  },
+  "nextBest": [
+    "rainier",
+    "bachalpsee"
+  ],
+  "places": [
+    {
+      "id": "zermatt",
+      "name": "Five Lakes, Zermatt",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "route": "Leisee, Stellisee, Grindjisee, Grünsee, Mosjesee and Findeln, closed lap",
+      "lapKm": 9.8,
+      "climbMetres": 521,
+      "lowMetres": 2130,
+      "highMetres": 2538,
+      "leastClimbIn5Km": 49,
+      "leastDescentIn5Km": 72,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "The Matterhorn stands over the whole lap and mirrors in three of the five lakes",
+          "source": "https://www.zermatt.swiss/p/5-seenweg-nr-11-01tVj000005Ett8IAC"
+        },
+        "variety": {
+          "score": 5,
+          "reason": "Fourteen stretches in one lap: lakes, pasture, zigzags, moraine, pine wood, hay meadow and a hamlet",
+          "source": "https://www.zermatt.swiss/p/5-seenweg-nr-11-01tVj000005Ett8IAC"
+        },
+        "water": {
+          "score": 5,
+          "reason": "Five lakes, each within 10 m of the path, and the Findelbach stream",
+          "source": "https://www.openstreetmap.org/#map=14/46.0168/7.7872"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "55 % grass, 22 % trees, 13 % bare ground within 100 m of the path: meadow, larch and pine",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 5,
+          "reason": "The early sun is behind a runner who looks at the Matterhorn. 74 % of the lap is lit at 08:00 in July and 99 % at 08:40",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 4,
+          "reason": "Gravel track, pebbles, earth and rock, no steps. Some slopes over 20 %",
+          "source": "https://www.openstreetmap.org/#map=14/46.0168/7.7872"
+        },
+        "landmarks": {
+          "score": 5,
+          "reason": "The Matterhorn, nine more summits over 4,000 m, Findeln hamlet and its barns",
+          "source": "https://en.wikipedia.org/wiki/Matterhorn"
+        },
+        "references": {
+          "score": 4,
+          "reason": "229 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/46.0168,7.7872"
+        },
+        "mapData": {
+          "score": 5,
+          "reason": "Ground and surface at 0.5 m and air photos at 10 cm for the whole lap, free to redistribute",
+          "source": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+        },
+        "feasibility": {
+          "score": 3,
+          "reason": "Two and a half kilometres of wood and five water surfaces are heavy to draw. Much of the rest is open ground",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "rainier",
+      "name": "Skyline Trail, Mount Rainier",
+      "country": "United States",
+      "continent": "North America",
+      "route": "Paradise, Panorama Point and back, closed loop",
+      "lapKm": 10.8,
+      "climbMetres": 602,
+      "lowMetres": 1655,
+      "highMetres": 2145,
+      "leastClimbIn5Km": 37,
+      "leastDescentIn5Km": 72,
+      "mountainsInViewShare": 0.95,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "Flower meadows right under a glaciated volcano",
+          "source": "https://www.nps.gov/mora/planyourvisit/skyline-trail.htm"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "Meadow, rock and snow, but the same mountain, and no long wood or village",
+          "source": "https://www.nps.gov/mora/planyourvisit/skyline-trail.htm"
+        },
+        "water": {
+          "score": 3,
+          "reason": "Waterfalls and streams beside the path, no lake",
+          "source": "https://www.openstreetmap.org/#map=14/46.7863/-121.736"
+        },
+        "vegetation": {
+          "score": 5,
+          "reason": "39 % grass and 26 % trees, known for its flower meadows",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 3,
+          "reason": "89 % lit once the sun is 20° up, but the mountain is north of the path and lit from the side",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 5,
+          "reason": "Firm earth, compacted gravel and asphalt, 42 m of steps",
+          "source": "https://www.openstreetmap.org/#map=14/46.7863/-121.736"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "Mount Rainier, the Nisqually Glacier and Myrtle Falls",
+          "source": "https://www.nps.gov/mora/planyourvisit/skyline-trail.htm"
+        },
+        "references": {
+          "score": 5,
+          "reason": "556 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/46.7863,-121.736"
+        },
+        "mapData": {
+          "score": 3,
+          "reason": "Copernicus 30 m. No 1 m tile is listed in the national map for the route",
+          "source": "https://apps.nationalmap.gov/downloader/"
+        },
+        "feasibility": {
+          "score": 4,
+          "reason": "Mostly open ground with one main mountain",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "bachalpsee",
+      "name": "Bachalpsee, Grindelwald",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "route": "First, Bachalpsee and Waldspitz, closed loop",
+      "lapKm": 9.0,
+      "climbMetres": 422,
+      "lowMetres": 1900,
+      "highMetres": 2277,
+      "leastClimbIn5Km": 36,
+      "leastDescentIn5Km": 59,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "The Wetterhorn, Schreckhorn, Finsteraarhorn and Eiger in one sweep",
+          "source": "https://en.wikipedia.org/wiki/Bachalpsee"
+        },
+        "variety": {
+          "score": 2,
+          "reason": "96 % grass: one kind of country from start to finish",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "water": {
+          "score": 3,
+          "reason": "One pair of lakes, about 140 m from the path as mapped here, and one waterfall",
+          "source": "https://www.openstreetmap.org/#map=14/46.6594/8.0534"
+        },
+        "vegetation": {
+          "score": 3,
+          "reason": "Alpine meadow with almost no trees",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 4,
+          "reason": "93 % lit once the sun is 20° up. The great faces are north walls, in shade for much of the day",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 4,
+          "reason": "Earth, fine gravel and compacted gravel",
+          "source": "https://www.openstreetmap.org/#map=14/46.6594/8.0534"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "The Eiger and its neighbours, and the First cliff walk",
+          "source": "https://en.wikipedia.org/wiki/Bachalpsee"
+        },
+        "references": {
+          "score": 3,
+          "reason": "175 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/46.6594,8.0534"
+        },
+        "mapData": {
+          "score": 5,
+          "reason": "The same 0.5 m Swiss data",
+          "source": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+        },
+        "feasibility": {
+          "score": 4,
+          "reason": "Open ground without woods, but wide distant views",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "oeschinen",
+      "name": "Oeschinensee, Kandersteg",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "route": "Lake, Oberbärgli and Unterbärgli, closed loop",
+      "lapKm": 9.1,
+      "climbMetres": 538,
+      "lowMetres": 1586,
+      "highMetres": 1968,
+      "leastClimbIn5Km": 149,
+      "leastDescentIn5Km": 142,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "A blue lake under walls that rise 1,500 m and more",
+          "source": "https://en.wikipedia.org/wiki/Oeschinen_Lake"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "Lake shore, wood and high pasture, all round one basin",
+          "source": "https://en.wikipedia.org/wiki/Oeschinen_Lake"
+        },
+        "water": {
+          "score": 4,
+          "reason": "One large lake in view for most of the loop, and waterfalls",
+          "source": "https://www.openstreetmap.org/#map=14/46.5023/7.6971"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "62 % grass and 32 % trees",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 2,
+          "reason": "The walls shade the basin: 62 % lit once the sun is 20° up, 80 % at 30°",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 2,
+          "reason": "18 % of the loop is steeper than one in five, and the upper path is narrow",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "landmarks": {
+          "score": 3,
+          "reason": "The lake and the Blüemlisalp peaks, no village on the loop",
+          "source": "https://en.wikipedia.org/wiki/Oeschinen_Lake"
+        },
+        "references": {
+          "score": 3,
+          "reason": "133 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/46.5023,7.6971"
+        },
+        "mapData": {
+          "score": 5,
+          "reason": "The same 0.5 m Swiss data",
+          "source": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+        },
+        "feasibility": {
+          "score": 3,
+          "reason": "Large water surface and close cliffs need fine detail",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "trecime",
+      "name": "Tre Cime loop, Dolomites",
+      "country": "Italy",
+      "continent": "Europe",
+      "route": "Rifugio Auronzo, Forcella Lavaredo, Dreizinnenhütte and Langalm, closed loop",
+      "lapKm": 10.9,
+      "climbMetres": 418,
+      "lowMetres": 2171,
+      "highMetres": 2450,
+      "leastClimbIn5Km": 112,
+      "leastDescentIn5Km": 53,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "Three great towers seen from every side",
+          "source": "https://en.wikipedia.org/wiki/Tre_Cime_di_Lavaredo"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "The towers keep changing, but the ground is rock and thin grass all the way",
+          "source": "https://en.wikipedia.org/wiki/Tre_Cime_di_Lavaredo"
+        },
+        "water": {
+          "score": 2,
+          "reason": "Two ponds beside the path, and others further off",
+          "source": "https://www.openstreetmap.org/#map=14/46.6123/12.2958"
+        },
+        "vegetation": {
+          "score": 1,
+          "reason": "42 % grass, 30 % moss and lichen, 26 % bare ground, no trees",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 3,
+          "reason": "65 % lit once the sun is 20° up. The famous north faces are in shade in the morning",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 4,
+          "reason": "Wide gravel in the south, rocky path in the north, no steps",
+          "source": "https://www.openstreetmap.org/#map=14/46.6123/12.2958"
+        },
+        "landmarks": {
+          "score": 5,
+          "reason": "The towers, Monte Paterno and three huts",
+          "source": "https://en.wikipedia.org/wiki/Tre_Cime_di_Lavaredo"
+        },
+        "references": {
+          "score": 4,
+          "reason": "241 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/46.6123,12.2958"
+        },
+        "mapData": {
+          "score": 3,
+          "reason": "2.5 m ground under CC0 on the South Tyrol side only. No open fine model was confirmed for the Veneto side",
+          "source": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Elevation:DigitalTerrainModel-2.5m"
+        },
+        "feasibility": {
+          "score": 4,
+          "reason": "No trees, but the towers are close and need fine detail",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "louise",
+      "name": "Lake Louise and Lake Agnes",
+      "country": "Canada",
+      "continent": "North America",
+      "route": "Lake Louise, Lake Agnes, Big Beehive and the lake shore, closed loop",
+      "lapKm": 11.8,
+      "climbMetres": 592,
+      "lowMetres": 1735,
+      "highMetres": 2268,
+      "leastClimbIn5Km": 46,
+      "leastDescentIn5Km": 3,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": "The first 5 km only climb: one stretch of 5 km descends 3 m",
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "A turquoise lake below the Victoria Glacier",
+          "source": "https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "Forest, two small lakes, a high viewpoint and a long shore",
+          "source": "https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)"
+        },
+        "water": {
+          "score": 4,
+          "reason": "Lake Louise, Lake Agnes and Mirror Lake",
+          "source": "https://www.openstreetmap.org/#map=14/51.4173/-116.2165"
+        },
+        "vegetation": {
+          "score": 3,
+          "reason": "77 % trees, little meadow",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 4,
+          "reason": "93 % lit once the sun is 20° up, apart from tree shade",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 4,
+          "reason": "Gravel, earth and compacted gravel, with 42 m of steps",
+          "source": "https://www.openstreetmap.org/#map=14/51.4173/-116.2165"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "The Victoria Glacier, the Beehives and the tea house",
+          "source": "https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)"
+        },
+        "references": {
+          "score": 5,
+          "reason": "415 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/51.4173,-116.2165"
+        },
+        "mapData": {
+          "score": 4,
+          "reason": "A 1 m ground model is listed for the place, under the open government licence",
+          "source": "https://datacube.services.geo.ca/stac/api/search?collections=hrdem-lidar&bbox=-116.25,51.40,-116.20,51.42"
+        },
+        "feasibility": {
+          "score": 2,
+          "reason": "Dense forest nearly all the way",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "jennylake",
+      "name": "Jenny Lake, Grand Teton",
+      "country": "United States",
+      "continent": "North America",
+      "route": "Round Jenny Lake with String Lake and Moose Ponds",
+      "lapKm": 15.4,
+      "climbMetres": 272,
+      "lowMetres": 2069,
+      "highMetres": 2192,
+      "leastClimbIn5Km": 16,
+      "leastDescentIn5Km": 11,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": "Nearly flat: one stretch of 5 km climbs 16 m and another descends 11 m",
+      "scores": {
+        "beauty": {
+          "score": 4,
+          "reason": "The Tetons rise straight from the lake",
+          "source": "https://en.wikipedia.org/wiki/Jenny_Lake"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "Shore, wood and burnt forest",
+          "source": "https://en.wikipedia.org/wiki/Jenny_Lake"
+        },
+        "water": {
+          "score": 5,
+          "reason": "Two lakes, ponds and Hidden Falls",
+          "source": "https://www.openstreetmap.org/#map=14/43.7515/-110.7222"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "72 % trees and 18 % grass",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 5,
+          "reason": "99 % lit once the sun is 20° up, on east faces",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 5,
+          "reason": "Earth path with almost no steep ground",
+          "source": "https://www.openstreetmap.org/#map=14/43.7515/-110.7222"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "The Cathedral Group and Hidden Falls",
+          "source": "https://en.wikipedia.org/wiki/Jenny_Lake"
+        },
+        "references": {
+          "score": 3,
+          "reason": "127 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/43.7515,-110.7222"
+        },
+        "mapData": {
+          "score": 5,
+          "reason": "1 m ground from the national survey, flown in 2022",
+          "source": "https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Digital%20Elevation%20Model%20(DEM)%201%20meter&bbox=-110.76,43.75,-110.71,43.79&max=4"
+        },
+        "feasibility": {
+          "score": 2,
+          "reason": "Forest for most of 15 km",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "hooker",
+      "name": "Hooker Valley, Aoraki / Mount Cook",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "route": "Hooker Valley Track, out and back",
+      "lapKm": 11.2,
+      "climbMetres": 177,
+      "lowMetres": 753,
+      "highMetres": 895,
+      "leastClimbIn5Km": 23,
+      "leastDescentIn5Km": 16,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": "Nearly flat: one stretch of 5 km climbs 23 m and another descends 16 m",
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "The valley ends at a glacier lake below Aoraki",
+          "source": "https://en.wikipedia.org/wiki/Hooker_Valley_Track"
+        },
+        "variety": {
+          "score": 2,
+          "reason": "One open valley, seen twice",
+          "source": "https://en.wikipedia.org/wiki/Hooker_Valley_Track"
+        },
+        "water": {
+          "score": 4,
+          "reason": "A river, two glacier lakes and three swing bridges",
+          "source": "https://www.openstreetmap.org/#map=14/-43.7184/170.0929"
+        },
+        "vegetation": {
+          "score": 3,
+          "reason": "77 % grass and tussock",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 1,
+          "reason": "Steep sides: 26 % lit once the summer sun is 20° up, 45 % at 30°",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 5,
+          "reason": "Gravel for 65 % and boardwalk for 10 %",
+          "source": "https://www.openstreetmap.org/#map=14/-43.7184/170.0929"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "Aoraki, the Mueller Glacier and the bridges",
+          "source": "https://en.wikipedia.org/wiki/Hooker_Valley_Track"
+        },
+        "references": {
+          "score": 3,
+          "reason": "139 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/-43.7184,170.0929"
+        },
+        "mapData": {
+          "score": 2,
+          "reason": "30 m only. The open 1 m surveys of Canterbury do not cover the valley",
+          "source": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/catalog.json"
+        },
+        "feasibility": {
+          "score": 5,
+          "reason": "Open ground with a simple shape",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "kamikochi",
+      "name": "Kamikochi",
+      "country": "Japan",
+      "continent": "Asia",
+      "route": "Taisho Pond to Tokusawa, out and back",
+      "lapKm": 20.9,
+      "climbMetres": 271,
+      "lowMetres": 1492,
+      "highMetres": 1583,
+      "leastClimbIn5Km": 35,
+      "leastDescentIn5Km": 29,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": "Nearly flat: one stretch of 5 km descends 29 m, and the same path is seen twice",
+      "scores": {
+        "beauty": {
+          "score": 4,
+          "reason": "A clear river below the Hotaka peaks",
+          "source": "https://en.wikipedia.org/wiki/Kamik%C5%8Dchi"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "River, ponds, marsh and wood",
+          "source": "https://en.wikipedia.org/wiki/Kamik%C5%8Dchi"
+        },
+        "water": {
+          "score": 5,
+          "reason": "The Azusa river and three ponds",
+          "source": "https://www.openstreetmap.org/#map=14/36.2285/137.6193"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "85 % trees with wetland clearings",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 3,
+          "reason": "76 % lit once the sun is 20° up, apart from tree shade",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 4,
+          "reason": "Compacted path and boardwalk",
+          "source": "https://www.openstreetmap.org/#map=14/36.2285/137.6193"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "Kappa Bridge, Taisho Pond and Mount Yake",
+          "source": "https://en.wikipedia.org/wiki/Kamik%C5%8Dchi"
+        },
+        "references": {
+          "score": 4,
+          "reason": "263 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/36.2285,137.6193"
+        },
+        "mapData": {
+          "score": 3,
+          "reason": "The survey publishes finer heights than 30 m, but the terms for shipping them need a check",
+          "source": "https://www.gsi.go.jp/ENGLISH/page_e30286.html"
+        },
+        "feasibility": {
+          "score": 2,
+          "reason": "Forest for 21 km",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "chalten",
+      "name": "Laguna Capri and Fitz Roy, El Chaltén",
+      "country": "Argentina",
+      "continent": "South America",
+      "route": "El Chaltén to Poincenot, out and back by two paths",
+      "lapKm": 17.7,
+      "climbMetres": 474,
+      "lowMetres": 399,
+      "highMetres": 768,
+      "leastClimbIn5Km": 24,
+      "leastDescentIn5Km": 18,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": "One stretch of 5 km climbs 24 m and another descends 18 m",
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "The Fitz Roy spires above beech wood",
+          "source": "https://en.wikipedia.org/wiki/Fitz_Roy"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "River valley, beech wood, a lake and marsh",
+          "source": "https://en.wikipedia.org/wiki/Fitz_Roy"
+        },
+        "water": {
+          "score": 4,
+          "reason": "Laguna Capri, streams and a waterfall",
+          "source": "https://www.openstreetmap.org/#map=14/-49.3234/-72.8934"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "53 % trees and 42 % grass",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 5,
+          "reason": "All lit once the sun is 20° up, on east faces",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 3,
+          "reason": "Earth path for 92 %, with about 550 m of steps",
+          "source": "https://www.openstreetmap.org/#map=14/-49.3234/-72.8934"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "Fitz Roy and the Piedras Blancas glacier",
+          "source": "https://en.wikipedia.org/wiki/Fitz_Roy"
+        },
+        "references": {
+          "score": 3,
+          "reason": "119 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/-49.3234,-72.8934"
+        },
+        "mapData": {
+          "score": 2,
+          "reason": "No open model finer than 30 m was found for the route",
+          "source": "https://www.ign.gob.ar/NuestrasActividades/Geodesia/ModeloDigitalElevaciones/Introduccion"
+        },
+        "feasibility": {
+          "score": 3,
+          "reason": "Half wood, half open",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "paine",
+      "name": "Salto Grande and Cuernos lookout, Torres del Paine",
+      "country": "Chile",
+      "continent": "South America",
+      "route": "Pudeto, Salto Grande and the Cuernos lookout, out and back",
+      "lapKm": 8.2,
+      "climbMetres": 139,
+      "lowMetres": 38,
+      "highMetres": 108,
+      "leastClimbIn5Km": 66,
+      "leastDescentIn5Km": 43,
+      "mountainsInViewShare": 0.94,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "The Cuernos across a milky blue lake",
+          "source": "https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park"
+        },
+        "variety": {
+          "score": 2,
+          "reason": "Grass and scrub both ways on one path",
+          "source": "https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park"
+        },
+        "water": {
+          "score": 5,
+          "reason": "Two large lakes and a strong waterfall",
+          "source": "https://www.openstreetmap.org/#map=14/-51.0624/-72.985"
+        },
+        "vegetation": {
+          "score": 2,
+          "reason": "88 % grass and low scrub, 3 % trees",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 4,
+          "reason": "99 % lit once the sun is 20° up",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 4,
+          "reason": "Track and earth path, no steps",
+          "source": "https://www.openstreetmap.org/#map=14/-51.0624/-72.985"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "The Cuernos and Salto Grande",
+          "source": "https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park"
+        },
+        "references": {
+          "score": 3,
+          "reason": "122 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/-51.0624,-72.985"
+        },
+        "mapData": {
+          "score": 2,
+          "reason": "30 m only found for the route",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "feasibility": {
+          "score": 4,
+          "reason": "Open ground, large lakes",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "drakensberg",
+      "name": "Tugela Gorge, Drakensberg",
+      "country": "South Africa",
+      "continent": "Africa",
+      "route": "Thendele to the gorge, out and back",
+      "lapKm": 11.9,
+      "climbMetres": 443,
+      "lowMetres": 1527,
+      "highMetres": 1868,
+      "leastClimbIn5Km": 13,
+      "leastDescentIn5Km": 9,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": "Climbs all the way out and descends all the way back: one stretch of 5 km descends 9 m",
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "The Amphitheatre wall and the Tugela Falls",
+          "source": "https://en.wikipedia.org/wiki/Tugela_Falls"
+        },
+        "variety": {
+          "score": 3,
+          "reason": "Grassland, yellowwood forest and a boulder gorge",
+          "source": "https://en.wikipedia.org/wiki/Royal_Natal_National_Park"
+        },
+        "water": {
+          "score": 3,
+          "reason": "A river beside the path, and distant falls",
+          "source": "https://www.openstreetmap.org/#map=14/-28.7101/28.9344"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "58 % grass, 29 % trees and 12 % shrub",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 4,
+          "reason": "86 % lit once the summer sun is 20° up, on an east-facing wall",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 3,
+          "reason": "Earth path, with boulders at the end",
+          "source": "https://www.openstreetmap.org/#map=14/-28.7101/28.9344"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "The Amphitheatre, the Policeman's Helmet and the falls",
+          "source": "https://en.wikipedia.org/wiki/Royal_Natal_National_Park"
+        },
+        "references": {
+          "score": 2,
+          "reason": "70 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/-28.7101,28.9344"
+        },
+        "mapData": {
+          "score": 2,
+          "reason": "30 m only found for the route",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "feasibility": {
+          "score": 3,
+          "reason": "Grass and wood with a close cliff wall",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "larano",
+      "name": "Vereda do Larano, Madeira",
+      "country": "Portugal",
+      "continent": "Europe",
+      "route": "Larano to Boca do Risco, out and back",
+      "lapKm": 10.8,
+      "climbMetres": 866,
+      "lowMetres": 225,
+      "highMetres": 736,
+      "leastClimbIn5Km": 169,
+      "leastDescentIn5Km": 173,
+      "mountainsInViewShare": 0.45,
+      "ruledOut": "Mountains are in view from 45 % of the sections, and the path runs along a cliff edge",
+      "scores": {
+        "beauty": {
+          "score": 4,
+          "reason": "A path cut into green cliffs above the Atlantic",
+          "source": "https://en.wikipedia.org/wiki/Porto_da_Cruz"
+        },
+        "variety": {
+          "score": 2,
+          "reason": "One cliff path, seen twice",
+          "source": "https://en.wikipedia.org/wiki/Porto_da_Cruz"
+        },
+        "water": {
+          "score": 4,
+          "reason": "The sea below for the whole path, no fresh water beside it",
+          "source": "https://www.openstreetmap.org/#map=14/32.7643/-16.8112"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "93 % trees and tall shrubs",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 3,
+          "reason": "87 % lit once the sun is 20° up, on slopes that face north",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 1,
+          "reason": "34 % is steeper than one in five, narrow, with about 830 m of steps",
+          "source": "https://www.openstreetmap.org/#map=14/32.7643/-16.8112"
+        },
+        "landmarks": {
+          "score": 3,
+          "reason": "Penha de Águia and the Boca do Risco pass",
+          "source": "https://en.wikipedia.org/wiki/Porto_da_Cruz"
+        },
+        "references": {
+          "score": 1,
+          "reason": "15 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/32.7643,-16.8112"
+        },
+        "mapData": {
+          "score": 2,
+          "reason": "30 m only confirmed for the route",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "feasibility": {
+          "score": 3,
+          "reason": "Dense green slopes and open sea",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    },
+    {
+      "id": "poonhill",
+      "name": "Poon Hill, Ghorepani",
+      "country": "Nepal",
+      "continent": "Asia",
+      "route": "Ghorepani, Poon Hill and Deurali, out and back twice",
+      "lapKm": 6.2,
+      "climbMetres": 612,
+      "lowMetres": 2859,
+      "highMetres": 3188,
+      "leastClimbIn5Km": 319,
+      "leastDescentIn5Km": 319,
+      "mountainsInViewShare": 1.0,
+      "ruledOut": null,
+      "scores": {
+        "beauty": {
+          "score": 5,
+          "reason": "Dhaulagiri and the Annapurnas at dawn",
+          "source": "https://en.wikipedia.org/wiki/Poon_Hill"
+        },
+        "variety": {
+          "score": 2,
+          "reason": "Rhododendron wood and two viewpoints, each path seen twice",
+          "source": "https://en.wikipedia.org/wiki/Poon_Hill"
+        },
+        "water": {
+          "score": 1,
+          "reason": "No lake or stream mapped within 250 m",
+          "source": "https://www.openstreetmap.org/#map=14/28.4025/83.6999"
+        },
+        "vegetation": {
+          "score": 4,
+          "reason": "80 % trees, known for rhododendrons",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        },
+        "light": {
+          "score": 4,
+          "reason": "99 % lit once the sun is 20° up, apart from tree shade",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "pathSurface": {
+          "score": 1,
+          "reason": "48 % is steeper than one in five, much of it stone stairs",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "landmarks": {
+          "score": 4,
+          "reason": "Dhaulagiri, Annapurna South and the viewing tower",
+          "source": "https://en.wikipedia.org/wiki/Poon_Hill"
+        },
+        "references": {
+          "score": 3,
+          "reason": "117 freely licensed pictures on Wikimedia Commons within 500 m of the route",
+          "source": "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/28.4025,83.6999"
+        },
+        "mapData": {
+          "score": 2,
+          "reason": "30 m only found for the route",
+          "source": "https://registry.opendata.aws/copernicus-dem/"
+        },
+        "feasibility": {
+          "score": 3,
+          "reason": "Wood near, high peaks far",
+          "source": "https://registry.opendata.aws/esa-worldcover-vito/"
+        }
+      }
+    }
+  ]
+}
