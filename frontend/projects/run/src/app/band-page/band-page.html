@@ -2,21 +2,33 @@
   <nav class="band-page__links"><a trButton routerLink="/">Run</a></nav>
   <h1 class="band-page__title">Heart rate band</h1>
   <p class="band-page__state" role="status">{{ state() }}</p>
-  @if (bpm(); as bpm) {
+  @if (heartRate(); as heartRate) {
     <p data-testid="heart-rate">
-      <span class="band-page__rate">{{ bpm }} bpm</span>&ngsp;<span>Simulated</span>
+      <span class="band-page__rate">{{ heartRate.bpm }} bpm</span>&ngsp;<span>{{
+        heartRate.source
+      }}</span>
     </p>
   }
+  <p data-testid="notice">{{ cannot() || message() }}</p>
   @if (off()) {
+    @if (support() === 'ready') {
+      <p>Disconnect the band from the FitPro2 phone app first: it talks to one device at a time.</p>
+      <button trButton="main" type="button" (click)="connect('band')">Connect a band</button>
+      @if (searchedAll()) {
+        <button trButton type="button" (click)="connect('band', 'all')">
+          Search every nearby device
+        </button>
+      }
+      <button trButton type="button" (click)="connect('monitor')">
+        Connect a heart rate monitor
+      </button>
+    } @else if (support() === 'off' || support() === 'blocked') {
+      <button trButton type="button" (click)="check()">Check again</button>
+    }
     <section class="band-page__trying" aria-labelledby="trying">
       <h2 id="trying">Try the app without a band</h2>
-      <p>
-        Telo Run cannot connect to a real band yet. The simulated band makes up a heart rate from
-        your speed.
-      </p>
-      <button trButton="main" type="button" (click)="monitor.connect()">
-        Use the simulated band
-      </button>
+      <p>The simulated band makes up a heart rate from your speed.</p>
+      <button trButton type="button" (click)="connect('simulated')">Use the simulated band</button>
     </section>
   } @else {
     <button trButton type="button" (click)="monitor.disconnect()">Disconnect</button>

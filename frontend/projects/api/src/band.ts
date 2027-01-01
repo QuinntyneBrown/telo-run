@@ -27,5 +27,8 @@ export interface EffortSource {
   effort(): { speedKmh: number; inclinePercent: number };
 }
 
+/** The real band, over Web Bluetooth. */
+export const FITPRO_BAND = new InjectionToken<Band>('FitProBand');
+
 export const SIMULATED_BAND = new InjectionToken<Band>('SimulatedBand');
 export const EFFORT_SOURCE = new InjectionToken<EffortSource>('EffortSource');

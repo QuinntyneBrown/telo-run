@@ -9,15 +9,27 @@ import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import {
   EFFORT_SOURCE,
+  FITPRO_BAND,
+  HEART_RATE_MONITOR,
   LOCAL_STORE,
   MONOTONIC_CLOCK,
   MUSIC_PLAYER,
   SIMULATED_BAND,
   type LocalStore,
 } from '@telo-run/api';
-import { BrowserClock, openStore, SimulatedBand } from '@telo-run/infrastructure';
+import {
+  BrowserClock,
+  chooseFitPro,
+  chooseHeartRateMonitor,
+  FitProBand,
+  HeartRateMonitorDriver,
+  openStore,
+  SimulatedBand,
+  webBluetooth,
+} from '@telo-run/infrastructure';
 import { loadYouTubeApi, YouTubePlayer } from '@telo-run/music';
 import { routes } from './app.routes';
+import { BandSearch } from './session/band-search';
 import { LoggingErrorHandler } from './session/logging-error-handler';
 import { PlayerHost } from './session/player-host';
 import { RunEffort } from './session/run-effort';
@@ -51,6 +63,27 @@ export const appConfig: ApplicationConfig = {
         const host = inject(PlayerHost);
         return new YouTubePlayer(inject(MONOTONIC_CLOCK), loadYouTubeApi, () => host.slot());
       },
+    },
+    {
+      provide: FITPRO_BAND,
+      useFactory: () => {
+        const search = inject(BandSearch);
+        const inARun = () => location.pathname === '/run';
+        return new FitProBand(
+          inject(MONOTONIC_CLOCK),
+          () => chooseFitPro(webBluetooth(), search.mode),
+          inARun,
+        );
+      },
+    },
+    {
+      provide: HEART_RATE_MONITOR,
+      useFactory: () =>
+        new HeartRateMonitorDriver(
+          inject(MONOTONIC_CLOCK),
+          () => chooseHeartRateMonitor(webBluetooth()),
+          () => location.pathname === '/run',
+        ),
     },
     ...provideTestHooks(),
   ],

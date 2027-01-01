@@ -1,15 +1,20 @@
-import { Component, computed, inject } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@telo-run/components';
-import type { ConnectionState } from '@telo-run/domain';
-import { BandMonitor } from '../session/band-monitor';
+import type { BluetoothSupport } from '@telo-run/domain';
+import { browserBluetooth } from '@telo-run/infrastructure';
+import { BandMonitor, type SourceKind } from '../session/band-monitor';
+import { BandSearch } from '../session/band-search';
 
-const words: Record<ConnectionState, string> = {
-  notConnected: 'Band not connected',
-  connecting: 'Connecting',
-  connected: 'Simulated band connected',
-  reconnecting: 'Signal lost. Trying again.',
-  failed: 'The band did not connect. Try again.',
+const cannot: Record<Exclude<BluetoothSupport, 'ready'>, string> = {
+  noWebBluetooth:
+    'This browser cannot connect to Bluetooth devices. Use Chrome or Edge on a computer or an Android device. Running without a band works fully.',
+  appleMobile:
+    'Safari, Chrome and Edge on an iPhone or iPad cannot connect to Bluetooth devices. Use an Android tablet or a computer. Running without a band works fully.',
+  notSecure: 'Connecting needs a secure page: HTTPS or localhost.',
+  blocked: 'Bluetooth is blocked on this device. Allow it in the browser or system settings.',
+  off: 'Bluetooth is off. Turn it on, then check again.',
 };
 
 @Component({
@@ -18,14 +23,61 @@ const words: Record<ConnectionState, string> = {
   templateUrl: './band-page.html',
   styleUrl: './band-page.scss',
 })
-export class BandPage {
+export class BandPage implements OnInit {
   protected readonly monitor = inject(BandMonitor);
-  protected readonly state = computed(() => words[this.monitor.state()]);
+  private readonly search = inject(BandSearch);
+
+  protected readonly support = signal<BluetoothSupport | null>(null);
+  protected readonly message = signal('');
+  protected readonly searchedAll = signal(false);
+  protected readonly cannot = computed(() => {
+    const support = this.support();
+    return support && support !== 'ready' ? cannot[support] : '';
+  });
+  protected readonly state = computed(() => {
+    const device =
+      this.monitor.kind() === 'simulated' ? 'Simulated band' : this.monitor.deviceName();
+    return {
+      notConnected: 'Band not connected',
+      connecting: 'Connecting',
+      connected: `${device} connected`,
+      reconnecting: 'Signal lost. Trying again.',
+      failed: 'The band did not connect. Try again.',
+    }[this.monitor.state()];
+  });
   protected readonly off = computed(() =>
     ['notConnected', 'failed'].includes(this.monitor.state()),
   );
-  protected readonly bpm = computed(() => {
+  protected readonly heartRate = computed(() => {
     const heartRate = this.monitor.heartRate();
-    return heartRate.kind === 'live' ? heartRate.bpm : null;
+    if (heartRate.kind !== 'live') return null;
+    const source = heartRate.source === 'simulated' ? 'Simulated' : heartRate.device;
+    return { bpm: heartRate.bpm, source };
   });
+
+  ngOnInit(): Promise<void> {
+    return this.check();
+  }
+
+  protected async check(): Promise<void> {
+    this.support.set(await browserBluetooth());
+  }
+
+  protected async connect(
+    kind: SourceKind,
+    mode: 'supported' | 'all' = 'supported',
+  ): Promise<void> {
+    this.message.set('');
+    this.search.mode = mode;
+    const result = await this.monitor.connect(kind);
+    if (result.kind === 'cancelled') {
+      this.message.set(
+        'No device was chosen. It may be asleep, out of range or connected elsewhere.',
+      );
+      if (kind === 'band') this.searchedAll.set(true);
+    } else if (result.kind === 'noAnswer')
+      this.message.set(
+        'The device was out of reach or did not answer. Disconnect it from the FitPro2 phone app first.',
+      );
+  }
 }

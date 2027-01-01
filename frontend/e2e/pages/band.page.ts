@@ -5,6 +5,9 @@ export class BandPage {
   readonly state: Locator;
   readonly heartRate: Locator;
   readonly trying: Locator;
+  readonly notice: Locator;
+  readonly connectBand: Locator;
+  readonly searchAll: Locator;
   private readonly useSimulated: Locator;
   private readonly disconnectButton: Locator;
   private readonly homeLink: Locator;
@@ -14,6 +17,9 @@ export class BandPage {
     this.state = page.getByRole('status');
     this.heartRate = page.getByTestId('heart-rate');
     this.trying = page.getByRole('region', { name: 'Try the app without a band' });
+    this.notice = page.getByTestId('notice');
+    this.connectBand = page.getByRole('button', { name: 'Connect a band' });
+    this.searchAll = page.getByRole('button', { name: 'Search every nearby device' });
     this.useSimulated = this.trying.getByRole('button', { name: 'Use the simulated band' });
     this.disconnectButton = page.getByRole('button', { name: 'Disconnect' });
     this.homeLink = page.getByRole('link', { name: 'Run' });

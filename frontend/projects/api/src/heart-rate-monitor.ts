@@ -1,4 +1,4 @@
-import type { Signal } from '@angular/core';
+import { InjectionToken, type Signal } from '@angular/core';
 import type { ConnectionState, Reading } from '@telo-run/domain';
 import type { Observable } from 'rxjs';
 import type { Battery, ConnectResult } from './band';
@@ -14,3 +14,5 @@ export interface HeartRateMonitor {
   connect(): Promise<ConnectResult>;
   disconnect(): void;
 }
+
+export const HEART_RATE_MONITOR = new InjectionToken<HeartRateMonitor>('HeartRateMonitor');

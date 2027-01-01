@@ -1,38 +1,58 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { MONOTONIC_CLOCK, SIMULATED_BAND, type Release } from '@telo-run/api';
+import {
+  FITPRO_BAND,
+  HEART_RATE_MONITOR,
+  MONOTONIC_CLOCK,
+  SIMULATED_BAND,
+  type ConnectResult,
+  type Release,
+} from '@telo-run/api';
 import { currentHeartRate, isHeartRate, type Reading } from '@telo-run/domain';
 
 const SECOND = 1000;
 
-/** Keeps the band's last valid heart rate, and lets it grow stale. */
+export type SourceKind = 'simulated' | 'band' | 'monitor';
+
+/** Keeps the last valid heart rate of the chosen source, and lets it grow stale. One source at a time. */
 @Injectable({ providedIn: 'root' })
 export class BandMonitor {
-  private readonly band = inject(SIMULATED_BAND);
   private readonly clock = inject(MONOTONIC_CLOCK);
+  private readonly sources = {
+    simulated: inject(SIMULATED_BAND),
+    band: inject(FITPRO_BAND, { optional: true }),
+    monitor: inject(HEART_RATE_MONITOR, { optional: true }),
+  };
   private readonly last = signal<Reading<number> | null>(null);
   private readonly now = signal(0);
   private release: Release = () => undefined;
 
-  readonly state = this.band.state;
+  readonly kind = signal<SourceKind>('simulated');
+  private readonly source = computed(() => this.sources[this.kind()] ?? this.sources.simulated);
+  readonly state = computed(() => this.source().state());
+  readonly deviceName = computed(() => (this.state() === 'connected' ? this.source().name : ''));
   readonly heartRate = computed(() => currentHeartRate(this.state(), this.last(), this.now()));
 
   constructor() {
-    // The band and this service both live as long as the app.
-    this.band.heartRate.subscribe((reading) => {
-      if (isHeartRate(reading.value)) this.last.set(reading);
-    });
+    // The sources and this service all live as long as the app.
+    for (const [kind, source] of Object.entries(this.sources))
+      source?.heartRate.subscribe((reading) => {
+        if (kind === this.kind() && isHeartRate(reading.value)) this.last.set(reading);
+      });
   }
 
-  async connect(): Promise<void> {
+  async connect(kind: SourceKind = 'simulated'): Promise<ConnectResult> {
+    if (kind !== this.kind()) this.disconnect();
+    this.kind.set(kind);
     this.release();
     this.now.set(this.clock.now());
     this.release = this.clock.every(SECOND, () => this.now.set(this.clock.now()));
-    await this.band.connect();
+    // Called at once, so that the browser still counts the runner's press.
+    return this.source().connect();
   }
 
   disconnect(): void {
     this.release();
-    this.band.disconnect();
+    this.source().disconnect();
     this.last.set(null);
   }
 }

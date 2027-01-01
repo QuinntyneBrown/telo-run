@@ -13,3 +13,4 @@ export * from './device/wake-lock-screen';
 export * from './bluetooth/recorded-link';
 export * from './repositories/run-repository';
 export * from './data/data-transfer';
+export * from './bluetooth/browser-bluetooth';
