@@ -1,0 +1,59 @@
+[
+ {
+  "name": "First to the line",
+  "idea": "The T is you on the line. Two rivals rise behind you like hills. Turned on its side, it is the E: an arrow, with you in front.",
+  "mark": "<path fill=\"var(--you,#ff4272)\" d=\"M0 0h64v16H40v48H24V16H0z\"/><path fill=\"currentColor\" d=\"M0 64V44l16-16v36zM64 64V56L48 40v24z\"/>",
+  "word": "<path fill=\"currentColor\" d=\"M0 0h84v24H54v80H30V24H0z\"/><path fill=\"currentColor\" d=\"M96 0h40l24 24H96zM96 80h56l-24 24H96z\"/><path fill=\"var(--you,#ff4272)\" d=\"M96 40h80v24h-80z\"/><path fill=\"currentColor\" d=\"M188 0h24v80h42v24h-66z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M307 0h10a45 45 0 0 1 45 45v14a45 45 0 0 1-45 45h-10a45 45 0 0 1-45-45V45a45 45 0 0 1 45-45zM307 24a21 21 0 0 0-21 21v14a21 21 0 0 0 21 21h10a21 21 0 0 0 21-21V45a21 21 0 0 0-21-21z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M398 0h50a34 34 0 0 1 14 65l18 39h-27l-17-36h-14v36h-24zM422 24v20h24a10 10 0 0 0 0-20zM492 0h24v59a21 21 0 0 0 42 0V0h24v59a45 45 0 0 1-90 0zM594 104V45a45 45 0 0 1 90 0v59h-24V45a21 21 0 0 0-42 0v59z\"/>",
+  "w": 684,
+  "h": 104
+ },
+ {
+  "name": "Your ghost",
+  "idea": "You, one step ahead of your last run.",
+  "mark": "<path fill=\"currentColor\" d=\"M0 0h46v16H31v32H15V16H0z\" transform=\"translate(0 16)\"/><path fill=\"var(--ground,#fff)\" stroke=\"var(--ground,#fff)\" stroke-width=\"8\" d=\"M0 0h46v16H31v32H15V16H0z\" transform=\"translate(18 0)\"/><path fill=\"var(--you,#ff4272)\" d=\"M0 0h46v16H31v32H15V16H0z\" transform=\"translate(18 0)\"/>",
+  "word": "<path fill=\"currentColor\" d=\"M0 22h9v11h27v45h13v26H27V44H0z\"/><path fill=\"var(--you,#ff4272)\" d=\"M14 0h76v22H63v64H41V22H14z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M99 68H155M155 68a28 25 0 1 0-8 17.500\"/><path fill=\"currentColor\" d=\"M174 0h22v104h-22z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M215 68a28 25 0 0 1 56 0a28 25 0 0 1-56 0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M325 104V72c0-19 9-29 30-29\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M373 32v35a25 26 0 0 0 50 0V32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M455 104V69a25 26 0 0 1 50 0v35\"/>",
+  "w": 516,
+  "h": 104
+ },
+ {
+  "name": "The lap",
+  "idea": "The track, seen from above, and its line.",
+  "mark": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"13\" d=\"M31 53.500H28a21.500 21.500 0 0 1 0-43h8a21.500 21.500 0 0 1 14 37.500\"/><path fill=\"var(--you,#ff4272)\" d=\"M36 38h9v24h-9z\"/>",
+  "word": "<path fill=\"currentColor\" d=\"M0 0h84v24H54v80H30V24H0z\"/><path fill=\"currentColor\" d=\"M96 0h72v24h-48v16h44v24h-44v16h48v24H96z\"/><path fill=\"currentColor\" d=\"M188 0h24v80h42v24h-66z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M307 0h10a45 45 0 0 1 45 45v14a45 45 0 0 1-45 45h-10a45 45 0 0 1-45-45V45a45 45 0 0 1 45-45zM307 24a21 21 0 0 0-21 21v14a21 21 0 0 0 21 21h10a21 21 0 0 0 21-21V45a21 21 0 0 0-21-21z\"/><path fill=\"var(--you,#ff4272)\" d=\"M312 74h16v36h-16z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M398 0h50a34 34 0 0 1 14 65l18 39h-27l-17-36h-14v36h-24zM422 24v20h24a10 10 0 0 0 0-20zM492 0h24v59a21 21 0 0 0 42 0V0h24v59a45 45 0 0 1-90 0zM594 104V45a45 45 0 0 1 90 0v59h-24V45a21 21 0 0 0-42 0v59z\"/>",
+  "w": 684,
+  "h": 104
+ },
+ {
+  "name": "The arch",
+  "idea": "The finish arch, and you inside it.",
+  "mark": "<path fill=\"currentColor\" d=\"M4 64V32a28 28 0 0 1 56 0v32H46V32a14 14 0 0 0-28 0v32z\"/><circle cx=\"32\" cy=\"55\" r=\"9\" fill=\"var(--you,#ff4272)\"/>",
+  "word": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M29 0v68c0 17 8 25 24 25M0 43h54\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M81 68H137M137 68a28 25 0 1 0-8 17.500\"/><path fill=\"currentColor\" d=\"M156 0h22v104h-22z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M197 68a28 25 0 0 1 56 0a28 25 0 0 1-56 0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M307 104V72c0-19 9-29 30-29\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M355 32v35a25 26 0 0 0 50 0V32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M437 104V69a25 26 0 0 1 50 0v35\"/><circle cx=\"462\" cy=\"92\" r=\"11\" fill=\"var(--you,#ff4272)\"/>",
+  "w": 508,
+  "h": 104
+ },
+ {
+  "name": "The tape",
+  "idea": "The tape breaks around you.",
+  "mark": "<path fill=\"var(--you,#ff4272)\" d=\"M24 64V10a8 8 0 0 1 16 0v54z\"/><path fill=\"currentColor\" d=\"M0 36C4 24 12 18 20 18v15c-5 0-8 3-10 9zM64 36C60 24 52 18 44 18v15c5 0 8 3 10 9z\"/>",
+  "word": "<path fill=\"var(--you,#ff4272)\" d=\"M30 104V11a11 11 0 0 1 22 0v93z\"/><path fill=\"currentColor\" d=\"M0 62C4 42 14 32 26 32v21c-6 0-10 5-12 14zM82 62C78 42 68 32 56 32v21c6 0 10 5 12 14z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M93 68H149M149 68a28 25 0 1 0-8 17.500\"/><path fill=\"currentColor\" d=\"M168 0h22v104h-22z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M209 68a28 25 0 0 1 56 0a28 25 0 0 1-56 0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M319 104V72c0-19 9-29 30-29\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M367 32v35a25 26 0 0 0 50 0V32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M449 104V69a25 26 0 0 1 50 0v35\"/>",
+  "w": 514,
+  "h": 104
+ },
+ {
+  "name": "The open road",
+  "idea": "The T is the way through, and you are on it.",
+  "mark": "<path fill=\"currentColor\" d=\"M12 0h40a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52V12A12 12 0 0 1 12 0z\"/><path fill=\"var(--ground,#fff)\" d=\"M0 14h64v16H41v34H23V30H0z\"/><circle cx=\"32\" cy=\"50\" r=\"7\" fill=\"var(--you,#ff4272)\"/>",
+  "word": "<path fill=\"currentColor\" d=\"M0 0h76v22H49v82H27V22H0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M83 68H139M139 68a28 25 0 1 0-8 17.500\"/><path fill=\"currentColor\" d=\"M158 0h22v104h-22z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M199 68a28 25 0 0 1 56 0a28 25 0 0 1-56 0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M309 104V72c0-19 9-29 30-29\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M357 32v35a25 26 0 0 0 50 0V32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"22\" d=\"M439 104V69a25 26 0 0 1 50 0v35\"/><circle cx=\"226\" cy=\"68\" r=\"10\" fill=\"var(--you,#ff4272)\"/>",
+  "w": 508,
+  "h": 104
+ },
+ {
+  "name": "The road (round 1)",
+  "idea": "A road runs away to a line.",
+  "mark": "<path fill=\"var(--you,#ff4272)\" d=\"M3 7h58v15H3z\"/><path fill=\"currentColor\" d=\"M25 27h14c0 14 5 24 18 34H11C22 50 25 40 25 27z\"/>",
+  "small": "<path fill=\"var(--you,#ff4272)\" d=\"M0 4h64v20H0z\"/><path fill=\"currentColor\" d=\"M24 28h16c0 12 4 22 16 32H8c12-10 16-20 16-32z\"/>",
+  "word": "<path fill=\"var(--you,#ff4272)\" d=\"M0 4h118v17H0z\"/><path fill=\"currentColor\" d=\"M27 27h18c0 30 4 48 22 77H9C24 77 27 57 27 27z\"/><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"17\"><path d=\"M130.500 72A27.500 24.500 0 1 0 123 89\"/><path d=\"M159 4V76c0 13 5.500 19.500 16 19.500\"/><ellipse cx=\"215\" cy=\"71.500\" rx=\"27.500\" ry=\"24.500\"/><path d=\"M284 104V72c0-16 9-24.500 25-24.500\"/><path d=\"M330 39V71c0 16 8 24.500 22.500 24.500S375 87 375 71V39\"/><path d=\"M407 104V72c0-16 8-24.500 22.500-24.500S452 56 452 72v32\"/></g><path fill=\"currentColor\" d=\"M82 67H134V71H139V80H82z\"/>",
+  "w": 461,
+  "h": 108
+ }
+]
