@@ -89,8 +89,8 @@ There is no CI yet.
 | [docs/detailed-designs/](docs/detailed-designs/) | Designs by subsystem and feature, with their coverage of the requirements, an [architecture](docs/detailed-designs/architecture.md), a [test strategy](docs/detailed-designs/test-strategy.md) and [dependencies](docs/detailed-designs/dependencies.md) |
 | [docs/journeys.md](docs/journeys.md) | Every user journey, highest value first, with its fixed estimate and completion |
 | [docs/estimates/](docs/estimates/README.md) | Effort and completion of each detailed design. The journey estimates are derived from them |
-| [docs/designs.md](docs/designs.md) | Link to the Telo Run file in Magic Patterns and its designs |
-| [docs/design-rounds/](docs/design-rounds/) | Each design round's art, brand files and pictures of its screens, and the [scoreboard](docs/design-rounds/scoreboard.md) of every round |
+| [docs/designs.md](docs/designs.md) | The approved design in Magic Patterns: frames, states and checks. Build only from this version |
+| [docs/design-rounds/](docs/design-rounds/) | Brand files and pictures of the [approved version](docs/design-rounds/approved/README.md), the superseded rounds, and the [scoreboard](docs/design-rounds/scoreboard.md) |
 | [docs/issues/](docs/issues/) | Numbered issues, with [conventions](docs/issues/README.md) and a [template](docs/issues/TEMPLATE.md) |
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Detailed completion steps |
 | [tools/issues-viewer/](tools/issues-viewer/) | Local viewer for the issues, with its tests |

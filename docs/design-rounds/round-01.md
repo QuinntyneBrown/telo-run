@@ -3,6 +3,11 @@
 31 December 2026. Main focus: rethink the main journey, and remove steps, decisions and fields until first value comes
 as fast as possible.
 
+> **Superseded on 1 January 2027** by the [approved version](../designs.md#the-approved-version), which starts from this round. The approved version
+> repairs these [known faults](#known-faults): figures hidden by an open panel, End run below the fold, and two buttons that were hard to
+> tell apart. The dots still show order, and the pictures still do not move. Removing Race setup remains an
+> [open suggestion](../designs.md#suggestions-the-owner-has-not-approved).
+
 **Decision: round 1 is the best version so far.** After its repairs, a fresh reviewer gave round 0 75 and round 1
 **83**. Flighty, the best similar app, has 79 and Zwift, the closest one, has 62, both from an earlier reviewer. Round 1 is
 **not ten times better yet**, and it misses the target of 90.

@@ -2,6 +2,10 @@
 
 1 January 2027. Main focus: redraw the logo and wordmark from new concepts.
 
+> **Superseded on 1 January 2027** by the [approved version](../designs.md#the-approved-version). It took this round's pink block, stronger pink, larger
+> chart text, visible figures and wordmark. It did not take the runner logo, the film, or the three changes that the owner
+> [has not approved](../designs.md#suggestions-the-owner-has-not-approved).
+
 **Status: ended early.** The owner [ended the design phase](../project-brief.md) before this round was finished.
 **It has no score.** No reviewer compared the finished round with rounds 0 and 1, so [round 1](round-01.md) keeps the best score,
 83. Only the logo and wordmark were compared blind, and round 2's beat round 1's.

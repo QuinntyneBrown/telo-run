@@ -126,6 +126,6 @@ Paths are under `frontend/`.
 ## Notes
 
 - The owner said "Design is done" and "start building now" on 1 January 2027, while the design is being locked and the mocks are
-  written. The screens here use the plain layout of [round 1](../designs.md#round-1-the-current-design).
+  written. The screens here use the plain layout of [round 1](../design-rounds/round-01.md).
 - The 3D course and runners belong to another step, which works in `frontend/projects/world/`. This issue does not edit it.
 - There is no treadmill connection.

@@ -4,11 +4,16 @@ Each design round, scored with the [rubric](../research/design-benchmark.md#rubr
 design. The target is at least 90, with no line below 80% of its points. A round that adds clutter has failed,
 whatever its score.
 
-**Best score so far: round 1.** Round 2 ended early, when the owner ended the design phase, and has no score. In a blind comparison, its
-logo and wordmark beat round 1's.
+**The rounds are over.** On 1 January 2027 the owner ended them after round 1, asked for the best design to be locked, and asked for the
+app to be built. Round 2 was under way and stopped without a score. The [approved version](#the-approved-version) is round 1 with the finished parts
+of round 2 that were clearly better. Every other version is superseded.
+
+**It is not ten times better than similar apps, and it misses the target of 90.** It scores 80. In the same review round 1 got 78 and round 0
+got 66.
 
 | Round | Date | Score | Lines below 80% | Design | Pictures |
 | --- | --- | --: | --- | --- | --- |
+| [Approved](#the-approved-version) | 1 January 2027 | **80**, against 78 for round 1 and 66 for round 0 from the same reviewer | Motion and imagery, logo, wordmark, accessibility | [Approved · Telo Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=rLVwKzta4JPaxe6UL5oUFA) | [Index](../designs.md), [frames](approved/frames/) |
 | [2, Full Tilt](round-02.md) | 1 January 2027 | **Not scored** | Not scored | [Round 2 · Full Tilt](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kQvRCS1hsuDiFVv57E6JWx) | [Record](round-02.md), [frames](round-2/frames/) |
 | [1, Straight In](#round-1-straight-in) | 31 December 2026 | **83**, against 75 for round 0 from the same reviewer. An earlier review gave 79 against 71 | Logo, wordmark | [Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8) | [Record](round-01.md), [frames](round-1/frames/) |
 | [0, the baseline](#round-0-the-baseline) | 31 December 2026 | **80**, from an earlier reviewer | Logo, wordmark | [Round 0 · Baseline](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kxYf62tCnztoeJCZ9FkiQ5) | [Frames](round-0/frames/), [states](round-0/states.md) |
@@ -16,8 +21,82 @@ logo and wordmark beat round 1's.
 For comparison, the best apps in the benchmark are Flighty and Gentler Streak, both with 79. Zwift, the closest product,
 has 62.
 
-**Reviewers differ, so compare scores only within one review.** Round 0 got 80, 71 and 75 from three
-reviewers. Every round is therefore scored beside the best version so far.
+**Reviewers differ, so compare scores only within one review.** Round 0 got 80, 71, 75 and 66 from four
+reviewers, and round 1 got 79, 83 and 78 from three. Every round was therefore scored beside the best version so far.
+
+## The approved version
+
+One fresh reviewer, who had made none of the designs, compared round 1, the approved version and round 0 as designs A, B and C on 1 January 2027. They did
+not know which was which. They were about 95% sure that both later versions beat round 0, and only about **60% sure that the approved version beats
+round 1**. Two points are within the margin of error.
+
+![The race screen of the approved version](approved/frames/race.jpg)
+
+| Line | Most | Round 0 | Round 1 | Approved | Why |
+| --- | --: | --: | --: | --: | --- |
+| First value | 10 | 7 | 10 | **10** | One press starts a walk, a jog or a run ([first visit](approved/frames/home-first-visit.jpg)) |
+| Coming back | 10 | 8 | 10 | **10** | One press to start, one to race again ([home](approved/frames/home.jpg)) |
+| Use while live | 10 | 7 | 7 | **8** | Every figure stays in sight with a panel open ([phone](approved/frames/phone-more.jpg)). No runner has tried it |
+| Trust and recovery | 5 | 4 | 4 | **4** | Faults are clear and the race goes on ([band lost](approved/frames/band-lost.jpg)) |
+| Hierarchy | 10 | 6 | 8 | **9** | Your place leads ([race](approved/frames/race.jpg)) |
+| Typography | 5 | 4 | 4 | **4** | Strong figures, but some grey labels are small ([TV](approved/frames/tv-race.jpg)) |
+| Colour | 5 | 4 | 4 | **4** | Pink is you, but it still has several jobs ([results](approved/frames/results.jpg)) |
+| Layout and navigation | 5 | 3 | 4 | **4** | Clear, but Settings, Music and Band are plain lists ([settings](approved/frames/settings.jpg)) |
+| Motion and imagery | 5 | 3 | 3 | **3** | Nothing moves, and one short stretch of an invented place shows |
+| Logo | 10 | 5 | 6 | **7** | Two Ts have a meaning, but are unclear at 16 pixels ([brand sheet](approved/frames/logo-and-wordmark.jpg)) |
+| Wordmark | 10 | 5 | 7 | **6** | Slanted letters are close to a sports cliché. **One point below round 1** |
+| Accessibility | 10 | 7 | 7 | **7** | Automated checks pass. Nobody has tried a screen reader |
+| Originality | 5 | 3 | 4 | **4** | The course's edge is the progress line |
+| **Total** | **100** | **66** | **78** | **80** | Allow about five points either way |
+
+After the scores, faults that the reviewer and the last checks found were repaired: labels for the figures above an open panel, a pink block that
+stopped short on a TV, a notch in the phone's countdown, controls cut off on a 667 × 375 phone, small or close controls at some widths, and letters clipped at
+the baseline. These repairs were not scored.
+
+### Measured gains
+
+| Measure | Round 0 | Round 1 | Approved |
+| --- | --: | --: | --: |
+| Presses: first start at 5 km/h | 7 | 1 | 1 |
+| Presses: come back and start | 1 | 1 | 1 |
+| Presses: switch to 10 km and start | 4 | 3 | 3 |
+| Presses: race again from the finish | 4 | 1 | 1 |
+| Course in a race, share of a tablet | 57% | **73%** | 72% |
+| Course in a race, share of a TV | 50% | **71%** | 69% |
+| Course in a race, share of a phone | 47% | **63%** | 58% |
+| Course in a race, share of a small phone, 320 × 640 | Not measured | **54%** | 45% |
+| Course in a race, share of a sideways phone | Not measured | **64%** | 59% |
+| Course in a race, share of an upright tablet | Not measured | 48% | 48% |
+
+**What the approved version gains over round 1** is clarity, not speed: no task takes fewer presses. Your place leads, and pace and heart rate stay in sight when a
+panel is open on an upright screen. Your first results, the moving start and the finish follow the approved requirements. **What it costs** is
+course: the larger figures take up to 9 points of it on small phones.
+
+The [seven tenfold measures](../research/design-benchmark.md#tenfold-measures) need the real app:
+
+| # | Measure | Target | Approved version |
+| --- | --- | --: | --- |
+| 1 | Data before the first run | At most 39 MB | Not measurable yet |
+| 2 | Decisions before the first run | 1 | Met: the speed |
+| 3 | Time to first value | At most 45 s | Not measurable yet |
+| 4 | Screens before the first run | 1 | Met |
+| 5 | Actions to run again | 1 | Met |
+| 6 | Height of the key race figures | At least 8% | Met on tablets and TVs, 8.4% to 13.4%, and sideways phones, 9.1% to 19.8%. **Missed on upright phones:** 4.1% to 7.5% |
+| 7 | Numbers shown at once in a race | At most 8 | Met: 7, which are the five race figures, the speed and "of 8" |
+
+The index cannot be worked out until measures 1 and 3 exist, so nobody may claim that the design is ten times better.
+
+### Remaining weaknesses
+
+1. **Nothing moves.** The app has to prove the motion, the sound and the live runners.
+2. **The course is a stand-in:** one short stretch of an invented place, always by day.
+3. **The brand is ordinary.** The wordmark scored below round 1's, and the small mark can read as "1T".
+4. **Nobody has tested it** with a screen reader, while running, at a metre, on a real TV or with the real band.
+5. **Settings, Music and Band are plain lists.**
+6. **Upright phones** miss the 8% target for figures, and lose the most course.
+
+The [design index](../designs.md#known-faults) lists the smaller faults and the
+[suggestions that the owner has not approved](../designs.md#suggestions-the-owner-has-not-approved).
 
 ## Round 1: Straight In
 
@@ -133,6 +212,8 @@ Later rounds should not copy these:
 
 ### What to improve next
 
+Advice from before round 1, kept for the record.
+
 Most valuable first. None may add clutter.
 
 1. **Give the course more room:** it has 57% of the tablet and 50% of the TV. Slim the top band and join the gap to the
@@ -150,11 +231,7 @@ Most valuable first. None may add clutter.
 11. **Test it** with a screen reader and with runners at one metre and across a room, and prove the motion in a moving
     prototype.
 
-## Adding a round
+## How the rounds worked
 
-1. Work on a copy of the previous round and of its shared files. Never change an earlier round: round 0's are frozen in
-   `shared/round-0/`.
-2. Ask a reviewer who did not make the design to score every line from pictures, with a reason for each. Show them the new round
-   and the best so far together, without saying which is which. Check that no picture names its round:
-   the heading of round 0's design system sheet does, so leave that sheet out.
-3. Add a row at the top of this page and a section like the one above. Keep a score that went down.
+There are no more rounds. Each one worked on a copy of the one before and left it unchanged, and a reviewer who did not make the design scored every line
+from pictures, beside the best version so far.

@@ -4,214 +4,208 @@ The Telo Run designs live in one Magic Patterns file:
 
 **[Telo Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N)** (`qXJhE5isq9GYVAvjPP1Q6N`)
 
-Use this file for all Telo Run design work. Its links use permanent IDs. Opening them requires signing in to a
-Magic Patterns account that has access. The pictures in this repository need no account.
+Its links use permanent IDs. Opening them requires signing in to a Magic Patterns account that has access. The pictures in this
+repository need no account.
 
-The current design is **round 1, Straight In**, the best so far. Its [record](design-rounds/round-01.md) has the changes,
-checks, faults and next steps. Every round is on the [scoreboard](design-rounds/scoreboard.md).
+**The design is locked.** On 1 January 2027 the owner ended the design phase and asked for the best design to be built. One version is
+approved, and it is the only one to build. Every earlier round is [superseded](#superseded-versions).
 
-![The race screen: third of 8 on a coastal path, 4.2 seconds behind Mateo](design-rounds/round-1/frames/race.jpg)
+![The race screen: third of 8 in a pink block, 4.2 seconds behind Mateo, with the course above one line](design-rounds/approved/frames/race.jpg)
 
-**Round 2, Full Tilt, is unfinished and has no score.** Its new logo and wordmark beat round 1's in a blind comparison. Its
-[record](design-rounds/round-02.md) says what is finished, what is partial, and where its frames are.
+## The approved version
 
-## The owner's direction
+It is round 1's design, with the finished parts of round 2 that were clearly better, and with the known faults that contradicted a
+requirement repaired.
 
-**31 December 2026:** simple, pure white, no beige, no filler, no needless captions, and a far more
-realistic runner, on a course with climbs, descents, mountains and changing views. Read "Look", "The runner",
-"The cameras" and "Variety, hills and mountains" in the [brief](project-brief.md) before designing. The owner had Home,
-Weight and the light colours changed in round 0 itself. Do not restore the earlier versions.
-
-The runner and the camera shots to reach or beat are in [runner and cameras](design-rounds/runner-and-cameras/README.md),
-and on the page "Runner and Cameras" in Magic Patterns.
-
-## Round 1: the current design
-
-**One line.** Above it is the course. Below it is everything that is yours. **Pink is you.** One press starts a run, and one
-press races it again. Its files are in `shared/round-1/`. Later rounds copy them and leave these unchanged.
+**One line.** Above it is the course. Below it is everything that is yours. **Pink is you.** One press starts a run, and one press races it
+again. One pink block counts 3, 2, 1, then shows your place, then your result.
 
 | Frame | Kind | Contents |
 | --- | --- | --- |
-| [Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8) | Page | The main journey, panels, every screen, and other sizes and themes |
-| [Round 1 · Every state](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=q4SRM8c53UtWNB2mxkY2Rq) | Page | 117 states of Home, Run, Results and Race setup |
-| [Telo Run App · Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ctWciEjojajFyE8dNpDuw4) | Design | The clickable app: 13 screens, 236 states, day and night |
-| [Brand and System · Round 1](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=umH9RmQ4YZSP6MxFZcr49D) | Design | [Logo and wordmark](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kgNqmYtNcrK2TNa65AkMB4), [design system](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=cx3fSpgijSVeVX1b53Ak8P) |
+| [Approved · Telo Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=rLVwKzta4JPaxe6UL5oUFA) | Page | The main journey, one press deeper, every screen, phone by day and night, night, TV, upright tablet, sideways phone, brand |
+| [Approved · Every state](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nFNRCjwuUoKCpwn2pQiYat) | Page | Every state at 1194 × 834 by day |
+| [Approved · Every state, phone at night](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=f3yzpMdnvS9WFE2rQuUU4a) | Page | Every state at 390 × 844 at night |
+| [Telo Run App · Approved](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=gYHtjAKyMHEDdUmoVWqPHZ) | Design | The clickable app: 13 screens, 270 states, day and night |
+| [Brand and System · Approved](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nutPNs4f7ZypS8wFnwXN4C) | Design | [Logo and wordmark](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tqAyaSJ4BkZWFeMc5yqumB), [design system](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=t4YxPWhPUszT2ygmjmzV1V) |
 
-| Screen | States | Pictures |
-| --- | --: | --- |
-| [Home](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ekTWpGTfWcYoahkPeSk1K6) | 19 | [home](design-rounds/round-1/frames/home.jpg), [home first visit](design-rounds/round-1/frames/home-first-visit.jpg), [home change](design-rounds/round-1/frames/home-change.jpg), [home night](design-rounds/round-1/frames/home-night.jpg), [home tv](design-rounds/round-1/frames/home-tv.jpg), [tablet upright home](design-rounds/round-1/frames/tablet-upright-home.jpg), [phone home](design-rounds/round-1/frames/phone-home.jpg), [phone first visit](design-rounds/round-1/frames/phone-first-visit.jpg), [phone change](design-rounds/round-1/frames/phone-change.jpg), [phone home night](design-rounds/round-1/frames/phone-home-night.jpg), [phone sideways home](design-rounds/round-1/frames/phone-sideways-home.jpg) |
-| [Race setup](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=f1bNWKzjPLsqHJjhMgx27Z) | 11 | [race setup](design-rounds/round-1/frames/race-setup.jpg), [setup distance](design-rounds/round-1/frames/setup-distance.jpg) |
-| [Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=sCFcWi8ngqR7rUSg1JPsSa) | 72 | [countdown](design-rounds/round-1/frames/countdown.jpg), [race](design-rounds/round-1/frames/race.jpg), [race ghost](design-rounds/round-1/frames/race-ghost.jpg), [final stretch](design-rounds/round-1/frames/final-stretch.jpg), [finish](design-rounds/round-1/frames/finish.jpg), [free run](design-rounds/round-1/frames/free-run.jpg), [paused](design-rounds/round-1/frames/paused.jpg), [speed](design-rounds/round-1/frames/speed.jpg), [more](design-rounds/round-1/frames/more.jpg), [field](design-rounds/round-1/frames/field.jpg), [cameras](design-rounds/round-1/frames/cameras.jpg), [source](design-rounds/round-1/frames/source.jpg), [band lost](design-rounds/round-1/frames/band-lost.jpg), [shot side](design-rounds/round-1/frames/shot-side.jpg), [shot front](design-rounds/round-1/frames/shot-front.jpg), [shot duel](design-rounds/round-1/frames/shot-duel.jpg), [shot ground](design-rounds/round-1/frames/shot-ground.jpg), [shot sky](design-rounds/round-1/frames/shot-sky.jpg), [race tv](design-rounds/round-1/frames/race-tv.jpg), [final stretch tv](design-rounds/round-1/frames/final-stretch-tv.jpg), [finish tv](design-rounds/round-1/frames/finish-tv.jpg), [tablet upright race](design-rounds/round-1/frames/tablet-upright-race.jpg), [countdown night](design-rounds/round-1/frames/countdown-night.jpg), [race night](design-rounds/round-1/frames/race-night.jpg), [finish night](design-rounds/round-1/frames/finish-night.jpg), [phone countdown](design-rounds/round-1/frames/phone-countdown.jpg), [phone race](design-rounds/round-1/frames/phone-race.jpg), [phone race night](design-rounds/round-1/frames/phone-race-night.jpg), [phone more](design-rounds/round-1/frames/phone-more.jpg), [phone finish](design-rounds/round-1/frames/phone-finish.jpg), [phone sideways race](design-rounds/round-1/frames/phone-sideways-race.jpg), [phone sideways more](design-rounds/round-1/frames/phone-sideways-more.jpg), [phone sideways band lost](design-rounds/round-1/frames/phone-sideways-band-lost.jpg), [phone speed](design-rounds/round-1/frames/phone-speed.jpg), [phone speed night](design-rounds/round-1/frames/phone-speed-night.jpg), [phone more night](design-rounds/round-1/frames/phone-more-night.jpg), [phone ghost](design-rounds/round-1/frames/phone-ghost.jpg), [race ghost night](design-rounds/round-1/frames/race-ghost-night.jpg), [tablet upright more](design-rounds/round-1/frames/tablet-upright-more.jpg), [phone sideways finish](design-rounds/round-1/frames/phone-sideways-finish.jpg), [phone sideways ghost](design-rounds/round-1/frames/phone-sideways-ghost.jpg), [phone sideways cameras](design-rounds/round-1/frames/phone-sideways-cameras.jpg), [race ghost more](design-rounds/round-1/frames/race-ghost-more.jpg), [race ghost more tv](design-rounds/round-1/frames/race-ghost-more-tv.jpg), [race ghost video](design-rounds/round-1/frames/race-ghost-video.jpg), [phone ghost more night](design-rounds/round-1/frames/phone-ghost-more-night.jpg), [phone ghost sky](design-rounds/round-1/frames/phone-ghost-sky.jpg), [tablet upright ghost more](design-rounds/round-1/frames/tablet-upright-ghost-more.jpg), [tablet upright final stretch](design-rounds/round-1/frames/tablet-upright-final-stretch.jpg), [phone final stretch](design-rounds/round-1/frames/phone-final-stretch.jpg), [phone sideways final stretch](design-rounds/round-1/frames/phone-sideways-final-stretch.jpg), [phone video band lost](design-rounds/round-1/frames/phone-video-band-lost.jpg) |
-| [Results](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=cN2b31JdiKyxxJVpfuqDdY) | 15 | [results](design-rounds/round-1/frames/results.jpg), [phone results](design-rounds/round-1/frames/phone-results.jpg), [phone results night](design-rounds/round-1/frames/phone-results-night.jpg) |
-| [Progress](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=hFX5MegMwu1PeLxjzqvmXA) | 9 | [progress](design-rounds/round-1/frames/progress.jpg), [progress night](design-rounds/round-1/frames/progress-night.jpg) |
-| [Runs and bests](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kHzCFpt2nKv9gMTNx93NkS) | 9 | [runs](design-rounds/round-1/frames/runs.jpg) |
-| [Weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=f4kkkFZC3SbXRPj6Z6ZCri) | 16 | [weight](design-rounds/round-1/frames/weight.jpg), [phone weight](design-rounds/round-1/frames/phone-weight.jpg) |
-| [Music](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=htPu7G6QSxfivCccZZZtUX) | 21 | [music](design-rounds/round-1/frames/music.jpg) |
-| [Band](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=e2WeaCVWFPefr4vp8DSv6A) | 23 | [band](design-rounds/round-1/frames/band.jpg) |
-| [Settings](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=h8uvCkFBQFftqWDL2yRwWJ) | 26 | [settings](design-rounds/round-1/frames/settings.jpg) |
-| [Safety and help](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=dSKDR71Z9vaNKMsLnfjzSy) | 8 | In Magic Patterns |
-| [Privacy](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=actWWL5wQypEyAH4wzUxdb) | 1 | In Magic Patterns |
-| [Problems](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=pC3YHLpPcRadmCMfhX7rV5) | 6 | In Magic Patterns |
+Its source files in Magic Patterns are in `shared/approved/`. To see one state, open its screen and choose the state and theme in its controls.
 
-Round 1 adds `countdown-8` and `countdown-ghost` in Run, and `change`, `change-new`, `change-ghost` and `change-free` in Home.
-In Run, a plus joins the race, the camera that is held and what is open: `ghost+held-sky+more`. 27 such states are drawn. Home's `no-speed` is gone, because every start carries its speed. Brand files: [logo](design-rounds/round-1/brand/logo.svg),
-[small logo](design-rounds/round-1/brand/logo-small.svg), [wordmark](design-rounds/round-1/brand/wordmark.svg),
-[app icon](design-rounds/round-1/brand/app-icon.svg). [Assets and sources](design-rounds/round-1/README.md).
-
-Four requirements would change if this design is built. They are
-[listed for approval](design-rounds/round-01.md#requirements-this-design-would-change).
-
-### An earlier study: new runners
-
-Before Straight In, a study put new runners into round 0's layout and changed nothing else. Straight In replaced it. It has no score
-and no pictures here. It stays unchanged in Magic Patterns: do not build from it.
-
-| Frame | Kind | Contents |
-| --- | --- | --- |
-| [Round 1 · New runners](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qod5vGrQ5uCrGRYg3Wu8pc) | Page | 10 frames of the racing screens |
-| [Telo Run App · Round 1](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=wKPJUMqGTif2HxqSFpH5rF) | Design | Home, Race setup, Run and Results |
-
-**The rest of this page describes round 0.** Its states and its audit against the brief still hold for the screens that
-round 1 did not rethink.
-
-## Round 0 is the baseline
-
-**Do not change these frames or their files in `shared/round-0/`.** Those files are a frozen copy that only round 0
-uses. The files at the top of `shared/` belong to later rounds. Each later round works on its own copy of the frames, so
-every round can be compared with this one.
-
-| Frame | Kind | Contents |
-| --- | --- | --- |
-| [Round 0 · Baseline](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kxYf62tCnztoeJCZ9FkiQ5) | Page | Both designs, one frame for each screen |
-| [Telo Run App · Round 0](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jdJDUpfuFgetuHC17GgYEi) | Design | The clickable app: 13 screens, 204 states, day and night |
-| [Brand and System · Round 0](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d4gtxRZaNUptATr2NL82bB) | Design | Logo, wordmark and design system |
-| [States: home, setup, results](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=d55LuQwizkQCrZwfcCAos4) | Page | 42 states side by side |
-| [States: during a run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=w2dRx9EUG99DguH5gauvbB) | Page | 43 states side by side, with the director's shots together |
-| [States: progress, runs, weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mkjg2kSsAugyGicq2bVrzr) | Page | 34 states side by side |
-| [States: music and band](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=wqVz5btLDZBmGULkzz88Fg) | Page | 44 states side by side |
-| [States: settings, help, problems](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=iokp6m4iFfkVairVcjbkdt) | Page | 41 states side by side |
-| [Phones, TV and night](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=sh3gMRQDF3ox138RdBevRR) | Page | 51 frames at other sizes and in night colours |
-| [Project Brief](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jyXkBsBhJ4QhAB9wYsWnrH) | Document | Copy of [project-brief.md](project-brief.md) |
-
-To review one state, open its screen and choose the state in its controls.
-[Every state](design-rounds/round-0/states.md) lists all 204 with a link and what each one shows.
-
-The repository's brief is the source of truth. When it changes, update the copy in Magic Patterns.
-
-The file started from the workspace's default environment, `QuinntyneBrown/giddy`, which belongs to
-another product. Do not treat that product's styling as Telo Run's.
-
-## The idea
-
-**One line to cross.** A finish tape, a horizon and the path ahead are all one horizontal line. It crosses the logo,
-joins two letters of the wordmark, starts the countdown, breaks at the finish and waits, empty, on pages without data.
-
-**One thing at a time.** Each screen opens with one idea and one main action. Everything else is one tap deeper. A race
-shows five numbers: your place, pace, distance left, heart rate and the gap to the next runner.
-
-**Pink is you**: your shirt, your line and your next move.
-
-## Screens
+### Screens
 
 | Screen | Shows | States | Pictures |
 | --- | --- | --: | --- |
-| [Home](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kdTvAVEX3FFB66D3B4JWV6) | One press to run | [16](design-rounds/round-0/states.md#home) | [Returning](design-rounds/round-0/frames/home.jpg), [first visit](design-rounds/round-0/frames/home-first-visit.jpg), [phone](design-rounds/round-0/frames/phone-home.jpg) |
-| [Race setup](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awEwRNUkv7w7LKVUsU9zmz) | The race in two lines, and Start; distance, speed and runners one tap deeper | [11](design-rounds/round-0/states.md#race-setup) | [Setup](design-rounds/round-0/frames/race-setup.jpg), [distance](design-rounds/round-0/frames/setup-distance.jpg), [runners](design-rounds/round-0/frames/setup-runners.jpg), [phone](design-rounds/round-0/frames/phone-setup.jpg) |
-| [Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=aJVyqww4UTfLXc698zB3BN) | The race or free run, its camera shots, and every panel over it | [43](design-rounds/round-0/states.md#run) | [Race](design-rounds/round-0/frames/race.jpg), [countdown](design-rounds/round-0/frames/countdown.jpg), [ghost](design-rounds/round-0/frames/race-ghost.jpg), [final stretch](design-rounds/round-0/frames/final-stretch.jpg), [finish](design-rounds/round-0/frames/finish.jpg), [free run](design-rounds/round-0/frames/free-run.jpg), [TV](design-rounds/round-0/frames/race-tv.jpg), [upright tablet](design-rounds/round-0/frames/tablet-upright-race.jpg), [phone](design-rounds/round-0/frames/phone-race.jpg), [phone sideways](design-rounds/round-0/frames/phone-sideways-race.jpg). Shots: [side](design-rounds/round-0/frames/shot-side.jpg), [front](design-rounds/round-0/frames/shot-front.jpg), [duel](design-rounds/round-0/frames/shot-duel.jpg), [ground](design-rounds/round-0/frames/shot-ground.jpg), [sky](design-rounds/round-0/frames/shot-sky.jpg), [camera choice](design-rounds/round-0/frames/cameras.jpg). [Where a number comes from](design-rounds/round-0/frames/source.jpg) |
-| [Results](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nkunwuGNhiNzYDi9vcATwL) | Place and one next step; splits and the field one tap deeper | [15](design-rounds/round-0/states.md#results) | [Tablet](design-rounds/round-0/frames/results.jpg), [phone](design-rounds/round-0/frames/phone-results.jpg) |
-| [Progress](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=t1HLLLJiV5wTWo93ZU44L7) | Your pace; totals and weight one tap deeper | [9](design-rounds/round-0/states.md#progress) | [Day](design-rounds/round-0/frames/progress.jpg), [night](design-rounds/round-0/frames/progress-night.jpg), [phone](design-rounds/round-0/frames/phone-progress.jpg) |
-| [Runs and bests](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g2uHJ1YUwgEWn9dPP74YkM) | The newest runs; older runs, bests and races one tap deeper | [9](design-rounds/round-0/states.md#runs-and-bests) | [Runs](design-rounds/round-0/frames/runs.jpg) |
-| [Weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=uuFo7AxoK5Ntp4YpYh2Pmp) | The weight lost and its line; history and goal one tap deeper | [16](design-rounds/round-0/states.md#weight) | [Weight](design-rounds/round-0/frames/weight.jpg) |
-| [Music](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qpdLXQiBooe3JNsfDCtASq) | What is playing; the playlist and how it plays one tap deeper | [21](design-rounds/round-0/states.md#music) | [Music](design-rounds/round-0/frames/music.jpg) |
-| [Band](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=xzwQQiX9odAyWRBbMx6EpL) | Connecting, heart rate, the simulated band | [23](design-rounds/round-0/states.md#band) | [Connected](design-rounds/round-0/frames/band.jpg) |
-| [Settings](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=tgTqx3pudnMAzZ556kHQ8j) | Three choices: You, The app, Your data | [26](design-rounds/round-0/states.md#settings) | [Settings](design-rounds/round-0/frames/settings.jpg) |
-| [Safety and help](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=gfDqubgiHPDiMQyQK1aR72) | Safety, shortcuts, calories, problem log | [8](design-rounds/round-0/states.md#safety-and-help) | [Safety](design-rounds/round-0/frames/safety.jpg) |
-| [Privacy](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g3vXWD5EeNmWw2eQ7RW19r) | What is kept and who receives what | [1](design-rounds/round-0/states.md#privacy) | [With settings](design-rounds/round-0/states/settings-help-problems.jpg) |
-| [Problems](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=adykHokLYw6BVkLiFnNPMB) | Missing page, crash, second tab, old app, first load | [6](design-rounds/round-0/states.md#problems) | [With settings](design-rounds/round-0/states/settings-help-problems.jpg) |
+| [Home](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=awexVqy5GMCo3JFbMy7Efq) | One press to run | [19](design-rounds/approved/states.md#home) | [home](design-rounds/approved/frames/home.jpg), [home first visit](design-rounds/approved/frames/home-first-visit.jpg), [home change](design-rounds/approved/frames/home-change.jpg), [home height weight](design-rounds/approved/frames/home-height-weight.jpg), [home night](design-rounds/approved/frames/home-night.jpg), [phone home](design-rounds/approved/frames/phone-home.jpg), [phone home first visit](design-rounds/approved/frames/phone-home-first-visit.jpg), [phone home change](design-rounds/approved/frames/phone-home-change.jpg), [tv home](design-rounds/approved/frames/tv-home.jpg) |
+| [Race setup](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=fV3vcA67ih8rF6kn86mE2G) | Distance, speed and runners, one press deeper | [13](design-rounds/approved/states.md#race-setup) | [race setup](design-rounds/approved/frames/race-setup.jpg) |
+| [Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jy9bJoMsZ3JBW5Dx6aNDAC) | The countdown, the race, every panel and message, the finish | [98](design-rounds/approved/states.md#run) | [countdown](design-rounds/approved/frames/countdown.jpg), [race](design-rounds/approved/frames/race.jpg), [race night](design-rounds/approved/frames/race-night.jpg), [leading](design-rounds/approved/frames/leading.jpg), [ghost](design-rounds/approved/frames/ghost.jpg), [split](design-rounds/approved/frames/split.jpg), [field](design-rounds/approved/frames/field.jpg), [speed](design-rounds/approved/frames/speed.jpg), [more](design-rounds/approved/frames/more.jpg), [views](design-rounds/approved/frames/views.jpg), [miles](design-rounds/approved/frames/miles.jpg), [video](design-rounds/approved/frames/video.jpg), [band lost](design-rounds/approved/frames/band-lost.jpg), [paused](design-rounds/approved/frames/paused.jpg), [free](design-rounds/approved/frames/free.jpg), [final stretch](design-rounds/approved/frames/final-stretch.jpg), [finish](design-rounds/approved/frames/finish.jpg), [finish first](design-rounds/approved/frames/finish-first.jpg), [phone countdown](design-rounds/approved/frames/phone-countdown.jpg), [phone race](design-rounds/approved/frames/phone-race.jpg), [phone race night](design-rounds/approved/frames/phone-race-night.jpg), [phone speed](design-rounds/approved/frames/phone-speed.jpg), [phone more](design-rounds/approved/frames/phone-more.jpg), [phone more night](design-rounds/approved/frames/phone-more-night.jpg), [phone ghost video](design-rounds/approved/frames/phone-ghost-video.jpg), [phone finish](design-rounds/approved/frames/phone-finish.jpg), [phone sideways race](design-rounds/approved/frames/phone-sideways-race.jpg), [phone sideways finish](design-rounds/approved/frames/phone-sideways-finish.jpg), [tablet upright race](design-rounds/approved/frames/tablet-upright-race.jpg), [tablet upright more](design-rounds/approved/frames/tablet-upright-more.jpg), [tv race](design-rounds/approved/frames/tv-race.jpg), [tv final stretch night](design-rounds/approved/frames/tv-final-stretch-night.jpg), [tv finish](design-rounds/approved/frames/tv-finish.jpg) |
+| [Results](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=gFdR99qXrcgbWNhTFy5AU4) | The details after the finish, and a past run | [19](design-rounds/approved/states.md#results) | [results](design-rounds/approved/frames/results.jpg), [results details](design-rounds/approved/frames/results-details.jpg), [phone results](design-rounds/approved/frames/phone-results.jpg) |
+| [Progress](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jUtQj3yJuT1BoQ6L34Ucq4) | Pace over time | [9](design-rounds/approved/states.md#progress) | [progress](design-rounds/approved/frames/progress.jpg), [progress night](design-rounds/approved/frames/progress-night.jpg) |
+| [Runs and bests](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kX8UpN9BDKNEi9dfqXkCKk) | Past runs and personal bests | [9](design-rounds/approved/states.md#runs-and-bests) | [runs](design-rounds/approved/frames/runs.jpg) |
+| [Weight](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ngK55WaiPZKuJ9A76JfXwV) | Weight over time, history and goal | [16](design-rounds/approved/states.md#weight) | [weight](design-rounds/approved/frames/weight.jpg), [phone weight](design-rounds/approved/frames/phone-weight.jpg) |
+| [Music](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=eThTV8er89LuiqsUngqY5a) | The playlist and how it plays | [21](design-rounds/approved/states.md#music) | [music](design-rounds/approved/frames/music.jpg) |
+| [Band](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=mW42fmenishUQMyLNoDP2E) | Connecting, heart rate and the simulated band | [23](design-rounds/approved/states.md#band) | [band](design-rounds/approved/frames/band.jpg) |
+| [Settings](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jmzudsRbvSieVEUHdKkZsY) | You, your runner, the app, your data | [27](design-rounds/approved/states.md#settings) | [settings](design-rounds/approved/frames/settings.jpg), [phone settings night](design-rounds/approved/frames/phone-settings-night.jpg) |
+| [Safety and help](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=nBDrgeriUW6H3P4PYLPagg) | Safety, shortcuts, calories, credits, problem log | [9](design-rounds/approved/states.md#safety-and-help) | [safety](design-rounds/approved/frames/safety.jpg) |
+| [Privacy](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=vuYmdrHWbRphZD6AoTArLW) | What is kept and who receives what | [1](design-rounds/approved/states.md#privacy) | In Magic Patterns |
+| [Problems](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kqU3TbhXLexdrKyWRHzL12) | Missing page, crash, second tab, old app, first load | [6](design-rounds/approved/states.md#problems) | [opening](design-rounds/approved/frames/opening.jpg) |
 
-## Brand and design system
+[Every state](design-rounds/approved/states.md) lists all 270 by name. In Run, a plus joins the race, the camera that is held and what is
+open: `ghost+held-sky+more`. `miles` joins any of them in the same way.
 
-| Asset | Where |
+### Brand
+
+| Asset | Files |
 | --- | --- |
-| [Logo and wordmark sheet](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=fKGMZLqSn7EVQSLFeKHhHz) | [Picture](design-rounds/round-0/frames/logo-and-wordmark.jpg) |
-| Logo | [Colour](design-rounds/round-0/brand/logo.svg), [on dark](design-rounds/round-0/brand/logo-on-dark.svg), [one colour](design-rounds/round-0/brand/logo-one-colour.svg), [app icon](design-rounds/round-0/brand/app-icon.svg) |
-| Wordmark | [Colour](design-rounds/round-0/brand/wordmark.svg), [on dark](design-rounds/round-0/brand/wordmark-on-dark.svg), [one colour](design-rounds/round-0/brand/wordmark-one-colour.svg) |
-| [Design system](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=g3qRmu9HJdPiJi4cEnz7pT): colour, type, controls, messages, dialogs, one tap deeper, the next runner | Pictures: [day](design-rounds/round-0/frames/design-system.jpg), [night](design-rounds/round-0/frames/design-system-night.jpg) |
-| Scenery: an invented stand-in for the course | [Art and its source](design-rounds/round-0/README.md) |
+| Logo: two leaning Ts, you in pink a step ahead of your last run | [On light](design-rounds/approved/brand/logo.svg), [on dark](design-rounds/approved/brand/logo-on-dark.svg), [one colour](design-rounds/approved/brand/logo-one-colour.svg) |
+| Small logo, its own drawing for 20 pixels and below | [On light](design-rounds/approved/brand/logo-small.svg), [on dark](design-rounds/approved/brand/logo-small-on-dark.svg) |
+| App icon | [app-icon.svg](design-rounds/approved/brand/app-icon.svg) |
+| Wordmark | [On light](design-rounds/approved/brand/wordmark.svg), [on dark](design-rounds/approved/brand/wordmark-on-dark.svg) |
+| Logo and wordmark together | [On light](design-rounds/approved/brand/logo-and-wordmark.svg), [on dark](design-rounds/approved/brand/logo-and-wordmark-on-dark.svg), [one colour](design-rounds/approved/brand/logo-and-wordmark-one-colour.svg) |
+| Design system | [By day](design-rounds/approved/frames/design-system.jpg), [by night](design-rounds/approved/frames/design-system-night.jpg) |
+
+Sources and licences are in the [approved folder](design-rounds/approved/README.md).
+
+## What was chosen, and why
+
+| Part | From | Why |
+| --- | --- | --- |
+| Layout, journey, five-place menu, Race setup, one lap as a distance | Round 1 | The best complete version. The owner approved its [four changes](design-rounds/round-01.md#requirements-this-design-would-change) |
+| Course and runner pictures | Round 1 | They are closest to the [approved runners](design-rounds/runner-and-cameras/README.md) |
+| The pink block for 3, 2, 1, your place and your result | Round 2 | Your place leads, instead of five equal figures |
+| Stronger pink, larger chart text, every figure in sight on upright screens | Round 2 | Each repairs a known fault |
+| Wordmark | Round 2 | It won round 2's blind comparison, 7 to 4. The last reviewer liked it less: see below |
+| Logo | Redrawn from "Your ghost", a direction explored in round 2 | See below |
+
+**Round 2's runner logo was not used, although it won round 2's own comparison.** A fresh reviewer, who did not know which logo was
+which, called it a "severe conflict" with the logo of Runna, another running app, and gave it 3 of 10. They gave the two Ts 6.5 and round 1's
+logo 5.5. Its files stay in [round-2/brand](design-rounds/round-2/brand/). This was one person's opinion, not a trademark search.
+The two Ts have a weakness too: a pink T can recall T-Mobile, and at 16 pixels the mark can read as "1T".
+
+Round 2's short film was not used. The approved pictures are still, so that the app can be compared with them exactly
+([L2-114](specs/L2.md#l2-114-visual-parity-with-the-design)).
+
+### Suggestions the owner has not approved
+
+Round 2 proposed these. They are **not** in the approved version and must not be built without the owner's approval:
+
+- Remove the Race setup page and keep its choices under Change on Home.
+- Three places in the menu instead of five.
+- Make one lap part of 5 km, not a distance of its own.
+
+## The owner's direction
+
+**31 December 2026:** simple, pure white, no beige, no filler, no needless captions, and a far more realistic runner, on a course with
+climbs, descents, mountains and changing views. **1 January 2027:** the design phase is over, and the app must match the design pixel for
+pixel. Read "Look", "The runner", "The cameras", "Variety, hills and mountains" and "The app is the design" in the
+[brief](project-brief.md).
+
+The runner and the camera shots to reach or beat are in [runner and cameras](design-rounds/runner-and-cameras/README.md), and on the page
+"Runner and Cameras" in Magic Patterns. The course and runner pictures in the screens are stand-ins for the live ones, which replace them as
+[L2-114](specs/L2.md#l2-114-visual-parity-with-the-design) describes.
+
+## The changes approved on 1 January 2027
+
+| Requirement | In the design |
+| --- | --- |
+| [L2-001](specs/L2.md#l2-001-first-run-to-results-to-ghost): the first run starts with one press | Home `new`: Walk 5, Jog 8 and Run 10 each start the race |
+| [L2-001](specs/L2.md#l2-001-first-run-to-results-to-ghost) and [L2-074](specs/L2.md): height and weight are asked for after it | Results `first-run`, `first-run-body`, `first-run-saved`; Home `returning-no-profile` |
+| [L2-041](specs/L2.md): racing a past run goes straight to the countdown | "Race this run" in Run `finish` and Results `race` opens Run `countdown-ghost` |
+| [L2-046](specs/L2.md#l2-046-race-start): a moving start | Run `countdown`, `countdown-8`, `countdown-ghost`: everyone is already running |
+| [L2-047](specs/L2.md#l2-047-race-finish): the finish is the result | Run `finish`, `finish-first`, with Details one press away |
 
 ## Coverage of states
 
-"n/a" means the state cannot happen there. Names are the states in [Every state](design-rounds/round-0/states.md).
+"n/a" means the state cannot happen there. Every state is drawn by day and night and adapts to every size.
 
-| Screen | Empty | Loading | Error or failure | Success | Focus, phone, night |
-| --- | --- | --- | --- | --- | --- |
-| Home | `new` | `loading` | `course-error`, `storage-blocked`, `height-weight-error`, `no-speed` | `profile-saved` | Checked |
-| Race setup | `no-ghosts` | `loading` | `ghost-damaged`, `own-distance-error`, `no-speed` | Starts the countdown | Checked |
-| Run | `no-band` | `countdown`, `resuming` | `band-lost`, `course-failed`, `saves-failing`, `music-offline`, `recovered` | `finish`, `band-back` | Checked; always dark |
-| Results | `no-weight` | `loading` | `error`, `not-saved`, `match-console-error` | `race`, `corrected` | Checked |
-| Progress | `empty`, `one-run` | `loading` | `error` | `default` | Checked |
-| Runs and bests | `empty` | `loading` | `error`, `set-aside` | `deleted` with Undo | Checked |
-| Weight | `empty`, `one-weight` | `loading` | `error`, `add-range`, `add-future`, `goal-range` | `added`, `deleted` with Undo | Checked |
-| Music | `empty`, `first-time` | `loading` | `error`, `offline`, `unavailable`, `all-failed`, `bad-link` | `added`, `removed` with Undo | Checked |
-| Band | `not-connected` | `loading`, `connecting` | `failed`, `silent`, `reconnecting`, `no-bluetooth`, `not-secure` | `connected` | Checked |
-| Settings | n/a | `loading`, `saving`, `importing`, `deleting` | `error`, `import-failed`, `delete-failed`, `update-failed` | `exported`, `imported` | Checked |
-| Safety and help | `log-empty` | `loading` | `error` | `log-copied` | Checked |
-| Privacy | n/a | n/a: part of the app | n/a | n/a | Checked |
-| Problems | n/a | `opening` | All the others | n/a | Checked |
+| Screen | Empty or first | Loading | Error or failure | Success |
+| --- | --- | --- | --- | --- |
+| Home | `new` | `loading` | `course-error`, `storage-blocked`, `height-weight-error`, `offline` | `profile-saved` |
+| Race setup | `first-time`, `no-ghosts` | `loading` | `ghost-damaged`, `own-distance-error`, `no-speed` | Starts the countdown |
+| Run | `no-band`, `first-8` | `countdown`, `resuming` | `band-lost`, `course-failed`, `saves-failing`, `music-offline`, `recovered`, `slept` | `finish`, `band-back` |
+| Results | `first-run`, `no-weight` | `loading` | `error`, `not-saved`, `match-console-error` | `race`, `first-run-saved`, `corrected` |
+| Progress | `empty`, `one-run` | `loading` | `error` | `default` |
+| Runs and bests | `empty` | `loading` | `error`, `set-aside` | `deleted` with Undo |
+| Weight | `empty`, `one-weight` | `loading` | `error`, `add-range`, `add-future`, `goal-range` | `added`, `deleted` with Undo |
+| Music | `empty`, `first-time` | `loading` | `error`, `offline`, `unavailable`, `all-failed`, `bad-link` | `added`, `removed` with Undo |
+| Band | `not-connected` | `loading`, `connecting` | `failed`, `silent`, `reconnecting`, `no-bluetooth`, `not-secure` | `connected` |
+| Settings | n/a | `loading`, `saving`, `importing`, `deleting` | `error`, `import-failed`, `delete-failed`, `update-failed` | `exported`, `imported` |
+| Safety and help | `log-empty` | `loading` | `error` | `log-copied` |
+| Privacy | n/a | n/a: part of the app | n/a | n/a |
+| Problems | n/a | `opening` | All the others | n/a |
 
 ## Audit against the brief
 
 | Flow in the [brief](project-brief.md) | Designed in | Result |
 | --- | --- | --- |
-| A new runner starts within a minute | Home `new` → Run `countdown` | Met in the design: one entry, one press, one screen. Time and download size need the real app |
+| A new runner starts within a minute | Home `new` → Run `countdown` | Met in the design: one press. Time and download size need the real app |
 | Come back and run again | Home `returning` | Met: one press |
-| Set the speed shown on the console at running pace | Run, speed buttons and `speed` panel | Met: a small step in one press, any whole speed in two |
-| The app never implies it controls the belt | Home, setup, countdown, pause, end, finish, help | Met: every start and stop names the console |
-| See place, gap and the field without clutter | Run `race`, `field` | Met: five numbers, and the speed on its own control. The whole field is one press away |
-| A start, countdown, tension and finish | `countdown`, `passed`, `rival`, `final-stretch`, `finish` | Partly met, as still frames. In the final stretch the picture is drawn from the numbers: Mateo 2.8 m ahead, the arch 150 m away. Movement and sound are only described |
-| Race simulated runners, past runs or both | Setup `default`, `ghost-chosen`; Run `ghost` | Met |
-| Simple, white, no filler ([L2-112](specs/L2.md#l2-112-simple-white-and-free-of-filler)) | Every screen | Met for the main action on a white ground. Race setup, Runs and Music open with one main thing and two other choices, Settings with its three sections. Pausing, speed and music stay one press away in a run |
-| One breathtaking real place | All run frames | **Open.** The place is an invented stand-in until [U-03](specs/uncertain-requirements.md#u-03-which-place-the-course-is) is settled |
-| Climbs, descents, mountains and variety ([L2-113](specs/L2.md#l2-113-variety-along-the-run)) | All run frames | **Open.** Every frame shows the same gentle path. Mountains are only on the horizon |
-| A realistic runner with epic shadows ([L2-060](specs/L2.md#l2-060-runner-figures)) | All run frames | Partly met. One continuous human body, real kit and a whole-figure shadow, as still pictures. Cloth, hair and faces are not yet good enough, and nothing moves |
-| Cameras that are fun to watch ([L2-059](specs/L2.md#l2-059-cinematic-camera)) | Run `race`, `passed`, `shot-front`, `rival`, `shot-ground`, `shot-sky`, `final-stretch`, `views`, `held-side` | Partly met, as still frames. The race picks Chase, Side, Front, Duel, Ground, Sky or Finish, and the runner can hold one of eight views. Holding one takes two presses: open Camera, then choose. Cuts, glides and blur in motion need the real app. See [runner and cameras](design-rounds/runner-and-cameras/README.md) |
-| Live speed, pace, distance, calories, heart rate, each with its source | Run `free`, `race`, `more`, `source-heart`, `source-pace`, `source-calories` | Met in the design. "Simulated", "estimated", "signal lost" and "not connected" show at every size. Press any number in a run to read its source ([L2-027](specs/L2.md#l2-027-the-source-of-every-metric).5). Screen readers read every source out |
-| Runs without a band | Run `no-band`, Band | Met |
-| Connect the band, and explain when it cannot | Band, 23 states | Met in the design; only the owner can check the real band |
-| Simulated values never look measured | Everywhere they show | Met: the word "simulated" beside each |
-| YouTube in one or two presses | Run music buttons, `music` panel, Music | Met. Hidden-picture audio depends on [U-01](specs/uncertain-requirements.md#u-01-youtube-audio-with-the-picture-hidden) |
-| Height, weight, goal and trend, kindly | Home `height-weight`, Weight, Progress | Met: no advice, no blame, and weight can be hidden |
+| Set the speed shown on the console at running pace | Run, speed buttons and `speed` | Met: a small step in one press, any whole speed in two |
+| The app never implies that it controls the belt | Home, Race setup, Run `countdown`, `speed`, `paused`, `finish`, Safety | Met: they name the console. The safety texts say that the safety key and the console always win |
+| See place, gap and the field without clutter | Run `race`, `field` | Met: your place leads, then gap, pace, distance left and heart rate |
+| A start, tension and a finish | Run `countdown`, `passed`, `overtaken`, `final-stretch`, `finish` | Partly met: still pictures. Movement and sound are only described |
+| Race simulated runners, past runs or both | Home `change`, Race setup `ghost-chosen`, Run `ghost` | Met. The finish of a ghost race has no picture of its own |
+| Simple, white, no filler ([L2-112](specs/L2.md#l2-112-simple-white-and-free-of-filler)) | Every screen | Met |
+| One breathtaking real place | Every picture of the course | **Open.** The place is invented until [U-03](specs/uncertain-requirements.md#u-03-which-place-the-course-is) is settled |
+| Climbs, descents and variety ([L2-113](specs/L2.md#l2-113-variety-along-the-run)) | Every picture of the course | **Open.** Every picture shows one short stretch |
+| A realistic runner with epic shadows ([L2-060](specs/L2.md#l2-060-runner-figures)) | Every picture of the course | Partly met, as still pictures |
+| Cameras that are fun to watch ([L2-059](specs/L2.md#l2-059-cinematic-camera)) | Run `views`, `shot-…` and `held-…` | Partly met, as still pictures |
+| Live figures, each with its source | Run `race`, `free`, `more`, `source-…`, `miles` | Met |
+| Runs without a band, and explains when it cannot connect | Run `no-band`, Band | Met in the design. Only the owner can check the real band |
+| Simulated values never look measured | Wherever they show | Met: "simulated" or "estimated" beside each |
+| YouTube in one or two presses | Run `music`, `video`, Music | Met. Audio with the picture hidden depends on [U-01](specs/uncertain-requirements.md#u-01-youtube-audio-with-the-picture-hidden) |
+| Height, weight, goal and trend, kindly | Results `first-run`, Weight, Progress, Settings `you` | Met |
 | Performance over time | Progress, Runs and bests | Met |
 | Keep, export, import and delete data on the device | Settings | Met |
-| Offline after the first load | Home `offline`, Settings, Music `offline` | Met |
-| Phone, tablet, laptop and TV | Phones, TV and night | Met in the design. Everything fits from 320 to 1920 pixels wide. TVs, laptops and sideways phones have their own wide pictures, with you, Mateo and the horizon. Nobody has tried it on a real TV |
-| Touch and keyboard, WCAG 2.2 AA, reduced motion | Every state | Automated and keyboard checks passed. Screen readers and real people are untested |
+| Offline after the first load | Home `offline`, Settings, Music `offline` | Met in the design |
+| Phone, tablet, laptop and TV | Every state | Met from 320 to 1920 pixels wide. Nobody has tried it on a real TV |
+| Touch and keyboard, WCAG 2.2 AA, reduced motion | Every state | Automated and keyboard checks pass. No screen reader or real person has tried it |
 
-Two choices made where the brief leaves room:
+## How it was checked
 
-- One Camera button opens the list of views. A pin on the button shows that one is held.
-- With reduced motion, the camera stays in Chase until the runner picks another view. Only the final stretch changes it.
-
-## How the designs were checked
-
-On 31 December 2026, with Playwright and axe-core on the built designs:
+With Playwright and axe-core on the built design, on 1 January 2027. After the last change, which added miles to Run, every state of Run and the
+behaviour checks ran again on the final build. The other screens did not change after their run:
 
 | Check | Result |
 | --- | --- |
-| axe, WCAG 2.2 A and AA plus best practice, 204 states at 1194 × 834 day and night, 390 × 844 and 320 × 640 | No violations |
-| Page overflow, text off screen and control size, 204 states at eight sizes from 320 to 1920 wide | None wrong. Two long links are cut inside their own field at 320 and 667, as text fields do |
-| The words "simulated", "estimated", "signal lost" and "not connected", at nine sizes including 667 × 375 | Visible in all 63 |
-| Run numbers and controls that touch each other, ten states at nine sizes | None. This check was added after looking at the pages found an overlap on upright tablets |
-| Run controls: 64 × 64 on tablets, 56 × 56 on phones | All meet it |
-| Digit height in a race at 1194 × 834 | Place 10.6%, pace, distance left and heart rate 8.4%, gap 8.0%, speed control 3.3% |
-| Keyboard, 204 states: visible focus, and 35 dialogs that take, hold and release focus | Pass |
-| Pressing each run number, closing with Escape, at three sizes | The source shows, and focus returns to the number |
-| Reduced motion, 204 states | Nothing moves |
-| Chart colours, day and night, for colour blindness and contrast | Pass |
-| Every state page, looked at | Six pages, 255 frames. Found and fixed: a wrong speed in Race setup, pages cut off before the part that matters, and an overlap on upright tablets |
+| axe, WCAG 2.2 A and AA: all 270 states at nine sizes, 2,430 views: 320 × 640, 375 × 667, 992 × 744, 768 × 1024 and 1194 × 834 by day; 390 × 844, 576 × 900, 667 × 375 and 1920 × 1080 at night | No violations |
+| Page errors, and pages that scroll sideways, in the same views | None |
+| Size and spacing of controls during a run, in the same views: 64 × 64 pixels, or 56 × 56 on phones, 8 apart | Pass, apart from the cases under [known faults](#known-faults) |
+| 98 behaviour checks: presses, panels, focus that returns, Escape, dialogs, music, and eight states that stay still for 1.8 seconds | Pass |
+| TypeScript and builds of every approved frame in Magic Patterns | Pass |
 
-The state pages were looked at as [pictures](design-rounds/round-0/states/) drawn from the same build, with each frame at
-the place and size it has in Magic Patterns (the positions were compared and match). They were not viewed inside the
-Magic Patterns editor, which needs a person to sign in.
+Two independent reviewers compared the logos and the versions without knowing which was which. The
+[scoreboard](design-rounds/scoreboard.md#the-approved-version) has the scores, the measured gains and the remaining weaknesses.
 
-The checks ran on a design. The app must pass them again. The independent review and the known faults are on the [scoreboard](design-rounds/scoreboard.md).
+**Not done:** a screen reader, a real runner at a metre, a real TV and the real band. The app must pass every check again.
+
+## Known faults
+
+None contradicts a requirement that the checks above cover. The list is for whoever builds the screens:
+
+- On narrow screens the camera strip scrolls under its Close button, and the figures in More scroll inside their panel.
+- While a video plays on a phone, a message with a button covers the gap until it is answered.
+- At 992 × 744, an open panel narrows the video to 377 × 270 pixels. That is above YouTube's minimum of 200 × 200.
+- Dots on the line show order, not distance, as the field panel says. In the final stretch your dot stands a little short of the true distance.
+- At night the course stays in daylight.
+- The finish of a ghost race uses the picture with Mateo. Its own picture is not drawn.
+- Miles are drawn in Run (`miles`, and seven more states with a plus) and in the forms for height and weight. The other screens are drawn in kilometres only. They keep their
+  layout in miles, but the [parity check](specs/L2.md#l2-114-visual-parity-with-the-design) will need those states drawn too.
+- Phones narrower than 640 pixels held sideways are not fully checked. There the half steps of speed are on the speed panel only.
+
+## Superseded versions
+
+Do not build from these. They are unchanged, apart from "Superseded" in the names and titles of their pages in Magic Patterns.
+
+| Version | Record | Pages in Magic Patterns |
+| --- | --- | --- |
+| Round 2, Full Tilt (ended early, never scored) | [Record](design-rounds/round-02.md) | [Round 2](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kQvRCS1hsuDiFVv57E6JWx), [states](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=r1Q23VVdGXo5aaDh5B3zH6) |
+| Round 1, Straight In | [Record](design-rounds/round-01.md) | [Round 1](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8), [states](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=q4SRM8c53UtWNB2mxkY2Rq) |
+| Round 1, New runners: a study, never scored | None | [New runners](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=qod5vGrQ5uCrGRYg3Wu8pc) |
+| Round 0, the baseline | [Record](design-rounds/round-00.md) | [Round 0](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kxYf62tCnztoeJCZ9FkiQ5) |
+
+## Other pages
+
+- [Project Brief](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=jyXkBsBhJ4QhAB9wYsWnrH) is a copy of [project-brief.md](project-brief.md). The repository's brief is the source of truth.
+  When it changes, update the copy.
+- [Runner and Cameras](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=fXcBaiXwJTmtYWkJJAXDGP) holds the owner's approved runners.
+- The file started from the workspace's default environment, `QuinntyneBrown/giddy`, which belongs to another product. Do not treat that
+  product's styling as Telo Run's.

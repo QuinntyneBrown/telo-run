@@ -10,7 +10,7 @@ The [definition of done](../definition-of-done.md) puts these steps before any c
 | Needed | Where | State |
 | --- | --- | --- |
 | Journeys | [docs/journeys.md](../journeys.md) | Written, with [estimates](../estimates/README.md) for each design |
-| Screen designs in Magic Patterns | [docs/designs.md](../designs.md) | The file exists and has no screen designs |
+| Screen designs in Magic Patterns | [docs/designs.md](../designs.md) | The approved version is locked and covers every screen and state |
 | HTML mocks of every screen and state | `docs/mocks/` | Planned |
 | Design system | `docs/design-system/` | Planned. Its tokens feed `tokens.scss` |
 | Issues, one for each slice | [docs/issues/](../issues/README.md) | To be written from the order below |

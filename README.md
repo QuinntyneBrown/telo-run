@@ -38,7 +38,7 @@ It is the running member of the Telo family. Its closest relative and main refer
 | --- | --- |
 | [Product brief](docs/project-brief.md) | Available |
 | [Agent instructions](AGENTS.md) and [skills](.agents/skills/) | Available |
-| [Designs](docs/designs.md) | Round 1 is the best so far and covers every screen and state. See its [record](docs/design-rounds/round-01.md) and the [scores](docs/design-rounds/scoreboard.md) |
+| [Designs](docs/designs.md) | Locked. One [approved version](docs/designs.md#the-approved-version) covers every screen and state. See the [scores](docs/design-rounds/scoreboard.md) |
 | [Issue tracking](docs/issues/README.md) and its [viewer](#local-development) | Available |
 | Requirements, [high-level](docs/specs/L1.md) and [detailed](docs/specs/L2.md) | Written. Each says whether it is implemented |
 | [Technical designs](docs/detailed-designs/README.md) | Written for every requirement; the first parts are built |
