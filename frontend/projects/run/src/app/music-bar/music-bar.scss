@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+
+.music-bar,
+.music-bar__notice {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.music-bar[hidden] {
+  display: none;
+}
+
+// YouTube asks for a player of at least 200 by 200.
+.music-bar__player {
+  width: var(--column-wide);
+  max-width: 100%;
+  min-height: var(--column);
+}
+
+.music-bar__player iframe {
+  width: 100%;
+  height: var(--column);
+  border: 0;
+}
+
+.music-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

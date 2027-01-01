@@ -1,0 +1,32 @@
+@if (music.waiting()) {
+  <div class="music-bar__notice" role="dialog" aria-labelledby="youtube-title">
+    <h2 id="youtube-title">Play from YouTube?</h2>
+    <p>
+      YouTube receives data when you play its videos, under its own terms. Continuing accepts the
+      <a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer"
+        >YouTube Terms of Service</a
+      >. See the
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"
+        >Google Privacy Policy</a
+      >
+      and <a routerLink="/privacy">Telo Run's privacy page</a>.
+    </p>
+    <button trButton="main" type="button" (click)="music.accept()">Accept and play</button>
+    <button trButton type="button" (click)="music.stop()">Not now</button>
+  </div>
+}
+<section class="music-bar" aria-label="Music player" [hidden]="!music.current()">
+  <div class="music-bar__player" #player></div>
+  <p role="status">{{ music.line() }} {{ music.message() }}</p>
+  <div class="music-bar__controls">
+    @if (music.failed()) {
+      <button trButton="main" type="button" (click)="music.retry()">Try again</button>
+    } @else if (music.state() === 'paused') {
+      <button trButton type="button" (click)="music.resume()">Resume</button>
+    } @else {
+      <button trButton type="button" (click)="music.pause()">Pause</button>
+    }
+    <button trButton type="button" (click)="music.next()">Next</button>
+    <button trButton type="button" (click)="music.stop()">Stop</button>
+  </div>
+</section>

@@ -8,6 +8,9 @@ export class MusicPage {
   readonly link: Locator;
   readonly restore: Locator;
   readonly empty: Locator;
+  readonly consent: Locator;
+  readonly player: Locator;
+  readonly bar: Locator;
   private readonly add: Locator;
   private readonly name: Locator;
 
@@ -21,6 +24,9 @@ export class MusicPage {
     this.add = page.getByRole('button', { name: 'Add', exact: true });
     this.restore = page.getByRole('button', { name: 'Restore the first two' });
     this.empty = page.getByText('Paste a YouTube link above to add it.');
+    this.consent = page.getByRole('dialog', { name: 'Play from YouTube?' });
+    this.player = page.locator('iframe[title="YouTube player"]');
+    this.bar = page.getByRole('region', { name: 'Music player' });
   }
 
   async open(): Promise<void> {
@@ -48,6 +54,22 @@ export class MusicPage {
 
   async drag(from: number, to: number): Promise<void> {
     await this.entries.nth(from).dragTo(this.entries.nth(to));
+  }
+
+  async play(name: string): Promise<void> {
+    await this.page.getByRole('button', { name: `Play ${name}`, exact: true }).click();
+  }
+
+  async accept(): Promise<void> {
+    await this.consent.getByRole('button', { name: 'Accept and play' }).click();
+  }
+
+  async decline(): Promise<void> {
+    await this.consent.getByRole('button', { name: 'Not now' }).click();
+  }
+
+  async control(name: 'Pause' | 'Resume' | 'Next' | 'Stop' | 'Try again'): Promise<void> {
+    await this.bar.getByRole('button', { name, exact: true }).click();
   }
 
   async undo(): Promise<void> {

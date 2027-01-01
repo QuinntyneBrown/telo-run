@@ -1,4 +1,4 @@
-import type { Signal } from '@angular/core';
+import { InjectionToken, type Signal } from '@angular/core';
 import type { PlayerFailure, PlaylistEntry } from '@telo-run/domain';
 import type { Observable } from 'rxjs';
 
@@ -19,3 +19,5 @@ export interface MusicPlayer {
   setVolume(percent: number): void;
   close(): void;
 }
+
+export const MUSIC_PLAYER = new InjectionToken<MusicPlayer>('MusicPlayer');

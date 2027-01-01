@@ -1,5 +1,5 @@
 import type { OnDestroy, OnInit } from '@angular/core';
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LOCAL_STORE, MONOTONIC_CLOCK, type Release } from '@telo-run/api';
 import { Button } from '@telo-run/components';
@@ -17,6 +17,7 @@ import {
   type RemovedEntry,
 } from '@telo-run/domain';
 import { PlaylistRepository } from '@telo-run/infrastructure';
+import { MusicSession } from '../session/music-session';
 
 const UNDO_MS = 8000;
 
@@ -33,6 +34,8 @@ export class MusicPage implements OnInit, OnDestroy {
   private release: Release = () => undefined;
   private dragged = '';
 
+  protected readonly music = inject(MusicSession);
+
   protected readonly longestName = longestName;
   protected readonly entries = signal<readonly PlaylistEntry[]>([]);
   protected readonly loaded = signal(false);
@@ -40,6 +43,13 @@ export class MusicPage implements OnInit, OnDestroy {
   protected readonly removed = signal<RemovedEntry | null>(null);
   protected readonly status = signal('');
   protected readonly problem = signal('');
+
+  constructor() {
+    effect(() => {
+      // Playing may mark an entry as unavailable.
+      if (this.music.changed() > 0) untracked(() => void this.ngOnInit());
+    });
+  }
 
   async ngOnInit(): Promise<void> {
     this.entries.set(await this.playlist.read());

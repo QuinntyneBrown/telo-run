@@ -11,11 +11,14 @@ import {
   EFFORT_SOURCE,
   LOCAL_STORE,
   MONOTONIC_CLOCK,
+  MUSIC_PLAYER,
   SIMULATED_BAND,
   type LocalStore,
 } from '@telo-run/api';
 import { BrowserClock, openStore, SimulatedBand } from '@telo-run/infrastructure';
+import { loadYouTubeApi, YouTubePlayer } from '@telo-run/music';
 import { routes } from './app.routes';
+import { PlayerHost } from './session/player-host';
 import { RunEffort } from './session/run-effort';
 import { provideTestHooks } from './testing/provide-test-hooks';
 
@@ -40,6 +43,13 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:5000',
     }),
+    {
+      provide: MUSIC_PLAYER,
+      useFactory: () => {
+        const host = inject(PlayerHost);
+        return new YouTubePlayer(inject(MONOTONIC_CLOCK), loadYouTubeApi, () => host.slot());
+      },
+    },
     ...provideTestHooks(),
   ],
 };

@@ -43,7 +43,20 @@
             Save name
           </button>
         } @else {
-          <span class="music-page__name">{{ entry.name }}</span>
+          <span class="music-page__name">
+            {{ entry.name }}
+            @if (entry.unavailable) {
+              <span>(Unavailable)</span>
+            }
+          </span>
+          <button
+            trButton="main"
+            type="button"
+            [attr.aria-label]="'Play ' + entry.name"
+            (click)="music.choose(entry)"
+          >
+            Play
+          </button>
           <button
             trButton
             type="button"
