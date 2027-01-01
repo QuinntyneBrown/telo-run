@@ -8,12 +8,17 @@ import { SettingsRepository } from '@telo-run/infrastructure';
 export class UnitsChoice {
   private readonly store = inject(LOCAL_STORE, { optional: true });
   readonly units = signal<Units>('metric');
+  /** Off until the setting is read, so that a key never acts against it. */
+  readonly shortcuts = signal(false);
 
   constructor() {
     if (!this.store) return;
     void new SettingsRepository(this.store)
       .read()
-      .then(({ units }) => this.units.set(units))
+      .then(({ units, shortcuts }) => {
+        this.units.set(units);
+        this.shortcuts.set(shortcuts);
+      })
       .catch(() => undefined);
   }
 }

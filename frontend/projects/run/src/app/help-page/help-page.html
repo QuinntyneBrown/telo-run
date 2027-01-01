@@ -22,6 +22,18 @@
     nothing here is medical advice.
   </p>
 
+  <section aria-labelledby="keys-title">
+    <h2 id="keys-title">Keyboard</h2>
+    <p>During a run:</p>
+    <ul>
+      <li>P: pause or resume. It can be turned off in settings.</li>
+      <li>M: go to the music controls. It can be turned off in settings.</li>
+      <li>Arrow up and Arrow down: change the speed by 0.1 km/h.</li>
+      <li>Escape: close the full field.</li>
+      <li>Tab, Enter and Space: reach and press every control.</li>
+    </ul>
+  </section>
+
   <section aria-labelledby="calories-title">
     <h2 id="calories-title">How calories are estimated</h2>
     <p>
@@ -44,7 +56,9 @@
           <li>{{ entry.at }} · {{ entry.part }} · {{ entry.event }}</li>
         }
       </ul>
+      <button trButton type="button" (click)="copy()">Copy the log</button>
       <button trButton type="button" (click)="clear()">Clear the log</button>
+      <p role="status">{{ copied() }}</p>
     } @else {
       <p>Nothing has gone wrong.</p>
     }

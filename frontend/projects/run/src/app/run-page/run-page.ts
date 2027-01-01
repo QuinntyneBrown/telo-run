@@ -29,6 +29,9 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
   styleUrl: './run-page.scss',
   host: {
     '(window:beforeunload)': 'warn($event)',
+    '(document:keydown.p)': 'letter($event, "p")',
+    '(document:keydown.m)': 'letter($event, "m")',
+    '(document:keydown.escape)': 'showsField.set(false)',
     '(document:keydown.arrowup)': 'arrow($event, 0.1)',
     '(document:keydown.arrowdown)': 'arrow($event, -0.1)',
   },
@@ -36,7 +39,8 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 export class RunPage {
   protected readonly session = inject(RunSession);
   protected readonly run = this.session.snapshot;
-  private readonly units = inject(UnitsChoice).units;
+  private readonly choice = inject(UnitsChoice);
+  private readonly units = this.choice.units;
   protected readonly free = this.session.distanceM === null;
   protected readonly miles = computed(() => this.units() === 'imperial');
   protected readonly raceName = computed(() => {
@@ -101,6 +105,19 @@ export class RunPage {
   protected answer(answer: 'end' | 'back'): void {
     this.asking.set(false);
     if (answer === 'end') this.session.end();
+  }
+
+  /** P pauses or resumes, and M goes to the music controls (L2-100). */
+  protected letter(event: Event, key: 'p' | 'm'): void {
+    const { ctrlKey, metaKey, altKey, target } = event as KeyboardEvent;
+    const typing = target instanceof HTMLInputElement || target instanceof HTMLSelectElement;
+    if (ctrlKey || metaKey || altKey || typing || !this.choice.shortcuts()) return;
+    if (this.asking() || this.over()) return;
+    event.preventDefault();
+    if (key === 'm')
+      document.querySelector<HTMLButtonElement>('.music-bar__controls button')?.focus();
+    else if (this.run().state === 'paused') this.session.resume();
+    else this.session.pause();
   }
 
   /** The arrow keys change the speed, unless a question is open or the key belongs to something else. */

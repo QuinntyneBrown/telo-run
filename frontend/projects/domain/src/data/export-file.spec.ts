@@ -27,6 +27,7 @@ const data: ExportData = {
     youtubeAccepted: '2026-12-01',
     motion: 'device',
     theme: 'dark',
+    shortcuts: false,
   },
 };
 

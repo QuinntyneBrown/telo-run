@@ -38,6 +38,7 @@ export class SettingsPage implements OnInit {
   private profile: Profile = { heightCm: null, birthYear: null, sex: null, goalKg: null };
 
   protected readonly units = signal<Units>('metric');
+  protected readonly shortcuts = signal(true);
   protected readonly status = signal('');
   protected readonly problem = signal('');
   protected readonly shown = signal({
@@ -50,7 +51,9 @@ export class SettingsPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    this.units.set((await this.settings.read()).units);
+    const { units, shortcuts } = await this.settings.read();
+    this.units.set(units);
+    this.shortcuts.set(shortcuts);
     this.profile = (await this.profiles.read()) ?? this.profile;
     await this.show();
   }
@@ -61,6 +64,14 @@ export class SettingsPage implements OnInit {
     if (!this.saved(result)) return;
     this.units.set(units);
     await this.show();
+    this.say('Saved.');
+  }
+
+  protected async chooseShortcuts(shortcuts: boolean): Promise<void> {
+    this.say('');
+    const result = await this.settings.save({ ...(await this.settings.read()), shortcuts });
+    if (!this.saved(result)) return;
+    this.shortcuts.set(shortcuts);
     this.say('Saved.');
   }
 

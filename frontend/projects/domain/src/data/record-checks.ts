@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS: Settings = {
   repeat: 'all',
   youtubeAccepted: null,
   motion: 'device',
+  shortcuts: true,
   theme: 'device',
 };
 
@@ -83,13 +84,14 @@ export const checkPlaylist = (values: readonly unknown[]): PlaylistEntry[] =>
 /** Every setting has a default, so a damaged one never loses the others. */
 export function readSettings(value: unknown): Settings {
   const found = asRecord(value) ?? {};
-  const { units, music, repeat, motion, theme, youtubeAccepted } = found;
+  const { units, music, repeat, motion, theme, youtubeAccepted, shortcuts } = found;
   return {
     units: oneOf(units, ['metric', 'imperial'] as const) ? units : DEFAULT_SETTINGS.units,
     music: oneOf(music, ['none', 'video', 'audio'] as const) ? music : DEFAULT_SETTINGS.music,
     repeat: oneOf(repeat, ['off', 'all', 'one'] as const) ? repeat : DEFAULT_SETTINGS.repeat,
     youtubeAccepted:
       typeof youtubeAccepted === 'string' && day.test(youtubeAccepted) ? youtubeAccepted : null,
+    shortcuts: shortcuts !== false,
     motion: oneOf(motion, ['device', 'reduced'] as const) ? motion : DEFAULT_SETTINGS.motion,
     theme: oneOf(theme, ['device', 'light', 'dark'] as const) ? theme : DEFAULT_SETTINGS.theme,
   };

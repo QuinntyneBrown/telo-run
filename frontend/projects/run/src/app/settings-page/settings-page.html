@@ -29,6 +29,11 @@
     </label>
   </fieldset>
 
+  <label class="settings-page__option">
+    <input #keys type="checkbox" [checked]="shortcuts()" (change)="chooseShortcuts(keys.checked)" />
+    Letter shortcuts P and M
+  </label>
+
   <form #form class="settings-page__form" (submit)="$event.preventDefault(); save(form)">
     <h2>You</h2>
     <p>Weight gives the calorie estimate. Height and weight stay on this device.</p>

@@ -21,6 +21,20 @@ export class HelpPage implements OnInit {
     this.entries.set((await this.log.read()).reverse());
   }
 
+  protected readonly copied = signal('');
+
+  protected async copy(): Promise<void> {
+    const text = this.entries()
+      .map(({ at, part, event }) => `${at} ${part} ${event}`)
+      .join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      this.copied.set('Copied.');
+    } catch {
+      this.copied.set('The browser did not allow copying. Select the text instead.');
+    }
+  }
+
   protected async clear(): Promise<void> {
     await this.log.clear();
     await this.ngOnInit();

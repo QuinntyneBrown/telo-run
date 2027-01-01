@@ -16,6 +16,8 @@ export interface Settings {
   /** The date the runner accepted YouTube's terms, or null. */
   youtubeAccepted: string | null;
   motion: 'device' | 'reduced';
+  /** The letter keys of a run, which a runner may turn off. */
+  shortcuts: boolean;
   theme: 'device' | 'light' | 'dark';
 }
 
