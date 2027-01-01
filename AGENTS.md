@@ -37,6 +37,13 @@ These decisions match the brief:
 - **The app connects to a Brookstone Smart Health & Fitness Band** over Web Bluetooth. The band
   emits live heart rate, steps and other activity data such as calories. The brief describes its
   protocol and the mock band. Never write to its firmware-update service.
+- **The app has connected to the real device.** On 1 January 2027 the app at `https://run.local` connected to the
+  owner's Brookstone band over Web Bluetooth and showed live heart rate; the owner saw it on screen during a run.
+  It uses the service `7e400001-b5a4-…` and heart rate message `15/04`. Steps and calories from this band are not yet
+  read. Checks that only the owner can make stay unverified in [docs/hardware-checks.md](docs/hardware-checks.md)
+  until the owner records them.
+- **Simulator code is only for testing.** The simulated band exists for development, tests and demos. Never let it
+  stand in for the real device in a real run, and never present its values as measured.
 
 ### Rules for every change
 
