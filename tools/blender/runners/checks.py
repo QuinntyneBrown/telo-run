@@ -54,3 +54,38 @@ def motion(skin, skeleton, poses, report):
         if narrow < 0.7:
             raise SystemExit(f"{joint} collapses to {narrow:.2f} of its width")
     report["joints"] = thinnest
+
+
+def hands(skin, skeleton, poses, report):
+    """Hands live: every finger bends and the wrist gives while the arm swings (L2-060 AC12)."""
+    index, matrices = skeleton["index"], skin_matrices(poses, skeleton)
+    moved = {}
+    for side in ("Left", "Right"):
+        fore = np.linalg.inv(poses[:, index[side + "ForeArm"]]) @ poses[:, index[side + "Hand"]]
+        turns = np.degrees(np.arccos(np.clip((np.einsum("kij,ij->k", fore[:, :3, :3], fore[0, :3, :3]) - 1) / 2, -1, 1)))
+        moved[side + "Wrist"] = round(float(turns.max()), 1)
+        hand = np.linalg.inv(matrices[:, index[side + "Hand"]])
+        for finger in ("Index", "Middle", "Ring", "Little"):
+            b = index[f"{side}{finger}B"]
+            tip = np.flatnonzero(skin.weights[:, b] > 0.9)
+            tip = tip[np.argmax(np.linalg.norm(skin.points[tip] - skeleton["matrices"][b][:3, 3], axis=1))]
+            path = np.array([(h @ blend(skin.points[[tip]], skin.weights[[tip]], m[: skin.weights.shape[1]])[1][0] @ np.append(skin.points[tip], 1))[:3] for h, m in zip(hand, matrices)])
+            moved[side + finger] = round(float(np.ptp(path, axis=0).max() * 1000), 1)
+    still = [n for n, v in moved.items() if v < (5 if n.endswith("Wrist") else 4)]
+    if still:
+        raise SystemExit(f"Hands like a statue's: {', '.join(f'{n} moves {moved[n]}' for n in still)} (millimetres, or degrees for a wrist)")
+    report["hands"] = moved
+
+
+def faces(skin, parts, joints, report):
+    """A face that blinks, breathes and works, and lids that meet (L2-060 AC12)."""
+    told = {}
+    for name in ("blink", "breathe", "effort"):
+        change = getattr(skin, "alive", {}).get(name)
+        if change is None or np.linalg.norm(change, axis=1).max() < 0.0015:
+            raise SystemExit(f"The face does not {name}")
+        told[name] = round(float(np.linalg.norm(change, axis=1).max() * 1000), 1)
+        stray = np.linalg.norm(change, axis=1)[skin.points[:, 2] < joints["joint-l-eye"][2] - 0.25]
+        if stray.max(initial=0) > 1e-4:
+            raise SystemExit(f"{name} moves more than the face")
+    report["face"] = told

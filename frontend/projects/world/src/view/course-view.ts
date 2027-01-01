@@ -92,6 +92,17 @@ interface Person {
   readonly feet: Bone[];
 }
 
+/** How much of the sky's light each part takes. Light thrown back by the path comes on top. */
+const ENVIRONMENT: Readonly<Record<string, number>> = {
+  skin: 2.1,
+  shoe: 2,
+  hair: 1.7,
+  strands: 1.7,
+  beard: 1.8,
+  'beard-strands': 1.8,
+  eyes: 1.1,
+  far: 1.7,
+};
 const GLIDE_SECONDS = 1.7;
 
 export class CourseView {
@@ -235,10 +246,7 @@ export class CourseView {
       if (o instanceof Mesh)
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
-          envMapIntensity:
-            { skin: 2.1, shoe: 2, hair: 1.7, beard: 1.8, eyes: 1.1, far: 1.7 }[
-              (o.material as Material).name
-            ] ?? 1,
+          envMapIntensity: ENVIRONMENT[(o.material as Material).name] ?? 1,
         });
     });
     this.plainEdges(figure.object);

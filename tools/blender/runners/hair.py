@@ -60,7 +60,7 @@ def shells(body, skeleton, joints, spec, beard=False):
         at = body.points
         inside = inside + 0.003 * np.sin(at[:, 0] * 300 + 0.9 * np.sin(at[:, 2] * 260)) * np.sin(at[:, 2] * 210 + at[:, 1] * 190)
     grow = near_head & (inside > -0.030)
-    roots = np.clip((inside + 0.007) / 0.018, 0, 1) * near_head
+    roots = np.clip((inside + 0.001) / 0.018, 0, 1) * near_head
     part = body.keep(np.flatnonzero(grow[body.tris].all(1)))
     inside = inside[part.source]
     normal = normal[part.source]
@@ -79,15 +79,18 @@ def shells(body, skeleton, joints, spec, beard=False):
     if beard:
         tie = np.array([0.0, s["front"], s["eye"][2] + 0.05])
     away = p - tie
+    far = np.linalg.norm(away, axis=1)
     axis = tie - s["middle"]
     axis /= np.linalg.norm(axis)
     e1 = np.cross(axis, [1.0, 0, 0])
     e1 /= np.linalg.norm(e1)
     e2 = np.cross(axis, e1)
-    far = np.linalg.norm(away, axis=1)
+    if spec.get("pulled"):  # combed back from the brow before it turns to the tie
+        ahead = np.clip((tie[1] - 0.03 - p[:, 1]) / 0.07, 0, 1)[:, None]
+        away = away / np.maximum(np.linalg.norm(away, axis=1, keepdims=True), 1e-6) - ahead * np.array([0, 1.6, 0.25])
     flow = away - (away * normal).sum(1, keepdims=True) * normal
     flow /= np.maximum(np.linalg.norm(flow, axis=1, keepdims=True), 1e-6)
-    turn = np.arctan2(away @ e2, away @ e1)
+    turn = np.arctan2((p - tie) @ e2, (p - tie) @ e1)
     corner = turn[part.tris]
     wide = corner.max(1) - corner.min(1) > math.pi
     corner[wide] = np.where(corner[wide] < 0, corner[wide] + 2 * math.pi, corner[wide])

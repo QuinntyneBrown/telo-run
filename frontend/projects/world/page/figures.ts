@@ -5,6 +5,7 @@ import {
   Color,
   DirectionalLight,
   EquirectangularReflectionMapping,
+  HemisphereLight,
   Mesh,
   MeshStandardNodeMaterial,
   PerspectiveCamera,
@@ -19,7 +20,7 @@ import { RunnerFigure } from '../src/figure/runner-figure';
 const ask = new URLSearchParams(location.search);
 const names = (ask.get('names') ?? 'you').split(',');
 const view = ask.get('view') ?? 'side';
-const renderer = new WebGPURenderer({ antialias: true });
+const renderer = new WebGPURenderer({ antialias: true, alpha: false });
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
@@ -27,11 +28,12 @@ renderer.toneMapping = ACESFilmicToneMapping;
 document.body.append(renderer.domElement);
 const scene = new Scene();
 scene.background = new Color(0x9fb3c8);
-const sky = await new HDRLoader().loadAsync(
-  `/sky/${ask.get('sky') ?? 'kloppenheim_06_puresky'}.hdr`,
-);
-sky.mapping = EquirectangularReflectionMapping;
-scene.environment = sky;
+// A measured sky needs its file (WORLD_SKIES). Without one, a plain sky over pale ground does.
+if (ask.has('sky')) {
+  const sky = await new HDRLoader().loadAsync(`/sky/${ask.get('sky')}.hdr`);
+  sky.mapping = EquirectangularReflectionMapping;
+  scene.environment = sky;
+} else scene.add(new HemisphereLight(0xc4d6f0, 0x8f7f68, 2.2));
 scene.environmentIntensity = Number(ask.get('env') ?? 0.7);
 const sun = new DirectionalLight(0xffe2c0, Number(ask.get('sun') ?? 4.2));
 const from = {
@@ -91,6 +93,10 @@ Object.assign(window, {
   figurePage: {
     draw,
     set: (s: number) => ((seen = s), draw()),
+    face: (shape: 'blink' | 'breathe' | 'effort', amount: number) => {
+      for (const f of figures) f.held = { ...f.held, [shape]: amount };
+      draw();
+    },
     ready: true,
     info: () => renderer.info.render,
   },

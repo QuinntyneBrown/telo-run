@@ -138,8 +138,10 @@ class Writer:
         mesh = dict(name=name, primitives=[primitive])
         node = dict(name=name, mesh=len(self.doc["meshes"]), skin=0)
         if shapes is not None:
-            primitive["targets"] = [dict(POSITION=self.accessor(up(p[at]), target=34962, bounds=True), NORMAL=self.accessor(up(n[at]), target=34962)) for p, n in shapes]
-            mesh["weights"] = [float(v) for v in mix[0]]
+            primitive["targets"] = [dict(POSITION=self.accessor(up(p[at]), target=34962, bounds=True), NORMAL=self.accessor(up(n[at]), target=34962)) for p, n in shapes.values()]
+            mesh["extras"] = dict(targetNames=list(shapes))
+            mesh["weights"] = [0.0] * len(shapes) if mix is None else [float(v) for v in mix[0]]
+        if shapes is not None and mix is not None:
             self._channel(len(self.doc["nodes"]), "weights", self.times, self.accessor(np.concatenate([mix, mix[:1]]).reshape(-1, 1)))
         self.doc["meshes"].append(mesh)
         self.doc["nodes"].append(node)

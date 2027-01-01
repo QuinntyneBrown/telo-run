@@ -8,6 +8,7 @@ import {
   mix,
   mx_noise_float,
   normalMap,
+  normalLocal,
   normalView,
   normalWorld,
   positionViewDirection,
@@ -27,12 +28,14 @@ import {
   DoubleSide,
   LinearFilter,
   LinearMipmapLinearFilter,
+  MeshPhysicalNodeMaterial,
   MeshStandardNodeMaterial,
   RepeatWrapping,
   RGBAFormat,
   Vector2,
 } from 'three/webgpu';
 import { SoftPhysicalMaterial } from './soft-light';
+import { ribbonPicture } from './strand-hair';
 
 export interface HairLook {
   readonly colour: string;
@@ -45,6 +48,8 @@ export interface HairLook {
   readonly layers: number;
   /** How flat the strands lie along the head, from 0 for straight up. */
   readonly lean: number;
+  /** What hangs from the tie, if anything does. */
+  readonly tail?: 'loose' | 'braid';
 }
 
 const saturate = (v: Node<'float'>): Node<'float'> => v.clamp(0, 1);
@@ -202,6 +207,8 @@ export function hairMaterial(
   look: HairLook,
   colour: Node<'vec3'>,
   beard = false,
+  /** Ribbons of strands lie over it. Then it keeps back from the hairline. */
+  covered = false,
 ): SoftPhysicalMaterial {
   const m = new SoftPhysicalMaterial();
   m.name = beard ? 'beard' : 'hair';
@@ -257,7 +264,13 @@ export function hairMaterial(
     layer.sub(soft),
     layer.add(soft),
     reach.mul(inside.mul(0.55).add(0.5)),
-  ).mul(smoothstep(chance.a.mul(0.5), chance.a.mul(0.5).add(beard ? 0.62 : 0.5), inside));
+  ).mul(
+    smoothstep(
+      chance.a.mul(0.5),
+      chance.a.mul(0.5).add(beard ? 0.62 : 0.5),
+      covered ? inside.sub(0.22) : inside,
+    ),
+  );
   softEdge(m, keep, 0.12, 0.92);
   const vary = mix(chance.b.mul(0.5).add(clump.a.mul(0.5)), clump.a.mul(0.5).add(0.25), crowd);
   const deep = layer.pow(0.8).mul(0.78).add(0.22);
@@ -279,6 +292,48 @@ export function hairMaterial(
     smoothstep(0.2, 0.55, at.y)
       .mul(deep)
       .mul(look.rows > 0 ? 0.3 : look.pulled ? 0.7 : look.curl > 0.8 ? 0.06 : 0.2),
+  );
+  return m;
+}
+
+/** Ribbons of strands (strand-hair.ts): dark at the root, lighter to the tip, each with its own shade. */
+export function strandMaterial(
+  look: HairLook,
+  colour: Node<'vec3'>,
+  beard = false,
+): SoftPhysicalMaterial {
+  const m = new SoftPhysicalMaterial();
+  m.name = beard ? 'beard-strands' : 'strands';
+  m.side = DoubleSide;
+  const marks = attribute('color', 'vec4') as unknown as Node<'vec4'>;
+  const picture = texture(ribbonPicture(), uv());
+  const up = marks.x;
+  const deep = mix(float(look.pulled || beard ? 0.7 : 0.34), float(1), smoothstep(0, 0.75, up));
+  const tint = colour
+    .mul(marks.y.mul(0.6).add(0.72))
+    .mul(picture.r.mul(0.95).add(0.42))
+    .add(vec3(0.011, 0.0075, 0.005).mul(marks.y))
+    .mul(deep) as unknown as Node<'vec3'>;
+  m.colorNode = tint;
+  m.roughnessNode = float(0.62);
+  m.specularIntensity = 0.015;
+  m.aoNode = deep as unknown as Node<'float'>;
+  // Both sides are lit as the head they lie on.
+  m.normalNode = varying(transformNormalToView(normalLocal)).normalize() as unknown as Node<'vec3'>;
+  // Mipmaps thin out what is small. Further away a ribbon is one soft strand.
+  const far = saturate(
+    fwidth(uv().x)
+      .mul(8 * 64)
+      .sub(0.6)
+      .div(4),
+  );
+  softEdge(m, mix(picture.a, picture.a.mul(1.5), far) as unknown as Node<'float'>, 0.14, 0.6);
+  const along = varying(transformNormalToView(tangentLocal)).normalize();
+  strandShine(
+    m,
+    along,
+    colour,
+    deep.mul(look.curl > 0.8 || beard ? 0.22 : look.pulled ? 0.62 : 0.5),
   );
   return m;
 }
@@ -321,7 +376,10 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
   m.name = 'eyes';
   // The lid shades the top of the eye, or it stares.
   const lid = mix(float(0.6), float(1), smoothstep(0.35, -0.25, normalView.y));
-  m.colorNode = texture(source.map!).rgb.mul(0.86).mul(lid);
+  const seen = texture(source.map!).rgb;
+  // The picture's brown is red under a warm sun.
+  const grey = dot(seen, vec3(0.33));
+  m.colorNode = mix(seen, vec3(grey), 0.35).mul(0.8).mul(lid);
   m.roughnessNode = float(0.06);
   m.specularIntensity = 0.75;
   m.aoNode = lid;
@@ -333,17 +391,19 @@ export function teethMaterial(source: MeshStandardMaterial): MeshStandardNodeMat
   const m = new MeshStandardNodeMaterial();
   m.name = 'teeth';
   // Smoothed, or the gaps between them look like a grille.
-  const grey = texture(source.map!).r.mul(0.35).add(0.4);
-  m.colorNode = vec3(0.4, 0.26, 0.17).mul(grey);
+  const grey = texture(source.map!).r.mul(0.3).add(0.62);
+  m.colorNode = vec3(0.42, 0.31, 0.21).mul(grey);
   m.roughnessNode = float(0.7);
-  m.aoNode = float(0.4);
+  m.aoNode = float(0.35);
   return m;
 }
 
 /** Brows and lashes: cut out of a picture, in the colour of the hair. */
 export function browMaterial(source: MeshStandardMaterial): MeshStandardNodeMaterial {
-  const m = new MeshStandardNodeMaterial();
+  const m = new MeshPhysicalNodeMaterial();
   m.name = source.name;
+  // Or the sky turns dark brows grey.
+  m.specularIntensity = 0.02;
   m.side = DoubleSide;
   m.colorNode = vec3(source.color.r, source.color.g, source.color.b)
     .mul(0.9)

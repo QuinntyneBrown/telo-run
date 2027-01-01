@@ -74,14 +74,15 @@ def occlusion(parts, poses, skeleton, rays=28, phases=4, reach=0.45):
     return [o / phases for o in open_]
 
 
-human, rig, parts, joints = B.build(look)
-skeleton = B.rest(rig)
+human, rig, parts, joints, hinges = B.build(look)
+skeleton = B.rest(rig, hinges)
 skin = parts["skin"]
 skin.weights = B.limit_weights(skin.weights)
 bones, values = skin.weights
 skin.weights = np.zeros((len(skin.points), len(skeleton["names"])))
 np.put_along_axis(skin.weights, bones, values, 1)
 skin.normal = B.vertex_normals(skin.points, skin.tris)
+checks.faces(skin, parts, joints, report := {})
 checks.watertight(skin)
 log("body", len(skin.points), "points")
 
@@ -91,6 +92,9 @@ poses, natural = gait.retarget(rig, stride, skeleton)
 poses = gait.steady_head(poses, skeleton)
 soles = {s: (p.points, p.weights) for s, p in shoes.items()}
 poses, speed, feet = gait.ground_feet(poses, skeleton, soles, natural, stride["seconds"])
+poses = gait.alive(poses, skeleton, look["seed"], look.get("supple", 1.0))
+checks.hands(skin, skeleton, poses, report)
+log("hands", report["hands"], "face", report["face"])
 log("stride %.3f s, %.2f m/s" % (stride["seconds"], speed), feet)
 
 marks = K.landmarks(rig)
@@ -160,13 +164,9 @@ for i in np.flatnonzero(np.abs(skin.points[:, 2] - joints["joint-l-eye"][2]) < 0
     if far is not None:
         browed[i] = np.clip(1 - (far - 0.001) / 0.003, 0, 1) * 0.2 * (abs(skin.points[i, 0]) > 0.014)
 
-mouth = joints["lips"]
-across, above = skin.points[:, 0] / 0.027, (skin.points[:, 2] - mouth[2] + 0.004) / 0.0145
-lipped = np.clip((1.15 - np.hypot(across, above)) / 0.3, 0, 1) * (skin.points[:, 1] < mouth[1] + 0.006)
-
 bib = P.load(f"{B.LOOK}bib-{name}.png")
 pictures = dict(
-    skin=P.skin(look, shown, open_[0], np.maximum.reduce([hair.roots, browed, beard.roots * 0.6 if beard else browed])[shown.source], lipped[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
+    skin=P.skin(look, shown, open_[0], np.maximum.reduce([hair.roots, browed, beard.roots * 0.6 if beard else browed])[shown.source], skin.lips[shown.source]), kit=P.kit(look, garments, marks, open_[1:3], bib),
     shoe=P.shoe(look, footwear, open_[3], S.LAYOUT))
 files = {}
 for part, maps in pictures.items():
@@ -175,7 +175,7 @@ for part, maps in pictures.items():
         P.save(files[f"{part}-{kind}"], picture)
 log("pictures")
 
-report = dict(name=name, metresPerSecond=speed, strideSeconds=stride["seconds"], height=float(skin.points[:, 2].max() - skin.points[:, 2].min()), feet=feet,
+report |= dict(name=name, metresPerSecond=speed, strideSeconds=stride["seconds"], height=float(skin.points[:, 2].max() - skin.points[:, 2].min()), feet=feet,
               cloth={g.name: g.report for g in garments}, meshes={})
 count = len(skeleton["names"])
 
@@ -188,7 +188,8 @@ def rigged(part):
 
 
 extras = dict(name=name, metresPerSecond=round(speed, 4), strideSeconds=round(stride["seconds"], 4), height=round(report["height"], 3),
-              hair=dict(colour=spec["colour"], curl=spec.get("curl", 0), rows=spec.get("rows", 0), pulled=bool(spec.get("pulled")), layers=spec["layers"], lean=spec.get("lean", .4)))
+              hair=dict(colour=spec["colour"], curl=spec.get("curl", 0), rows=spec.get("rows", 0), pulled=bool(spec.get("pulled")), layers=spec["layers"], lean=spec.get("lean", .4),
+                        **({"tail": "braid" if "braid" in spec["tail"]["asset"] else "loose"} if spec.get("tail") else {})))
 w = glb.Writer(skeleton, stride["seconds"], poses, extras)
 m_skin = w.material("skin", files["skin-colour"], files["skin-normal"], files["skin-orm"])
 m_kit = w.material("kit", files["kit-colour"], files["kit-normal"], files["kit-orm"], both=True)
@@ -196,7 +197,7 @@ m_shoe = w.material("shoe", files["shoe-colour"], files["shoe-normal"], files["s
 m_eyes = w.material("eyes", EYES, roughness=0.1)
 hue = [float(c) ** 2.2 for c in P.hexed(spec["colour"])]
 m_teeth = w.material("teeth", B.ASSETS + "teeth/teeth_base/teeth.png", roughness=0.25)
-m_brow = w.material("brows", glob.glob(B.ASSETS + f"eyebrows/{look['brow']}/*.png")[0], factor=(*hue, 1), roughness=0.8, cutout=0.35, both=True)
+m_brow = w.material("brows", glob.glob(B.ASSETS + f"eyebrows/{look['brow']}/*.png")[0], factor=(*(c * 0.55 for c in hue), 1), roughness=0.8, cutout=0.35, both=True)
 m_lash = w.material("lashes", glob.glob(B.ASSETS + "eyelashes/eyelashes01/*.png")[0], factor=(.02, .02, .02, 1), roughness=0.7, cutout=0.35, both=True)
 m_hair = w.material("hair", factor=(*hue, 1), roughness=0.55)
 
@@ -208,15 +209,21 @@ def add(label, part, material, **more):
     report["meshes"][label] = dict(points=points, triangles=faces)
 
 
-add("skin", shown, m_skin)
+def living(part, source=None):
+    """The shapes of a face as the file keeps them: how far each point moves, and how its normal turns."""
+    whole = skin if source is not None else part
+    pick = slice(None) if source is None else source
+    return {n: (c[pick], (B.vertex_normals(whole.points + c, whole.tris) - whole.normal)[pick]) for n, c in whole.alive.items()}
+
+
+add("skin", shown, m_skin, shapes=living(shown, shown.source))
 for g in garments:
-    shapes = None if g.shapes is None else list(zip(g.shapes, g.shape_normals))
+    shapes = None if g.shapes is None else {f"cloth{i}": s for i, s in enumerate(zip(g.shapes, g.shape_normals))}
     add(g.name, g.part, m_kit, shapes=shapes, mix=g.mix)
 add("shoes", footwear, m_shoe)
 add("eyes", parts["eyes"], m_eyes)
-add("teeth", parts["teeth"], m_teeth)
-add("brows", parts["brows"], m_brow)
-add("lashes", parts["lashes"], m_lash)
+for label, material in (("teeth", m_teeth), ("brows", m_brow), ("lashes", m_lash)):
+    add(label, parts[label], material, shapes=living(parts[label]))
 add("hair", hair, m_hair, colours=hair.marks, flow=hair.flow)
 if beard is not None:
     add("beard", beard, w.material("beard", factor=(*hue, 1), roughness=0.55), colours=beard.marks, flow=beard.flow)

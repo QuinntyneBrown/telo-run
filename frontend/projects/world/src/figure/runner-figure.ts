@@ -7,6 +7,7 @@ import {
   AnimationMixer,
   BufferAttribute,
   BufferGeometry,
+  Euler,
   Group,
   MathUtils,
   Quaternion,
@@ -23,9 +24,13 @@ import {
   kitMaterial,
   shoeMaterial,
   skinMaterial,
+  strandMaterial,
   tailMaterial,
   teethMaterial,
 } from './figure-materials';
+import type { FaceLife } from './face-life';
+import { lifeAt } from './face-life';
+import { growRibbons, growTail } from './strand-hair';
 
 /** What a runner's file says about itself (tools/blender/runners/build.py). */
 export interface RunnerFacts {
@@ -43,18 +48,29 @@ export type Detail = 'close' | 'middle' | 'distant';
 const LONGEST = 0.08;
 const SIDEWAYS = new Vector3(1, 0, 0);
 
+/** Ribbons of strands on a head and on a beard, where a device grows all its hair. */
+const RIBBONS = { hair: 9500, beard: 5200 };
+const SHAPES = ['blink', 'breathe', 'effort'] as const;
+
 const turn = new Quaternion();
+const gaze = new Euler();
 
 export class RunnerFigure {
   /** Stand it on the path at the runner's place, facing the way they run: local -z is ahead. */
   readonly object = new Group();
   readonly facts: RunnerFacts;
   private readonly pitch = new Group();
+  /** Whether single strands grow over the layers. */
+  private readonly ribbons: boolean;
   private readonly mixer: AnimationMixer;
   private readonly stride: { time: number; seconds: number };
   private readonly parts: Record<Detail, Object3D[]> = { close: [], middle: [], distant: [] };
   private readonly back: Bone | undefined;
   private readonly materials: Material[] = [];
+  private readonly faces: { mesh: SkinnedMesh; at: Record<(typeof SHAPES)[number], number> }[] = [];
+  private readonly eyes: { bone: Bone; rest: Quaternion }[] = [];
+  /** A face that someone holds, whatever the stride says. */
+  held: Partial<FaceLife> = {};
   private level: Detail | null = null;
 
   constructor(
@@ -63,6 +79,7 @@ export class RunnerFigure {
     hair = 1,
   ) {
     this.facts = file.asset.extras as RunnerFacts;
+    this.ribbons = hair >= 0.4;
     const figure = clone(file.scene);
     this.pitch.add(figure);
     this.object.add(this.pitch);
@@ -79,13 +96,24 @@ export class RunnerFigure {
       else skeleton = mesh.skeleton;
       const detail: Detail =
         mesh.name === 'middle' || mesh.name === 'distant' ? mesh.name : 'close';
-      this.parts[detail].push(mesh);
+      const tail = mesh.name === 'tail' && this.ribbons ? this.tail(mesh, hue) : null;
+      this.parts[detail].push(tail ?? mesh);
+      if (tail) mesh.visible = false;
+      const shapes = mesh.morphTargetDictionary;
+      if (shapes && 'blink' in shapes)
+        this.faces.push({
+          mesh,
+          at: { blink: shapes['blink']!, breathe: shapes['breathe']!, effort: shapes['effort']! },
+        });
+      if ((mesh.name === 'hair' || mesh.name === 'beard') && this.ribbons)
+        this.parts.close.push(this.strands(mesh, mesh.name === 'beard', hair, hue));
       if (mesh.name === 'hair' || mesh.name === 'beard')
         growHair(
           mesh,
           mesh.name === 'beard'
             ? { ...this.facts.hair, layers: Math.ceil(7 * hair), lean: 0.35 }
             : { ...this.facts.hair, layers: Math.ceil(this.facts.hair.layers * hair) },
+          this.ribbons ? 0.6 : 1,
         );
       mesh.material = this.dress(mesh.material as MeshStandardMaterial, hue);
       // The bones move a runner no further from their own middle than this.
@@ -93,6 +121,8 @@ export class RunnerFigure {
       mesh.castShadow = !['hair', 'beard', 'brows', 'lashes', 'eyes', 'teeth'].includes(mesh.name);
       mesh.receiveShadow = true;
     }
+    for (const bone of skeleton?.bones ?? [])
+      if (bone.name.endsWith('Eye')) this.eyes.push({ bone, rest: bone.quaternion.clone() });
     this.back = skeleton?.bones.find((b) => b.name === 'LowerBack');
     this.mixer = new AnimationMixer(figure);
     const clip = file.animations[0]!;
@@ -108,6 +138,52 @@ export class RunnerFigure {
       },
     };
     this.show('close');
+  }
+
+  /** Ribbons of strands over the layers, which then only keep the scalp from showing. */
+  private strands(
+    scalp: SkinnedMesh,
+    beard: boolean,
+    share: number,
+    hue: Node<'vec3'>,
+  ): SkinnedMesh {
+    const { curl, pulled, lean } = this.facts.hair;
+    const grown = growRibbons(
+      scalp,
+      {
+        curl: beard ? 0.5 : curl,
+        pulled: !beard && pulled,
+        lean: beard ? 0.45 : lean,
+        beard,
+        most: Math.round((beard ? RIBBONS.beard : RIBBONS.hair) * share),
+      },
+      this.facts.name.length * 97 + (beard ? 5 : 0),
+    );
+    return this.lay(grown, scalp, strandMaterial(this.facts.hair, hue, beard));
+  }
+
+  /** A ponytail or a braid of single strands, instead of the painted one in the file. */
+  private tail(painted: SkinnedMesh, hue: Node<'vec3'>): SkinnedMesh | null {
+    const { tail } = this.facts.hair;
+    const grown = growTail(painted.skeleton, tail ?? 'loose', this.facts.name.length * 131);
+    if (!grown) return null;
+    const material = strandMaterial(this.facts.hair, hue);
+    material.name = 'tail-strands';
+    const mesh = this.lay(grown, painted, material);
+    mesh.castShadow = true;
+    return mesh;
+  }
+
+  /** Ribbons as a part of the figure, on the bones of the part they grow from. */
+  private lay(grown: BufferGeometry, from: SkinnedMesh, material: Material): SkinnedMesh {
+    this.materials.push(material);
+    const mesh = new SkinnedMesh(grown, material);
+    mesh.name = material.name;
+    mesh.bind(from.skeleton, from.bindMatrix);
+    mesh.boundingSphere = new Sphere(new Vector3(0, 0.9, 0), 1.5);
+    mesh.receiveShadow = true;
+    from.parent!.add(mesh);
+    return mesh;
   }
 
   private dress(source: MeshStandardMaterial, hue: Node<'vec3'>): Material {
@@ -128,9 +204,9 @@ export class RunnerFigure {
       case 'shoe':
         return shoeMaterial(source);
       case 'hair':
-        return hairMaterial(this.facts.hair, hue);
+        return hairMaterial(this.facts.hair, hue, false, this.ribbons);
       case 'beard':
-        return hairMaterial(this.facts.hair, hue, true);
+        return hairMaterial(this.facts.hair, hue, true, this.ribbons);
       case 'tail':
         return tailMaterial(source, hue);
       case 'eyes':
@@ -156,13 +232,23 @@ export class RunnerFigure {
     return this.level;
   }
 
+  /** Sets the face to what it does at a moment of the run. */
+  private live(strides: number): void {
+    const life = { ...lifeAt(strides, this.facts.name), ...this.held };
+    for (const { mesh, at } of this.faces)
+      for (const shape of SHAPES) mesh.morphTargetInfluences![at[shape]] = life[shape];
+    for (const { bone, rest } of this.eyes)
+      bone.quaternion.copy(rest).multiply(turn.setFromEuler(gaze.set(-life.pitch, life.yaw, 0)));
+  }
+
   /**
-   * Puts the figure at a moment of its stride, from 0 to 1, on ground that rises by `gradient` metres a metre ahead. The feet
+   * Puts the figure at a moment of its run, counted in strides, on ground that rises by `gradient` metres a metre ahead. The feet
    * follow the ground and the back stays near upright, leaning a little into a climb and a little back on a descent.
    */
   pose(stride: number, gradient = 0): void {
     this.stride.time = (((stride % 1) + 1) % 1) * this.stride.seconds;
     this.mixer.update(0);
+    this.live(stride);
     const slope = Math.atan(MathUtils.clamp(gradient, -0.35, 0.35));
     this.pitch.rotation.x = slope;
     if (this.back) {
@@ -189,7 +275,7 @@ export class RunnerFigure {
 }
 
 /** Grows layers of strands from the scalp in the file: each one further along the normal and the way the hair lies. */
-function growHair(mesh: SkinnedMesh, look: HairLook): void {
+function growHair(mesh: SkinnedMesh, look: HairLook, tall = 1): void {
   const scalp = mesh.geometry;
   const count = scalp.getAttribute('position').count;
   const grown = new BufferGeometry();
@@ -215,7 +301,7 @@ function growHair(mesh: SkinnedMesh, look: HairLook): void {
     const t = (l + 0.35) / layers;
     const rise = Math.sqrt(Math.max(1 - look.lean * look.lean * t * 0.5, 0.2));
     for (let i = 0; i < count; i++) {
-      const length = (marks[i * 4] ?? 0) * LONGEST * t;
+      const length = (marks[i * 4] ?? 0) * LONGEST * t * tall;
       const to = (l * count + i) * 3;
       for (let c = 0; c < 3; c++) {
         const n = normal[i * 3 + c] ?? 0;

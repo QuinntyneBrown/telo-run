@@ -1,7 +1,7 @@
 # Acceptance tests: animate the runners
 
 Each scenario shall fail for the expected reason before the code of
-[animate the runners](README.md) is written. None has been written or run yet. [Test strategy](../../test-strategy.md) defines the page objects,
+[animate the runners](README.md) is written. Only AC12 of L2-060 has been written and run. [Test strategy](../../test-strategy.md) defines the page objects,
 fixtures, mocks and rules they share.
 
 **Expected first failure:** `runner_checks.py` finds no `runner.glb`.
@@ -122,6 +122,16 @@ in the browser checks of the picker.
 - **Arrange:** `docs/course/sources.md` and the asset folder.
 - **Act:** Match each outside base, capture and texture to its record.
 - **Assert:** Each has a source, an author and a licence that allows redistribution.
+
+### L2-060 AC12
+
+> Given a runner seen close, when they run, then both eyes blink and look about, the mouth and nostrils breathe with the stride, each finger bends by at least 4 mm at its tip and each wrist by at least 5° as the arms swing, and no two runners hold their hands or move their faces alike. The same moment of the same race always gives the same face.
+
+- **Proof:** Build check — `tools/blender/runners/checks.py`; Unit test — `frontend/projects/world/src/figure/face-life.spec.ts`; Playwright — `frontend/projects/world/page/tests/figures.spec.ts`
+- **Test:** "a face lives, and the same moment gives the same face"
+- **Arrange:** The eight built files, and one runner on the page of figures.
+- **Act:** Read shapes, bones and animation. Follow a face for 200 strides. Draw it with eyes open and shut.
+- **Assert:** Every file has the three shapes, bones for eyes and fingers, and fingers that move. Blinks come 3 to 14 strides apart and never for two runners at once throughout. The two pictures differ.
 
 ## [L2-061](../../../specs/L2.md#l2-061-walking-jogging-running-and-sprinting): Walking, jogging, running and sprinting
 

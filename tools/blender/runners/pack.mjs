@@ -1,7 +1,7 @@
 // Makes the built runners small enough for the web: node pack.mjs <built folder> <assets folder> [name ...]
 // Pictures become WebP, numbers are quantized and meshes are compressed with meshopt. Writes runners.json beside the files.
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Logger, NodeIO } from "@gltf-transform/core";
 import {
@@ -157,7 +157,9 @@ for (const name of names.filter((n) => only.length === 0 || only.includes(n))) {
   const bytes = await io.writeBinary(document);
   if (bytes.byteLength > MOST_BYTES)
     throw new Error(`${name} is ${bytes.byteLength} bytes, over ${MOST_BYTES}`);
-  await writeFile(join(assets, `${name}.glb`), bytes);
+  // Whole at once: another runner may be packed at the same time and read this one.
+  await writeFile(join(assets, `${name}.part`), bytes);
+  await rename(join(assets, `${name}.part`), join(assets, `${name}.glb`));
   console.log(name, Math.round(bytes.byteLength / 1000), "kB");
 }
 

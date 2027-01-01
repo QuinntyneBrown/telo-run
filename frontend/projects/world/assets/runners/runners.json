@@ -15,8 +15,8 @@
         "lean": 0.05
       },
       "file": "amara.glb",
-      "bytes": 1328572,
-      "sha256": "2dadcefc8bc1b6236bd2c3f5111116334f828048b273433b4ef3991675f624d9"
+      "bytes": 1400668,
+      "sha256": "e634a68233b78dfb0c9a92d494d36615912844148f1e80bad891610f48b6084e"
     },
     {
       "name": "finn",
@@ -32,8 +32,8 @@
         "lean": 0.62
       },
       "file": "finn.glb",
-      "bytes": 1710656,
-      "sha256": "6581b410dae74fd558d7b160a608e664a98514d5bbeb1f39ca1ba87faf117b82"
+      "bytes": 1787452,
+      "sha256": "e1c2da884aac36ad501727d966d697a826ab431be676b44bebf58c15c5b880ae"
     },
     {
       "name": "ingrid",
@@ -46,17 +46,18 @@
         "rows": 0,
         "pulled": true,
         "layers": 9,
-        "lean": 0.85
+        "lean": 0.85,
+        "tail": "loose"
       },
       "file": "ingrid.glb",
-      "bytes": 1505068,
-      "sha256": "67162cfcc00f234ecf03c743d4bb4e7a84e103aadaa5555b9015d7f6addac8ba"
+      "bytes": 1572364,
+      "sha256": "7f0c90e3211cb8ce1a4b39349006b0faff3017e0c76b31d0b2d5a7a7aa5b3951"
     },
     {
       "name": "kenji",
       "metresPerSecond": 2.3813,
       "strideSeconds": 0.7917,
-      "height": 1.552,
+      "height": 1.551,
       "hair": {
         "colour": "#141317",
         "curl": 0,
@@ -66,8 +67,8 @@
         "lean": 0.8
       },
       "file": "kenji.glb",
-      "bytes": 1656320,
-      "sha256": "9124820c8a7d54dffd850827d0656af058c0c0ea032be154491fce3fd7e1ca1f"
+      "bytes": 1723828,
+      "sha256": "10a8f331aab65a47fc1599b2c18d19da922a19666c2bcaa739977842d4cd657e"
     },
     {
       "name": "mateo",
@@ -83,8 +84,8 @@
         "lean": 0.1
       },
       "file": "mateo.glb",
-      "bytes": 1500196,
-      "sha256": "aeb4d254b758f6ca6aede413209ef04478a418016dd225eb84e532fbf566279e"
+      "bytes": 1576000,
+      "sha256": "a1e030393820da56873963392d4e44dc729dd2078eaa35d9edd34662dd7e3e59"
     },
     {
       "name": "omar",
@@ -100,8 +101,8 @@
         "lean": 0.3
       },
       "file": "omar.glb",
-      "bytes": 1427744,
-      "sha256": "d420b92c299603e93772e87fecbb0f97848709b56bbb110af7e21a6e9e88e5a8"
+      "bytes": 1506120,
+      "sha256": "b066a684373ddc16e8af9fdbdb89420d0ec8b63c71c51836cdc25b1718ffcadb"
     },
     {
       "name": "rosa",
@@ -117,25 +118,26 @@
         "lean": 0.7
       },
       "file": "rosa.glb",
-      "bytes": 1418288,
-      "sha256": "7f526be292dea73d3e9ec52df87118c7b128ff7eba599decb7fb74b7b25c2c98"
+      "bytes": 1495024,
+      "sha256": "c91420c21b0f4c7896e2a0ab1fb08e1149e62fb34a054cbb1fc8c101df78141d"
     },
     {
       "name": "you",
       "metresPerSecond": 3.2496,
       "strideSeconds": 0.725,
-      "height": 1.65,
+      "height": 1.649,
       "hair": {
         "colour": "#17110f",
         "curl": 0,
-        "rows": 17,
+        "rows": 0,
         "pulled": true,
         "layers": 9,
-        "lean": 0.75
+        "lean": 0.75,
+        "tail": "braid"
       },
       "file": "you.glb",
-      "bytes": 1641708,
-      "sha256": "f30b40de6c61a9a5e5a67f93f18671684ab9281bd3aa0573b3ec91e5fbd9bcf5"
+      "bytes": 1702640,
+      "sha256": "b65115746e00bcf1c8c2c99321e294cacfee49b7622c17483c6976d9f5f1f7aa"
     }
   ]
 }

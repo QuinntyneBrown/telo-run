@@ -86,6 +86,10 @@ def retarget(rig, stride, skeleton):
     for turns, place in stride["frames"]:
         done = {}
         for name, parent in zip(skeleton["names"], skeleton["parents"]):
+            if name not in bones:  # fingers and eyes: alive() moves them later
+                over = skeleton["names"][parent]
+                done[name] = done[over] @ Matrix(np.linalg.inv(skeleton["matrices"][parent]) @ skeleton["matrices"][skeleton["index"][name]])
+                continue
             bone = bones[name]
             at = Vector(place) * scale if parent < 0 else done[skeleton["names"][parent]] @ (bone.parent.matrix_local.inverted() @ bone.head_local)
             own = bone.matrix_local.to_quaternion()
@@ -272,3 +276,67 @@ def _rebuild(poses, skeleton, names):
         p = skeleton["parents"][b]
         offset = np.linalg.inv(rest[p]) @ rest[b][:, 3]
         poses[:, b, :3, 3] = (poses[:, p] @ offset)[:, :3]
+
+
+def _turned(axis, angle, about):
+    """A turn about a line through a point, in rest space."""
+    m = np.eye(4)
+    m[:3, :3] = np.array(Quaternion(Vector(axis), angle).to_matrix())
+    m[:3, 3] = about - m[:3, :3] @ about
+    return m
+
+
+def alive(poses, skeleton, seed, loose=1.0):
+    """Hands that answer the arms: the wrist gives, and each finger opens and closes a little later than the one before it.
+
+    The eyes only follow the head here. The page turns them, so that they look about at other times than the feet fall.
+    """
+    index, rest, parents = skeleton["index"], skeleton["matrices"], skeleton["parents"]
+    inverse = np.linalg.inv(rest)
+    steps = len(poses)
+    poses = poses.copy()
+    rng = np.random.default_rng(seed * 7 + 3)
+    for side, sign in (("Left", 1), ("Right", -1)):
+        hand, fore = index[side + "Hand"], index[side + "ForeArm"]
+        across = skeleton["across"][side]
+        # The hand lags behind the swing of its own arm: what bends the wrist is how fast the forearm turns.
+        ahead = poses[:, hand, 1, 3] - poses[:, index["Spine1"], 1, 3]
+        ahead = (ahead - ahead.mean()) / max(np.abs(ahead - ahead.mean()).max(), 1e-6)
+        speed = np.roll(ahead, -1) - np.roll(ahead, 1)
+        speed = _smooth_loop((speed / max(np.abs(speed).max(), 1e-6))[:, None], 5)[:, 0]
+        along = rest[index[side + "FingerBase"]][:3, 3] - rest[hand][:3, 3]
+        along /= np.linalg.norm(along)
+        palm = np.cross(along, across)
+        wrist = rest[hand][:3, 3]
+        kept = {b: inverse[hand] @ rest[b] for b in range(len(rest)) if _below(parents, b, hand)}
+        start = poses[:, hand].copy()
+        flexes = np.radians(loose * (9 + 3 * rng.random())) * sign
+        wags = np.radians(loose * (3 + 3 * rng.random()))
+        lag = rng.random(4) * 2
+        reach = np.radians(loose * np.array([11, 13, 15, 17]) * (0.8 + 0.5 * rng.random(4))) * sign
+        for k in range(steps):
+            turn = _turned(across, -flexes * speed[k], wrist) @ _turned(palm, wags * ahead[k], wrist)
+            poses[k, hand] = start[k] @ inverse[hand] @ turn @ rest[hand]
+            for b, own in kept.items():
+                poses[k, b] = poses[k, hand] @ own
+            follow = poses[k, hand] @ inverse[hand]
+            thumb = index[side[0] + "Thumb"]
+            poses[k, thumb] = follow @ _turned(across, np.radians(4 * loose) * sign * speed[(k - 2) % steps], rest[thumb][:3, 3]) @ rest[thumb]
+            for n, finger in enumerate(("Index", "Middle", "Ring", "Little")):
+                a, b = index[f"{side}{finger}A"], index[f"{side}{finger}B"]
+                when = (k - 1 - n - int(lag[n])) % steps
+                bend = reach[n] * (0.55 * ahead[when] - 0.45 * speed[when])
+                first = follow @ _turned(across, bend, rest[a][:3, 3])
+                poses[k, a] = first @ rest[a]
+                poses[k, b] = first @ _turned(across, bend * 0.7, rest[b][:3, 3]) @ rest[b]
+    for eye in ("LeftEye", "RightEye"):
+        poses[:, index[eye]] = poses[:, index["Head"]] @ inverse[index["Head"]] @ rest[index[eye]]
+    return poses
+
+
+def _below(parents, bone, over):
+    while bone >= 0:
+        bone = parents[bone]
+        if bone == over:
+            return True
+    return False
