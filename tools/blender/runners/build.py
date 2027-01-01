@@ -252,8 +252,9 @@ for part, piece in pieces:
     copy.normal = piece.normal
     placed.append(copy)
 joined = S.join(placed)
-for label, want in (("middle", 7000), ("distant", 1800)):
-    add(label, checks.fewer(joined, want), m_far)
+# The figures for further away go out whole here. pack.mjs takes triangles from them, seams and all.
+for label in ("middle", "distant"):
+    add(label, joined, m_far)
 w.write(f"{folder}/runner.glb")
 checks.motion(skin, skeleton, poses, report)
 report["seconds"] = round(time.time() - began, 1)

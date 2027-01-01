@@ -266,13 +266,13 @@ export function tailMaterial(
   m.name = 'tail';
   m.side = DoubleSide;
   const picture = texture(source.map!);
-  m.colorNode = colour.mul(picture.r.pow(1.7).mul(2.2));
+  m.colorNode = colour.mul(picture.r.pow(1.5).mul(1.5));
   m.opacityNode = picture.a;
   m.alphaToCoverage = true;
   m.alphaTestNode = float(0.3);
   m.roughnessNode = float(0.6);
   m.specularIntensity = 0.3;
-  strandShine(m, transformNormalToView(vec3(0, 1, 0)).normalize(), colour, picture.r.mul(1.6));
+  strandShine(m, transformNormalToView(vec3(0, 1, 0)).normalize(), colour, picture.r.mul(0.35));
   return m;
 }
 

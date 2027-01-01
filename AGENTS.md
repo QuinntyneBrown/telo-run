@@ -99,6 +99,7 @@ There is no CI yet.
 | [package.json](package.json) | Commands for the whole repository. The app has its own in `frontend/` |
 | [frontend/](frontend/) | Angular workspace: the application `run` and the libraries `domain`, `api`, `components`, `infrastructure`, `music` and `world` in `frontend/projects/`, browser tests in `frontend/e2e/`, and rule checks in `frontend/tools/checks/` |
 | [tools/blender/](tools/blender/README.md) | Blender scripts that build the runners' files, their sources and licences |
+| [tools/scenery/](tools/scenery/README.md) | Scripts that build the place: ground, trees, mountains, sky and their light |
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/deployment.md](docs/deployment.md) | What a static host needs |
 | [docs/assets/](docs/assets/) | Template logos, not used by the README |
@@ -164,8 +165,8 @@ This command does not work yet. Run it from `frontend/` once it is added:
 | `npm run parity` | Compare the approved designs, the mocks and the app pixel by pixel. Add `-- <screen>` for one screen |
 
 The runners are built with Blender 5.x scripts: [tools/blender](tools/blender/README.md) has the exact commands. Document
-each further script's command when it is added. `node frontend/projects/world/page/serve.mjs` serves the page that shows the
-runners on their own at `http://127.0.0.1:4300/figures.html`.
+each further script's command when it is added. `node frontend/projects/world/page/serve.mjs` serves the live race at `http://127.0.0.1:4300/`, and the
+runners on their own at `/figures.html`. In `frontend/`, `npx playwright test -c projects/world/page` tests that page.
 
 ## Conventions
 

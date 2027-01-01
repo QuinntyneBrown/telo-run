@@ -200,7 +200,7 @@ def kit(look, garments, marks, shades, bib, size=1024):
             paint = _design(spec["design"], x, y, z, h, main, trim, second)
             damp = np.exp(-((x / 0.055) ** 2 + ((h - 0.62) / 0.24) ** 2)) * 0.7 + np.exp(-(((np.abs(x) - 0.145) / 0.03) ** 2 + ((h - 0.66) / 0.12) ** 2)) * 0.5
             damp *= np.clip(cloudy(size, 14, look["seed"] + 4) * 2.4 - 0.7, 0, 1) * look.get("sweat", 0.5)
-            seam = np.exp(-((np.abs(np.abs(x) - 0.092 - 0.10 * (1 - h).clip(0, 1)) * (face < 0.35)) / 0.0011) ** 2) * (h < 0.75) * (h > 0.02) * (spec["cut"] != "crop")
+            seam = np.exp(-((np.abs(x) - 0.092 - 0.10 * (1 - h).clip(0, 1)) / 0.0011) ** 2) * (face < 0.35) * (h < 0.75) * (h > 0.02) * (spec["cut"] != "crop")
         else:
             side = np.abs(x) - 0.100
             panel = (side > 0.066 - 0.03 * np.clip((marks["waist"] - z) / 0.25, 0, 1)) if spec.get("panel", True) else np.zeros_like(x, bool)

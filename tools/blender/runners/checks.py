@@ -54,39 +54,3 @@ def motion(skin, skeleton, poses, report):
         if narrow < 0.7:
             raise SystemExit(f"{joint} collapses to {narrow:.2f} of its width")
     report["joints"] = thinnest
-
-
-def fewer(part, want):
-    """The same figure with about `want` triangles, for further away."""
-    mesh = bpy.data.meshes.new("fewer")
-    mesh.from_pydata([tuple(p) for p in part.points], [], [tuple(int(i) for i in t) for t in part.tris])
-    layer = mesh.uv_layers.new(name="uv")
-    layer.data.foreach_set("uv", part.uvs.reshape(-1))
-    obj = bpy.data.objects.new("fewer", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    for b in range(part.weights.shape[1]):
-        group = obj.vertex_groups.new(name=str(b))
-        for i in np.flatnonzero(part.weights[:, b] > 0.01):
-            group.add([int(i)], float(part.weights[i, b]), "REPLACE")
-    weld = obj.modifiers.new("weld", "WELD")
-    weld.merge_threshold = 0.0008
-    smaller = obj.modifiers.new("fewer", "DECIMATE")
-    smaller.ratio = want / len(part.tris)
-    graph = bpy.context.evaluated_depsgraph_get()
-    graph.update()
-    done = bpy.data.meshes.new_from_object(obj.evaluated_get(graph), preserve_all_data_layers=True, depsgraph=graph)
-    done.calc_loop_triangles()
-    points = np.array([v.co for v in done.vertices])
-    tris = np.array([t.vertices for t in done.loop_triangles])
-    uvs = np.array([[done.uv_layers[0].data[i].uv for i in t.loops] for t in done.loop_triangles])
-    weights_ = np.zeros((len(points), part.weights.shape[1]))
-    for v in done.vertices:
-        for g in v.groups:
-            weights_[v.index, g.group] = g.weight
-    bpy.data.objects.remove(obj)
-    used = np.unique(tris)
-    weights_[weights_.sum(1) < 1e-6, 0] = 1
-    small = Part(points, tris, uvs, weights_ / weights_.sum(1, keepdims=True))
-    del used
-    small.normal = vertex_normals(points, tris)
-    return small

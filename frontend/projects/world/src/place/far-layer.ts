@@ -1,0 +1,75 @@
+// The mountains: real shapes, with the colour and morning light that tools/scenery/build_place.py worked out for this view.
+import { positionWorld, sqrt, texture, uniform, vec2, vec3 } from 'three/tsl';
+import type { Node } from 'three/webgpu';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  Group,
+  Mesh,
+  MeshBasicNodeMaterial,
+} from 'three/webgpu';
+import type { PlaceFiles } from './place-files';
+
+export class FarLayer {
+  readonly object = new Group();
+  readonly sun = uniform(new Color(1, 0.86, 0.68));
+  readonly sky = uniform(new Color(0.55, 0.68, 0.9));
+
+  constructor(files: PlaceFiles) {
+    this.object.name = 'mountains';
+    const m = new MeshBasicNodeMaterial();
+    m.name = 'mountains';
+    // The pictures were taken from the middle of the stretch: a place on a mountain finds its colour by its direction from there.
+    const eye = files.facts.centre;
+    const from = positionWorld.sub(vec3(0, eye[2] - files.origin.up, 0));
+    const level = sqrt(from.x.mul(from.x).add(from.z.mul(from.z)));
+    const turn = from.x.atan(from.z.negate()).div(Math.PI * 2);
+    const rise = from.y
+      .div(level)
+      .atan()
+      .mul(180 / Math.PI);
+    const { low, high } = files.facts.horizon;
+    const at = vec2(
+      turn,
+      rise
+        .sub(low)
+        .div(high - low)
+        .clamp(0.002, 0.998),
+    );
+    const root = texture(files.horizon, at).rgb;
+    const light = texture(files.horizonLight, at);
+    const sun = light.r.mul(light.r);
+    m.colorNode = root
+      .mul(root)
+      .mul(this.sun.mul(sun).add(this.sky.mul(light.g))) as unknown as Node<'vec3'>;
+    const points = new BufferAttribute(files.far.points, 3);
+    let start = 0;
+    for (const count of files.far.sectors) {
+      if (count > 0) {
+        const g = new BufferGeometry();
+        g.setAttribute('position', points);
+        g.setIndex(
+          new BufferAttribute(files.far.index.subarray(start * 3, (start + count) * 3), 1),
+        );
+        const mesh = new Mesh(g, m);
+        boundIndexed(g);
+        this.object.add(mesh);
+      }
+      start += count;
+    }
+  }
+}
+
+/** The sphere round the points this part uses, not round all of them. */
+function boundIndexed(g: BufferGeometry): void {
+  const index = g.getIndex()!;
+  const points = g.getAttribute('position');
+  const own = new Float32Array(index.count * 3);
+  for (let i = 0; i < index.count; i++)
+    for (let c = 0; c < 3; c++) own[i * 3 + c] = points.getComponent(index.getX(i), c);
+  const shape = new BufferGeometry();
+  shape.setAttribute('position', new BufferAttribute(own, 3));
+  shape.computeBoundingSphere();
+  g.boundingSphere = shape.boundingSphere;
+}
