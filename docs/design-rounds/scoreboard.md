@@ -51,7 +51,8 @@ round 1**. Two points are within the margin of error.
 
 After the scores, faults that the reviewer and the last checks found were repaired: labels for the figures above an open panel, a pink block that
 stopped short on a TV, a notch in the phone's countdown, controls cut off on a 667 × 375 phone, small or close controls at some widths, and letters clipped at
-the baseline. These repairs were not scored.
+the baseline. Later, the missing states were drawn: finishing ahead of your last run or behind it, running alone, and every screen in miles, feet and pounds. They
+add no presses and take no course from any state above. Neither the repairs nor these states were scored.
 
 ### Measured gains
 
