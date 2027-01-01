@@ -16,6 +16,7 @@ export * from './heart-rate/current-heart-rate';
 export * from './heart-rate/decode-heart-rate';
 export * from './heart-rate/heart-rate-gate';
 export * from './heart-rate/heart-rate-view';
+export * from './history/recorded-run';
 export * from './music/playlist';
 export * from './music/youtube-link';
 export * from './progress/body-measures';
