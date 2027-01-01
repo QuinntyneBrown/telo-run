@@ -5,11 +5,12 @@
     "start": "npm --prefix frontend start --",
     "issues": "node tools/issues-viewer/server.mjs",
     "postinstall": "npm --prefix frontend ci",
-    "test": "npm run test:server && npm run test:course && npm run test:e2e && npm run test:mocks && npm run test:app",
+    "test": "npm run test:server && npm run test:course && npm run test:e2e && npm run test:mocks && npm run test:design-system && npm run test:app",
     "test:server": "node --test \"tools/issues-viewer/tests/*.test.mjs\"",
     "test:course": "node --test \"tools/course/tests/*.test.mjs\"",
     "test:e2e": "playwright test -c tools/issues-viewer/playwright.config.mjs",
     "test:mocks": "playwright test -c tools/mocks/playwright.config.mjs",
+    "test:design-system": "playwright test -c tools/design-system/playwright.config.mjs",
     "mocks:compare": "node tools/mocks/compare.mjs",
     "test:app": "npm --prefix frontend run verify"
   },

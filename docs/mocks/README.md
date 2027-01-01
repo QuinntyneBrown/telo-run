@@ -26,8 +26,8 @@ Each file holds the design's own markup for that state, cleaned of its framework
 | File | Contents |
 | --- | --- |
 | [manifest.json](manifest.json) | Every screen with its route, requirements, states, the design state behind each file, and the reason for each state that cannot happen |
-| [assets/tokens.css](assets/tokens.css) | Colours by day and at night, type, spacing and durations. The only place for them |
-| [assets/ui.css](assets/ui.css) | The components, from the design's four style files |
+| [assets/tokens.css](assets/tokens.css) | The short names of the design's markup for the [tokens of the design system](../design-system/tokens/tokens.css), which hold every value |
+| [assets/ui.css](assets/ui.css) | Loads the [components of the design system](../design-system/assets/components.css), which come from the design's four style files |
 | [assets/pictures.css](assets/pictures.css) | Every course picture, linked from [design-rounds](../design-rounds/). When the app's own frames are accepted ([L2-114](../specs/L2.md#l2-114-visual-parity-with-the-design) AC5), only this file changes |
 | [assets/mock.css](assets/mock.css), [assets/mock.js](assets/mock.js) | The mock bar, the theme, moving from mock to mock, and the focus. Not part of Telo Run |
 | [reference.json](reference.json) | The pinned captures of the design |
@@ -69,7 +69,7 @@ The same story runs through every mock. The names and numbers are the design's.
   first load are in Problems. Being offline is a message, because the app works offline.
 - The panels of a run are not modal: the run goes on beside them. They are named regions, and Escape closes them. Everything that needs an
   answer is a modal dialog. "Your run is safe" and work in progress ignore Escape.
-- Component sizes in pixels are the design's own and stay in `ui.css`. Turning them into steps of a scale would change what is seen.
+- Component sizes in pixels are the design's own and stay in the design system's `components.css`. Turning them into steps of a scale would change what is seen.
 - Progress and Weight have no heading while they load. The mocks add one that only a screen reader finds.
 
 ## Open questions and known gaps
@@ -119,7 +119,7 @@ is never committed.
 | --- | --- |
 | Design | [Telo Run App · Approved](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=gYHtjAKyMHEDdUmoVWqPHZ), 407 states |
 | Styles in `shared/approved/`, SHA-256 | `telo.css` `1f50e1616f93…`, `run.css` `0b3eaa944b94…`, `home.css` `47f504089cd0…`, `more.css` `9089e43cbfb0…` |
-| Fonts | Archivo, from [assets/fonts](assets/fonts/), loaded before each capture |
+| Fonts | Archivo, from [the design system](../design-system/assets/fonts/), loaded before each capture |
 | Pictures | [approved/art](../design-rounds/approved/art/) and [round-1/art](../design-rounds/round-1/art/) |
 | Sizes | 360 × 800, 768 × 1024 and 1280 × 800, one device pixel each, by day and at night, whole page |
 | Stillness | Animations and transitions off, and two pictures in a row must be the same |
@@ -138,9 +138,9 @@ Two things were found and kept out of the comparison's way:
 | Part | Source and licence |
 | --- | --- |
 | Course and runner pictures | See [approved](../design-rounds/approved/README.md) and [round 1](../design-rounds/round-01.md) |
-| Archivo | The Archivo Project Authors, [SIL Open Font License 1.1](assets/fonts/OFL.txt) |
+| Archivo | The Archivo Project Authors, [SIL Open Font License 1.1](../design-system/assets/fonts/OFL.txt) |
 | Icons | [Lucide](https://lucide.dev), ISC |
-| Base styles at the top of `ui.css` | Preflight of [Tailwind CSS](https://tailwindcss.com), MIT |
+| Base styles at the top of the design system's `components.css` | Preflight of [Tailwind CSS](https://tailwindcss.com), MIT |
 
 ## Coverage
 

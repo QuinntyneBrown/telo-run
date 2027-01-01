@@ -11,8 +11,8 @@ The [definition of done](../definition-of-done.md) puts these steps before any c
 | --- | --- | --- |
 | Journeys | [docs/journeys.md](../journeys.md) | Written, with [estimates](../estimates/README.md) for each design |
 | Screen designs in Magic Patterns | [docs/designs.md](../designs.md) | The approved version is locked and covers every screen and state |
-| HTML mocks of every screen and state | `docs/mocks/` | Planned |
-| Design system | `docs/design-system/` | Planned. Its tokens feed `tokens.scss` |
+| HTML mocks of every screen and state | [docs/mocks/](../mocks/README.md) | Written, one file for each state |
+| Design system | [docs/design-system/](../design-system/README.md) | Tokens and components taken from the mocks. Its tokens feed `tokens.scss` |
 | Issues, one for each slice | [docs/issues/](../issues/README.md) | To be written from the order below |
 
 Names of screens and states in the designs are ready for the mocks. Where an approved mock differs from the look

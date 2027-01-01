@@ -1,0 +1,324 @@
+/* tokens.css: the design tokens of Telo Run, by day and at night. The single source of truth for the mocks, this
+   design system and the app. Extracted from the approved design, which is locked: a changed value changes the design.
+
+   1. Primitives  --palette-*                        raw colours. Only the next tier uses them.
+   2. Meaning     --color-*, --font-*, --space-* ... what components use. Night changes this tier only.
+   3. Component   --run-*, --py, ...                 declared in assets/components.css, for one component.
+
+   Day is the default. Night is [data-theme='dark'], or the device's choice while the page names none. Both themes can also
+   be set on a part of a page, which is why each names every colour. After a change, run the commands in ../README.md. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  src: url('../assets/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* The design leaves native parts, such as a date's calendar button, as the browser draws them */
+  color-scheme: normal;
+
+  /* Primitives: colour. No beige or cream: pure white, near-black and neutral grey (L2-112) */
+  --palette-white: #ffffff;
+  --palette-gray-100: #f5f5f5;
+  --palette-gray-200: #e5e5e5;
+  --palette-gray-300: #dddddd;
+  --palette-gray-400: #8a8a8a;
+  --palette-gray-500: #757575;
+  --palette-gray-700: #555555;
+  --palette-gray-950: #0f0f0f;
+  --palette-ink-200: #afc2c4;
+  --palette-ink-300: #7d989d;
+  --palette-ink-500: #2f4d54;
+  --palette-ink-700: #142e35;
+  --palette-ink-800: #10292f;
+  --palette-ink-900: #0c1f24;
+  --palette-ink-950: #091a1e;
+  --palette-pink-300: #ff9db4;
+  --palette-pink-400: #ff6d92;
+  --palette-pink-500: #ff4272;
+  --palette-pink-700: #b01e4b;
+  --palette-green-100: #dcebdf;
+  --palette-green-300: #9fdcbd;
+  --palette-green-700: #1d664b;
+  --palette-green-900: #153f33;
+  --palette-amber-100: #fff0b8;
+  --palette-amber-300: #f6cf7c;
+  --palette-amber-700: #7a4f00;
+  --palette-amber-900: #443312;
+  --palette-red-100: #fde7e7;
+  --palette-red-300: #ffb59f;
+  --palette-red-700: #9a2f16;
+  --palette-red-900: #4c2318;
+  --palette-blue-100: #d9e8ec;
+  --palette-blue-300: #a9d5e6;
+  --palette-blue-700: #22586f;
+  --palette-blue-900: #17404f;
+  --palette-azure-400: #3e97c9;
+  --palette-azure-600: #1c75a8;
+  --palette-rose-400: #e85b80;
+  --palette-rose-600: #c2335f;
+
+  /* Colours that stay the same by day and at night */
+  --color-bg-backdrop: rgb(12 31 36 / 0.62); /* Behind a dialog */
+  --color-fixed-dark: var(--palette-ink-800); /* A ghost's name over the course */
+  --color-fixed-light: var(--palette-white); /* Its ground, and words on the music player */
+  --color-scene-empty: #b9cdd6; /* The sky, until its picture arrives */
+  --color-scene-paused: var(--palette-gray-400); /* The course in grey, while you are paused */
+  --color-place-empty: var(--palette-gray-300); /* Where a picture of the place will be */
+  --color-map-empty: #dfe8e2; /* Behind the simple map */
+  --color-map-land: #e9eeec;
+  --color-map-sea: #8fb4b8;
+  --color-map-run: var(--palette-rose-600);
+  --color-player-bg: var(--palette-gray-950); /* The music player */
+  --color-player-line: rgb(255 255 255 / 0.24);
+  --color-scroll-shade: rgb(16 42 47 / 0.28); /* At the foot of a panel that scrolls */
+
+  /* The runners' kits, on the line, in the field and on the simple map */
+  --color-kit-violet: #6b3fa8;
+  --color-kit-teal: #1c8f96;
+  --color-kit-deep-teal: #0f6f75;
+  --color-kit-amber: #f0b323;
+  --color-kit-silver: #d8e2e4;
+  --color-kit-plum: #7a3b52;
+  --color-kit-steel: #5d7fa3;
+  --color-kit-copper: #c9774f;
+
+  /* Type. During a run sizes follow the height of the screen: see .run in components.css */
+  --font-family-sans: 'Archivo', 'Arial Nova', Arial, sans-serif;
+  --font-family-mono: ui-monospace, Menlo, Consolas, monospace;
+  --font-size-2xs: 0.875rem; /* 14px: the menu on a phone. Nothing is smaller */
+  --font-size-xs: 0.9375rem; /* 15px: the problem log */
+  --font-size-sm: 1rem; /* 16px: help, units, table heads */
+  --font-size-md: 1.125rem; /* 18px: body */
+  --font-size-lg: 1.375rem; /* 22px: h3, lead, what you type */
+  --font-size-xl: 1.75rem; /* 28px: h2, the big button */
+  --font-size-2xl: clamp(2rem, 1.5rem + 2vw, 3rem); /* 32 to 48px: h1 */
+  --font-weight-regular: 450;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 620;
+  --font-weight-strong: 650;
+  --font-weight-bold: 700;
+  --font-weight-heading: 760;
+  --font-weight-number: 780;
+  --font-weight-block: 800;
+  --font-stretch-wide: 112%; /* Headings and the big button */
+  --font-stretch-normal: 100%;
+  --font-stretch-number: 84%;
+  --font-stretch-digit: 78%; /* The main figures of a run */
+  --font-stretch-tight: 62%; /* Figures on an upright screen */
+  --line-height-flat: 1;
+  --line-height-heading: 1.12;
+  --line-height-snug: 1.2;
+  --line-height-compact: 1.4;
+  --line-height-body: 1.5;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-heading: -0.015em;
+  --letter-spacing-normal: 0;
+  --text-h1: var(--font-weight-heading) var(--font-size-2xl) / var(--line-height-heading) var(--font-family-sans);
+  --text-h2: var(--font-weight-heading) var(--font-size-xl) / var(--line-height-heading) var(--font-family-sans);
+  --text-h3: var(--font-weight-heading) var(--font-size-lg) / var(--line-height-heading) var(--font-family-sans);
+  --text-lead: var(--font-weight-regular) var(--font-size-lg) / var(--line-height-compact) var(--font-family-sans);
+  --text-body: var(--font-weight-regular) var(--font-size-md) / var(--line-height-body) var(--font-family-sans);
+  --text-body-sm: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-body) var(--font-family-sans);
+  --text-label: var(--font-weight-strong) var(--font-size-md) / var(--line-height-body) var(--font-family-sans);
+
+  /* Space: the number is the count of 4px steps */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-18: 72px;
+
+  /* Layout. Custom properties do not work inside @media, so components.css repeats the breakpoints */
+  --layout-breakpoint-sm: 576px; /* Dialogs are sheets and groups stack below it */
+  --layout-breakpoint-md: 768px; /* The menu is at the foot below it */
+  --layout-breakpoint-lg: 992px; /* Two columns from here */
+  --layout-breakpoint-tv: 1920px; /* Everything grows from here */
+  --layout-columns: 1;
+  --layout-gutter: var(--space-12);
+  --layout-margin: clamp(16px, 4vw, 56px);
+  --layout-container-max: 1200px;
+  --layout-container-narrow: 860px;
+  --layout-measure: 46rem;
+
+  /* Shape */
+  --radius-sm: 6px; /* Notes, tags, links of the menu */
+  --radius-md: 12px; /* Buttons, fields, panels of a run */
+  --radius-lg: 20px; /* Dialogs and panels of a page */
+  --radius-round: 50%; /* Dots and rings */
+  --border-width-hairline: 1px;
+  --border-width-control: 2px;
+  --border-width-strong: 3px;
+
+  /* Elevation: one shadow, for what floats */
+  --shadow-overlay: 0 18px 50px rgb(12 31 36 / 0.22);
+
+  /* Order, from back to front */
+  --z-raised: 1; /* The buttons at the corner of the course */
+  --z-bar: 2; /* The bar at the top, and a message over the course */
+  --z-band: 3; /* Everything below the line, and a chart's tip */
+  --z-panel: 4; /* A panel of a run */
+  --z-question: 5; /* A question that ends a run, and the menu of a phone */
+  --z-modal: 20;
+  --z-toast: 30;
+  --z-skip: 100;
+
+  /* Movement */
+  --duration-fast: 120ms; /* A button under the pointer or finger */
+  --duration-base: 220ms; /* A dialog, panel or message that rises */
+  --duration-logo: 520ms; /* The logo runs in once while the app opens */
+  --duration-logo-wait: 110ms;
+  --duration-spin: 900ms;
+  --duration-spin-slow: 3s;
+  --duration-shimmer: 1.6s;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Touch and focus */
+  --target-min: 44px; /* Any control */
+  --target-run-phone: 56px; /* During a run, on screens under 576px */
+  --target-run: 64px; /* During a run */
+  --control-height-md: 52px;
+  --control-height-lg: 84px; /* The next move */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+}
+
+@media (min-width: 992px) {
+  :root {
+    --layout-columns: 2;
+  }
+}
+
+/* Day */
+:root,
+[data-theme='light'] {
+  --color-bg-canvas: var(--palette-white); /* The page, and everything below the line */
+  --color-bg-surface: var(--palette-white); /* Fields, buttons, dialogs, panels of a page */
+  --color-bg-surface-sunken: var(--palette-gray-100); /* Waiting content, code, hover of a button */
+  --color-bg-inverse: var(--palette-ink-800); /* What is chosen or pressed, Pause, a toast, a chart's tip */
+  --color-fg-default: var(--palette-ink-800); /* Words and figures */
+  --color-fg-muted: var(--palette-gray-700); /* Help, units and where a number comes from */
+  --color-fg-inverse: var(--palette-white); /* On bg-inverse */
+  --color-border-default: var(--palette-gray-200); /* Lines between rows. Decoration only */
+  --color-border-strong: var(--palette-gray-500); /* Edges of controls, and the course ahead */
+  --color-accent: var(--palette-pink-500); /* You: your block, your line, your next move. Nothing else is pink */
+  --color-accent-hover: var(--palette-pink-400); /* The next move, under the pointer */
+  --color-fg-on-accent: var(--palette-ink-800); /* On pink, by day and at night */
+  --color-fg-accent: var(--palette-pink-700); /* A tick in a checkbox */
+  --color-focus-ring: var(--palette-ink-800); /* The ring around what has the focus */
+  --color-focus-ring-offset: var(--palette-white); /* The gap between a control and its ring */
+  --color-success-bg: var(--palette-green-100); /* Good news */
+  --color-success-fg: var(--palette-green-700); /* Its icon and bar */
+  --color-warning-bg: var(--palette-amber-100); /* Be careful */
+  --color-warning-fg: var(--palette-amber-700); /* Its icon and bar */
+  --color-danger-bg: var(--palette-red-100); /* A problem */
+  --color-danger-fg: var(--palette-red-700); /* Its icon and bar, and the words of an error */
+  --color-danger-border: var(--palette-red-700); /* A field or button with a problem */
+  --color-danger-solid: var(--palette-red-700); /* The press that deletes everything */
+  --color-fg-on-danger: var(--palette-white); /* On danger-solid */
+  --color-info-bg: var(--palette-blue-100); /* Good to know */
+  --color-info-fg: var(--palette-blue-700); /* Its icon and bar */
+  --color-chart-weight: var(--palette-azure-600); /* Weight, in every chart */
+  --color-chart-run: var(--palette-rose-600); /* Running, in every chart */
+}
+
+/* Night */
+[data-theme='dark'] {
+  --color-bg-canvas: var(--palette-ink-900);
+  --color-bg-surface: var(--palette-ink-700);
+  --color-bg-surface-sunken: var(--palette-ink-950);
+  --color-bg-inverse: var(--palette-white);
+  --color-fg-default: var(--palette-white);
+  --color-fg-muted: var(--palette-ink-200);
+  --color-fg-inverse: var(--palette-ink-900);
+  --color-border-default: var(--palette-ink-500);
+  --color-border-strong: var(--palette-ink-300);
+  --color-accent: var(--palette-pink-500);
+  --color-accent-hover: var(--palette-pink-400);
+  --color-fg-on-accent: var(--palette-ink-800);
+  --color-fg-accent: var(--palette-pink-300);
+  --color-focus-ring: var(--palette-white);
+  --color-focus-ring-offset: var(--palette-ink-900);
+  --color-success-bg: var(--palette-green-900);
+  --color-success-fg: var(--palette-green-300);
+  --color-warning-bg: var(--palette-amber-900);
+  --color-warning-fg: var(--palette-amber-300);
+  --color-danger-bg: var(--palette-red-900);
+  --color-danger-fg: var(--palette-red-300);
+  --color-danger-border: var(--palette-red-300);
+  --color-danger-solid: var(--palette-red-300);
+  --color-fg-on-danger: var(--palette-ink-700);
+  --color-info-bg: var(--palette-blue-900);
+  --color-info-fg: var(--palette-blue-300);
+  --color-chart-weight: var(--palette-azure-400);
+  --color-chart-run: var(--palette-rose-400);
+}
+
+/* Night follows the device when nothing was chosen */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg-canvas: var(--palette-ink-900);
+    --color-bg-surface: var(--palette-ink-700);
+    --color-bg-surface-sunken: var(--palette-ink-950);
+    --color-bg-inverse: var(--palette-white);
+    --color-fg-default: var(--palette-white);
+    --color-fg-muted: var(--palette-ink-200);
+    --color-fg-inverse: var(--palette-ink-900);
+    --color-border-default: var(--palette-ink-500);
+    --color-border-strong: var(--palette-ink-300);
+    --color-accent: var(--palette-pink-500);
+    --color-accent-hover: var(--palette-pink-400);
+    --color-fg-on-accent: var(--palette-ink-800);
+    --color-fg-accent: var(--palette-pink-300);
+    --color-focus-ring: var(--palette-white);
+    --color-focus-ring-offset: var(--palette-ink-900);
+    --color-success-bg: var(--palette-green-900);
+    --color-success-fg: var(--palette-green-300);
+    --color-warning-bg: var(--palette-amber-900);
+    --color-warning-fg: var(--palette-amber-300);
+    --color-danger-bg: var(--palette-red-900);
+    --color-danger-fg: var(--palette-red-300);
+    --color-danger-border: var(--palette-red-300);
+    --color-danger-solid: var(--palette-red-300);
+    --color-fg-on-danger: var(--palette-ink-700);
+    --color-info-bg: var(--palette-blue-900);
+    --color-info-fg: var(--palette-blue-300);
+    --color-chart-weight: var(--palette-azure-400);
+    --color-chart-run: var(--palette-rose-400);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-logo: 0.01ms;
+    --duration-logo-wait: 0ms;
+  }
+}
+
+/* The device's high contrast colours */
+@media (forced-colors: active) {
+  :root {
+    --color-focus-ring: Highlight;
+    --color-border-default: CanvasText;
+    --color-border-strong: CanvasText;
+  }
+}

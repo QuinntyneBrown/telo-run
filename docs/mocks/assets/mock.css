@@ -40,7 +40,7 @@
 .mock-bar button {
   display: inline-flex;
   align-items: center;
-  min-height: var(--target-min);
+  min-height: 28px;
   color: inherit;
   font: inherit;
   text-decoration: underline;
