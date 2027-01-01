@@ -55,25 +55,27 @@
       </div>
       @if (!elsewhere()) {
         <div class="home-page__acts">
-          @if (!changing()) {
-            @if (last(); as last) {
-              <button trButton="start" type="button" class="home-page__go" (click)="repeat(last)">
-                Start
-              </button>
-            } @else {
-              <div class="home-page__starts" role="group" aria-label="Start at a speed, km/h">
-                @for (quick of starts; track quick.name) {
-                  <button
-                    trButton="start"
-                    type="button"
-                    class="home-page__start"
-                    (click)="start(quick.speedKmh)"
-                  >
-                    {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
-                  </button>
-                }
-              </div>
-            }
+          @if (changing()) {
+            <button trButton="start" type="button" class="home-page__go" (click)="startChosen()">
+              Start
+            </button>
+          } @else if (last(); as last) {
+            <button trButton="start" type="button" class="home-page__go" (click)="repeat(last)">
+              Start
+            </button>
+          } @else {
+            <div class="home-page__starts" role="group" aria-label="Start at a speed, km/h">
+              @for (quick of starts; track quick.name) {
+                <button
+                  trButton="start"
+                  type="button"
+                  class="home-page__start"
+                  (click)="start(quick.speedKmh)"
+                >
+                  {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
+                </button>
+              }
+            </div>
           }
           <button
             trButton
@@ -81,31 +83,16 @@
             [attr.aria-expanded]="changing()"
             (click)="changing.set(!changing())"
           >
-            Change
+            {{ changing() ? 'Close' : 'Change' }}
           </button>
         </div>
       }
     </div>
     @if (changing() && !elsewhere()) {
-      <div class="home-page__change">
-        <tr-speed-control
-          [speedKmh]="speedKmh()"
-          (stepped)="step($event)"
-          (chosen)="speedKmh.set($event)"
-        />
-        <button
-          trButton="start"
-          type="button"
-          [disabled]="speedKmh() === 0"
-          (click)="start(speedKmh())"
-        >
-          Start
-        </button>
-        @if (last()) {
-          <button trButton type="button" (click)="raceGhost()">Race it as a ghost</button>
-        }
-        <a trButton routerLink="/race">Race setup</a>
-      </div>
+      <tr-home-change
+        [firstSpeedKmh]="last()?.speedKmh ?? 8"
+        [firstDistanceM]="last()?.distanceM ?? 5000"
+      />
     }
     @if (noBody()) {
       <a class="home-page__band-state" routerLink="/settings">Add height and weight</a>

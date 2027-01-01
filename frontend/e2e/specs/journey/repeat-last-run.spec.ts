@@ -26,7 +26,8 @@ test('Home repeats the last race in one press, or races it as a ghost', async ({
 
   await app.home.open();
   await page.getByRole('button', { name: 'Change' }).click();
-  await page.getByRole('button', { name: 'Race it as a ghost' }).click();
+  await page.getByRole('radio', { name: 'My last run' }).check();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ minutes: 9 });
   await expect(app.run.result).toContainText('of 2');

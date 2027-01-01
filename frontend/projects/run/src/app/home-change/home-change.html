@@ -1,0 +1,39 @@
+<div class="home-change">
+  <fieldset class="home-change__pick">
+    <legend>Distance</legend>
+    @for (item of distances(); track item.key) {
+      <label class="home-change__option">
+        <input
+          type="radio"
+          name="distance"
+          [checked]="distance() === item.key"
+          (change)="distance.set(item.key)"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
+  <fieldset class="home-change__pick">
+    <legend>Against</legend>
+    @for (item of opponents(); track item.key) {
+      <label class="home-change__option">
+        <input
+          type="radio"
+          name="against"
+          [checked]="against() === item.key"
+          (change)="against.set(item.key)"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
+  <div>
+    <h2>Speed on your console</h2>
+    <tr-speed-control
+      [speedKmh]="speedKmh()"
+      (stepped)="step($event)"
+      (chosen)="speedKmh.set($event)"
+    />
+  </div>
+  <a trButton routerLink="/race">More distances, levels and past runs</a>
+</div>

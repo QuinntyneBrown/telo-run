@@ -179,3 +179,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [161 — Use the approved navigation](161-approved-navigation.md)
 - [162 — Say when a run cannot be saved as it goes](162-say-when-a-run-cannot-be-saved.md)
 - [163 — Lay out Home as its mock does](163-home-to-its-mock.md)
+- [164 — Change the race on Home](164-change-the-race-on-home.md)

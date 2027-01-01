@@ -57,3 +57,22 @@ test.describe('when the run screen cannot be loaded', () => {
     await expect(app.run.countdown).toHaveText('5');
   });
 });
+
+// Traces to: L2-002
+test('Change chooses the distance and who to race, and one Start uses them', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await app.home.open();
+  await page.getByRole('button', { name: 'Change' }).click();
+  await page.getByRole('radio', { name: '10 km' }).check();
+  await page.getByRole('radio', { name: 'Nobody' }).check();
+  // Nothing has been run, so there is no last run to race.
+  await expect(page.getByRole('radio', { name: 'My last run' })).toBeHidden();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ seconds: 10 });
+  await expect(page.getByTestId('distance-left')).toHaveText(/^9\.9\d$/);
+  await expect(page.getByTestId('place')).toContainText('of 1');
+});

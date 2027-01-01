@@ -1,10 +1,10 @@
 import { LOCAL_STORE, SIMULATED_BAND } from '@telo-run/api';
 import type { OnInit } from '@angular/core';
-import { Component, computed, inject, Injector, signal } from '@angular/core';
+import { Component, computed, inject, Injector, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button, SpeedControl } from '@telo-run/components';
-import { stepSpeed } from '@telo-run/domain';
+import { Button } from '@telo-run/components';
 import { WeightRepository } from '@telo-run/infrastructure';
+import { HomeChange } from '../home-change/home-change';
 import { BandMonitor } from '../session/band-monitor';
 import { RunStarter } from '../session/run-starter';
 import { LastRace, type RaceChoice } from '../session/last-race';
@@ -14,7 +14,7 @@ import { UnfinishedRun, type SavedRun } from '../session/unfinished-run';
 
 @Component({
   selector: 'tr-home-page',
-  imports: [Button, RouterLink, SpeedControl],
+  imports: [Button, HomeChange, RouterLink],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -51,7 +51,7 @@ export class HomePage implements OnInit {
     { name: 'Run', speedKmh: 10 },
   ];
   protected readonly changing = signal(false);
-  protected readonly speedKmh = signal(8);
+  private readonly change = viewChild(HomeChange);
   protected readonly failed = signal(false);
 
   async ngOnInit(): Promise<void> {
@@ -93,13 +93,11 @@ export class HomePage implements OnInit {
     this.failed.set(!(await this.injector.get(LastRace).repeat(last)));
   }
 
-  protected async raceGhost(): Promise<void> {
+  protected async startChosen(): Promise<void> {
+    const change = this.change();
+    if (!change) return;
     this.failed.set(false);
-    this.failed.set(!(await this.injector.get(LastRace).ghost()));
-  }
-
-  protected step(kmh: number): void {
-    this.speedKmh.update((speed) => stepSpeed(speed, kmh));
+    this.failed.set(!(await change.start()));
   }
 
   protected async start(speedKmh: number): Promise<void> {
