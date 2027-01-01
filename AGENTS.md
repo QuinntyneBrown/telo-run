@@ -51,6 +51,10 @@ These decisions match the brief:
   verified.
 - **Keep data on the device.** No account, analytics or medical claims. Offer export, import and
   delete.
+- **The app is the design.** Every screen, state, size and theme matches the approved design and its
+  mock with zero differing pixels, in the issue that builds it. Live runners and course first reach
+  the approved look side by side. Never change a design or reference to pass
+  ([L2-114](docs/specs/L2.md#l2-114-visual-parity-with-the-design)).
 - **Stay in scope.** The MVP has one course and needs no backend.
 - **Respect licences.** Commit only freely licensed images, with source, author and licence. Link
   to the rest. Restate facts from Gadgetbridge and copy no GPL code.
@@ -145,6 +149,7 @@ command confirms its name here.
 | `npm run build` | Create the production build |
 | `npm test` | Run the unit tests once, without watching |
 | `npm run e2e` | Run the Playwright acceptance tests |
+| `npm run parity` | Compare the approved designs, the mocks and the app pixel by pixel. Add `-- <screen>` for one screen |
 | `npm run lint` | Check lint rules and types |
 | `npm run format:check` | Check formatting |
 
@@ -210,7 +215,8 @@ details and must agree with this list.
 5. For UI work, the design system covers every new or changed component and token.
 6. The detailed design is written before the code.
 7. Acceptance tests failed for the expected reason, then passed. All required checks pass.
-8. Requirement, journey and issue statuses are current, and the pushed commit is verified on GitHub.
+8. For UI work, design, mock and app have zero differing pixels in every affected state, size and theme.
+9. Requirement, journey and issue statuses are current, and the pushed commit is verified on GitHub.
 
 Real-device checks do not block an issue. List them in `docs/hardware-checks.md` (planned) as
 unverified.

@@ -187,6 +187,68 @@ and 1920, and the sizes 667 × 375 and 1194 × 834.
 - **Act:** Compare its list with the keys that act in a run.
 - **Assert:** Every key in the table is there.
 
+## [L2-114](../../../specs/L2.md#l2-114-visual-parity-with-the-design): Visual parity with the design
+
+### L2-114 AC1
+
+> Given any screen, dialog, notification or state in the approved designs, when the app draws it with the same data, size, theme, fonts and browser, with time and movement held still, then the app, the HTML mock and the approved design have zero differing pixels between them. No mask, resize or tolerance is used, and two captures of each are identical.
+
+- **Proof:** Playwright — `frontend/e2e/parity/parity.spec.ts`
+- **Test:** "the app is the design"
+- **Arrange:** Every case, with its data, clock and seed held.
+- **Act:** Capture design, mock and app twice each.
+- **Assert:** Both captures of each are identical. Design, mock and app differ by zero pixels.
+
+### L2-114 AC2
+
+> Given the approved designs, when their frames, states, sizes and themes are listed, then every one has a case, and every screen and state the app can reach has an approved design. A missing case or design is a failure, not an exception.
+
+- **Proof:** Playwright — `frontend/e2e/parity/parity.spec.ts`
+- **Test:** "no case is missing"
+- **Arrange:** The frames in `docs/designs.md`, the mock manifest and the app's routes and states.
+- **Act:** Compare the three lists with the cases.
+- **Assert:** Each entry has exactly one case, and no case lacks a design.
+
+### L2-114 AC3
+
+> Given an issue that changes what is seen, when it is marked Completed, then its cases already pass. None is left for the parity check at the end.
+
+- **Proof:** Documented review — the issue's checklist in `docs/issues/`; Playwright — `frontend/e2e/parity/parity.spec.ts`
+- **Test:** "parity belongs to the issue"
+- **Arrange:** An issue that changes a screen.
+- **Act:** Run `npm run parity` for its screens before completing it.
+- **Assert:** Zero differences, and the totals are written in the issue.
+
+### L2-114 AC4
+
+> Given the runners and the course, when the app's own frames of every camera shot and run state are put beside the approved pictures in docs/design-rounds/runner-and-cameras, then an independent reviewer scores body, face and hands, cloth, motion, light and framing at least 4 of 5 each, and prefers none of the approved pictures.
+
+- **Proof:** Documented review — `docs/course/review/README.md`
+- **Test:** "the live runners reach the approved look"
+- **Arrange:** App frames of Chase, Side, Front, Duel, Ground, Sky and Finish on the high tier, and a recording of each.
+- **Act:** Put each beside its approved picture or film. A reviewer who did not build them scores both, without being told which is which.
+- **Assert:** Each of the six scores is at least 4 of 5, and none is below the approved picture's.
+
+### L2-114 AC5
+
+> Given app frames that pass AC4, when they replace the pictures in the approved designs and the mocks, then AC1 covers the course picture too, at a fixed seed, place, time and quality tier on one named computer. A frame that fails AC4 never becomes the design.
+
+- **Proof:** Playwright — `frontend/e2e/parity/parity.spec.ts`
+- **Test:** "the live course matches its own design"
+- **Arrange:** The approved app frames, and the named computer.
+- **Act:** Draw each shot and run state again.
+- **Assert:** Zero differing pixels over the whole screen.
+
+### L2-114 AC6
+
+> Given any difference, when it is repaired, then the app or the mock changes. The approved design and its reference captures never change to make a check pass, except as AC5 allows.
+
+- **Proof:** Documented review — the commit history of `frontend/e2e/parity/references/`
+- **Test:** "references are not bent"
+- **Arrange:** All changes to references since the design was locked.
+- **Act:** Read each commit.
+- **Assert:** Each follows a newly approved design or AC5. None was made to pass a check.
+
 ## Failure and recovery
 
 Each behaviour promised under [Failure handling](README.md#failure-handling), with the scenarios that prove it. An F number

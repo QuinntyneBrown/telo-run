@@ -195,6 +195,6 @@ database of any kind (L2-087).
 
 ## Checks before a push
 
-Lint, types, formatting, unit tests, build checks, end-to-end tests and the production build all pass
-on the exact revision. Long checks — the real-time two-hour run, frame rates and the Blender rebuild
+Lint, types, formatting, unit tests, build checks, end-to-end tests, the parity cases of every changed
+screen and the production build all pass on the exact revision. Long checks — the real-time two-hour run, frame rates and the Blender rebuild
 — run before a release and when their feature changes.

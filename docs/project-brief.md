@@ -19,6 +19,14 @@ The owner's rules for every screen. They win over any wish to show more, and ove
 - The Home and Weight screens the owner approved as the direction: Home is the place, "5 km race", Start and Change. Weight is the burn-down chart, the total lost and Add a weight, with history and goal behind one tap. The owner loves the weight burn-down. Keep it the hero of that screen and never bury it.
 - A design round that adds clutter has failed, whatever its score.
 
+## The app is the design
+The owner's rule: the finished app has 100 % visual parity with the approved design.
+- Every screen, state, size and theme matches the approved Magic Patterns design and its HTML mock with zero differing pixels. No masks, no tolerance, no "close enough".
+- Parity is part of every issue, not a clean-up at the end. An issue that changes what is seen is not done until its own screens match.
+- The runners and the course count too. A Blender picture and a live Three.js picture can never be the same pixel for pixel, so first make the live runners and cameras look at least as good as the approved pictures, side by side. Then put the app's own frames into the design, and match those exactly.
+- Build the live runners, course light and camera shots early, so that there is time to get them right.
+- When they differ, fix the app. Never change the design to match a weaker app.
+
 ## Goals
 1. A high-quality running app that feels finished: fast, stable for a two-hour run, polished on phone, tablet and desktop.
 2. Live speed, pace, distance, calories and heart rate, with heart rate from the band, speed from the console value the runner sets, and the rest by documented calculation.

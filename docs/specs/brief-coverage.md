@@ -31,6 +31,16 @@ When the brief changes, update this file in the same change.
 | "Weight is the burn-down chart, the total lost and Add a weight, with history and goal behind one tap" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
 | "A design round that adds clutter has failed" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
 
+## The app is the design
+
+| Brief | Requirements |
+| --- | --- |
+| "the finished app has 100 % visual parity with the approved design" | [L2-114](L2.md#l2-114-visual-parity-with-the-design) |
+| "Parity is part of every issue, not a clean-up at the end" | [L2-114](L2.md#l2-114-visual-parity-with-the-design) |
+| "The runners and the course count too" | [L2-114](L2.md#l2-114-visual-parity-with-the-design), [L2-060](L2.md#l2-060-runner-figures), [L2-059](L2.md#l2-059-cinematic-camera) |
+| "Build the live runners, course light and camera shots early" | Context: order of work |
+| "Never change the design to match a weaker app" | [L2-114](L2.md#l2-114-visual-parity-with-the-design) |
+
 ## Goals
 
 | Brief | Requirements |

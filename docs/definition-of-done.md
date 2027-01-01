@@ -23,7 +23,10 @@ Write `N/A — <reason>` beside a step that does not apply. Never skip one silen
    [implementing-incrementally](../.agents/skills/implementing-incrementally/SKILL.md) skill and the
    [test rules](../AGENTS.md#test-rules). For each criterion, see the test fail for the expected
    reason, then pass. All required checks pass.
-8. **Close the loop.** Update the requirement and journey statuses. Set the issue to `Completed` and
+8. **Visual parity (UI).** Every screen and state the issue changes has zero differing pixels between the approved
+   design, the mock and the app, in every size and theme ([L2-114](specs/L2.md#l2-114-visual-parity-with-the-design)).
+   Write the totals in the issue. Fix the app, never the design.
+9. **Close the loop.** Update the requirement and journey statuses. Set the issue to `Completed` and
    tick its checklist, and tick it in its epic. Push to `main` and verify the commit on GitHub.
 
 Real-device checks do not block an issue. List them in `docs/hardware-checks.md` as unverified.

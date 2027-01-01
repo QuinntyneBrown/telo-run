@@ -29,6 +29,7 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 - [ ] 5. Design system updated (UI)
 - [ ] 6. Detailed design written
 - [ ] 7. Acceptance tests written and failing, then passing; all required checks green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] 8. Design, mock and app have zero differing pixels; totals written here (UI)
+- [ ] 9. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes

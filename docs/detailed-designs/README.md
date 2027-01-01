@@ -137,7 +137,7 @@ Speed, long runs, offline use, screens, accessibility and failures.
 | [Load and respond fast](quality/load-and-respond-fast/README.md) | `L2-092` | [4 scenarios and 1 failure scenario](quality/load-and-respond-fast/acceptance-tests.md) |
 | [Last a two-hour run](quality/last-a-two-hour-run/README.md) | `L2-093` | [5 scenarios and 1 failure scenario](quality/last-a-two-hour-run/acceptance-tests.md) |
 | [Work offline and update](quality/work-offline-and-update/README.md) | `L2-096` `L2-097` | [8 scenarios and 2 failure scenarios](quality/work-offline-and-update/acceptance-tests.md) |
-| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` `L2-112` | [22 scenarios and 2 failure scenarios](quality/fit-every-screen/acceptance-tests.md) |
+| [Fit every screen](quality/fit-every-screen/README.md) | `L2-098` `L2-099` `L2-100` `L2-112` `L2-114` | [28 scenarios and 2 failure scenarios](quality/fit-every-screen/acceptance-tests.md) |
 | [Include every runner](quality/include-every-runner/README.md) | `L2-101` `L2-102` `L2-103` `L2-104` | [19 scenarios and 2 failure scenarios](quality/include-every-runner/acceptance-tests.md) |
 | [Explain and contain failures](quality/explain-and-contain-failures/README.md) | `L2-105` `L2-106` | [8 scenarios and 1 failure scenario](quality/explain-and-contain-failures/acceptance-tests.md) |
 
@@ -270,6 +270,7 @@ Each L2 requirement belongs to one design. "Proof" lists the kinds of test its s
 | [L2-111](../specs/L2.md#l2-111-never-wait-for-hardware) | Never wait for hardware | L1-028 | [Track hardware checks](platform/track-hardware-checks/README.md) | [3](platform/track-hardware-checks/acceptance-tests.md#l2-111-never-wait-for-hardware) | Build check, Review |
 | [L2-112](../specs/L2.md#l2-112-simple-white-and-free-of-filler) | Simple, white and free of filler | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [5](quality/fit-every-screen/acceptance-tests.md#l2-112-simple-white-and-free-of-filler) | Playwright, Review |
 | [L2-113](../specs/L2.md#l2-113-variety-along-the-run) | Variety along the run | L1-014 | [Draw the place](course/draw-the-place/README.md) | [6](course/draw-the-place/acceptance-tests.md#l2-113-variety-along-the-run) | Build check, Unit, Playwright, Review |
+| [L2-114](../specs/L2.md#l2-114-visual-parity-with-the-design) | Visual parity with the design | L1-024 | [Fit every screen](quality/fit-every-screen/README.md) | [6](quality/fit-every-screen/acceptance-tests.md#l2-114-visual-parity-with-the-design) | Playwright, Review |
 
 ## Coverage of L1 requirements
 
