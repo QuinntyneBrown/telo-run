@@ -32,6 +32,7 @@ export * from './progress/body-measures';
 export * from './progress/weight';
 export * from './racing/create-field';
 export * from './racing/field-names';
+export * from './racing/ghost';
 export * from './racing/levels';
 export * from './racing/next-rival';
 export * from './racing/pace-plan';

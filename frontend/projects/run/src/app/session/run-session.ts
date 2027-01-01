@@ -2,7 +2,6 @@ import type { OnDestroy } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { MONOTONIC_CLOCK, type Release } from '@telo-run/api';
 import {
-  createField,
   raceResult,
   replayRun,
   RunEngine,
@@ -11,6 +10,7 @@ import {
   type SpeedChange,
 } from '@telo-run/domain';
 import { BandMonitor } from './band-monitor';
+import { planField } from './ghosts';
 import { RunEffort } from './run-effort';
 import { RunHistory } from './run-history';
 import { RunStarter } from './run-starter';
@@ -27,7 +27,7 @@ export class RunSession implements OnDestroy {
   private readonly effort = inject(RunEffort);
   private readonly starter = inject(RunStarter);
   private readonly plan = this.requiredPlan();
-  private readonly field = createField(this.plan.distanceM, this.plan, this.plan.seed);
+  private readonly field = planField(this.plan);
   private readonly history = inject(RunHistory);
   private readonly unfinished = inject(UnfinishedRun);
   private changes: SpeedChange[] = [];

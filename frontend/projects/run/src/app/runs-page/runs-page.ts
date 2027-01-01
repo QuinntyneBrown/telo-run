@@ -12,6 +12,8 @@ import {
   type Units,
 } from '@telo-run/domain';
 import { RunRepositoryOnStore, SettingsRepository } from '@telo-run/infrastructure';
+import { ghostChoice, runPoints } from '../session/ghosts';
+import { RunStarter } from '../session/run-starter';
 
 const UNDO_MS = 8000;
 const DISTANCES = [
@@ -49,6 +51,22 @@ export class RunsPage implements OnInit, OnDestroy {
   private readonly store = inject(LOCAL_STORE);
   private readonly repository = new RunRepositoryOnStore(this.store);
   private units: Units = 'metric';
+  private readonly starter = inject(RunStarter);
+
+  /** Counts down at once, against this run, over its distance (L2-041). */
+  protected async race(id: string): Promise<void> {
+    const run = (await this.repository.summaries()).find((item) => item.id === id);
+    if (!run || run.runningMs <= 0) return;
+    const ghost = ghostChoice(run, runPoints(await this.repository.points(id)));
+    const speedKmh = Math.round((run.distanceM / run.runningMs) * 36_000) / 10;
+    await this.starter.start(speedKmh, {
+      distanceM: run.distanceM,
+      level: 'steady',
+      size: 7,
+      alone: true,
+      ghosts: [ghost],
+    });
+  }
   private release: Release = () => undefined;
 
   protected readonly loaded = signal(false);

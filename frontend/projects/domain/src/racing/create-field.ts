@@ -17,6 +17,8 @@ export interface FieldRunner {
   style: PacingStyle;
   targetSeconds: number;
   plan: PacePlan;
+  /** An earlier run of the runner's own. */
+  ghost?: boolean;
 }
 
 const bodies = [0, 1, 2, 3] as const;

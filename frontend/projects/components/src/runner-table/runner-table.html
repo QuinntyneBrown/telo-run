@@ -14,6 +14,8 @@
           {{ row.name }}
           @if (row.kind === 'simulated') {
             <span class="runner-table__kind">Simulated</span>
+          } @else if (row.kind === 'ghost') {
+            <span class="runner-table__kind">Ghost</span>
           }
         </td>
         <td class="runner-table__cell">{{ row.value }}</td>

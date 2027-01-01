@@ -4,7 +4,7 @@ export interface RunnerRow {
   place: number;
   id: string;
   name: string;
-  kind: 'you' | 'simulated';
+  kind: 'you' | 'simulated' | 'ghost';
   /** A gap or a time, in words. */
   value: string;
 }

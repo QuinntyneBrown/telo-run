@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { MONOTONIC_CLOCK } from '@telo-run/api';
-import { createField, replayRun, RunEngine, RunRecorder } from '@telo-run/domain';
+import { replayRun, RunEngine, RunRecorder } from '@telo-run/domain';
+import { planField } from './ghosts';
 import { RunHistory } from './run-history';
 import { UnfinishedRun, type SavedRun } from './unfinished-run';
 
@@ -13,7 +14,7 @@ export class Recovery {
 
   async keep({ plan, startedAt, runningMs, changes }: SavedRun): Promise<void> {
     const { distanceM, speedKmh, body } = plan;
-    const field = createField(distanceM, plan, plan.seed);
+    const field = planField(plan);
     const year = new Date(startedAt).getFullYear();
     const engine = new RunEngine({ distanceM, speedKmh, field, body, year });
     const recorder = new RunRecorder();

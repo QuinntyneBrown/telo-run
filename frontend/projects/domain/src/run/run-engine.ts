@@ -181,13 +181,13 @@ export class RunEngine {
         look: defaultLook,
         ghost: false,
       },
-      others: this.setup.field.map(({ id, name, look, plan }, index) => ({
+      others: this.setup.field.map(({ id, name, look, plan, ghost = false }, index) => ({
         ...figure(plan.speedAt(seconds) * 3.6, plan.distanceAt(seconds)),
         id,
         name,
         lane: index % 2 ? (index + 1) / 2 : -(index / 2 + 1),
         look,
-        ghost: false,
+        ghost,
       })),
     };
   }

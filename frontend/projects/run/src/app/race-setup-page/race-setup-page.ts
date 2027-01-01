@@ -3,7 +3,19 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LOCAL_STORE } from '@telo-run/api';
 import { Button } from '@telo-run/components';
-import { parseDecimal, type FieldSize, type Level } from '@telo-run/domain';
+import {
+  bestStretch,
+  clockText,
+  distanceText,
+  paceInUnits,
+  parseDecimal,
+  type FieldSize,
+  type Level,
+  type StoredRun,
+  type Units,
+} from '@telo-run/domain';
+import { RunRepositoryOnStore, SettingsRepository } from '@telo-run/infrastructure';
+import { ghostChoice, runPoints } from '../session/ghosts';
 import { RunStarter } from '../session/run-starter';
 
 const distances = [
@@ -42,6 +54,35 @@ export class RaceSetupPage implements OnInit {
   protected readonly size = signal<FieldSize>(7);
   protected readonly speed = signal('8');
   protected readonly failed = signal(false);
+  protected readonly simulated = signal(true);
+  protected readonly chosen = signal<string[]>([]);
+  private readonly runs = new RunRepositoryOnStore(this.store);
+  private readonly kept = signal<{ run: StoredRun; points: ReturnType<typeof runPoints> }[]>([]);
+  private readonly units = signal<Units>('metric');
+
+  /** Every kept run, with whether it covers this race and which is the best at it. */
+  protected readonly ghosts = computed(() => {
+    const metres = this.metres();
+    const units = this.units();
+    const rows = this.kept().map(({ run, points }) => {
+      // Half a metre allows for the rounding of a stored distance.
+      const covers = metres !== null && run.distanceM >= metres - 0.5;
+      const best = covers ? bestStretch(points, Math.min(metres, run.distanceM))?.ms : undefined;
+      const pace = run.distanceM > 0 ? run.runningMs / run.distanceM : null;
+      const text = [
+        new Date(run.startedAt).toLocaleDateString('en-GB', { dateStyle: 'long' }),
+        distanceText(run.distanceM, units),
+        clockText(run.runningMs),
+        paceInUnits(pace, units),
+      ].join(', ');
+      return { id: run.id, text, covers, best: best ?? Number.POSITIVE_INFINITY };
+    });
+    const fastest = Math.min(...rows.map(({ best }) => best));
+    // Only one run is marked, the newest of any that tie.
+    const marked = rows.find((row) => row.covers && row.best === fastest);
+    return rows.map((row) => ({ ...row, isBest: row === marked }));
+  });
+  protected readonly anyGhost = computed(() => this.ghosts().some(({ covers }) => covers));
 
   private readonly metres = computed(() => {
     if (this.distance() !== 'own')
@@ -60,6 +101,13 @@ export class RaceSetupPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    this.units.set((await new SettingsRepository(this.store).read()).units);
+    const runs = await this.runs.summaries();
+    this.kept.set(
+      await Promise.all(
+        runs.map(async (run) => ({ run, points: runPoints(await this.runs.points(run.id)) })),
+      ),
+    );
     const kept = await this.store.read<Record<string, unknown>>('settings', 'race');
     if (!kept) return;
     if (distances.some((item) => item.key === kept['distance']))
@@ -68,6 +116,10 @@ export class RaceSetupPage implements OnInit {
     if (levels.some((item) => item.level === kept['level'])) this.level.set(kept['level'] as Level);
     if (sizes.includes(kept['size'] as FieldSize)) this.size.set(kept['size'] as FieldSize);
     if (typeof kept['speed'] === 'string') this.speed.set(kept['speed'].slice(0, 8));
+  }
+
+  protected choose(id: string, chosen: boolean): void {
+    this.chosen.update((ids) => (chosen ? [...ids, id] : ids.filter((other) => other !== id)));
   }
 
   protected async start(): Promise<void> {
@@ -83,7 +135,17 @@ export class RaceSetupPage implements OnInit {
     };
     await this.store.transact(['settings'], (writer) => writer.put('settings', 'race', choices));
     this.failed.set(false);
-    const race = { distanceM, level: this.level(), size: this.size() };
+    const covering = new Set(this.ghosts().flatMap(({ id, covers }) => (covers ? [id] : [])));
+    const ghosts = this.kept()
+      .filter(({ run }) => covering.has(run.id) && this.chosen().includes(run.id))
+      .map(({ run, points }) => ghostChoice(run, points));
+    const race = {
+      distanceM,
+      level: this.level(),
+      size: this.size(),
+      ghosts,
+      alone: !this.simulated(),
+    };
     this.failed.set(!(await this.starter.start(speedKmh, race)));
   }
 }

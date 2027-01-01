@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { LOCAL_STORE } from '@telo-run/api';
 import { weightOn, type Body, type FieldRequest } from '@telo-run/domain';
 import { ProfileRepository, WeightRepository } from '@telo-run/infrastructure';
+import type { GhostChoice } from './ghosts';
 import type { SavedRun } from './unfinished-run';
 
 /** Everything that is chosen before a run. */
@@ -14,6 +15,10 @@ export interface RunPlan extends FieldRequest {
   seed: number;
   /** Null: no weight is known, so the run shows no calories. */
   body: Body | null;
+  /** Earlier runs to race (L2-041). */
+  ghosts?: GhostChoice[];
+  /** Left out: simulated runners join. */
+  alone?: boolean;
   /** Set when a saved run goes on. */
   recovered?: SavedRun;
 }
@@ -39,7 +44,11 @@ export class RunStarter {
   /** Opens the ready race at this speed. Answers false when the run screen did not open. */
   async start(
     speedKmh: number,
-    race: FieldRequest & { distanceM: number } = { distanceM: 5000, size: 7, level: 'steady' },
+    race: FieldRequest & Pick<RunPlan, 'distanceM' | 'ghosts' | 'alone'> = {
+      distanceM: 5000,
+      size: 7,
+      level: 'steady',
+    },
   ): Promise<boolean> {
     const body = await this.body().catch(() => null);
     this.chosen = {

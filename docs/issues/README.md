@@ -89,3 +89,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [033 — Save a diagnostic recording from the band page](033-save-a-diagnostic-recording.md)
 - [034 — Choose the race](034-race-setup.md)
 - [035 — Recover an interrupted run](035-recover-an-interrupted-run.md)
+- [036 — Race a ghost of an earlier run](036-race-a-ghost.md)

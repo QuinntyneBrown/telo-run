@@ -6,13 +6,14 @@ export interface Rival {
   id: string;
   name: string;
   plan: PacePlan;
+  ghost?: boolean;
 }
 
 export interface Standing {
   place: number;
   id: string;
   name: string;
-  kind: 'you' | 'simulated';
+  kind: 'you' | 'simulated' | 'ghost';
   /**
    * For a runner ahead: how long ago they passed the place where you are. For one behind: how long ago you passed the
    * place where they are. Null for you, and in the first second.
@@ -36,13 +37,13 @@ export function standings(
   const yourMs = goal === null ? null : you.timeAt(goal);
   const yourMetres = within(you.distanceAt(seconds * 1000));
 
-  const rows = rivals.map(({ id, name, plan }) => {
+  const rows = rivals.map(({ id, name, plan, ghost }) => {
     const metres = within(plan.distanceAt(seconds));
     const passedMs = metres < yourMetres ? you.timeAt(metres) : plan.timeAt(yourMetres) * 1000;
     return {
       id,
       name,
-      kind: 'simulated' as Standing['kind'],
+      kind: (ghost ? 'ghost' : 'simulated') as Standing['kind'],
       gapSeconds: seconds < 1 || passedMs === null ? null : seconds - passedMs / 1000,
       gapMetres: metres - yourMetres,
       finishedAt: goal === null ? null : finish(plan.timeAt(goal)),
