@@ -53,9 +53,9 @@
               >
                 <span class="run-page__value">{{ gap.seconds ?? '—' }}</span>
                 @if (gap.seconds) {
-                  <span class="run-page__unit">s</span>
+                  &ngsp;<span class="run-page__unit">s</span>
                 }
-                <span class="run-page__label">{{ gap.text }}</span>
+                &ngsp;<span class="run-page__label">{{ gap.text }}</span>
                 <span data-spoken>, full field</span>
               </button>
             }
