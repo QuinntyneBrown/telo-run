@@ -15,3 +15,7 @@ export * from './racing/race-frame';
 export * from './racing/race-result';
 export * from './racing/runner-look';
 export * from './racing/standings';
+export * from './gait/cadence';
+export * from './heart-rate/current-heart-rate';
+export * from './simulated-band/heart-rate-model';
+export * from './simulated-band/step-model';

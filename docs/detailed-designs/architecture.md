@@ -121,6 +121,9 @@ interface MusicPlayer {
 
 `CourseScene` gains the choice of a camera and of quality with the designs that need them.
 
+The `Band` built so far has `name`, `state`, `battery`, `heartRate`, `totals`, `connect()` and `disconnect()`. The search, remembered
+devices and `stopTrying()` join it with [connect a band](band/connect-a-band/README.md).
+
 `Band` has exactly two implementations, `SimulatedBand` and `FitProBand` (L2-019). A standard
 monitor uses a separate interface, `HeartRateMonitor`, so it never counts as a third band.
 
