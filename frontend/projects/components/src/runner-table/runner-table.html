@@ -1,0 +1,23 @@
+<table class="runner-table">
+  <thead>
+    <tr>
+      <th class="runner-table__cell" scope="col">Place</th>
+      <th class="runner-table__cell" scope="col">Runner</th>
+      <th class="runner-table__cell" scope="col">{{ valueHeading() }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.id) {
+      <tr class="runner-table__row" [class.runner-table__row--you]="row.kind === 'you'">
+        <td class="runner-table__cell">{{ row.place }}</td>
+        <td class="runner-table__cell">
+          {{ row.name }}
+          @if (row.kind === 'simulated') {
+            <span class="runner-table__kind">Simulated</span>
+          }
+        </td>
+        <td class="runner-table__cell">{{ row.value }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

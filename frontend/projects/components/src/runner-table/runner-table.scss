@@ -1,0 +1,19 @@
+.runner-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.runner-table__cell {
+  padding: var(--space-1) var(--space-2);
+  text-align: start;
+}
+
+.runner-table__row--you {
+  background: var(--you);
+  font-weight: var(--weight-strong);
+}
+
+.runner-table__kind {
+  color: var(--ink-muted);
+}

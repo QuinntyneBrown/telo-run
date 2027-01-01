@@ -1,0 +1,12 @@
+<dialog
+  #dialog
+  class="end-question"
+  aria-labelledby="end-question"
+  (cancel)="answered.emit('back')"
+>
+  <h2 id="end-question" class="end-question__title">End this run?</h2>
+  <div class="end-question__answers">
+    <button trButton="main" type="button" (click)="answered.emit('end')">Yes, end run</button>
+    <button trButton type="button" (click)="answered.emit('back')">No, go back</button>
+  </div>
+</dialog>

@@ -1,0 +1,27 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control);
+  min-height: var(--control);
+  padding: 0 var(--space-2);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:host([data-look='main']) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+
+:host([data-look='start']) {
+  border-color: var(--you);
+  background: var(--you);
+}

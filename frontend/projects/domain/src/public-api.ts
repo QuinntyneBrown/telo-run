@@ -19,3 +19,5 @@ export * from './gait/cadence';
 export * from './heart-rate/current-heart-rate';
 export * from './simulated-band/heart-rate-model';
 export * from './simulated-band/step-model';
+export * from './metrics/text';
+export * from './racing/next-rival';

@@ -1,0 +1,24 @@
+<main class="band-page">
+  <nav class="band-page__links"><a trButton routerLink="/">Run</a></nav>
+  <h1 class="band-page__title">Heart rate band</h1>
+  <p class="band-page__state" role="status">{{ state() }}</p>
+  @if (bpm(); as bpm) {
+    <p data-testid="heart-rate">
+      <span class="band-page__rate">{{ bpm }} bpm</span>&ngsp;<span>Simulated</span>
+    </p>
+  }
+  @if (off()) {
+    <section class="band-page__trying" aria-labelledby="trying">
+      <h2 id="trying">Try the app without a band</h2>
+      <p>
+        Telo Run cannot connect to a real band yet. The simulated band makes up a heart rate from
+        your speed.
+      </p>
+      <button trButton="main" type="button" (click)="monitor.connect()">
+        Use the simulated band
+      </button>
+    </section>
+  } @else {
+    <button trButton type="button" (click)="monitor.disconnect()">Disconnect</button>
+  }
+</main>

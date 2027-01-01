@@ -1,0 +1,18 @@
+.end-question {
+  padding: var(--space-4);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.end-question__title {
+  font-size: var(--text-title);
+}
+
+.end-question__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}

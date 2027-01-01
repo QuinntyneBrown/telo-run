@@ -1,9 +1,27 @@
 import { test as base, expect } from '@playwright/test';
+import { BandPage } from '../pages/band.page';
 import { HomePage } from '../pages/home.page';
 import { NotFoundPage } from '../pages/not-found.page';
+import { RunPage } from '../pages/run.page';
+import { TestBand, TestClock } from './test-hooks';
+
+export interface App {
+  home: HomePage;
+  run: RunPage;
+  band: BandPage;
+  notFound: NotFoundPage;
+}
 
 interface Fixtures {
-  app: { home: HomePage; notFound: NotFoundPage };
+  /** `manual`: the run's time passes only when the test says so. `real`: the browser's own clock. */
+  clockMode: 'manual' | 'real';
+  app: App;
+  /** Moves the run's time. */
+  clock: TestClock;
+  /** Makes the simulated band fail as a real one does. */
+  band: TestBand;
+  /** Console errors that a test causes on purpose. */
+  expectedErrors: RegExp[];
 }
 
 /**
@@ -11,22 +29,39 @@ interface Fixtures {
  * so a test can never reach a backend.
  */
 export const test = base.extend<Fixtures>({
-  app: async ({ page, baseURL }, use) => {
+  clockMode: ['manual', { option: true }],
+  // Playwright needs the empty pattern to read which fixtures this one uses.
+  // eslint-disable-next-line no-empty-pattern
+  expectedErrors: async ({}, use) => use([]),
+  app: async ({ page, baseURL, clockMode, expectedErrors }, use) => {
     const faults: string[] = [];
-    page.on('pageerror', (error) => faults.push(`page error: ${error.message}`));
+    const add = (fault: string) => {
+      if (!expectedErrors.some((expected) => expected.test(fault))) faults.push(fault);
+    };
+    page.on('pageerror', (error) => add(`page error: ${error.message}`));
     page.on('console', (message) => {
-      if (message.type() === 'error') faults.push(`console error: ${message.text()}`);
+      if (message.type() === 'error') add(`console error: ${message.text()}`);
     });
     await page.route(
       (url) => url.origin !== new URL(baseURL ?? '').origin,
       async (route) => {
-        faults.push(`unexpected request: ${route.request().url()}`);
+        add(`unexpected request: ${route.request().url()}`);
         await route.abort();
       },
     );
-    await use({ home: new HomePage(page), notFound: new NotFoundPage(page) });
+    await page.addInitScript((clock) => {
+      Object.assign(window, { teloRunTest: { seed: 42, clock } });
+    }, clockMode);
+    await use({
+      home: new HomePage(page),
+      run: new RunPage(page),
+      band: new BandPage(page),
+      notFound: new NotFoundPage(page),
+    });
     expect(faults).toEqual([]);
   },
+  clock: async ({ page }, use) => use(new TestClock(page)),
+  band: async ({ page }, use) => use(new TestBand(page)),
 });
 
 export { expect };

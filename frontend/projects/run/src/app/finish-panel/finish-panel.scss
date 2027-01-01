@@ -1,0 +1,34 @@
+.finish-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.finish-panel__result,
+.finish-panel__time {
+  flex-grow: 1;
+  font-size: var(--text-metric);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.finish-panel__result--unfinished {
+  font-size: var(--text-title);
+}
+
+.finish-panel__suffix {
+  font-size: var(--text-title);
+}
+
+.finish-panel__size {
+  font-size: var(--text-label);
+}
+
+.finish-panel__details {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}

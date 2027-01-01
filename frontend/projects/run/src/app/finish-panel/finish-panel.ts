@@ -1,0 +1,53 @@
+import { Component, computed, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Button, RunnerTable } from '@telo-run/components';
+import {
+  clockText,
+  finishText,
+  kilometresText,
+  paceText,
+  placeSuffix,
+  type ResultRow,
+  type RunSnapshot,
+} from '@telo-run/domain';
+
+/** The end of a run on the run screen: a place and a time, or the distance of a race that was not finished. */
+@Component({
+  selector: 'tr-finish-panel',
+  imports: [Button, RouterLink, RunnerTable],
+  templateUrl: './finish-panel.html',
+  styleUrl: './finish-panel.scss',
+})
+export class FinishPanel {
+  readonly run = input.required<RunSnapshot>();
+  /** Empty when the race was not finished. */
+  readonly result = input.required<readonly ResultRow[]>();
+  readonly distanceM = input.required<number>();
+  readonly again = output();
+
+  protected readonly showsDetails = signal(false);
+  protected readonly you = computed(() => {
+    const row = this.result().find(({ kind }) => kind === 'you');
+    return (
+      row && { place: row.place, suffix: placeSuffix(row.place), time: finishText(row.seconds) }
+    );
+  });
+  protected readonly ran = computed(
+    () => `${kilometresText(this.run().distanceM)} km of ${this.distanceM() / 1000} km`,
+  );
+  protected readonly facts = computed(() => {
+    const { runningMs, pausedMs, averagePaceSeconds, kcal } = this.run();
+    return [
+      { name: 'Running time', value: clockText(runningMs) },
+      { name: 'Paused', value: clockText(pausedMs) },
+      { name: 'Average pace', value: `${paceText(averagePaceSeconds)} /km` },
+      { name: 'Calories', value: kcal === null ? '—' : `${Math.round(kcal)} kcal, estimated` },
+    ];
+  });
+  protected readonly rows = computed(() =>
+    this.result().map(({ seconds, projected, ...row }) => ({
+      ...row,
+      value: finishText(seconds) + (projected ? ', projected' : ''),
+    })),
+  );
+}

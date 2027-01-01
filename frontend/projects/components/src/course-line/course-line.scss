@@ -1,0 +1,28 @@
+.course-line {
+  position: relative;
+  height: var(--stroke-you);
+  margin: var(--space-3);
+  background: var(--line);
+}
+
+.course-line__done {
+  height: 100%;
+  background: var(--you);
+}
+
+.course-line__runner {
+  position: absolute;
+  top: 50%;
+  width: var(--space-3);
+  height: var(--space-3);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 50%;
+  background: var(--ground);
+  translate: -50% -50%;
+}
+
+.course-line__runner--you {
+  width: var(--space-4);
+  height: var(--space-4);
+  background: var(--you);
+}

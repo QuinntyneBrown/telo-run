@@ -1,0 +1,40 @@
+<div class="speed-control" role="group" aria-label="Speed on your console">
+  <button trButton type="button" class="speed-control__step" (trHoldRepeat)="stepped.emit(-0.5)">
+    −0.5
+  </button>
+  <button trButton type="button" class="speed-control__step" (trHoldRepeat)="stepped.emit(-0.1)">
+    −0.1
+  </button>
+  <button
+    #value
+    trButton
+    type="button"
+    class="speed-control__value"
+    [attr.aria-label]="'All speeds, now ' + text() + ' km/h'"
+    [attr.aria-expanded]="open()"
+    (click)="open.set(!open())"
+  >
+    <span class="speed-control__number">{{ text() }}</span>&nbsp;km/h
+  </button>
+  <button trButton type="button" class="speed-control__step" (trHoldRepeat)="stepped.emit(0.1)">
+    +0.1
+  </button>
+  <button trButton type="button" class="speed-control__step" (trHoldRepeat)="stepped.emit(0.5)">
+    +0.5
+  </button>
+</div>
+@if (open()) {
+  <div class="speed-control__all" role="group" aria-label="All speeds">
+    <div class="speed-control__head">
+      <p class="speed-control__note">
+        Choose the speed on your console, in km/h. The safety key and the console always win.
+      </p>
+      <button trButton type="button" (click)="close()">Close</button>
+    </div>
+    <div class="speed-control__speeds">
+      @for (speed of speeds; track speed) {
+        <button trButton type="button" (click)="choose(speed)">{{ speed }}</button>
+      }
+    </div>
+  </div>
+}

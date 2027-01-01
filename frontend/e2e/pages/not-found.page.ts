@@ -5,7 +5,7 @@ export class NotFoundPage {
   private readonly homeLink;
 
   constructor(private readonly page: Page) {
-    this.heading = page.getByRole('heading', { level: 1, name: 'This page does not exist' });
+    this.heading = page.getByRole('heading', { level: 1, name: 'Page not found' });
     this.homeLink = page.getByRole('link', { name: 'Go to Home' });
   }
 

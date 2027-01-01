@@ -1,0 +1,16 @@
+<div class="course-line" aria-hidden="true">
+  <div class="course-line__done" [style.width.%]="figures().you.percent"></div>
+  @for (figure of figures().others; track figure.id) {
+    <span class="course-line__runner" [style.left.%]="figure.percent"></span>
+  }
+  <span
+    class="course-line__runner course-line__runner--you"
+    [style.left.%]="figures().you.percent"
+  ></span>
+</div>
+<ul data-spoken aria-label="Everyone on the course">
+  <li>{{ figures().you.text }}</li>
+  @for (figure of figures().others; track figure.id) {
+    <li>{{ figure.text }}</li>
+  }
+</ul>

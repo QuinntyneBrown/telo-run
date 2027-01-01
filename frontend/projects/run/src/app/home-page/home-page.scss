@@ -1,8 +1,35 @@
 .home-page {
-  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.home-page__links {
+  justify-self: end;
 }
 
 .home-page__race {
   font-size: var(--text-display);
   font-weight: var(--weight-display);
+}
+
+.home-page__problem {
+  font-weight: var(--weight-strong);
+}
+
+.home-page__starts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.home-page__start {
+  flex-direction: column;
+  min-height: var(--control-large);
+}
+
+.home-page__speed {
+  font-size: var(--text-title);
 }

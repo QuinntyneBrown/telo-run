@@ -1,0 +1,95 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Button, CourseLine, RunnerTable, SpeedControl } from '@telo-run/components';
+import {
+  kilometresText,
+  nextRival,
+  paceText,
+  placeSuffix,
+  type HeartRateView,
+  type Standing,
+} from '@telo-run/domain';
+import { EndQuestion } from '../end-question/end-question';
+import { FinishPanel } from '../finish-panel/finish-panel';
+import { RunSession } from '../session/run-session';
+
+const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> = {
+  notConnected: 'Not connected',
+  signalLost: 'Signal lost',
+  noSkinContact: 'No skin contact',
+  waiting: 'Waiting',
+};
+
+@Component({
+  selector: 'tr-run-page',
+  imports: [Button, CourseLine, EndQuestion, FinishPanel, RouterLink, RunnerTable, SpeedControl],
+  providers: [RunSession],
+  templateUrl: './run-page.html',
+  styleUrl: './run-page.scss',
+  host: {
+    '(document:keydown.arrowup)': 'arrow($event, 0.1)',
+    '(document:keydown.arrowdown)': 'arrow($event, -0.1)',
+  },
+})
+export class RunPage {
+  protected readonly session = inject(RunSession);
+  protected readonly run = this.session.snapshot;
+  protected readonly raceKm = this.session.distanceM / 1000;
+  protected readonly asking = signal(false);
+  protected readonly showsField = signal(false);
+
+  protected readonly over = computed(() => ['finished', 'ended'].includes(this.run().state));
+  protected readonly speed = computed(() => this.run().speedKmh.toFixed(1));
+  protected readonly pace = computed(() => paceText(this.run().paceSeconds));
+  protected readonly left = computed(() => kilometresText(this.run().distanceLeftM ?? 0));
+  protected readonly place = computed(() => {
+    const place = this.run().standings.find(({ kind }) => kind === 'you')?.place ?? 1;
+    return { place, suffix: placeSuffix(place), size: this.run().standings.length };
+  });
+  protected readonly gap = computed(() => {
+    const rival = nextRival(this.run().standings);
+    return rival && { seconds: rival.gapSeconds?.toFixed(1), text: `${rival.name} ${side(rival)}` };
+  });
+  protected readonly heartRate = computed(() => {
+    const heartRate = this.session.heartRate();
+    if (heartRate.kind === 'none') return { value: '—', source: noHeartRate[heartRate.reason] };
+    const source = heartRate.source === 'simulated' ? 'Simulated' : heartRate.device;
+    return { value: `${heartRate.bpm}`, source };
+  });
+  protected readonly rows = computed(() =>
+    this.run().standings.map((standing) => ({ ...standing, value: gapText(standing) })),
+  );
+
+  /** The one line that is read aloud as it changes. */
+  protected readonly message = computed(() => {
+    const { state, countdown } = this.run();
+    if (countdown !== null) return `${countdown}`;
+    if (state === 'paused') return 'Paused. Stop the belt at the console.';
+    return this.over() ? 'Slow the belt at the console, then walk for a while.' : '';
+  });
+
+  protected answer(answer: 'end' | 'back'): void {
+    this.asking.set(false);
+    if (answer === 'end') this.session.end();
+  }
+
+  /** The arrow keys change the speed, unless a question is open or the key belongs to something else. */
+  protected arrow(event: Event, kmh: number): void {
+    const { ctrlKey, metaKey, altKey, shiftKey } = event as KeyboardEvent;
+    if (ctrlKey || metaKey || altKey || shiftKey || this.asking() || this.over()) return;
+    event.preventDefault();
+    this.session.step(kmh);
+  }
+}
+
+function side({ gapMetres, place }: Standing): 'ahead' | 'behind' {
+  return gapMetres > 0 || (gapMetres === 0 && place === 1) ? 'ahead' : 'behind';
+}
+
+function gapText(standing: Standing): string {
+  const { kind, gapSeconds, gapMetres } = standing;
+  if (kind === 'you') return '';
+  if (gapSeconds === null) return '—';
+  const metres = Math.round(Math.abs(gapMetres));
+  return `${gapSeconds.toFixed(1)} s, ${metres} m ${side(standing)}`;
+}

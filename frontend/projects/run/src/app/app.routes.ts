@@ -1,8 +1,18 @@
 import type { Routes } from '@angular/router';
 import { HomePage } from './home-page/home-page';
+import { needsPlan } from './session/run-starter';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', component: HomePage },
+  {
+    path: 'run',
+    canActivate: [needsPlan],
+    loadComponent: () => import('./run-page/run-page').then((m) => m.RunPage),
+  },
+  {
+    path: 'band',
+    loadComponent: () => import('./band-page/band-page').then((m) => m.BandPage),
+  },
   {
     path: '**',
     loadComponent: () => import('./not-found-page/not-found-page').then((m) => m.NotFoundPage),

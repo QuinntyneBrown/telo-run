@@ -1,3 +1,43 @@
 <main class="home-page">
-  <h1 class="home-page__race">5 km race</h1>
+  <nav class="home-page__links"><a trButton routerLink="/band">Band</a></nav>
+  <header>
+    <h1 class="home-page__race">5 km race</h1>
+    <p>Against 7 steady simulated runners. How fast is your belt, in km/h?</p>
+  </header>
+  @if (failed()) {
+    <p class="home-page__problem" role="alert">The run did not open. Press start again.</p>
+  }
+  @if (changing()) {
+    <tr-speed-control
+      [speedKmh]="speedKmh()"
+      (stepped)="step($event)"
+      (chosen)="speedKmh.set($event)"
+    />
+    <button
+      trButton="start"
+      type="button"
+      [disabled]="speedKmh() === 0"
+      (click)="start(speedKmh())"
+    >
+      Start
+    </button>
+  } @else {
+    <div class="home-page__starts">
+      @for (quick of starts; track quick.name) {
+        <button
+          trButton="start"
+          type="button"
+          class="home-page__start"
+          (click)="start(quick.speedKmh)"
+        >
+          {{ quick.name }} <span class="home-page__speed">{{ quick.speedKmh }}</span>
+        </button>
+      }
+    </div>
+    <button trButton type="button" (click)="changing.set(true)">Change</button>
+  }
+  <p role="note" aria-label="Safety">
+    You control the treadmill from its console. Telo Run cannot start, slow or stop it. Clip on the
+    safety key.
+  </p>
 </main>

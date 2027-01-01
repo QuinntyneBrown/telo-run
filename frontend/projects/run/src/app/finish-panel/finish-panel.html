@@ -1,0 +1,33 @@
+<div class="finish-panel">
+  @if (you(); as you) {
+    <h1 class="finish-panel__result">
+      <span>{{ you.place }}</span><sup class="finish-panel__suffix">{{ you.suffix }}</sup
+      >&ngsp;<span class="finish-panel__size">of {{ result().length }}</span>
+    </h1>
+    <p class="finish-panel__time" data-testid="finish-time">{{ you.time }}</p>
+  } @else {
+    <h1 class="finish-panel__result finish-panel__result--unfinished">You ran {{ ran() }}</h1>
+  }
+  <button trButton="start" type="button" (click)="again.emit()">Run again</button>
+  <button
+    trButton
+    type="button"
+    [attr.aria-expanded]="showsDetails()"
+    (click)="showsDetails.set(!showsDetails())"
+  >
+    Details
+  </button>
+  <a trButton routerLink="/">Done</a>
+</div>
+@if (showsDetails()) {
+  <section class="finish-panel__details" aria-label="Details">
+    @for (fact of facts(); track fact.name) {
+      <p>
+        {{ fact.name }} <strong>{{ fact.value }}</strong>
+      </p>
+    }
+    @if (rows().length > 0) {
+      <tr-runner-table [rows]="rows()" valueHeading="Time" />
+    }
+  </section>
+}

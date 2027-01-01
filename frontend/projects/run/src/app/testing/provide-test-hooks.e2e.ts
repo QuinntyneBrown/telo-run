@@ -1,6 +1,30 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
+import { inject, provideEnvironmentInitializer } from '@angular/core';
+import { MONOTONIC_CLOCK, SIMULATED_BAND } from '@telo-run/api';
+import { BrowserClock, ManualClock, SimulatedBand } from '@telo-run/infrastructure';
+import { RACE_SEED } from '../session/run-starter';
 
-/** The published app has no test hooks. The `e2e` build replaces this file with provide-test-hooks.e2e.ts. */
+/** What a test may choose before the app starts. */
+interface Choices {
+  seed?: number;
+  /** `manual`: time passes only when the test calls `pass`. */
+  clock?: 'manual' | 'real';
+}
+
+/** Lets a test decide chance, time and the band's failures. Only the `e2e` build holds this file. */
 export function provideTestHooks(): (Provider | EnvironmentProviders)[] {
-  return [];
+  const page = window as { teloRunTest?: Choices };
+  const choices = page.teloRunTest ?? {};
+  const clock = choices.clock === 'manual' ? new ManualClock() : new BrowserClock();
+  return [
+    { provide: RACE_SEED, useValue: () => choices.seed ?? 42 },
+    { provide: MONOTONIC_CLOCK, useValue: clock },
+    provideEnvironmentInitializer(() => {
+      const band = inject(SIMULATED_BAND);
+      Object.assign((page.teloRunTest ??= {}), {
+        pass: (ms: number) => clock instanceof ManualClock && clock.pass(ms),
+        band: band instanceof SimulatedBand ? band.controls : undefined,
+      });
+    }),
+  ];
 }

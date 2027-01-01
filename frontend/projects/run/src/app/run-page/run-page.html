@@ -1,0 +1,104 @@
+<main class="run-page" [class.run-page--over]="over()">
+  <div class="run-page__stage">
+    <p
+      class="run-page__message"
+      role="status"
+      [attr.aria-live]="run().countdown === null ? 'polite' : 'assertive'"
+      [attr.data-spoken]="run().countdown === null ? null : ''"
+    >
+      {{ message() }}
+    </p>
+    @if (run().countdown; as digit) {
+      <p class="run-page__countdown" data-testid="countdown" aria-hidden="true">{{ digit }}</p>
+    }
+    @if (run().state === 'countdown') {
+      <h1 class="run-page__instruction">Bring the belt up to {{ speed() }} km/h at the console</h1>
+    } @else if (!over()) {
+      <h1 data-spoken>{{ raceKm }} km race</h1>
+    }
+    @if (showsField() && !over()) {
+      <section id="field" class="run-page__field" aria-label="Full field">
+        <button trButton type="button" (click)="showsField.set(false)">Close</button>
+        <tr-runner-table [rows]="rows()" valueHeading="Gap" />
+      </section>
+    }
+  </div>
+
+  <tr-course-line [frame]="session.frame()" />
+
+  @if (over()) {
+    <tr-finish-panel
+      [run]="run()"
+      [result]="session.result()"
+      [distanceM]="session.distanceM"
+      (again)="session.again()"
+    />
+  } @else {
+    <div class="run-page__panel">
+      @if (run().state !== 'countdown') {
+        <div class="run-page__numbers">
+          <div class="run-page__race">
+            <p class="run-page__value" data-testid="place">
+              <span>{{ place().place }}</span><sup class="run-page__suffix">{{
+                place().suffix
+              }}</sup
+              >&ngsp;<span class="run-page__label">of {{ place().size }}</span>
+            </p>
+            @if (gap(); as gap) {
+              <button
+                type="button"
+                class="run-page__gap"
+                [attr.aria-expanded]="showsField()"
+                (click)="showsField.set(!showsField())"
+              >
+                <span class="run-page__value">{{ gap.seconds ?? '—' }}</span>
+                @if (gap.seconds) {
+                  <span class="run-page__unit">s</span>
+                }
+                <span class="run-page__label">{{ gap.text }}</span>
+                <span data-spoken>, full field</span>
+              </button>
+            }
+          </div>
+          <div class="run-page__metrics">
+            <p>
+              <span class="run-page__value" data-testid="pace">{{ pace() }}</span>
+              <span class="run-page__label">Pace /km</span>
+            </p>
+            <p>
+              <span class="run-page__value" data-testid="distance-left">{{ left() }}</span>
+              <span class="run-page__label">Km left</span>
+            </p>
+            <p data-testid="heart-rate">
+              <span class="run-page__value">{{ heartRate().value }}</span>
+              <span class="run-page__label">{{ heartRate().source }}</span>
+            </p>
+          </div>
+        </div>
+      }
+      <tr-speed-control
+        class="run-page__speed"
+        [speedKmh]="run().speedKmh"
+        (stepped)="session.step($event)"
+        (chosen)="session.setSpeed($event)"
+      />
+      <div class="run-page__actions">
+        @switch (run().state) {
+          @case ('countdown') {
+            <button trButton type="button" routerLink="/">Cancel start</button>
+          }
+          @case ('paused') {
+            <button trButton="main" type="button" (click)="session.resume()">Resume run</button>
+            <button trButton type="button" (click)="asking.set(true)">End run</button>
+          }
+          @default {
+            <button trButton="main" type="button" (click)="session.pause()">Pause run</button>
+          }
+        }
+      </div>
+    </div>
+  }
+</main>
+@if (asking()) {
+  <tr-end-question (answered)="answer($event)" />
+}

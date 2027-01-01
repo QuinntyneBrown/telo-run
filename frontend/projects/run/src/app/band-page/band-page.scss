@@ -1,0 +1,30 @@
+.band-page {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--page);
+  margin: auto;
+  padding: var(--space-3);
+}
+
+.band-page__links {
+  justify-self: end;
+}
+
+.band-page__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+}
+
+.band-page__state {
+  font-weight: var(--weight-strong);
+}
+
+.band-page__rate {
+  font-size: var(--text-metric);
+  font-weight: var(--weight-display);
+}
+
+.band-page__trying {
+  display: grid;
+  gap: var(--space-3);
+}
