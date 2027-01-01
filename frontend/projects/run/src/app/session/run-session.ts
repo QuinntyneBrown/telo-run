@@ -130,6 +130,15 @@ export class RunSession implements OnDestroy {
   /** The run is over and could not be stored. It is still here, and can be tried again (L2-086). */
   readonly notStored = signal(false);
 
+  /** The run that just ended is very short and waits to be kept or discarded. */
+  readonly short = signal(false);
+
+  async answerShort(keep: boolean): Promise<void> {
+    this.short.set(false);
+    if (keep) await this.keep();
+    else await this.unfinished.clear();
+  }
+
   async keep(): Promise<void> {
     const result = this.result();
     const you = result.find(({ kind }) => kind === 'you');
@@ -150,6 +159,7 @@ export class RunSession implements OnDestroy {
     this.engine = this.newEngine();
     this.keptId.set('');
     this.notStored.set(false);
+    this.short.set(false);
     this.points.set([]);
     this.bests.set([]);
     this.beats.set([]);
@@ -222,7 +232,10 @@ export class RunSession implements OnDestroy {
           rows.flatMap((row) => (row[4] === null ? [] : [{ bpm: row[4], source: row[5] }])),
         );
         this.heartNote.set(heartNote(rows.map((row) => ({ bpm: row[4], source: row[5] }))));
-        void this.keep();
+        // A run this short is likely a false start, so the runner says whether it counts (L2-034).
+        const { runningMs, distanceM } = view.snapshot;
+        if (state === 'ended' && (runningMs < 60_000 || distanceM < 100)) this.short.set(true);
+        else void this.keep();
       }
       this.kept = true;
     }

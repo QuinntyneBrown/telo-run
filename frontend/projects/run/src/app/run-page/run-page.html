@@ -73,6 +73,13 @@
         <button trButton="main" type="button" (click)="session.keep()">Try storing again</button>
       </div>
     }
+    @if (session.short()) {
+      <section aria-labelledby="short-run">
+        <h2 id="short-run">Keep this short run?</h2>
+        <button trButton="main" type="button" (click)="session.answerShort(true)">Keep it</button>
+        <button trButton type="button" (click)="session.answerShort(false)">Discard it</button>
+      </section>
+    }
     <tr-finish-panel
       [run]="run()"
       [result]="session.result()"

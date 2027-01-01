@@ -184,3 +184,4 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [166 — Run with reduced motion](166-reduced-motion.md)
 - [167 — Say where the numbers come from](167-where-numbers-come-from.md)
 - [168 — Let the screen sleep when the run is over](168-let-the-screen-sleep.md)
+- [169 — Ask before keeping a very short run](169-ask-before-keeping-a-short-run.md)
