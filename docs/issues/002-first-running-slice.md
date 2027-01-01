@@ -104,7 +104,7 @@ Paths are under `frontend/`.
 | L2-032, L2-033, L2-034 | `e2e/specs/run/start-pause-and-end.spec.ts`, `projects/domain/src/run/`, `projects/run/src/app/session/` | engine and browser tests failed | passed |
 | L2-029 | `projects/domain/src/calories/`, `racing/build-the-race-moments.spec.ts` for the dash | 16 of 26 | passed |
 | L2-037 AC3 and AC4, L2-038 | `projects/domain/src/racing/` | 17 | passed |
-| L2-043, L2-044, L2-098 | `e2e/specs/racing/show-position-and-gaps.spec.ts`, `projects/domain/src/racing/` | no place; later, the layout did not fit 320 and 667 pixels | passed |
+| L2-043, L2-044, L2-098 | `e2e/specs/racing/show-position-and-gaps.spec.ts`, `projects/domain/src/racing/` | no place; later, the layout did not fit 320 and 667 pixels; then 5 tests read "0.0 sParisa" and "—Sora" with no space | passed |
 | L2-046 AC1, L2-047 | `e2e/specs/racing/build-the-race-moments.spec.ts` | no start | passed |
 | L2-014, L2-022, L2-024, L2-025 | `e2e/specs/band/simulate-a-band.spec.ts`, `projects/domain/src/simulated-band/`, `projects/infrastructure/src/bluetooth/` | no band screen; 15 unit tests | passed |
 | L2-101 AC1 | `e2e/specs/quality/include-every-runner.spec.ts` | no band screen | passed |
@@ -115,11 +115,13 @@ Paths are under `frontend/`.
   tests of the same behaviour were.
 - **Failure and recovery:** the run screen does not load and then does; the band drops out and returns; a start is cancelled; a question is
   dismissed; an unknown address leads Home.
-- **Regression:** 35 browser tests, 115 unit tests and 15 rule checks pass, with the 22 tests of the issues viewer. Two runs in a row
+- **Regression:** 36 browser tests, 115 unit tests and 15 rule checks pass, with the 22 tests of the issues viewer. Two runs in a row
   of the browser tests passed.
 - **Measured once, not enforced:** more than 90 % of branches in `domain` are covered, and all JavaScript together is about 89 kB compressed.
-- **In the history:** commit `68238e2` has one failing browser test, about a missing space in the gap. The next commit, `65a63c7`, repairs
-  it, and both were pushed together.
+- **In the history:** commit `68238e2` has one failing browser test, about missing spaces in the gap to the next runner. Commit
+  `65a63c7` put the space between the number and "s" only, and its test accepted no space before the name, so the screen and the
+  button's accessible name still read "6.9 sXia ahead". A later commit of this issue adds that space, for a gap in seconds and for the
+  dash, and its tests require it.
 
 ## Notes
 
