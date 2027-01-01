@@ -40,7 +40,7 @@ See [the definition of done](../definition-of-done.md).
 The app now loads the design system's own stylesheet, `docs/design-system/assets/components.css`, in place of a copy of its look.
 
 `e2e/specs/quality/match-the-design.spec.ts` puts the app's numbers and runners in the mock and compares everything below the
-line. It failed first, because the app had no such band. Now 0 pixels differ in 45 comparisons:
+line. It failed first, because the app had no such band. Now 0 pixels differ in 51 comparisons:
 
 | What | Sizes |
 | --- | --- |
