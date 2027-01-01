@@ -1,8 +1,24 @@
 # Hardware checks
 
-Only the owner can do these, with the real Brookstone band, a real tablet or a real runner. Each stays **not verified**
-until the owner reports a result with a date. While running, control the treadmill from its console, with the safety key
-clipped on. Disconnect the band from the FitPro2 phone app first.
+Only the owner can do these, with the real Brookstone band, a heart rate monitor, a real tablet or real people. Each
+stays **not verified** until the owner reports a result with a date. Until then the app and its documents call the
+feature not verified on hardware.
+
+**Before any check done while running:** control the treadmill from its console, with the safety key clipped on. The
+app cannot control or stop the belt. Disconnect the band from the FitPro2 phone app first, because a band talks to one
+device at a time.
+
+## Band and monitor
+
+| Check | Steps | Expected result | L2 | State |
+| --- | --- | --- | --- | --- |
+| Find and connect | Open the band screen and press Connect | The chooser lists the band, or "Show every nearby device" does, and it connects within 15 s | L2-006 | not verified |
+| Name in the chooser | Note the name the chooser shows | A name is recorded for the facts file | L2-006 | not verified |
+| Drop and recover | While connected, walk out of range for a minute, then come back | "Reconnecting", then readings again with no press | L2-008 | not verified |
+| Diagnostic recording | Turn recording on, connect, wait a minute, note the value the band shows, save the file | Frames with times and the note are in the file | L2-009 | not verified |
+| Standard monitor | Connect a chest strap or similar | Its name and heart rate show, and its battery if it reports one | L2-018 | not verified |
+| Live heart rate | Connect, sit, then run, beside a reference monitor | Values arrive and are close to the reference | L2-020, L2-022 | not verified |
+| Help when silent | Connect with the phone app still holding the band | The app says to disconnect it from the FitPro2 app | L2-021 | not verified |
 
 ## FitPro band bytes
 
@@ -17,3 +33,13 @@ its FitPro source, restated in `frontend/projects/domain/src/fitpro/fitpro-facts
 | Day totals | Group `15`, command `0C`: steps 32-bit at 10, calories 16-bit at 18 | Matches the band's screen | L2-020 | not verified |
 | Acknowledgement | `DC 00 05 <group> 01 <received length + 3> 01` | The band keeps sending | L2-017 | not verified |
 | Start-up requests | Sent only if the band stays silent. Time and language are never set | A silent band starts sending | L2-020 | not verified |
+| Single or continuous reading | Asked again after 30 s of silence | Readings continue through a run | L2-020 | not verified |
+
+## Tablet, running and people
+
+| Check | Steps | Expected result | L2 | State |
+| --- | --- | --- | --- | --- |
+| Screen stays on | Start a run, switch tab and back, and leave the tablet | The screen does not sleep during the run | L2-095 | not verified |
+| Frame rate | Race a field of 11 for 10 minutes on the tablet | 60 frames a second on average, 95 % within 20 ms | L2-067 | not verified |
+| Read at a glance | Ten people look at the run screen for 1 s from a metre | At least 9 name the place and the gap | L2-099 | not verified |
+| Real run | Run 20 minutes, changing speed, and compare the distance with the console | The difference is acceptable, or "Match console" fixes it | L2-110 | not verified |
