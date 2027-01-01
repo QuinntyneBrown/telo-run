@@ -12,6 +12,8 @@ export * from './heart-rate/current-heart-rate';
 export * from './heart-rate/heart-rate-view';
 export * from './music/playlist';
 export * from './music/youtube-link';
+export * from './progress/body-measures';
+export * from './progress/weight';
 export * from './racing/create-field';
 export * from './racing/field-names';
 export * from './racing/levels';
