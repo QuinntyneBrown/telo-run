@@ -39,11 +39,12 @@ the finish are one place, so nothing has to open.
 - **The finish is the result.** Race this run starts at once, against your ghost.
 - **One band of numbers:** place, gap, pace, distance left and heart rate. The course has the rest.
 - **Only the nearest rivals** stand on the line. The dots show order, not distance, and the field panel says so.
-- **Cameras are one thin strip.** The race goes on behind it.
+- **Cameras are one thin strip.** The race goes on behind it. Duel is a deliberate close shot over your shoulder that ends at your
+  waist. Every other shot of you shows your shoes.
 - **Pausing** turns the course grey and offers one Resume.
 - **Messages and panels open beside the runners** on tablets, laptops, TVs and sideways phones. On upright screens a panel
-  takes the place of the numbers, below the line, and the speed and Pause stay. Only a question that ends a run opens over the
-  runners.
+  takes the place of the numbers, below the line. Your place, the gap and the distance left stay in one line,
+  and the speed and Pause stay too. Only a question that ends a run opens over the runners.
 - **The pictures are new:** clear morning light, white flowers, the approved motion-captured runners, and gaps taken from the
   race's numbers.
 - **The run follows day or night.** Round 0's run was always dark.
@@ -100,7 +101,8 @@ compared. Flighty's score comes from the [benchmark](../research/design-benchmar
 Lines below 80% of their points: logo and wordmark, each 70%.
 
 After the scores were given, three faults the reviewer found were fixed: a source label that an open panel pushed out of sight,
-panels that did not show they scroll, and a rule in the design system that was no longer true. They have not been scored.
+panels that did not show they scroll, and a rule in the design system that was no longer true. They have not been scored. Nor has the
+[second set of repairs](#second-set-of-repairs), so **the score stays at 83**.
 
 ### Tenfold measures
 
@@ -134,15 +136,15 @@ Every frame is new. Round 0's are unchanged.
 | Frame | Contents |
 | --- | --- |
 | [Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=oWwCzSWgzoXVB31SM2w3t8) | The main journey, panels, every screen, phone, night, TV, upright and sideways |
-| [Round 1 · Every state](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=q4SRM8c53UtWNB2mxkY2Rq) | 90 states of Home, Run, Results and Race setup |
-| [Telo Run App · Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ctWciEjojajFyE8dNpDuw4) | The clickable app: 13 screens, 209 states, day and night |
+| [Round 1 · Every state](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=q4SRM8c53UtWNB2mxkY2Rq) | 117 states of Home, Run, Results and Race setup |
+| [Telo Run App · Round 1 · Straight In](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ctWciEjojajFyE8dNpDuw4) | The clickable app: 13 screens, 236 states, day and night |
 | [Brand and System · Round 1](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=umH9RmQ4YZSP6MxFZcr49D) | [Logo and wordmark](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kgNqmYtNcrK2TNa65AkMB4), [design system](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=cx3fSpgijSVeVX1b53Ak8P) |
 
 | Screen | States | Pictures |
 | --- | --: | --- |
 | [Home](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=ekTWpGTfWcYoahkPeSk1K6) | 19 | [home](round-1/frames/home.jpg), [home first visit](round-1/frames/home-first-visit.jpg), [home change](round-1/frames/home-change.jpg), [home night](round-1/frames/home-night.jpg), [home tv](round-1/frames/home-tv.jpg), [tablet upright home](round-1/frames/tablet-upright-home.jpg), [phone home](round-1/frames/phone-home.jpg), [phone first visit](round-1/frames/phone-first-visit.jpg), [phone change](round-1/frames/phone-change.jpg), [phone home night](round-1/frames/phone-home-night.jpg), [phone sideways home](round-1/frames/phone-sideways-home.jpg) |
 | [Race setup](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=f1bNWKzjPLsqHJjhMgx27Z) | 11 | [race setup](round-1/frames/race-setup.jpg), [setup distance](round-1/frames/setup-distance.jpg) |
-| [Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=sCFcWi8ngqR7rUSg1JPsSa) | 45 | [countdown](round-1/frames/countdown.jpg), [race](round-1/frames/race.jpg), [race ghost](round-1/frames/race-ghost.jpg), [final stretch](round-1/frames/final-stretch.jpg), [finish](round-1/frames/finish.jpg), [free run](round-1/frames/free-run.jpg), [paused](round-1/frames/paused.jpg), [speed](round-1/frames/speed.jpg), [more](round-1/frames/more.jpg), [field](round-1/frames/field.jpg), [cameras](round-1/frames/cameras.jpg), [source](round-1/frames/source.jpg), [band lost](round-1/frames/band-lost.jpg), [shot side](round-1/frames/shot-side.jpg), [shot front](round-1/frames/shot-front.jpg), [shot duel](round-1/frames/shot-duel.jpg), [shot ground](round-1/frames/shot-ground.jpg), [shot sky](round-1/frames/shot-sky.jpg), [race tv](round-1/frames/race-tv.jpg), [final stretch tv](round-1/frames/final-stretch-tv.jpg), [finish tv](round-1/frames/finish-tv.jpg), [tablet upright race](round-1/frames/tablet-upright-race.jpg), [countdown night](round-1/frames/countdown-night.jpg), [race night](round-1/frames/race-night.jpg), [finish night](round-1/frames/finish-night.jpg), [phone countdown](round-1/frames/phone-countdown.jpg), [phone race](round-1/frames/phone-race.jpg), [phone race night](round-1/frames/phone-race-night.jpg), [phone more](round-1/frames/phone-more.jpg), [phone finish](round-1/frames/phone-finish.jpg), [phone sideways race](round-1/frames/phone-sideways-race.jpg), [phone sideways more](round-1/frames/phone-sideways-more.jpg), [phone sideways band lost](round-1/frames/phone-sideways-band-lost.jpg), [phone speed](round-1/frames/phone-speed.jpg), [phone speed night](round-1/frames/phone-speed-night.jpg), [phone more night](round-1/frames/phone-more-night.jpg), [phone ghost](round-1/frames/phone-ghost.jpg), [race ghost night](round-1/frames/race-ghost-night.jpg), [tablet upright more](round-1/frames/tablet-upright-more.jpg), [phone sideways finish](round-1/frames/phone-sideways-finish.jpg), [phone sideways ghost](round-1/frames/phone-sideways-ghost.jpg), [phone sideways cameras](round-1/frames/phone-sideways-cameras.jpg) |
+| [Run](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=sCFcWi8ngqR7rUSg1JPsSa) | 72 | [countdown](round-1/frames/countdown.jpg), [race](round-1/frames/race.jpg), [race ghost](round-1/frames/race-ghost.jpg), [final stretch](round-1/frames/final-stretch.jpg), [finish](round-1/frames/finish.jpg), [free run](round-1/frames/free-run.jpg), [paused](round-1/frames/paused.jpg), [speed](round-1/frames/speed.jpg), [more](round-1/frames/more.jpg), [field](round-1/frames/field.jpg), [cameras](round-1/frames/cameras.jpg), [source](round-1/frames/source.jpg), [band lost](round-1/frames/band-lost.jpg), [shot side](round-1/frames/shot-side.jpg), [shot front](round-1/frames/shot-front.jpg), [shot duel](round-1/frames/shot-duel.jpg), [shot ground](round-1/frames/shot-ground.jpg), [shot sky](round-1/frames/shot-sky.jpg), [race tv](round-1/frames/race-tv.jpg), [final stretch tv](round-1/frames/final-stretch-tv.jpg), [finish tv](round-1/frames/finish-tv.jpg), [tablet upright race](round-1/frames/tablet-upright-race.jpg), [countdown night](round-1/frames/countdown-night.jpg), [race night](round-1/frames/race-night.jpg), [finish night](round-1/frames/finish-night.jpg), [phone countdown](round-1/frames/phone-countdown.jpg), [phone race](round-1/frames/phone-race.jpg), [phone race night](round-1/frames/phone-race-night.jpg), [phone more](round-1/frames/phone-more.jpg), [phone finish](round-1/frames/phone-finish.jpg), [phone sideways race](round-1/frames/phone-sideways-race.jpg), [phone sideways more](round-1/frames/phone-sideways-more.jpg), [phone sideways band lost](round-1/frames/phone-sideways-band-lost.jpg), [phone speed](round-1/frames/phone-speed.jpg), [phone speed night](round-1/frames/phone-speed-night.jpg), [phone more night](round-1/frames/phone-more-night.jpg), [phone ghost](round-1/frames/phone-ghost.jpg), [race ghost night](round-1/frames/race-ghost-night.jpg), [tablet upright more](round-1/frames/tablet-upright-more.jpg), [phone sideways finish](round-1/frames/phone-sideways-finish.jpg), [phone sideways ghost](round-1/frames/phone-sideways-ghost.jpg), [phone sideways cameras](round-1/frames/phone-sideways-cameras.jpg), [race ghost more](round-1/frames/race-ghost-more.jpg), [race ghost more tv](round-1/frames/race-ghost-more-tv.jpg), [race ghost video](round-1/frames/race-ghost-video.jpg), [phone ghost more night](round-1/frames/phone-ghost-more-night.jpg), [phone ghost sky](round-1/frames/phone-ghost-sky.jpg), [tablet upright ghost more](round-1/frames/tablet-upright-ghost-more.jpg), [tablet upright final stretch](round-1/frames/tablet-upright-final-stretch.jpg), [phone final stretch](round-1/frames/phone-final-stretch.jpg), [phone sideways final stretch](round-1/frames/phone-sideways-final-stretch.jpg), [phone video band lost](round-1/frames/phone-video-band-lost.jpg) |
 | [Results](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=cN2b31JdiKyxxJVpfuqDdY) | 15 | [results](round-1/frames/results.jpg), [phone results](round-1/frames/phone-results.jpg), [phone results night](round-1/frames/phone-results-night.jpg) |
 | [Progress](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=hFX5MegMwu1PeLxjzqvmXA) | 9 | [progress](round-1/frames/progress.jpg), [progress night](round-1/frames/progress-night.jpg) |
 | [Runs and bests](https://www.magicpatterns.com/os/qXJhE5isq9GYVAvjPP1Q6N?file=kHzCFpt2nKv9gMTNx93NkS) | 9 | [runs](round-1/frames/runs.jpg) |
@@ -163,12 +165,13 @@ With Playwright and axe-core on the built design, on 31 December 2026:
 
 | Check | Result |
 | --- | --- |
-| 1,048 captures: all 209 states on a tablet by day and a phone by night, and the 90 states of the four changed screens at seven more sizes or themes | No accessibility violations, page errors or sideways scrolling |
+| 1,291 captures: all 236 states on a tablet by day and a phone by night, and the 117 states of the four changed screens at seven more sizes or themes, TV included | No accessibility violations, page errors or sideways scrolling |
 | Size of every button and link in the same captures | None under 44 pixels. Run controls are at least 64 on tablets and 56 on phones |
 | 17 behaviour checks: step counts, focus, Escape, pause, countdown, camera, speed | Pass |
 | 24 panel checks: More, Speed, Field and Music at six sizes, from 320 to 1194 pixels wide | Pass. Each panel stays clear of the runners. Pause, the speed and Close can be pressed while it is open |
-| Smallest words in a run | 18 pixels |
-| The 69 pictures above | Looked at, and the faults found were fixed |
+| 744 continuity checks: six kinds of race at six sizes, including TV, with More, Speed, Field, Music, cameras, video, pause and End run each opened and closed | Pass. Panels, pause and End run keep the picture, name, place, gap, other numbers, speed and dots. Cameras change only the picture, and a video can hide the name |
+| Smallest words in a run | 18 pixels, and 16 in a panel |
+| The 79 pictures above | Looked at, and the faults found were fixed |
 
 All of this ran on the final version of the clickable app. Not done: a screen reader, a real runner at a metre, a real TV, and
 anything moving.
@@ -187,6 +190,22 @@ A check of the first version found faults, which were repaired the same day. Onl
 | Some links were under 44 pixels | All are at least 44 by 44 |
 | The page said that nothing covers a runner | It now names the exception |
 | In a panel, a source label could scroll out of sight | The label sits beside its number, and a shadow shows that there is more |
+
+### Second set of repairs
+
+A second check of the pictures found more faults, and repairing them showed one other, in video. All were
+repaired the same day, again only in round 1's own frames.
+
+| Fault | Repair |
+| --- | --- |
+| In a ghost race, opening a panel showed the normal race | The race, the camera and the open panel are kept apart. Nothing you open, hold or pause changes the race ([tablet](round-1/frames/race-ghost-more.jpg), [phone](round-1/frames/phone-ghost-more-night.jpg), [TV](round-1/frames/race-ghost-more-tv.jpg)). A ghost race and a free run have their own picture from every camera ([from above](round-1/frames/phone-ghost-sky.jpg)) |
+| Video could not start in a ghost race, and messages covered the player | It starts in any race. Messages stand below the line while it plays ([ghost](round-1/frames/race-ghost-video.jpg), [message](round-1/frames/phone-video-band-lost.jpg)) |
+| The finish did not add up | You are 80 metres from the line at 11.2 km/h, 0.9 seconds behind Mateo. That takes 25.7 seconds and ends at 29:04. Mateo is tiring at 10.0 km/h and ends at 29:06. The picture, the field and the results say the same ([final stretch](round-1/frames/final-stretch.jpg), [results](round-1/frames/results.jpg)) |
+| The line cut off feet by accident | New pictures and crops for the final stretch, the results, the sideways phone and the small phone ([results](round-1/frames/results.jpg), [sideways cameras](round-1/frames/phone-sideways-cameras.jpg)). Duel stays a close shot on purpose ([Duel](round-1/frames/shot-duel.jpg)) |
+| At the finish, your dot covered the flag | The flag stands in from the edge, and you stand past it ([finish](round-1/frames/finish.jpg)) |
+| On a TV, the camera, music and More buttons stayed small | They grow with the speed buttons: 93 pixels each ([TV](round-1/frames/race-tv.jpg)) |
+| An open panel on an upright screen hid every figure | Place, gap and distance left stay in one line ([more](round-1/frames/phone-more.jpg)) |
+| The design system's first rule left out its exception | It names the question that ends a run ([design system](round-1/frames/design-system.jpg)) |
 
 ### Skills
 
@@ -213,19 +232,14 @@ The requirements are not edited here. Each needs the owner's approval before bui
 
 ## Known faults
 
-- **On an upright screen, an open panel hides your place, gap, pace, distance left and heart rate** ([more](round-1/frames/phone-more.jpg)).
+- **On an upright screen, an open panel hides your pace and heart rate** ([more](round-1/frames/phone-more.jpg)). While a video plays, a
+  message hides your pace, distance left and heart rate until you answer it.
 - Panels scroll on phones. In More, End run is below the fold. It is also one press after Pause.
-- **The finish does not add up.** With 20 metres left Mateo is 0.9 seconds ahead ([final stretch](round-1/frames/final-stretch.jpg)), and then
-  you win by two seconds.
 - The dots look like distances, but show only order.
-- At the finish, your dot covers part of the flag ([finish](round-1/frames/finish.jpg)).
-- The line cuts off your feet or legs in the results, the Duel shot, a sideways phone's cameras and results, and on a 320 pixel phone
-  while the YouTube player shows.
-- On a sideways phone, the cameras scroll in their strip ([cameras](round-1/frames/phone-sideways-cameras.jpg)).
-- On a TV, the camera, music and More buttons do not grow with the rest ([TV](round-1/frames/race-tv.jpg)).
+- On a small sideways phone and on upright screens, the cameras scroll in their strip.
+- On a sideways phone and upright screens, a playing video hides the ghost's name. The gap below the line still says it.
 - The setup text can end at the fold ([distance](round-1/frames/setup-distance.jpg)).
 - "Race this run" and "Run again" are hard to tell apart.
-- In the clickable app, opening a panel in a ghost race shows the normal race.
 - Race setup repeats most of Change.
 - Music and Settings are bare.
 - The reviewer finds full stride at "3" odd. It is deliberate, because your belt is already moving, but it needs testing.
@@ -236,7 +250,5 @@ The requirements are not edited here. Each needs the owner's approval before bui
 1. **Make it move.** One real moving moment, with a version for reduced motion, would prove the idea better than any picture.
 2. **Refine the logo and wordmark together:** less flask, more road, and one weight for all letters.
 3. **Remove Race setup,** if Change can do its job.
-4. **Keep place, gap and pace in sight** while a panel is open on an upright screen.
-5. **Make the finish add up,** from the last 20 metres to the result.
-6. **Bring Music, Settings and Progress up to the level of the run.**
-7. **Test** with a screen reader, and with people at a metre and across a room.
+4. **Bring Music, Settings and Progress up to the level of the run.**
+5. **Test** with a screen reader, and with people at a metre and across a room.

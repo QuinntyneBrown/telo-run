@@ -22,7 +22,8 @@ reviewers. Every round is therefore scored beside the best version so far.
 Round 1 rethinks the main journey. One press starts a first run at 5, 8 or 10 km/h, and one press races it again. The course
 has 73% of a tablet instead of 57%, and panels and messages keep clear of the runners. Only a question
 that ends a run opens over them. Round 1 beats round 0 by 8 points, as it did in its first review, so its
-[repairs](round-01.md#repairs) did not widen the lead. **It is not ten times better yet.** The [record of round 1](round-01.md) has the weaknesses, changes, step
+[repairs](round-01.md#repairs) did not widen the lead. A [second set of repairs](round-01.md#second-set-of-repairs) came after the score and has not
+been scored. **It is not ten times better yet.** The [record of round 1](round-01.md) has the weaknesses, changes, step
 counts, checks, faults and next steps.
 
 ![The race screen of round 1](round-1/frames/race.jpg)
