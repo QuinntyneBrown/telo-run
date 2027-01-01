@@ -255,9 +255,23 @@ for (const [width, height, theme] of looks)
     await app.home.race('Run', 10);
     await expect(app.run.countdown).toBeVisible();
     await clock.run({ minutes: 2 });
-    await page.getByRole('button', { name: 'Dismiss' }).click();
     const same = async (mock: string, part: string, missing: readonly string[] = []) =>
       expect.soft(await differing(page, mock, theme, part, missing), mock).toBe('0 differing');
+    const message = '.run__say';
+    await expect(page.locator(message)).toContainText('Your screen may sleep');
+    await same('notifications/run-messages/screen-sleep', message, ['Camera: ']);
+    await page.getByRole('button', { name: 'Dismiss' }).click();
+    await page.evaluate(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = () => {
+        IDBObjectStore.prototype.put = put;
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    });
+    await clock.run({ seconds: 5 });
+    await expect(page.locator(message)).toContainText('storage is full');
+    await same('notifications/run-messages/danger', message, ['Camera: ']);
+    await page.getByRole('button', { name: 'Dismiss' }).click();
     await app.run.ask(app.run.pace);
     await same('dialogs/source-panel/default', '.ask', ['Camera: ']);
     await app.run.ask(app.run.heartRate);

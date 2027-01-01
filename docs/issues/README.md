@@ -196,3 +196,5 @@ messages still say. They moved up by 100 when 004 was taken on `main`.
 - [178 — Race on your own steps](178-race-on-your-own-steps.md)
 - [179 — Draw the race as designed](179-draw-the-race-as-designed.md)
 - [180 — Say who you pass and who passes you](180-say-who-you-pass.md)
+- [181 — Choose the camera in a race](181-choose-the-camera.md)
+- [182 — Show the course map and the climb in a race](182-map-and-climb-in-more.md)

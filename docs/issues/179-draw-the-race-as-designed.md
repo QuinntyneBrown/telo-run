@@ -57,19 +57,23 @@ ends a run without a pause first. The question before the end, the message of a 
 with "Connect", are as designed. By day at the five sizes 0 pixels differ in the source of pace and of heart rate, the panel
 without what the app lacks, standing still, the lost band and no band, and in the question at four sizes: 34 comparisons.
 
-
 The question after a short run is as designed too, at the same four sizes: 4 comparisons. By night all of these, and the
 messages, split and field of issue 180, have 0 differing pixels at 1280 × 800 and 360 × 800: 24 comparisons. A panel's shade at
 its foot was the day's own by night. That is mended.
 
+The messages for a screen that may sleep and for full storage have 0 differing pixels at the five sizes by day and two by night:
+14 comparisons.
+
 Step 8 stays open for:
 
-- the course picture (L2-114 AC5) and the camera button over it
-- "Course map" and "Climbed on course" in "More about this run": the app has neither, and the comparison leaves them out
+- the course picture behind the run (L2-114 AC5), which waits for its review in
+  [003](003-live-runners-in-the-browser.md) and [006](006-live-course-in-a-race.md)
 - the two questions on a sideways phone, where 36 and 65 pixels at the edges of an icon and buttons are smoothed differently
-- the music panel, the finish's details, and the messages for music, a low battery, sleep and storage
 
-The app has no camera choice yet. Other pages belong to their own issues.
+Other parts of these screens have issues of their own: the camera button ([181](181-choose-the-camera.md)), the course map and the
+climb ([182](182-map-and-climb-in-more.md)), the music panel and its messages
+([150](150-choose-music-from-the-run.md)) and the finish's details, which the design shows as the results page
+([144](144-fuller-results.md)). No message for a low battery shows in a run yet.
 
 A saved run's results still said "Speed: entered by you." They now say that distance and pace are estimated from the band's
 steps and the stride.
