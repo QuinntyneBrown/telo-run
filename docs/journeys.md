@@ -42,7 +42,7 @@
 | J40: Switch units | Change between metric and imperial everywhere without altering stored values. | 1 | 45% |
 | J41: Check where numbers come from | Open any metric to learn its device, formula and limits. | 2 | 60% |
 | J42: Use a standard heart rate monitor | Connect a chest strap or similar and see it named. | 1 | 35% |
-| J43: Check safety and privacy | Read safety advice and what is stored, sent or shared. | 3 | 55% |
+| J43: Check safety and privacy | Read safety advice and what is stored, sent or shared. | 3 | 70% |
 | J44: Delete all data | Remove everything after an export offer and a second confirmation. | 2 | 55% |
 | J45: Hide weight | Remove weight, goal and change from every screen until wanted. | 1 | 50% |
 | J46: Choose your runner | Pick body, skin tone, hair and kit for your own figure. | 2 | 0% |
