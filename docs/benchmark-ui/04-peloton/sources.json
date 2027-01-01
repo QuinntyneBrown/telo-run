@@ -572,6 +572,66 @@
       "bytes": 22048,
       "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_1.0,f_auto,h_474,q_auto:good,w_576/https://images.ctfassets.net/7vk8puwnesgc/51kRc6H0REMUf0q9BgFVLH/8c69e236281d7be440286f90653fe759/4up_RunningWays_ReRuns_Desktop_US.jpg",
       "alt": "4up RunningWays ReRuns Desktop US"
+    },
+    {
+      "file": "app-current-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 1200,
+      "page": "https://www.onepeloton.com/app",
+      "collected": "2026-12-31",
+      "bytes": 135730,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/dpr_2.0,f_auto,q_auto:good,w_600/https://images.ctfassets.net/7vk8puwnesgc/6IOKFgf9hjEVuUPyC0K2Ul/40142047771a5bd684b000927ef52ad3/iphone_mock_app.png",
+      "alt": "Peloton App screen displayed on iPhone"
+    },
+    {
+      "file": "outdoor-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 526,
+      "page": "https://www.onepeloton.com/blog/peloton-digital-outdoor-features",
+      "collected": "2026-12-31",
+      "bytes": 118345,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/ast-ifphero-img-peloton-digital-outdoor-features/0d8db08cea38f6604c0216e62f3a3838/New-Feature_Outdoor-Running-GPS-Metrics_Blog_Header-Image-2280x1000.jpg",
+      "alt": "hero-img-peloton-digital-outdoor-features"
+    },
+    {
+      "file": "outdoor-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 720,
+      "page": "https://www.onepeloton.com/blog/peloton-digital-outdoor-features",
+      "collected": "2026-12-31",
+      "bytes": 127393,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/ast-ifpimg-1-outdoor-running-just-got-even-better-with-these-pel/f17bf1c44527abeb2f2dc08c586e98bb/New-Feature_Outdoor-Running-GPS-Metrics_Blog-Image1.jpg",
+      "alt": "img-1-Outdoor Running Just Got Even Better With These Peloton Digital Features"
+    },
+    {
+      "file": "outdoor-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 720,
+      "page": "https://www.onepeloton.com/blog/peloton-digital-outdoor-features",
+      "collected": "2026-12-31",
+      "bytes": 105124,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/ast-ifpimg-2-outdoor-running-just-got-even-better-with-these-pel/2eaecf20cd532493fc65c91dbae36207/New-Feature_Outdoor-Running-GPS-Metrics_Blog-Image2.jpg",
+      "alt": "img-2-Outdoor Running Just Got Even Better With These Peloton Digital Features"
+    },
+    {
+      "file": "outdoor-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 720,
+      "page": "https://www.onepeloton.com/blog/peloton-digital-outdoor-features",
+      "collected": "2026-12-31",
+      "bytes": 116499,
+      "image": "https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_1200,q_90/https://images.ctfassets.net/6ilvqec50fal/ast-ifpimg-3-outdoor-running-just-got-even-better-with-these-pel/a1a58e00e3a894688532c311a76f3407/New-Feature_Outdoor-Running-GPS-Metrics_Blog-Image3.jpg",
+      "alt": "img-3-Outdoor Running Just Got Even Better With These Peloton Digital Features"
     }
   ]
 }

@@ -13,9 +13,9 @@ source page, size and date for every file.
 | App | Images | What is shown |
 | --- | --: | --- |
 | [Zwift](01-zwift/README.md) | 84 | Race screen, first launch, pairing, routes, events, results and worlds. |
-| [Kinomap](02-kinomap/README.md) | 46 | Session screen on tablet and TV, route page, library and live site. |
-| [iFIT](03-ifit/README.md) | 49 | Workout screen, treadmill software, route builder, home and live site. |
-| [Peloton](04-peloton/README.md) | 49 | Tread run screen from Peloton's own class video, app, TV and checkout. |
+| [Kinomap](02-kinomap/README.md) | 47 | Session screen on tablet and TV, route page, library and live site. |
+| [iFIT](03-ifit/README.md) | 53 | Workout screen, treadmill software, route builder, home and live site. |
+| [Peloton](04-peloton/README.md) | 54 | Tread run screen from Peloton's own class video, app, TV and checkout. |
 | [ROUVY](05-rouvy/README.md) | 58 | Ride screen, before and after its redesign, home, routes, events and course video. |
 | [Runna](06-runna/README.md) | 69 | Treadmill mode, full web onboarding, plans, insights and live site. |
 | [Gentler Streak](07-gentler-streak/README.md) | 60 | Today, health, rest status, recaps, workout detail, watch and widgets. |

@@ -30,13 +30,15 @@ Images belong to Peloton Interactive, Inc.. They are here for comparison only. S
 | <a href="blog-2026-treadmill-03.jpg"><img src="blog-2026-treadmill-03.jpg" alt="Peloton: blog 2026 treadmill 03" width="420"></a><br>`blog-2026-treadmill-03.jpg` | <a href="blog-features-2025-02.jpg"><img src="blog-features-2025-02.jpg" alt="Peloton: blog features 2025 02" width="420"></a><br>`blog-features-2025-02.jpg` |
 | <a href="blog-features-2025-03.jpg"><img src="blog-features-2025-03.jpg" alt="Peloton: blog features 2025 03" width="420"></a><br>`blog-features-2025-03.jpg` | <a href="blog-garmin-01.jpg"><img src="blog-garmin-01.jpg" alt="Peloton: blog garmin 01" width="420"></a><br>`blog-garmin-01.jpg` |
 | <a href="blog-pace-targets-01.jpg"><img src="blog-pace-targets-01.jpg" alt="Peloton: blog pace targets 01" width="420"></a><br>`blog-pace-targets-01.jpg` | <a href="blog-pace-targets-02.jpg"><img src="blog-pace-targets-02.jpg" alt="Peloton: blog pace targets 02" width="420"></a><br>`blog-pace-targets-02.jpg` |
+| <a href="outdoor-01.jpg"><img src="outdoor-01.jpg" alt="Peloton: outdoor 01" width="420"></a><br>`outdoor-01.jpg` | <a href="outdoor-02.jpg"><img src="outdoor-02.jpg" alt="Peloton: outdoor 02" width="420"></a><br>`outdoor-02.jpg` |
+| <a href="outdoor-03.jpg"><img src="outdoor-03.jpg" alt="Peloton: outdoor 03" width="420"></a><br>`outdoor-03.jpg` | <a href="outdoor-04.jpg"><img src="outdoor-04.jpg" alt="Peloton: outdoor 04" width="420"></a><br>`outdoor-04.jpg` |
 | <a href="tread-page-01.jpg"><img src="tread-page-01.jpg" alt="Peloton: tread page 01" width="420"></a><br>`tread-page-01.jpg` | <a href="tread-page-15.jpg"><img src="tread-page-15.jpg" alt="Peloton: tread page 15" width="420"></a><br>`tread-page-15.jpg` |
 | <a href="tread-page-16.jpg"><img src="tread-page-16.jpg" alt="Peloton: tread page 16" width="420"></a><br>`tread-page-16.jpg` | <a href="tread-page-17.jpg"><img src="tread-page-17.jpg" alt="Peloton: tread page 17" width="420"></a><br>`tread-page-17.jpg` |
 | <a href="tread-page-18.jpg"><img src="tread-page-18.jpg" alt="Peloton: tread page 18" width="420"></a><br>`tread-page-18.jpg` | |
 
 | | | | |
 | --- | --- | --- | --- |
-| <a href="app-page-01.jpg"><img src="app-page-01.jpg" alt="Peloton: app page 01" width="210"></a><br>`app-page-01.jpg` | <a href="app-page-03.jpg"><img src="app-page-03.jpg" alt="Peloton: app page 03" width="210"></a><br>`app-page-03.jpg` | <a href="blog-jan-2026-06.jpg"><img src="blog-jan-2026-06.jpg" alt="Peloton: blog jan 2026 06" width="210"></a><br>`blog-jan-2026-06.jpg` | |
+| <a href="app-current-01.jpg"><img src="app-current-01.jpg" alt="Peloton: app current 01" width="210"></a><br>`app-current-01.jpg` | <a href="app-page-01.jpg"><img src="app-page-01.jpg" alt="Peloton: app page 01" width="210"></a><br>`app-page-01.jpg` | <a href="app-page-03.jpg"><img src="app-page-03.jpg" alt="Peloton: app page 03" width="210"></a><br>`app-page-03.jpg` | <a href="blog-jan-2026-06.jpg"><img src="blog-jan-2026-06.jpg" alt="Peloton: blog jan 2026 06" width="210"></a><br>`blog-jan-2026-06.jpg` |
 
 ## Live site, captured 31 December 2026
 

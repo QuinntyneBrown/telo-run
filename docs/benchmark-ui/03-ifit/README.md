@@ -24,6 +24,7 @@ Images belong to iFIT Inc.. They are here for comparison only. Sources are in [s
 | <a href="blog-os-update-01.jpg"><img src="blog-os-update-01.jpg" alt="iFIT: blog os update 01" width="420"></a><br>`blog-os-update-01.jpg` | <a href="blog-os-update-02.jpg"><img src="blog-os-update-02.jpg" alt="iFIT: blog os update 02" width="420"></a><br>`blog-os-update-02.jpg` |
 | <a href="blog-os-update-03.jpg"><img src="blog-os-update-03.jpg" alt="iFIT: blog os update 03" width="420"></a><br>`blog-os-update-03.jpg` | <a href="blog-os-update-04.jpg"><img src="blog-os-update-04.jpg" alt="iFIT: blog os update 04" width="420"></a><br>`blog-os-update-04.jpg` |
 | <a href="equipment-app-06.jpg"><img src="equipment-app-06.jpg" alt="iFIT: equipment app 06" width="420"></a><br>`equipment-app-06.jpg` | <a href="equipment-app-18.jpg"><img src="equipment-app-18.jpg" alt="iFIT: equipment app 18" width="420"></a><br>`equipment-app-18.jpg` |
+| <a href="membership-03.jpg"><img src="membership-03.jpg" alt="iFIT: membership 03" width="420"></a><br>`membership-03.jpg` | <a href="membership-04.jpg"><img src="membership-04.jpg" alt="iFIT: membership 04" width="420"></a><br>`membership-04.jpg` |
 | <a href="site-16.jpg"><img src="site-16.jpg" alt="iFIT: site 16" width="420"></a><br>`site-16.jpg` | <a href="tailor-update-01.jpg"><img src="tailor-update-01.jpg" alt="iFIT: tailor update 01" width="420"></a><br>`tailor-update-01.jpg` |
 | <a href="tailor-update-02.jpg"><img src="tailor-update-02.jpg" alt="iFIT: tailor update 02" width="420"></a><br>`tailor-update-02.jpg` | <a href="tailor-update-03.jpg"><img src="tailor-update-03.jpg" alt="iFIT: tailor update 03" width="420"></a><br>`tailor-update-03.jpg` |
 | <a href="tailor-update-04.jpg"><img src="tailor-update-04.jpg" alt="iFIT: tailor update 04" width="420"></a><br>`tailor-update-04.jpg` | <a href="tailor-update-05.jpg"><img src="tailor-update-05.jpg" alt="iFIT: tailor update 05" width="420"></a><br>`tailor-update-05.jpg` |
@@ -31,7 +32,8 @@ Images belong to iFIT Inc.. They are here for comparison only. Sources are in [s
 
 | | | | |
 | --- | --- | --- | --- |
-| <a href="equipment-app-02.jpg"><img src="equipment-app-02.jpg" alt="iFIT: equipment app 02" width="210"></a><br>`equipment-app-02.jpg` | <a href="equipment-app-04.jpg"><img src="equipment-app-04.jpg" alt="iFIT: equipment app 04" width="210"></a><br>`equipment-app-04.jpg` | <a href="site-01.jpg"><img src="site-01.jpg" alt="iFIT: site 01" width="210"></a><br>`site-01.jpg` | |
+| <a href="equipment-app-02.jpg"><img src="equipment-app-02.jpg" alt="iFIT: equipment app 02" width="210"></a><br>`equipment-app-02.jpg` | <a href="equipment-app-04.jpg"><img src="equipment-app-04.jpg" alt="iFIT: equipment app 04" width="210"></a><br>`equipment-app-04.jpg` | <a href="membership-01.jpg"><img src="membership-01.jpg" alt="iFIT: membership 01" width="210"></a><br>`membership-01.jpg` | <a href="membership-02.jpg"><img src="membership-02.jpg" alt="iFIT: membership 02" width="210"></a><br>`membership-02.jpg` |
+| <a href="site-01.jpg"><img src="site-01.jpg" alt="iFIT: site 01" width="210"></a><br>`site-01.jpg` | | | |
 
 ## Live site, captured 31 December 2026
 

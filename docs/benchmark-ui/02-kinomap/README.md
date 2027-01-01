@@ -33,8 +33,8 @@ Images belong to Kinomap. They are here for comparison only. Sources are in [sou
 
 | | | | |
 | --- | --- | --- | --- |
-| <a href="get-started-01.jpg"><img src="get-started-01.jpg" alt="Kinomap: get started 01" width="210"></a><br>`get-started-01.jpg` | <a href="get-started-03.jpg"><img src="get-started-03.jpg" alt="Kinomap: get started 03" width="210"></a><br>`get-started-03.jpg` | <a href="get-started-04.jpg"><img src="get-started-04.jpg" alt="Kinomap: get started 04" width="210"></a><br>`get-started-04.jpg` | <a href="get-started-06.jpg"><img src="get-started-06.jpg" alt="Kinomap: get started 06" width="210"></a><br>`get-started-06.jpg` |
-| <a href="site-02.jpg"><img src="site-02.jpg" alt="Kinomap: site 02" width="210"></a><br>`site-02.jpg` | | | |
+| <a href="challenge-01.jpg"><img src="challenge-01.jpg" alt="Kinomap: challenge 01" width="210"></a><br>`challenge-01.jpg` | <a href="get-started-01.jpg"><img src="get-started-01.jpg" alt="Kinomap: get started 01" width="210"></a><br>`get-started-01.jpg` | <a href="get-started-03.jpg"><img src="get-started-03.jpg" alt="Kinomap: get started 03" width="210"></a><br>`get-started-03.jpg` | <a href="get-started-04.jpg"><img src="get-started-04.jpg" alt="Kinomap: get started 04" width="210"></a><br>`get-started-04.jpg` |
+| <a href="get-started-06.jpg"><img src="get-started-06.jpg" alt="Kinomap: get started 06" width="210"></a><br>`get-started-06.jpg` | <a href="site-02.jpg"><img src="site-02.jpg" alt="Kinomap: site 02" width="210"></a><br>`site-02.jpg` | | |
 
 ## Live site, captured 31 December 2026
 

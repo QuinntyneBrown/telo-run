@@ -677,4 +677,6 @@ verified.
 ## Using this work fairly
 
 Learn from the ideas above, and make our own. Do not copy any app's artwork, name, logo, wording,
-colour set or screen arrangement. This document links to its sources and holds no captured screens.
+colour set or screen arrangement. This document links to its sources. The
+[benchmark UI gallery](../benchmark-ui/README.md) holds screens of each app, which belong to their
+makers, and lists points to check in this benchmark.

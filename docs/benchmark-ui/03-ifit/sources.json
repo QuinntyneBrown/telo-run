@@ -566,6 +566,50 @@
       "collected": "2026-12-31",
       "bytes": 100414,
       "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fbltd847a6bc2f600cbc%2F6af6737b0d6ca674961d8fa9%2Fnew_ui.png&w=1200&q=75"
+    },
+    {
+      "file": "membership-01.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 1200,
+      "page": "https://www.ifit.com/membership",
+      "collected": "2026-12-31",
+      "bytes": 195332,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fbltc2977cf69105a01a%2F6aea2c46c5e5fa109e5f2047%2FGo.png&w=1200&q=75"
+    },
+    {
+      "file": "membership-02.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 1200,
+      "page": "https://www.ifit.com/membership",
+      "collected": "2026-12-31",
+      "bytes": 288688,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fblt997cfaa8625bfd29%2F6aea2c465b22ed193c5e0edf%2FPro.png&w=1200&q=75"
+    },
+    {
+      "file": "membership-03.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 912,
+      "page": "https://www.ifit.com/membership",
+      "collected": "2026-12-31",
+      "bytes": 137052,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fblt27a5d0a77d860049%2F6aeba916a9851d80490bc836%2Fsamsung.png&w=1200&q=75"
+    },
+    {
+      "file": "membership-04.jpg",
+      "kind": "Maker's own page",
+      "device": "-",
+      "width": 1200,
+      "height": 912,
+      "page": "https://www.ifit.com/membership",
+      "collected": "2026-12-31",
+      "bytes": 125239,
+      "image": "https://www.ifit.com/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fblta8f1d7388bd18005%2Fblt427ad1ed391f8e5e%2F6aebe745c462950fd117ef88%2Fimage.png&w=1200&q=75"
     }
   ]
 }
