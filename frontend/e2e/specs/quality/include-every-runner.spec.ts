@@ -41,7 +41,7 @@ for (const size of [
     await app.run.endButton.click();
     await expect(app.run.question).toBeVisible();
     await check('pause with the question');
-    await app.run.question.getByRole('button', { name: 'No, go back' }).click();
+    await app.run.question.getByRole('button', { name: 'Stay paused' }).click();
     await app.run.resume();
     await clock.run({ minutes: 40 });
     await app.run.openDetails();

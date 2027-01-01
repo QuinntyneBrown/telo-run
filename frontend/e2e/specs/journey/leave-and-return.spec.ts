@@ -9,7 +9,7 @@ test('going back during a run asks first, and the run goes on', async ({ app, cl
   await expect(app.run.countdown).toBeVisible();
   await clock.run({ seconds: 20 });
   await page.goBack();
-  await expect(page.getByRole('button', { name: 'No, go back' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Keep running|Stay paused)$/ })).toBeVisible();
   await expect(page).toHaveURL('/run');
 });
 

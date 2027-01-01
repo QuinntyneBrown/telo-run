@@ -29,8 +29,24 @@
   }
 }
 
+// A status with nothing to say stays there to be read aloud, and takes no room.
+.run-page__says [role='status']:empty {
+  position: absolute;
+}
+
 .run-page__says .run__say--done {
   max-width: min(var(--room), var(--message-done));
+}
+
+// On a television, clear of the edge that some of them cut off.
+@media (width >= 1920px) {
+  .run-page__says {
+    inset: 5vh 0 auto 5vw;
+
+    .run__say {
+      --room: calc(100% + 5vw - var(--beside-message));
+    }
+  }
 }
 
 // The design's own widths for phones, upright and on their side.
@@ -50,11 +66,6 @@
   .run-page__says .run__say--done {
     max-width: calc((100% + var(--space-3)) * 0.42);
   }
-}
-
-// A message with something to press wraps on a narrow phone.
-.run__say--act {
-  flex-wrap: wrap;
 }
 
 // The live course waits in grey too, as the picture does in the design.

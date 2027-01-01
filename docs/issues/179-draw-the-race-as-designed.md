@@ -52,9 +52,21 @@ line. It failed first, because the app had no such band. Now 0 pixels differ in 
 Issue [180](180-say-who-you-pass.md) added the message of a pass, the message of a pause, a split and the whole field. Each
 has 0 differing pixels at the five sizes by day.
 
-Step 8 stays open for the course picture (L2-114 AC5), the other messages over it, and the panels for sources, music and the
-finish's details. The camera button is missing because
-the app has no camera choice yet. Other pages belong to their own issues.
+Each number of a race now says its own source when it is pressed. "More about this run" holds the numbers that do not fit and
+ends a run without a pause first. The question before the end, the message of a lost band, with "Stop trying", and of no band,
+with "Connect", are as designed. By day at the five sizes 0 pixels differ in the source of pace and of heart rate, the panel
+without what the app lacks, standing still, the lost band and no band, and in the question at four sizes: 34 comparisons.
+"Connect" was not pressed in a test.
+
+Step 8 stays open for:
+
+- the course picture (L2-114 AC5) and the camera button over it
+- "Course map" and "Climbed on course" in "More about this run": the app has neither, and the comparison leaves them out
+- the question on a sideways phone, where 36 pixels at the edge of the close icon are smoothed differently
+- the music panel, the finish's details, the question after a short run, and the messages for music, a low battery and storage
+- these panels and messages by night
+
+The app has no camera choice yet. Other pages belong to their own issues.
 
 A saved run's results still said "Speed: entered by you." They now say that distance and pace are estimated from the band's
 steps and the stride.

@@ -1,18 +1,18 @@
+:host {
+  display: contents;
+}
+
+// The browser's own dialog, as the design's veil over the whole screen.
 .end-question {
-  padding: var(--gap-4);
-  border: var(--stroke) solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--ground);
-  color: var(--ink);
-}
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
 
-.end-question__title {
-  font-size: var(--text-title);
-}
-
-.end-question__answers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-3);
-  margin-top: var(--gap-3);
+  &::backdrop {
+    background: none;
+  }
 }

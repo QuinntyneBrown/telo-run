@@ -1,12 +1,35 @@
 <dialog
   #dialog
-  class="end-question"
+  class="veil end-question"
   aria-labelledby="end-question"
   (cancel)="answered.emit('back')"
 >
-  <h2 id="end-question" class="end-question__title">End this run?</h2>
-  <div class="end-question__answers">
-    <button trButton="main" type="button" (click)="answered.emit('end')">Yes, end run</button>
-    <button trButton type="button" (click)="answered.emit('back')">No, go back</button>
+  <div class="dialog">
+    <div class="dialog__head">
+      <h2 id="end-question">{{ race() ? 'End the race here?' : 'End this run?' }}</h2>
+      <button
+        type="button"
+        class="btn btn--quiet btn--icon"
+        aria-label="Close"
+        (click)="answered.emit('back')"
+      >
+        <svg trIcon="x" width="26" height="26"></svg>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <p>{{ outcome() }}</p>
+      <p><strong>Keep walking for a while to cool down.</strong></p>
+      @if (!paused()) {
+        <button type="button" class="btn" (click)="answered.emit('pause')">
+          <svg trIcon="pause" width="24" height="24"></svg> Pause run instead
+        </button>
+      }
+    </div>
+    <div class="dialog__acts">
+      <button type="button" class="btn btn--go" autofocus (click)="answered.emit('back')">
+        {{ paused() ? 'Stay paused' : 'Keep running' }}
+      </button>
+      <button type="button" class="btn" (click)="answered.emit('end')">End run</button>
+    </div>
   </div>
 </dialog>

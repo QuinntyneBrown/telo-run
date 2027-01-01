@@ -96,6 +96,12 @@ export class DesignPage {
     }, colours);
   }
 
+  /** Takes away what the app does not have yet, so that the rest can be compared. */
+  async without(names: readonly string[]): Promise<void> {
+    for (const name of names)
+      await this.page.getByRole('button', { name }).evaluate((button) => button.remove());
+  }
+
   async close(): Promise<void> {
     await this.page.close();
   }

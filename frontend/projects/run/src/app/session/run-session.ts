@@ -8,6 +8,7 @@ import {
   replayRun,
   RunEngine,
   RunRecorder,
+  type BandTotals,
   type Moments,
   type RunPoint,
   type SpeedChange,
@@ -67,6 +68,24 @@ export class RunSession implements OnDestroy {
   private moments = new RaceMoments();
   /** What the race has to say right now. */
   readonly moment = signal<Moments>({ message: null, split: null, close: false });
+
+  /** What the band counted while this run was running, or null where it counted nothing. */
+  readonly counted = signal<BandTotals | null>(null);
+  private totals: BandTotals | null = null;
+
+  /** Adds what the band counted since the last look. Its day starts again at midnight, which takes nothing away. */
+  private count(running: boolean): void {
+    const now = this.monitor.totals();
+    const before = this.totals;
+    this.totals = now;
+    if (!running || !now || !before || now === before) return;
+    const more = (key: keyof BandTotals) => Math.max(now[key] - before[key], 0);
+    const so = this.counted() ?? { steps: 0, calories: 0 };
+    this.counted.set({
+      steps: so.steps + more('steps'),
+      calories: so.calories + more('calories'),
+    });
+  }
 
   constructor() {
     void this.motion.useStride();
@@ -217,6 +236,7 @@ export class RunSession implements OnDestroy {
     this.savedMs = 0;
     this.recorder = new RunRecorder();
     this.moments = new RaceMoments();
+    this.counted.set(null);
     this.startedAt = new Date().toISOString();
     this.kept = false;
     this.followed = null;
@@ -246,6 +266,7 @@ export class RunSession implements OnDestroy {
       }),
     );
     this.keepAwake(state);
+    this.count(state === 'running');
     if (state === 'running') this.effort.set(speedKmh, inclinePercent);
     else this.effort.rest();
     if (state !== 'countdown') this.recorder.note(view.snapshot, this.monitor.heartRate());

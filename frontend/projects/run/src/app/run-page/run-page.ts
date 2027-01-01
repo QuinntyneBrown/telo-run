@@ -24,8 +24,10 @@ import { CourseView } from '../course-view/course-view';
 import { EndQuestion } from '../end-question/end-question';
 import { FinishDetails } from '../finish-details/finish-details';
 import { FinishPanel } from '../finish-panel/finish-panel';
-import { MetricSources } from '../metric-sources/metric-sources';
+import { sourceOf, type Metric } from '../metric-sources/source-of';
+import { RunMore } from '../run-more/run-more';
 import { RunMusic } from '../run-music/run-music';
+import { BandMonitor } from '../session/band-monitor';
 import { LastRace } from '../session/last-race';
 import { Motion } from '../session/motion';
 import { RunSession } from '../session/run-session';
@@ -41,7 +43,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 const panels = {
   music: 'Music',
   field: 'The whole field',
-  sources: 'Where the numbers come from',
+  more: 'More about this run',
   details: 'Details',
 };
 type Panel = keyof typeof panels;
@@ -56,8 +58,8 @@ type Panel = keyof typeof panels;
     FinishDetails,
     FinishPanel,
     Icon,
-    MetricSources,
     RouterLink,
+    RunMore,
     RunMusic,
   ],
   providers: [RunSession, UnitsChoice],
@@ -74,7 +76,8 @@ export class RunPage {
   protected readonly session = inject(RunSession);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
-  private readonly motion = inject(Motion);
+  protected readonly motion = inject(Motion);
+  protected readonly monitor = inject(BandMonitor);
   protected readonly run = this.session.snapshot;
   private readonly choice = inject(UnitsChoice);
   private readonly units = this.choice.units;
@@ -91,7 +94,14 @@ export class RunPage {
   /** One panel at a time, over the left of the course. */
   protected readonly panel = signal<Panel | null>(null);
   protected readonly panels = panels;
+  /** The number whose source is shown. */
+  protected readonly asked = signal<Metric | null>(null);
+  protected readonly source = computed(() => {
+    const metric = this.asked();
+    return metric && sourceOf(metric, this.heartRateDevice());
+  });
   protected readonly toldOfSleep = signal(false);
+  protected readonly toldOfSaving = signal(false);
   protected readonly noCourse = signal(false);
   /** Each try makes a new scene. */
   protected readonly tries = signal(0);
@@ -161,10 +171,24 @@ export class RunPage {
     });
   }
 
+  /** Says where one number comes from, or stops saying it. */
+  protected ask(metric: Metric): void {
+    if (this.asked() === metric) return this.closePanels();
+    this.closePanels();
+    this.opener = document.activeElement as HTMLElement | null;
+    this.asked.set(metric);
+    this.enterPanel();
+  }
+
   protected toggle(panel: Panel): void {
     if (this.panel() === panel) return this.closePanels();
+    this.asked.set(null);
     this.opener = document.activeElement as HTMLElement | null;
     this.panel.set(panel);
+    this.enterPanel();
+  }
+
+  private enterPanel(): void {
     afterNextRender(() => document.querySelector<HTMLElement>('[data-panel] button')?.focus(), {
       injector: this.injector,
     });
@@ -177,9 +201,13 @@ export class RunPage {
     if (state === 'paused') return 'Paused. Everyone waits for you.';
     if (this.over()) return 'Keep walking for a while to cool down.';
     if (speedKmh > 0) return this.session.moment().message ?? '';
-    return this.motion.connected()
-      ? 'You are standing still. The race goes on.'
-      : 'No signal from your band, so you are not moving. It connects again by itself.';
+    return this.bandProblem() ? '' : 'You are standing still. The race goes on.';
+  });
+  /** Without a band nothing moves the runner, so the screen says so and offers what helps. */
+  protected readonly bandProblem = computed(() => {
+    const { state, speedKmh } = this.run();
+    if (state !== 'running' || speedKmh > 0 || this.motion.connected()) return null;
+    return ['reconnecting', 'connecting'].includes(this.monitor.state()) ? 'lost' : 'none';
   });
 
   /** A run in progress is left only once the runner has ended it. */
@@ -206,8 +234,9 @@ export class RunPage {
   }
 
   protected closePanels(): void {
-    if (!this.panel()) return;
+    if (!this.panel() && !this.asked()) return;
     this.panel.set(null);
+    this.asked.set(null);
     this.opener?.focus();
   }
 
@@ -216,9 +245,13 @@ export class RunPage {
     this.session.again();
   }
 
-  protected answer(answer: 'end' | 'back'): void {
+  protected answer(answer: 'end' | 'pause' | 'back'): void {
     this.asking.set(false);
-    if (answer === 'end') this.session.end();
+    if (answer === 'pause') this.session.pause();
+    if (answer === 'end') {
+      this.closePanels();
+      this.session.end();
+    }
   }
 
   /** P pauses or resumes, and M goes to the music controls (L2-100). */

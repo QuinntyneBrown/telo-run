@@ -18,7 +18,7 @@ test('two hours give true time and distance, stored in under 1 MB', async ({
   await expect(page.getByTestId('distance-run')).toHaveText('20.00');
   await app.run.pause();
   await app.run.endButton.click();
-  await app.run.question.getByRole('button', { name: 'Yes, end run' }).click();
+  await app.run.question.getByRole('button', { name: 'End run' }).click();
   await app.runs.open();
   await expect(app.runs.runs).toContainText('20.00 km');
   await expect(app.runs.runs).toContainText('2:00:00');

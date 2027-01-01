@@ -23,9 +23,27 @@
             <span>{{ message() }}</span>
           }
         </div>
-        @if (session.notSaving() && !over()) {
+        @if (bandProblem() === 'lost') {
           <div class="run__say run__say--act" role="alert">
-            <span>This run cannot be saved as you go. Storage may be full.</span>
+            <span
+              >No signal from your band, so you are not moving. It connects again by itself.</span
+            >
+            <button class="btn" type="button" (click)="monitor.disconnect()">Stop trying</button>
+          </div>
+        }
+        @if (bandProblem() === 'none') {
+          <div class="run__say run__say--act" role="alert">
+            <span>No band, so you are not moving</span>
+            <button class="btn" type="button" (click)="motion.ready()">Connect</button>
+          </div>
+        }
+        @if (session.notSaving() && !toldOfSaving() && !over()) {
+          <div class="run__say run__say--act" role="alert">
+            <span
+              >Not saving{{ session.notSaving() === 'full' ? ': storage is full' : '' }}. Keep this
+              tab open.</span
+            >
+            <button class="btn" type="button" (click)="toldOfSaving.set(true)">Dismiss</button>
           </div>
         }
         @if (session.maySleep() && !toldOfSleep() && !over()) {
@@ -62,6 +80,13 @@
       <p class="sr" aria-live="polite" data-testid="announcement">{{ spoken() }}</p>
     </div>
 
+    @if (source(); as source) {
+      <section class="ask" aria-label="Where this comes from" data-panel>
+        <h2>{{ source.title }}</h2>
+        <p>{{ source.text }}</p>
+        <button type="button" class="btn" (click)="closePanels()">Close</button>
+      </section>
+    }
     @if (panel(); as open) {
       <section class="sheet" [attr.aria-label]="panels[open]" data-panel>
         <div class="sheet__head">
@@ -83,8 +108,13 @@
             @case ('music') {
               <tr-run-music />
             }
-            @case ('sources') {
-              <tr-metric-sources [heartRate]="heartRateDevice()" />
+            @case ('more') {
+              <tr-run-more
+                [run]="run()"
+                [units]="miles() ? 'imperial' : 'metric'"
+                [counted]="session.counted()"
+                (endRun)="asking.set(true)"
+              />
             }
             @case ('field') {
               <tr-field-list [standings]="run().standings" [frame]="session.frame()" />
@@ -145,8 +175,8 @@
           <button
             type="button"
             class="place"
-            [attr.aria-expanded]="panel() === 'sources'"
-            (click)="toggle('sources')"
+            [attr.aria-expanded]="asked() === 'distance'"
+            (click)="ask('distance')"
           >
             <span class="digit" data-testid="distance-run">{{ distance() }}</span>
             <span class="place__of">{{ miles() ? 'mi' : 'km' }} run</span>
@@ -156,8 +186,8 @@
             <button
               type="button"
               class="stat"
-              [attr.aria-expanded]="panel() === 'sources'"
-              (click)="toggle('sources')"
+              [attr.aria-expanded]="asked() === 'time'"
+              (click)="ask('time')"
             >
               <span class="digit" data-testid="time">{{ time() }}</span>
               <span class="stat__name">Time</span>
@@ -172,8 +202,8 @@
             [attr.aria-label]="
               place().place + place().suffix + ' of ' + place().size + '. Where this comes from'
             "
-            [attr.aria-expanded]="panel() === 'sources'"
-            (click)="toggle('sources')"
+            [attr.aria-expanded]="asked() === 'place'"
+            (click)="ask('place')"
           >
             <span class="place__n"
               >{{ place().place }}<sup>{{ place().suffix }}</sup></span
@@ -207,8 +237,8 @@
           <button
             type="button"
             class="stat"
-            [attr.aria-expanded]="panel() === 'sources'"
-            (click)="toggle('sources')"
+            [attr.aria-expanded]="asked() === 'pace'"
+            (click)="ask('pace')"
           >
             <span class="digit" data-testid="pace">{{ pace() }}</span>
             <span class="stat__name">Est. pace /{{ miles() ? 'mi' : 'km' }}</span>
@@ -218,8 +248,8 @@
             <button
               type="button"
               class="stat"
-              [attr.aria-expanded]="panel() === 'sources'"
-              (click)="toggle('sources')"
+              [attr.aria-expanded]="asked() === 'left'"
+              (click)="ask('left')"
             >
               <span class="digit" data-testid="distance-left">{{ left() }}</span>
               <span class="stat__name">{{ miles() ? 'Miles' : 'Km' }} left</span>
@@ -233,8 +263,8 @@
             [attr.aria-label]="
               heartRate().value + ' ' + heartRate().source + '. Heart rate. Where this comes from'
             "
-            [attr.aria-expanded]="panel() === 'sources'"
-            (click)="toggle('sources')"
+            [attr.aria-expanded]="asked() === 'heart'"
+            (click)="ask('heart')"
           >
             <span class="digit">{{ heartRate().value }}</span>&ngsp;<span class="stat__name"
               ><span class="beat"><svg trIcon="heart" width="20" height="20"></svg></span>
@@ -267,9 +297,9 @@
               <button
                 type="button"
                 class="btn btn--icon"
-                aria-label="Where the numbers come from"
-                [attr.aria-expanded]="panel() === 'sources'"
-                (click)="toggle('sources')"
+                aria-label="More about this run"
+                [attr.aria-expanded]="panel() === 'more'"
+                (click)="toggle('more')"
               >
                 <svg trIcon="ellipsis"></svg>
               </button>
@@ -279,7 +309,12 @@
       </section>
     }
   </main>
+  @if (asking()) {
+    <tr-end-question
+      [distance]="distance() + (miles() ? ' mi' : ' km')"
+      [race]="!alone()"
+      [paused]="run().state === 'paused'"
+      (answered)="answer($event)"
+    />
+  }
 </div>
-@if (asking()) {
-  <tr-end-question (answered)="answer($event)" />
-}

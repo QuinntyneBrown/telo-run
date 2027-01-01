@@ -13,8 +13,7 @@ for (const [answer, kept] of [
     await expect(app.run.countdown).toBeVisible();
     await clock.run({ seconds: 30 });
     await page.getByRole('button', { name: 'Pause run' }).click();
-    await page.getByRole('button', { name: 'End run' }).click();
-    await page.getByRole('button', { name: 'Yes, end run' }).click();
+    await app.run.end('End run');
     const question = page.getByRole('region', { name: 'Keep this short run?' });
     await expect(question).toBeVisible();
     await question.getByRole('button', { name: answer }).click();

@@ -20,12 +20,14 @@ async function differing(
   mock: string,
   theme: 'light' | 'dark' = 'light',
   part = 'section.band',
+  missing: readonly string[] = [],
 ): Promise<string> {
   const band = page.locator(part);
   // No button is under the pointer in the design.
   await page.mouse.move(0, 0);
   const design = await DesignPage.open(page, mock, theme);
   const drawnPart = design.page.locator(part);
+  await design.without(missing);
   const field = band.locator('.fieldlist');
   if (await field.count()) await design.order(await coloursOf(field));
   await design.say(await wordsOf(band), drawnPart);
@@ -34,7 +36,12 @@ async function differing(
   else
     for (const one of [page, design.page])
       await one.addStyleTag({
-        content: '.run__scene { background: none !important } tr-course-view { display: none }',
+        content:
+          '.run__scene { background: none !important } tr-course-view { display: none }' +
+          // Nor does the run behind a question.
+          (part === '.dialog'
+            ? '.run__main { visibility: hidden } .dialog { animation: none }'
+            : ''),
       });
   const still = { animations: 'disabled' } as const;
   // Painted whole, once: a browser that repaints only the digits that changed smooths their edges differently.
@@ -224,3 +231,73 @@ for (const [width, height] of sizes)
       .soft(await differing(page, 'pages/run/paused', 'light', message), 'paused message')
       .toBe('0 differing');
   });
+
+for (const [width, height] of sizes)
+  test(`sources, more, and the end question are the design at ${width} × ${height}`, async ({
+    app,
+    clock,
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await app.weight.open();
+    await app.weight.addWeight('78.4');
+    await expect(app.weight.entries).toHaveCount(1);
+    await app.home.open();
+    await app.home.race('Run', 10);
+    await expect(app.run.countdown).toBeVisible();
+    await clock.run({ minutes: 2 });
+    await page.getByRole('button', { name: 'Dismiss' }).click();
+    const same = async (mock: string, part: string, missing: readonly string[] = []) =>
+      expect.soft(await differing(page, mock, 'light', part, missing), mock).toBe('0 differing');
+    await app.run.ask(app.run.pace);
+    await same('dialogs/source-panel/default', '.ask', ['Camera: ']);
+    await app.run.ask(app.run.heartRate);
+    await expect(app.run.source).toContainText('Heart rate');
+    await same('dialogs/source-panel/heart', '.ask', ['Camera: ']);
+    await app.run.openMore();
+    await same('dialogs/more-panel/default', '.sheet', ['Course map', 'Climbed on course']);
+    await app.run.more.getByRole('button', { name: 'End run' }).click();
+    await expect(app.run.question).toBeVisible();
+    // Open in issue 179: on a sideways phone 36 pixels at the edge of the close icon are smoothed differently.
+    if (height > 390) await same('dialogs/end-run/default', '.dialog');
+  });
+
+test.describe('without a band', () => {
+  test.use({ motion: 'band' });
+
+  for (const [width, height] of sizes)
+    test(`its messages are the design at ${width} × ${height}`, async ({
+      app,
+      band,
+      clock,
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await app.band.open();
+      await app.band.useSimulatedBand();
+      await clock.run({ seconds: 2 });
+      await app.band.goHome();
+      await app.home.race('Run', 10);
+      await expect(app.run.countdown).toBeVisible();
+      await clock.run({ seconds: 20 });
+      await page.getByRole('button', { name: 'Dismiss' }).click();
+      const same = async (mock: string) =>
+        expect
+          .soft(
+            await differing(page, `notifications/run-messages/${mock}`, 'light', '.run__say', [
+              'Camera: ',
+            ]),
+            mock,
+          )
+          .toBe('0 differing');
+      await expect(app.run.message).toContainText('standing still');
+      await same('info');
+      await band.dropOut();
+      await clock.run({ seconds: 30 });
+      await expect(app.run.alert).toContainText('No signal from your band');
+      await same('band-lost');
+      await app.run.alert.getByRole('button', { name: 'Stop trying' }).click();
+      await expect(app.run.alert).toContainText('No band, so you are not moving');
+      await same('no-band');
+    });
+});

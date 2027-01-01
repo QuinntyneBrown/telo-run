@@ -18,6 +18,6 @@ test('a free run counts up and ends by choice, with no race place', async ({
   await expect(page.getByTestId('distance-run')).toHaveText(/^1\.\d\d$/);
   await app.run.pause();
   await app.run.endButton.click();
-  await app.run.question.getByRole('button', { name: 'Yes, end run' }).click();
+  await app.run.question.getByRole('button', { name: 'End run' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^You ran 1\.\d\d km$/);
 });

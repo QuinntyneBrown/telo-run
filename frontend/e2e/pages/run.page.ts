@@ -16,6 +16,9 @@ export class RunPage {
   readonly message: Locator;
   readonly split: Locator;
   readonly question: Locator;
+  readonly source: Locator;
+  readonly more: Locator;
+  readonly alert: Locator;
   readonly standings: Locator;
   readonly result: Locator;
   readonly finishTime: Locator;
@@ -35,7 +38,10 @@ export class RunPage {
     this.endButton = page.getByRole('button', { name: 'End run', exact: true });
     this.message = page.locator('.run-page__says').getByRole('status');
     this.split = page.getByRole('status', { name: 'Split' });
-    this.question = page.getByRole('dialog', { name: 'End this run?' });
+    this.question = page.getByRole('dialog', { name: /^End (this run|the race here)\?$/ });
+    this.source = page.getByRole('region', { name: 'Where this comes from' });
+    this.more = page.getByRole('region', { name: 'More about this run', exact: true });
+    this.alert = page.locator('.run-page__says').getByRole('alert');
     this.standings = page.getByRole('region', { name: 'The whole field' }).getByRole('listitem');
     this.result = page
       .getByTestId('result')
@@ -62,9 +68,22 @@ export class RunPage {
   }
 
   /** Opens the question, and answers it. */
-  async end(answer: 'Yes, end run' | 'No, go back'): Promise<void> {
+  async end(answer: 'End run' | 'Stay paused'): Promise<void> {
     await this.endButton.click();
-    await this.question.getByRole('button', { name: answer }).click();
+    await this.question.getByRole('button', { name: answer, exact: true }).click();
+  }
+
+  /** Presses a number, which says where it comes from. */
+  async ask(number: Locator): Promise<void> {
+    await number.click();
+  }
+
+  async openMore(): Promise<void> {
+    await this.page.getByRole('button', { name: 'More about this run' }).click();
+  }
+
+  async closePanel(): Promise<void> {
+    await this.page.locator('[data-panel]').getByRole('button', { name: 'Close' }).first().click();
   }
 
   async openField(): Promise<void> {

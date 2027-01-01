@@ -64,6 +64,24 @@ test.describe('by the steps a band counts', () => {
     await expect(app.run.result).toContainText('of 8');
   });
 
+  test('a lost band stops you, and you can give up on it', async ({ app, band, clock, legs }) => {
+    await start(app, clock);
+    await legs.stepAt(10);
+    await clock.run({ minutes: 1 });
+    await app.run.openMore();
+    await expect(app.run.more).toContainText(/Steps\s*1\d\d\s*simulated/);
+    await app.run.closePanel();
+    await band.dropOut();
+    await clock.run({ seconds: 30 });
+    await expect(app.run.alert).toContainText('No signal from your band, so you are not moving.');
+    const left = await metresLeft(app);
+    await app.run.alert.getByRole('button', { name: 'Stop trying' }).click();
+    await expect(app.run.alert).toContainText('No band, so you are not moving');
+    await clock.run({ seconds: 30 });
+    expect(await metresLeft(app)).toBe(left);
+    await expect(app.run.alert.getByRole('button', { name: 'Connect' })).toBeVisible();
+  });
+
   test('distance is the steps times the stride', async ({ app, clock, legs }) => {
     await start(app, clock);
     await legs.stepAt(5);

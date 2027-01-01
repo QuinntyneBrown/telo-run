@@ -29,7 +29,7 @@ export class UnfinishedRun {
   }
 
   /** The last save did not work, so a reload now would lose the run (L2-086). */
-  readonly failing = signal(false);
+  readonly failing = signal<'full' | 'failed' | null>(null);
   private latest: SavedRun | null = null;
   private writing: Promise<void> | null = null;
 
@@ -50,8 +50,8 @@ export class UnfinishedRun {
       await this.store
         ?.transact(['settings'], (writer) => writer.put('settings', key, run))
         .then(
-          (result) => this.failing.set(result.kind !== 'saved'),
-          () => this.failing.set(true),
+          (result) => this.failing.set(result.kind === 'saved' ? null : result.kind),
+          () => this.failing.set('failed'),
         );
     }
     this.writing = null;

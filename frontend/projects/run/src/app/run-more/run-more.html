@@ -1,0 +1,38 @@
+<div class="stack">
+  @if (source(); as source) {
+    <section class="ask" aria-label="Where this comes from">
+      <h2>{{ source.title }}</h2>
+      <p>{{ source.text }}</p>
+      <button type="button" class="btn" (click)="closeSource()">Close</button>
+    </section>
+  }
+  <div class="row">
+    <button type="button" class="btn" (click)="endRun.emit()">
+      <svg trIcon="flag"></svg> End run
+    </button>
+    <button type="button" class="btn" (click)="pressBand()">Band: {{ band() }}</button>
+    @if (full) {
+      <button type="button" class="btn" (click)="fullScreen()">
+        <svg trIcon="maximize"></svg> Full screen
+      </button>
+    }
+  </div>
+  <div class="mini">
+    @for (item of items(); track item.metric) {
+      <button type="button" class="stat" (click)="ask(item.metric)">
+        <span>{{ item.name }}</span><span class="digit">{{ item.value }}</span>
+        @if (item.icon || item.value === '—') {
+          <span class="src">
+            @if (item.icon) {
+              <svg [trIcon]="item.icon"></svg>
+            }
+            {{ item.source }}</span
+          >
+        } @else {
+          <span class="sr">, {{ item.source }}</span>
+        }
+        <span class="sr">. Where this comes from</span>
+      </button>
+    }
+  </div>
+</div>

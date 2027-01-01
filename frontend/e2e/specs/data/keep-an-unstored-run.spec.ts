@@ -39,6 +39,6 @@ test('saves that fail during a run are said once, and the run goes on', async ({
     };
   });
   await clock.run({ minutes: 1 });
-  await expect(page.getByText('This run cannot be saved as you go.')).toHaveCount(1);
+  await expect(page.getByText('Not saving: storage is full. Keep this tab open.')).toHaveCount(1);
   await expect(page.getByTestId('distance-left')).toHaveText('4.85');
 });

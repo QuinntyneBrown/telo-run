@@ -1,7 +1,20 @@
 import { Component, input } from '@angular/core';
 
 export type IconName =
-  'pause' | 'play' | 'flag' | 'music' | 'ellipsis' | 'heart' | 'flask-conical' | 'chevron-up' | 'x';
+  | 'pause'
+  | 'play'
+  | 'flag'
+  | 'music'
+  | 'ellipsis'
+  | 'heart'
+  | 'flask-conical'
+  | 'chevron-up'
+  | 'x'
+  | 'calculator'
+  | 'maximize'
+  | 'minus'
+  | 'plus'
+  | 'skip-forward';
 
 /** A picture for a button or a label, from Lucide (ISC). The words beside it, or its button's name, say what it means. */
 @Component({

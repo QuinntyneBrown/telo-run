@@ -64,10 +64,10 @@ test('an unfinished race has no place, and its times are apart', async ({ app, c
   await clock.run({ minutes: 12, seconds: 5 });
   await app.run.pause();
   await clock.run({ minutes: 2 });
-  await app.run.end('No, go back');
+  await app.run.end('Stay paused');
   await expect(app.run.question).toBeHidden();
   await expect(app.run.resumeButton).toBeVisible();
-  await app.run.end('Yes, end run');
+  await app.run.end('End run');
   await expect(app.run.result).toHaveText('You ran 2.00 km of 5 km');
   await expect(app.run.place).toBeHidden();
   await app.run.openDetails();
