@@ -838,6 +838,149 @@
       "bytes": 50602,
       "image": "https://zwiftdmz-marcom-us-east.s3.amazonaws.com/support/EN/Cycling/Resources/Images/1.64%20Cycling%20-%20Climb%20Portal%20Elevation.png",
       "alt": "Select Climb Difficulty"
+    },
+    {
+      "file": "video-racing-001s9.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 264011,
+      "time": 1.9
+    },
+    {
+      "file": "video-racing-003s4.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 338253,
+      "time": 3.4
+    },
+    {
+      "file": "video-racing-004s3.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 334321,
+      "time": 4.3
+    },
+    {
+      "file": "video-workouts-000s3.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 295826,
+      "time": 0.3
+    },
+    {
+      "file": "video-workouts-002s4.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 290865,
+      "time": 2.4
+    },
+    {
+      "file": "video-workouts-004s4.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 319746,
+      "time": 4.4
+    },
+    {
+      "file": "video-workouts-006s4.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 232604,
+      "time": 6.4
+    },
+    {
+      "file": "video-workouts-008s3.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 254584,
+      "time": 8.3
+    },
+    {
+      "file": "video-workouts-009s3.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 336923,
+      "time": 9.3
+    },
+    {
+      "file": "video-worlds-000s5.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 303605,
+      "time": 0.5
+    },
+    {
+      "file": "video-worlds-002s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 255559,
+      "time": 2
+    },
+    {
+      "file": "video-worlds-003s4.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 385233,
+      "time": 3.4
+    },
+    {
+      "file": "video-worlds-004s6.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://www.zwift.com/",
+      "collected": "2026-12-31",
+      "bytes": 336851,
+      "time": 4.6
     }
   ]
 }

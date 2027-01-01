@@ -571,6 +571,105 @@
       "bytes": 219600,
       "image": "https://images.rouvy.com/Xyfi2ZNtZZUlhxJRKJdPxgtexeY=/center/middle/filters:format(avif):quality(65)/%2Fcms%2FBlog_How_to_ride_with_friends_Clubs_Communities_244b9dc1ad%2FBlog_How_to_ride_with_friends_Clubs_Communities_244b9dc1ad.png",
       "alt": "How to ride with friends on ROUVY: Clubs and Communities"
+    },
+    {
+      "file": "video-teaser-002s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 288828,
+      "time": 2
+    },
+    {
+      "file": "video-teaser-010s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 276222,
+      "time": 10
+    },
+    {
+      "file": "video-teaser-013s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 284338,
+      "time": 13
+    },
+    {
+      "file": "video-teaser-017s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 268831,
+      "time": 17
+    },
+    {
+      "file": "video-teaser-022s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 212795,
+      "time": 22
+    },
+    {
+      "file": "video-teaser-025s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 357833,
+      "time": 25
+    },
+    {
+      "file": "video-teaser-028s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1920,
+      "height": 1080,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 307855,
+      "time": 28
+    },
+    {
+      "file": "video-goals-003s5.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1280,
+      "height": 856,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 122717,
+      "time": 3.5
+    },
+    {
+      "file": "video-goals-006s0.jpg",
+      "kind": "Frame from the maker's own site video",
+      "device": "-",
+      "width": 1280,
+      "height": 856,
+      "page": "https://rouvy.com/",
+      "collected": "2026-12-31",
+      "bytes": 121328,
+      "time": 6
     }
   ]
 }
