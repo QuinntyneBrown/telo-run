@@ -7,7 +7,11 @@ import { test } from 'node:test';
 import { examples, repository } from './paths.mjs';
 import { decisionBreaches, describeBreaches } from './rules.mjs';
 
-const built = ['workspace-and-allowed-imports'];
+const built = [
+  'workspace-and-allowed-imports',
+  'one-engine-fed-by-commands',
+  'calorie-equations-and-their-order',
+];
 
 test('choices are recorded', () => {
   assert.equal(describeBreaches(decisionBreaches(join(repository, 'docs/adr'), built)), '');
