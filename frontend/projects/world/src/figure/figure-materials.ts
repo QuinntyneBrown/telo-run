@@ -88,13 +88,17 @@ export function skinMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial
   m.name = 'skin';
   // The whole head throws its shadow, or sun from behind would reach the teeth.
   m.shadowSide = DoubleSide;
-  const colour = texture(source.map!).rgb;
   const orm = texture(source.roughnessMap!);
+  const painted = texture(source.map!).rgb;
+  // Lips carry more blue than the skin round them, and under a blue sky they would turn grey.
+  const warm = vec3(painted.r, painted.g, painted.b.min(painted.g.mul(0.92)));
+  // Blue in the other picture says where hair grows: roots darken the scalp there.
+  const colour = warm.mul(orm.b.mul(-0.6).add(1));
   m.colorNode = colour;
   // The sunlit path throws warm light up under chins, brows and arms.
   m.emissiveNode = colour
     .mul(vec3(1, 0.78, 0.6))
-    .mul(normalWorld.y.mul(-0.5).add(0.5).mul(0.13).add(0.02))
+    .mul(normalWorld.y.mul(-0.5).add(0.5).mul(0.2).add(0.055))
     .mul(orm.r);
   m.normalNode = normalMap(texture(source.normalMap!), vec2(0.7, 0.7));
   m.aoNode = orm.r;
@@ -319,7 +323,7 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
   const lid = mix(float(0.42), float(0.95), smoothstep(0.35, -0.25, normalView.y));
   m.colorNode = texture(source.map!).rgb.mul(0.86).mul(lid);
   m.roughnessNode = float(0.12);
-  m.specularIntensity = 0.4;
+  m.specularIntensity = 0.75;
   m.aoNode = lid;
   return m;
 }
@@ -328,9 +332,11 @@ export function eyeMaterial(source: MeshStandardMaterial): SoftPhysicalMaterial 
 export function teethMaterial(source: MeshStandardMaterial): MeshStandardNodeMaterial {
   const m = new MeshStandardNodeMaterial();
   m.name = 'teeth';
-  m.colorNode = texture(source.map!).rgb.mul(vec3(0.5, 0.34, 0.27));
-  m.roughnessNode = float(0.6);
-  m.aoNode = float(0.3);
+  // Smoothed, or the gaps between them look like a grille.
+  const grey = texture(source.map!).r.mul(0.35).add(0.4);
+  m.colorNode = vec3(0.4, 0.26, 0.17).mul(grey);
+  m.roughnessNode = float(0.7);
+  m.aoNode = float(0.4);
   return m;
 }
 

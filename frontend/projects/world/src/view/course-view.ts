@@ -236,9 +236,9 @@ export class CourseView {
         Object.assign(o.material as MeshStandardMaterial, {
           envMap: this.scene.environment,
           envMapIntensity:
-            { skin: 2, shoe: 2.2, hair: 1.7, beard: 1.8, eyes: 0.8 }[
+            { skin: 2.1, shoe: 2, hair: 1.7, beard: 1.8, eyes: 0.8 }[
               (o.material as Material).name
-            ] ?? 1.3,
+            ] ?? 1,
         });
     });
     this.plainEdges(figure.object);
@@ -322,7 +322,8 @@ export class CourseView {
       this.water.time.value =
       this.finish.time.value =
         moment.seconds;
-    this.picture.draw(moment.passed);
+    // From above the meadow would smear into streaks, and nothing else rushes past.
+    this.picture.draw(moment.passed, moment.shot === 'sky' ? 1 / 170 : undefined);
   }
 
   private look(moment: Moment, you: RunnerNow): void {

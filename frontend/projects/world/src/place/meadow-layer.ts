@@ -84,7 +84,7 @@ const RINGS: readonly Ring[] = [
     parts: 1,
     width: 0.58,
     lift: 1.22,
-    heads: 2000,
+    heads: 2600,
     pool: 20,
   },
   {
@@ -96,7 +96,7 @@ const RINGS: readonly Ring[] = [
     parts: 1,
     width: 1.9,
     lift: 1.45,
-    heads: 2400,
+    heads: 3400,
     pool: 20,
   },
 ];
@@ -278,7 +278,7 @@ export class MeadowLayer {
     const marks = this.shape.marks(at);
     const pick = hash(head.w.mul(7717));
     // Drifts of it follow the path, where walkers have kept the grass short.
-    const drift = smoothstep(0.1, 0.19, mx_noise_float(at.mul(0.13).add(31)))
+    const drift = smoothstep(-0.02, 0.1, mx_noise_float(at.mul(0.13).add(31)))
       .mul(smoothstep(22, 9, marks.z))
       .mul(plants.r);
     const pink = smoothstep(0.06, 0.4, plants.g.mul(0.72).max(drift).sub(head.w.mul(0.36)));
