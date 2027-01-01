@@ -47,7 +47,7 @@ test('the run screen and result read in miles when imperial is chosen', async ({
   await clock.run({ seconds: 30 });
   await expect(page.getByTestId('pace')).toHaveText('9:39');
   await expect(page.getByText('Pace /mi')).toBeVisible();
-  await expect(page.getByText('Mi left')).toBeVisible();
+  await expect(page.getByText('Miles left')).toBeVisible();
   await expect(page.getByTestId('distance-left')).toHaveText(/^3\.0\d$/);
 });
 
