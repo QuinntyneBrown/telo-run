@@ -14,7 +14,7 @@ distance and stores less than 1 MB of points.
 ## Requirements
 
 - [L2-040](../specs/L2.md#l2-040-recording-a-run-to-race-later) AC3
-- [L2-091](../specs/L2.md) and [L2-093](../specs/L2.md) in part
+- [L2-096](../specs/L2.md#l2-096-offline-after-the-first-load) for the screens, and [L2-093](../specs/L2.md#l2-093-a-two-hour-run) in part
 
 ## Design
 
