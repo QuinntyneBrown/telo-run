@@ -49,6 +49,7 @@
                   "maximumError": "10kB"
                 }
               ],
+              "serviceWorker": "projects/run/ngsw-config.json",
               "outputHashing": "all",
               "optimization": {
                 "scripts": true,
@@ -72,6 +73,7 @@
                   "maximumError": "10kB"
                 }
               ],
+              "serviceWorker": "projects/run/ngsw-config.json",
               "outputHashing": "all",
               "optimization": {
                 "scripts": true,

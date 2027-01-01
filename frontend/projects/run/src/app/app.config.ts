@@ -1,6 +1,12 @@
 import type { ApplicationConfig } from '@angular/core';
-import { inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  inject,
+  isDevMode,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import {
   EFFORT_SOURCE,
   LOCAL_STORE,
@@ -29,6 +35,11 @@ export const appConfig: ApplicationConfig = {
     // Opened before the first screen, so that no screen has to wait for it.
     provideAppInitializer(async () => void (store = await openStore())),
     { provide: LOCAL_STORE, useFactory: () => store },
+    // The app is kept on the device after the first load (L2-096).
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:5000',
+    }),
     ...provideTestHooks(),
   ],
 };
