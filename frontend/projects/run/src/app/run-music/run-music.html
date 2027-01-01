@@ -1,0 +1,28 @@
+<section class="run-music" aria-label="Music">
+  <button trButton type="button" (click)="closed.emit()">Close music</button>
+  <ul class="run-music__list">
+    @for (entry of entries(); track entry.id) {
+      <li>
+        <button trButton type="button" (click)="music.choose(entry)">Play {{ entry.name }}</button>
+      </li>
+    }
+  </ul>
+  <fieldset class="run-music__modes">
+    <legend>Repeat</legend>
+    @for (mode of modes; track mode.value) {
+      <label class="run-music__mode">
+        <input
+          type="radio"
+          name="repeat"
+          [checked]="repeat() === mode.value"
+          (change)="chooseRepeat(mode.value)"
+        />
+        {{ mode.name }}
+      </label>
+    }
+  </fieldset>
+  <label class="run-music__mode">
+    Volume
+    <input #level type="range" min="0" max="100" value="100" (input)="volume(level.value)" />
+  </label>
+</section>

@@ -16,6 +16,9 @@
     } @else if (!over()) {
       <h1 data-spoken>{{ raceName() }}</h1>
     }
+    @if (showsMusic() && !over()) {
+      <tr-run-music (closed)="showsMusic.set(false)" />
+    }
     @if (showsField() && !over()) {
       <section id="field" class="run-page__field" aria-label="Full field">
         <button trButton type="button" (click)="showsField.set(false)">Close</button>
@@ -122,6 +125,14 @@
         </div>
       }
       <div class="run-page__actions">
+        <button
+          trButton
+          type="button"
+          [attr.aria-expanded]="showsMusic()"
+          (click)="showsMusic.set(!showsMusic())"
+        >
+          Music
+        </button>
         @switch (run().state) {
           @case ('countdown') {
             <button trButton type="button" routerLink="/">Cancel start</button>

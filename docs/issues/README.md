@@ -103,3 +103,4 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [047 — Prove offline use and a two-hour run](047-prove-offline-and-two-hours.md)
 - [048 — Name new bests, heart rate and sources on results](048-results-name-new-bests.md)
 - [049 — Name the race and place in the history](049-name-race-and-place-in-history.md)
+- [050 — Choose music from the run screen](050-choose-music-from-the-run.md)

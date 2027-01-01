@@ -11,7 +11,7 @@
 | J09: See live heart rate from the band | Connect the Brookstone band and watch real heart rate and battery. | 10 | 35% |
 | J10: Run among lifelike runners | Share the course with varied runners who move naturally. | 18 | 50% |
 | J11: Repeat the last run | A returning runner starts the last race with one press. | 1 | 60% |
-| J12: Play music during a run | Choose video, audio or none; skip within two taps. | 7 | 45% |
+| J12: Play music during a run | Choose video, audio or none; skip within two taps. | 7 | 55% |
 | J13: Run freely without a race | Run any distance, alone or with company, and end when ready. | 2 | 50% |
 | J14: Recover an interrupted run | After a crash or reload, continue, keep or discard the run. | 4 | 50% |
 | J15: See performance over time | Compare distance, time, pace, calories and heart rate across periods. | 5 | 55% |
@@ -30,7 +30,7 @@
 | J28: Keep running when something fails | Get a plain message and carry on without losing data. | 3 | 35% |
 | J29: Try the simulated band | Explore heart rate without hardware, always labelled as simulated. | 3 | 55% |
 | J30: Run where Bluetooth cannot connect | Learn why this browser cannot connect, then run without the band. | 1 | 60% |
-| J31: Carry on when YouTube fails | Skip unavailable videos or retry while the run continues. | 2 | 20% |
+| J31: Carry on when YouTube fails | Skip unavailable videos or retry while the run continues. | 2 | 55% |
 | J32: Leave a run without losing it | Going back, closing or a second tab never loses the run. | 3 | 50% |
 | J33: Reconnect or forget a device | Reconnect a remembered device in one press, or forget it. | 1 | 0% |
 | J34: Back up and move data | Export everything, then merge or replace it on another device. | 5 | 55% |

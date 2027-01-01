@@ -11,6 +11,7 @@ import {
 } from '@telo-run/domain';
 import { EndQuestion } from '../end-question/end-question';
 import { FinishPanel } from '../finish-panel/finish-panel';
+import { RunMusic } from '../run-music/run-music';
 import { LastRace } from '../session/last-race';
 import { RunSession } from '../session/run-session';
 import { UnitsChoice } from '../session/units-choice';
@@ -24,7 +25,16 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 
 @Component({
   selector: 'tr-run-page',
-  imports: [Button, CourseLine, EndQuestion, FinishPanel, RouterLink, RunnerTable, SpeedControl],
+  imports: [
+    Button,
+    CourseLine,
+    EndQuestion,
+    FinishPanel,
+    RouterLink,
+    RunMusic,
+    RunnerTable,
+    SpeedControl,
+  ],
   providers: [RunSession, UnitsChoice],
   templateUrl: './run-page.html',
   styleUrl: './run-page.scss',
@@ -32,7 +42,7 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
     '(window:beforeunload)': 'warn($event)',
     '(document:keydown.p)': 'letter($event, "p")',
     '(document:keydown.m)': 'letter($event, "m")',
-    '(document:keydown.escape)': 'showsField.set(false)',
+    '(document:keydown.escape)': 'closePanels()',
     '(document:keydown.arrowup)': 'arrow($event, 0.1)',
     '(document:keydown.arrowdown)': 'arrow($event, -0.1)',
   },
@@ -53,6 +63,7 @@ export class RunPage {
   });
   protected readonly asking = signal(false);
   protected readonly showsField = signal(false);
+  protected readonly showsMusic = signal(false);
 
   protected readonly over = computed(() => ['finished', 'ended'].includes(this.run().state));
   protected readonly speed = computed(() => this.run().speedKmh.toFixed(1));
@@ -110,6 +121,11 @@ export class RunPage {
     const race = this.injector.get(LastRace);
     await this.router.navigateByUrl('/', { skipLocationChange: true });
     await race.ghost(id);
+  }
+
+  protected closePanels(): void {
+    this.showsField.set(false);
+    this.showsMusic.set(false);
   }
 
   protected answer(answer: 'end' | 'back'): void {
