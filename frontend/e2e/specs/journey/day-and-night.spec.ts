@@ -13,7 +13,7 @@ test('follows the device, and keeps a fixed choice', async ({ app, page }) => {
   await expect(body).toHaveCSS('background-color', ground);
   // The typeface is the app's own file, and it loads.
   const faces = await page.evaluate(
-    async () => (await document.fonts.load('16px "Archivo Variable"')).length,
+    async () => (await document.fonts.load('16px "Archivo"')).length,
   );
   expect(faces).toBeGreaterThan(0);
   await page.emulateMedia({ colorScheme: 'dark' });

@@ -1,29 +1,22 @@
-// Colours and type of the approved design (shared/approved/telo.css). Sizes are still the first values.
+// Colour and type come from the design system, docs/design-system/tokens/tokens.css, which the build loads
+// first and which follows night by itself. These are the app's names for them, with its own sizes.
 @mixin night {
-  color-scheme: dark;
-
-  --ground: #0c1f24;
-  --ink: #fff;
-  --ink-muted: #afc2c4;
-  --line: #7d989d;
   --by-day: none;
   --by-night: block;
 }
 
 :root {
-  color-scheme: light;
-
-  --ground: #fff;
-  --ink: #10292f;
-  --ink-muted: #555;
-  --line: #757575;
-  --you: #ff4272;
-  --on-you: #10292f;
+  --ground: var(--color-bg-canvas);
+  --ink: var(--color-fg-default);
+  --ink-muted: var(--color-fg-muted);
+  --line: var(--color-border-strong);
+  --you: var(--color-accent);
+  --on-you: var(--color-fg-on-accent);
 
   // Which of a pair of pictures shows.
   --by-day: block;
   --by-night: none;
-  --font: 'Archivo Variable', 'Arial Nova', arial, sans-serif;
+  --font: var(--font-family-sans);
   --weight-regular: 400;
   --weight-strong: 700;
   --weight-display: 800;
@@ -45,10 +38,10 @@
   --column-speed: 26rem;
   --control: 4rem;
   --control-large: 7.5rem;
-  --radius: 0.75rem;
-  --stroke: 2px;
+  --radius: var(--radius-md);
+  --stroke: var(--border-width-control);
   --stroke-you: 8px;
-  --focus: 3px;
+  --focus: var(--focus-ring-width);
 }
 
 // Night follows the device, unless the runner fixed day or night in settings.

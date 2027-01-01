@@ -39,7 +39,7 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/archivo/wght.css",
+              "../docs/design-system/tokens/tokens.css",
               "projects/components/src/styles/tokens.scss",
               "projects/run/src/styles.scss"
             ]
