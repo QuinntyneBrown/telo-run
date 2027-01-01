@@ -46,3 +46,24 @@ test('the run screen and result read in miles when imperial is chosen', async ({
   await expect(page.getByText('Mi left')).toBeVisible();
   await expect(page.getByTestId('distance-left')).toHaveText(/^3\.0\d$/);
 });
+
+// Traces to: L2-048
+test('results show splits, and offer to race the run or see progress', async ({
+  app,
+  clock,
+  page,
+}) => {
+  await app.home.open();
+  await app.home.quickStart('Run 10').click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await app.run.openDetails();
+  const splits = page.getByRole('list', { name: 'Splits' }).getByRole('listitem');
+  await expect(splits).toHaveCount(5);
+  await expect(splits.first()).toHaveText(/1\.00 km\s*6:00/);
+  await expect(page.getByRole('link', { name: 'Progress' })).toBeVisible();
+  await page.getByRole('button', { name: 'Race this run' }).click();
+  await expect(app.run.countdown).toBeVisible();
+  await clock.run({ minutes: 31 });
+  await expect(app.run.result).toContainText('of 2');
+});

@@ -31,6 +31,9 @@
       [run]="run()"
       [result]="session.result()"
       [distanceM]="session.distanceM"
+      [points]="session.points()"
+      [keptId]="session.keptId()"
+      (raced)="raceThis($event)"
       (again)="session.again()"
     />
   } @else {

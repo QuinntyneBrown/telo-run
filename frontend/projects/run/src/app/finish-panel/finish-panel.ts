@@ -5,6 +5,8 @@ import {
   clockText,
   finishText,
   distanceText,
+  splits,
+  type RunPoint,
   paceInUnits,
   placeSuffix,
   type ResultRow,
@@ -25,6 +27,10 @@ export class FinishPanel {
   readonly result = input.required<readonly ResultRow[]>();
   readonly distanceM = input.required<number | null>();
   readonly again = output();
+  readonly points = input<readonly RunPoint[]>([]);
+  /** Empty until the run is stored. */
+  readonly keptId = input('');
+  readonly raced = output<string>();
 
   private readonly units = inject(UnitsChoice).units;
   protected readonly showsDetails = signal(false);
@@ -33,6 +39,13 @@ export class FinishPanel {
     return (
       row && { place: row.place, suffix: placeSuffix(row.place), time: finishText(row.seconds) }
     );
+  });
+  protected readonly splits = computed(() => {
+    const units = this.units();
+    return splits(this.points(), units === 'metric' ? 1000 : 1609.344).map(({ metres, ms }) => ({
+      distance: distanceText(metres, units),
+      time: clockText(ms),
+    }));
   });
   protected readonly ran = computed(() => {
     const units = this.units();

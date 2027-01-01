@@ -1,5 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, Injector, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { Button, CourseLine, RunnerTable, SpeedControl } from '@telo-run/components';
 import {
   distanceText,
@@ -11,6 +11,7 @@ import {
 } from '@telo-run/domain';
 import { EndQuestion } from '../end-question/end-question';
 import { FinishPanel } from '../finish-panel/finish-panel';
+import { LastRace } from '../session/last-race';
 import { RunSession } from '../session/run-session';
 import { UnitsChoice } from '../session/units-choice';
 
@@ -38,6 +39,8 @@ const noHeartRate: Record<(HeartRateView & { kind: 'none' })['reason'], string> 
 })
 export class RunPage {
   protected readonly session = inject(RunSession);
+  private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
   protected readonly run = this.session.snapshot;
   private readonly choice = inject(UnitsChoice);
   private readonly units = this.choice.units;
@@ -100,6 +103,13 @@ export class RunPage {
 
   private inProgress(): boolean {
     return ['running', 'paused', 'resuming'].includes(this.run().state);
+  }
+
+  /** Counts down against the run just finished (L2-048). The run screen is made anew. */
+  protected async raceThis(id: string): Promise<void> {
+    const race = this.injector.get(LastRace);
+    await this.router.navigateByUrl('/', { skipLocationChange: true });
+    await race.ghost(id);
   }
 
   protected answer(answer: 'end' | 'back'): void {

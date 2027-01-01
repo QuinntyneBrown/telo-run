@@ -8,10 +8,11 @@ import {
   RunRecorder,
   stepIncline,
   stepSpeed,
+  type RunPoint,
   type SpeedChange,
 } from '@telo-run/domain';
 import { BandMonitor } from './band-monitor';
-import { planField } from './ghosts';
+import { planField, runPoints } from './ghosts';
 import { RunEffort } from './run-effort';
 import { RunHistory } from './run-history';
 import { RunLock } from './run-lock';
@@ -97,9 +98,16 @@ export class RunSession implements OnDestroy {
     this.save();
   }
 
+  /** Set once a finished or ended run is stored, so that it can be raced. */
+  readonly keptId = signal('');
+  /** The recording of a run that is over, for its splits. */
+  readonly points = signal<readonly RunPoint[]>([]);
+
   /** The same race from the start, at the speed it began with. */
   again(): void {
     this.engine = this.newEngine();
+    this.keptId.set('');
+    this.points.set([]);
     this.changes = [];
     this.begin();
   }
@@ -160,7 +168,12 @@ export class RunSession implements OnDestroy {
     if (state === 'running' && view.snapshot.runningMs - this.savedMs >= SAVE_MS) this.save();
     if (state === 'finished' || state === 'ended') {
       this.release();
-      if (!this.kept) void this.history.keep(this.recorder, this.startedAt);
+      if (!this.kept) {
+        this.points.set(runPoints(this.recorder.run('', this.startedAt).rows));
+        void this.history
+          .keep(this.recorder, this.startedAt)
+          .then((id) => this.keptId.set(id ?? ''));
+      }
       this.kept = true;
       void this.unfinished.clear();
     }

@@ -8,7 +8,10 @@
   } @else {
     <h1 class="finish-panel__result finish-panel__result--unfinished">You ran {{ ran() }}</h1>
   }
-  <button trButton="start" type="button" (click)="again.emit()">Run again</button>
+  @if (keptId()) {
+    <button trButton="start" type="button" (click)="raced.emit(keptId())">Race this run</button>
+  }
+  <button trButton="main" type="button" (click)="again.emit()">Run again</button>
   <button
     trButton
     type="button"
@@ -17,6 +20,7 @@
   >
     Details
   </button>
+  <a trButton routerLink="/progress">Progress</a>
   <a trButton routerLink="/">Done</a>
 </div>
 @if (showsDetails()) {
@@ -25,6 +29,16 @@
       <p>
         {{ fact.name }} <strong>{{ fact.value }}</strong>
       </p>
+    }
+    @if (splits().length) {
+      <h2>Splits</h2>
+      <ol aria-label="Splits">
+        @for (split of splits(); track $index) {
+          <li>
+            {{ split.distance }} <strong>{{ split.time }}</strong>
+          </li>
+        }
+      </ol>
     }
     @if (run().kcal === null) {
       <a trButton routerLink="/weight">Add your weight for calories</a>
