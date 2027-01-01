@@ -55,3 +55,5 @@ Use the same number in the first heading, and keep the details on one line, sepa
 - [003 — Prove the live runners in the browser](003-live-runners-in-the-browser.md)
 - [004 — Show every screen and state as an HTML mock](004-html-mocks.md)
 - [005 — Make the run screen right on a narrow phone](005-narrow-phone-run-screen.md)
+- [006 — Show the live course in a race](006-live-course-in-a-race.md)
+- [007 — Keep finished runs and race one again](007-keep-runs-and-race-them.md)
