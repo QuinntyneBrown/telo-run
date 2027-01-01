@@ -53,14 +53,18 @@ interface Reference {
   licence: { name: string; url: string }; attribution: string | null;
   seenOn: string;                         // ISO date
   section: number;                        // 500 m sections from 1
-  direction: number;                      // compass degrees
+  direction: number | null;               // compass degrees; null for a close view
+  directionFrom: 'stated' | 'estimated' | 'none';
   groups: readonly ReferenceGroup[];      // terrain, vegetation, water, sky, light, surface, landmarks, details
   atChosenTime: boolean;
   file: string | null;                    // null for a link only
+  shows: string; taken: string | null; note: string;
 }
 ```
 
-`absences` in the manifest lists a section without water, sky or a landmark, with a reason. Accepted
+`absences` in the manifest lists a section without water, sky or a landmark, or short of `images` or
+`directions`, with a reason. The check passes such a section and names it, and L2-050 AC2 stays unmet
+there. Accepted
 licences for files are public domain, CC0, CC BY and CC BY-SA. Everything else is a link.
 
 ### Failure handling

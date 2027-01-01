@@ -2,7 +2,8 @@
 
 Each scenario shall fail for the expected reason before the code of
 [choose and evidence the course](README.md) is written. The checks
-of the choice are written and run by `npm run test:course`; the app's are not written yet. [Test strategy](../../test-strategy.md) defines the page objects,
+of the choice and the references are written and run by `npm run test:course`; the app's are not
+written yet. [Test strategy](../../test-strategy.md) defines the page objects,
 fixtures, mocks and rules they share.
 
 **Expected first failure:** `course-choice.check.mjs` reports that `docs/course/scores.json` is

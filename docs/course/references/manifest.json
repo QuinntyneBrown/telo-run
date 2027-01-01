@@ -1,0 +1,3555 @@
+{
+  "about": "Reference pictures of the lap. Sections are 500 m long and count from 1 at the start. See docs/course/references/README.md.",
+  "references": [
+    {
+      "id": "commons-205046091",
+      "shows": "Blue butterflies on damp soil",
+      "url": "https://commons.wikimedia.org/wiki/File:Agriades_glandon,_Switzerland_760828121.jpg",
+      "author": "davemgriffin",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-03",
+      "section": 1,
+      "groups": [
+        "details",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": "commons-205046091.jpg"
+    },
+    {
+      "id": "commons-74995925",
+      "shows": "Leisee under broken cloud",
+      "url": "https://commons.wikimedia.org/wiki/File:Leisee_(90485635).jpeg",
+      "author": "Luis Pastor",
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "Luis Pastor, CC BY 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "20 June 2014, 20:37:30 (U C)",
+      "section": 1,
+      "groups": [
+        "water",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 244,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "commons-81979607",
+      "shows": "Leisee from the slope above, in cloud",
+      "url": "https://commons.wikimedia.org/wiki/File:Leisee_2019.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:01",
+      "section": 1,
+      "groups": [
+        "water",
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 195,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees. Taken 210 m from the lap.",
+      "file": "commons-81979607.jpg"
+    },
+    {
+      "id": "commons-89473951",
+      "shows": "The first 400 m from above at 07:37: Leisee and its paths in shade, the wood across the valley in sun",
+      "url": "https://commons.wikimedia.org/wiki/File:Leisee_20190716_0737.jpg",
+      "author": "Ka23 13",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Ka23 13, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-07-16 07:37",
+      "section": 1,
+      "groups": [
+        "water",
+        "vegetation",
+        "terrain",
+        "light",
+        "surface"
+      ],
+      "direction": 150,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-89473951.jpg"
+    },
+    {
+      "id": "flickr-52221989859",
+      "shows": "Leisee and the Matterhorn in strong morning light",
+      "url": "https://www.flickr.com/photos/142818281@N08/52221989859/",
+      "author": "Robert Pechmann",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2022-07-02 10:06",
+      "section": 1,
+      "groups": [
+        "water",
+        "landmarks",
+        "light"
+      ],
+      "direction": 244,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Section: judged from what it shows; the source gives no position.",
+      "file": null
+    },
+    {
+      "id": "flickr-53873970207",
+      "shows": "Leisee with the slope of Blauherd behind it",
+      "url": "https://www.flickr.com/photos/clickamazonia-com/53873970207/",
+      "author": "Ramesh_Thadani",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-04 16:12",
+      "section": 1,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683203480",
+      "shows": "Heather and dwarf juniper beside the path",
+      "url": "https://www.inaturalist.org/photos/683203480",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:29",
+      "section": 1,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683203770",
+      "shows": "The path between larches with juniper beside it",
+      "url": "https://www.inaturalist.org/photos/683203770",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:27",
+      "section": 1,
+      "groups": [
+        "surface",
+        "vegetation",
+        "landmarks"
+      ],
+      "direction": 288,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Ober Gabelhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683203884",
+      "shows": "A larch with the light coming through it",
+      "url": "https://www.inaturalist.org/photos/683203884",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:26",
+      "section": 1,
+      "groups": [
+        "vegetation",
+        "light"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683204924",
+      "shows": "Flowering barberry against the slope",
+      "url": "https://www.inaturalist.org/photos/683204924",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:23",
+      "section": 1,
+      "groups": [
+        "vegetation",
+        "sky"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683205104",
+      "shows": "Birdsfoot trefoil against rock",
+      "url": "https://www.inaturalist.org/photos/683205104",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:23",
+      "section": 1,
+      "groups": [
+        "details",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683205411",
+      "shows": "Yellow-green lichen on a boulder",
+      "url": "https://www.inaturalist.org/photos/683205411",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:22",
+      "section": 1,
+      "groups": [
+        "details",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683206861",
+      "shows": "Wood cranesbill below a rock",
+      "url": "https://www.inaturalist.org/photos/683206861",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:15",
+      "section": 1,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683207115",
+      "shows": "Alpine asters in short grass",
+      "url": "https://www.inaturalist.org/photos/683207115",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:13",
+      "section": 1,
+      "groups": [
+        "details",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683207288",
+      "shows": "Yellow flowers in front of a boulder",
+      "url": "https://www.inaturalist.org/photos/683207288",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:12",
+      "section": 1,
+      "groups": [
+        "details",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683207453",
+      "shows": "Houseleek on a boulder, and the Findel valley behind it",
+      "url": "https://www.inaturalist.org/photos/683207453",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:12",
+      "section": 1,
+      "groups": [
+        "terrain",
+        "details",
+        "sky"
+      ],
+      "direction": 90,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-683207757",
+      "shows": "Thyme at the gravel edge of the path",
+      "url": "https://www.inaturalist.org/photos/683207757",
+      "author": "gediminas",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "gediminas, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-20 10:09",
+      "section": 1,
+      "groups": [
+        "details",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-81982556",
+      "shows": "Broken rock beside the Murmelweg, 290 m above the lap",
+      "url": "https://commons.wikimedia.org/wiki/File:Murmelweg_2019.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 11:02",
+      "section": 2,
+      "groups": [
+        "surface",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction. Taken 290 m from the lap.",
+      "file": "commons-81982556.jpg"
+    },
+    {
+      "id": "flickr-50553725457",
+      "shows": "Leisee, the wood and the Matterhorn from above",
+      "url": "https://www.flickr.com/photos/goerner/50553725457/",
+      "author": "_SG_",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2020-09-28 16:08",
+      "section": 2,
+      "groups": [
+        "landmarks",
+        "water",
+        "terrain",
+        "sky"
+      ],
+      "direction": 245,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-409365093",
+      "shows": "Cinquefoil beside the path",
+      "url": "https://www.inaturalist.org/photos/409365093",
+      "author": "HsingWen Tsai",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-12 16:07",
+      "section": 2,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-533521045",
+      "shows": "Gravel and dust of the path",
+      "url": "https://www.inaturalist.org/photos/533521045",
+      "author": "kyriforman",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2025-07-08 11:39",
+      "section": 2,
+      "groups": [
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-61736166",
+      "shows": "Pinks in dry grass",
+      "url": "https://www.inaturalist.org/photos/61736166",
+      "author": "Karsten Rohweder",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Karsten Rohweder, CC BY 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2017-07-05 07:59",
+      "section": 2,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-697125703",
+      "shows": "Yellow milk-vetch among boulders",
+      "url": "https://www.inaturalist.org/photos/697125703",
+      "author": "urbanbotanist",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "urbanbotanist, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-09 13:23",
+      "section": 2,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-697125851",
+      "shows": "The bare edge of the path",
+      "url": "https://www.inaturalist.org/photos/697125851",
+      "author": "urbanbotanist",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "urbanbotanist, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-09 13:20",
+      "section": 2,
+      "groups": [
+        "surface",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-183055945",
+      "shows": "The Matterhorn from above the path, in autumn",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_-_Oct_2024.jpg",
+      "author": "mendhak",
+      "licence": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "attribution": "mendhak, CC BY-SA 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 9 October 2024, 10:15:11",
+      "section": 3,
+      "groups": [
+        "landmarks",
+        "sky"
+      ],
+      "direction": 246,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Taken 320 m from the lap.",
+      "file": "commons-183055945.jpg"
+    },
+    {
+      "id": "commons-199499182",
+      "shows": "The dry slope under Blauherd station, from the air",
+      "url": "https://commons.wikimedia.org/wiki/File:Station_Blauherd.jpg",
+      "author": "Daniel Reust",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Daniel Reust, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-09-13 13:44",
+      "section": 3,
+      "groups": [
+        "terrain",
+        "landmarks"
+      ],
+      "direction": 20,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-199499182.jpg"
+    },
+    {
+      "id": "flickr-54086448945",
+      "shows": "The path across the slope above the Findel valley, in autumn",
+      "url": "https://www.flickr.com/photos/mendhak/54086448945/",
+      "author": "mendhak",
+      "licence": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "attribution": "mendhak, CC BY-SA 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-10-09 11:11",
+      "section": 3,
+      "groups": [
+        "surface",
+        "terrain",
+        "vegetation",
+        "sky"
+      ],
+      "direction": 260,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "flickr-55371674877",
+      "shows": "The path on a grassy crest, in cloud",
+      "url": "https://www.flickr.com/photos/khedara/55371674877/",
+      "author": "කේදාර KhE",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2025-07-26 16:13",
+      "section": 3,
+      "groups": [
+        "surface",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-697125759",
+      "shows": "Rock, thyme and pasqueflower beside the path",
+      "url": "https://www.inaturalist.org/photos/697125759",
+      "author": "urbanbotanist",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "urbanbotanist, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-09 13:21",
+      "section": 3,
+      "groups": [
+        "terrain",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-697126205",
+      "shows": "Bare stony soil with one small plant",
+      "url": "https://www.inaturalist.org/photos/697126205",
+      "author": "urbanbotanist",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "urbanbotanist, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-09 13:05",
+      "section": 3,
+      "groups": [
+        "terrain",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-779290800",
+      "shows": "Wallflower on bare red soil",
+      "url": "https://www.inaturalist.org/photos/779290800",
+      "author": "gehrigmi",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-21 17:09",
+      "section": 3,
+      "groups": [
+        "vegetation",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-120343095",
+      "shows": "The Matterhorn from the viewpoint at Blauherd, about 350 m above the lap",
+      "url": "https://commons.wikimedia.org/wiki/File:Blauherd_photo_spot_with_view_on_Matterhorn.jpg",
+      "author": "MartySwissCH",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "MartySwissCH, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 10 July 2022",
+      "section": 4,
+      "groups": [
+        "landmarks",
+        "sky"
+      ],
+      "direction": 248,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Section: judged from what it shows; the source gives no position.",
+      "file": null
+    },
+    {
+      "id": "commons-81979629",
+      "shows": "Signposts at Blauherd, about 350 m above the lap",
+      "url": "https://commons.wikimedia.org/wiki/File:Blauherd_-_signs.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:39",
+      "section": 4,
+      "groups": [
+        "landmarks"
+      ],
+      "direction": 54,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Unterrothorn, which it shows. Taken 360 m from the lap.",
+      "file": null
+    },
+    {
+      "id": "flickr-55543644713",
+      "shows": "The lift stations at Gant in the larches below, in autumn",
+      "url": "https://www.flickr.com/photos/mendhak/55543644713/",
+      "author": "mendhak",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "mendhak, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-10-09 13:19",
+      "section": 4,
+      "groups": [
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 150,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-693512426",
+      "shows": "A bare earth ledge with a harebell",
+      "url": "https://www.inaturalist.org/photos/693512426",
+      "author": "lobelialin",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "lobelialin, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-06 12:03",
+      "section": 4,
+      "groups": [
+        "surface",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-693520403",
+      "shows": "Alpine rose in juniper",
+      "url": "https://www.inaturalist.org/photos/693520403",
+      "author": "lobelialin",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "lobelialin, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-06 12:00",
+      "section": 4,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-779290491",
+      "shows": "A pale boulder in dry grass",
+      "url": "https://www.inaturalist.org/photos/779290491",
+      "author": "gehrigmi",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-21 16:59",
+      "section": 4,
+      "groups": [
+        "terrain",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-81980002",
+      "shows": "Flat stones in the pasture between Blauherd and Stellisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Trail_between_Blauherd_and_Stellisee.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 13:02",
+      "section": 5,
+      "groups": [
+        "terrain",
+        "sky"
+      ],
+      "direction": 270,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "commons-81980004",
+      "shows": "The cliffs of Unterrothorn",
+      "url": "https://commons.wikimedia.org/wiki/File:Unterrothorn_2.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 13:02",
+      "section": 5,
+      "groups": [
+        "terrain",
+        "landmarks"
+      ],
+      "direction": 17,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Unterrothorn, which it shows.",
+      "file": "commons-81980004.jpg"
+    },
+    {
+      "id": "commons-81982536",
+      "shows": "Unterrothorn over the pasture",
+      "url": "https://commons.wikimedia.org/wiki/File:Unterrothorn_2019.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:01",
+      "section": 5,
+      "groups": [
+        "terrain",
+        "sky",
+        "landmarks"
+      ],
+      "direction": 4,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Unterrothorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "commons-81982544",
+      "shows": "The gravel path across the pasture",
+      "url": "https://commons.wikimedia.org/wiki/File:Trail_Stellisee-Blauherd_2.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 11:57",
+      "section": 5,
+      "groups": [
+        "surface",
+        "terrain",
+        "sky"
+      ],
+      "direction": 280,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-81982544.jpg"
+    },
+    {
+      "id": "flickr-53520404235",
+      "shows": "Strahlhorn and the Findel glacier over boulders and grass",
+      "url": "https://www.flickr.com/photos/133876835@N08/53520404235/",
+      "author": "Michael.Kemper",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2023-07-27 14:14",
+      "section": 5,
+      "groups": [
+        "landmarks",
+        "terrain"
+      ],
+      "direction": 91,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Strahlhorn, which it shows. Taken 180 m from the lap.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-432057588",
+      "shows": "A Blackneck goat in front of cloud and snow",
+      "url": "https://www.inaturalist.org/photos/432057588",
+      "author": "marcelvd",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "marcelvd, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-06-26 09:27",
+      "section": 5,
+      "groups": [
+        "details",
+        "sky"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-432057625",
+      "shows": "Blackneck goats resting in front of the Matterhorn",
+      "url": "https://www.inaturalist.org/photos/432057625",
+      "author": "marcelvd",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "marcelvd, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-06-26 09:27",
+      "section": 5,
+      "groups": [
+        "landmarks",
+        "details",
+        "sky"
+      ],
+      "direction": 248,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-712468134",
+      "shows": "Edelweiss in grass",
+      "url": "https://www.inaturalist.org/photos/712468134",
+      "author": "umbriel16",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-08-07 10:00",
+      "section": 5,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-712476331",
+      "shows": "Edelweiss in low morning light",
+      "url": "https://www.inaturalist.org/photos/712476331",
+      "author": "umbriel16",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-08-07 10:03",
+      "section": 5,
+      "groups": [
+        "vegetation",
+        "details",
+        "light"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-121422517",
+      "shows": "The boulders in Stellisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee_20190716_094443.jpg",
+      "author": "Ka23 13",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Ka23 13, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-07-16 09:44",
+      "section": 6,
+      "groups": [
+        "water",
+        "landmarks",
+        "light"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-121422517.jpg"
+    },
+    {
+      "id": "commons-124250701",
+      "shows": "The weir at the mouth of Stellisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee_20190716_101450.jpg",
+      "author": "Ka23 13",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Ka23 13, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-07-16 10:14",
+      "section": 6,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-124250983",
+      "shows": "The stream that falls from Stellisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee_20190716_102635.jpg",
+      "author": "Ka23 13",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Ka23 13, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-07-16 10:26",
+      "section": 6,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-162094502",
+      "shows": "Still water and the Matterhorn at Stellisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Zermatt_20190716_093652.jpg",
+      "author": "Ka23 13",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Ka23 13, CC BY 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-07-16 09:36",
+      "section": 6,
+      "groups": [
+        "water",
+        "landmarks",
+        "light"
+      ],
+      "direction": 249,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-162094502.jpg"
+    },
+    {
+      "id": "commons-25254582",
+      "shows": "Cypress spurge",
+      "url": "https://commons.wikimedia.org/wiki/File:Cypress_spurge_Euphorbia_cyparissias_(4827032629).jpg",
+      "author": "Paul Asman and Jill Lenoble",
+      "licence": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "attribution": "Paul Asman and Jill Lenoble, CC BY 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2010-07-06 08:24",
+      "section": 6,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-25254584",
+      "shows": "Mountain alison",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_alison_Alyssum_montanum_(4827033077).jpg",
+      "author": "Paul Asman and Jill Lenoble",
+      "licence": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "attribution": "Paul Asman and Jill Lenoble, CC BY 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2010-07-06 08:24",
+      "section": 6,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-25254585",
+      "shows": "Young trout in clear shallow water",
+      "url": "https://commons.wikimedia.org/wiki/File:Brown_trout_Salmo_trutta_lacustris_fingerlings_(4827643382).jpg",
+      "author": "Paul Asman and Jill Lenoble",
+      "licence": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "attribution": "Paul Asman and Jill Lenoble, CC BY 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2010-07-06 08:34",
+      "section": 6,
+      "groups": [
+        "water",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": "commons-25254585.jpg"
+    },
+    {
+      "id": "commons-81982525",
+      "shows": "The red path with its two worn lines",
+      "url": "https://commons.wikimedia.org/wiki/File:Trail_Stellisee-Blauherd.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:02",
+      "section": 6,
+      "groups": [
+        "surface",
+        "terrain",
+        "sky"
+      ],
+      "direction": 285,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-81982525.jpg"
+    },
+    {
+      "id": "commons-81982595",
+      "shows": "Stellisee from its far end",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee_2019.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:13",
+      "section": 6,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": 285,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-81982595.jpg"
+    },
+    {
+      "id": "commons-81982596",
+      "shows": "The path that drops to Stellisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Trail_to_Stellisee.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:02",
+      "section": 6,
+      "groups": [
+        "surface",
+        "terrain",
+        "sky"
+      ],
+      "direction": 95,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-81982596.jpg"
+    },
+    {
+      "id": "commons-81982599",
+      "shows": "Stellisee and the scree beyond it",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee_2.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:05",
+      "section": 6,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": 110,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "commons-92437194",
+      "shows": "Stellisee, the worn path and high cloud",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee_-_Flickr_-_Troels_Dejgaard.jpg",
+      "author": "Troels Dejgaard",
+      "licence": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "attribution": "Troels Dejgaard, CC BY-SA 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 29 August 2012, 12:32",
+      "section": 6,
+      "groups": [
+        "water",
+        "sky",
+        "surface"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "commons-97135805",
+      "shows": "Stellisee with stones in the shallows",
+      "url": "https://commons.wikimedia.org/wiki/File:Stellisee._2020-08-08_11-35-41.jpg",
+      "author": "Shesmax",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Shesmax, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-08-08 11:35",
+      "section": 6,
+      "groups": [
+        "water",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "flickr-54154254802",
+      "shows": "The grassy shore of Stellisee",
+      "url": "https://www.flickr.com/photos/39908901@N06/54154254802/",
+      "author": "m01229",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-27 00:48",
+      "section": 6,
+      "groups": [
+        "water",
+        "landmarks",
+        "vegetation"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Time: the camera clock reads 8 hours behind local time, judged from the first lift in the same series.",
+      "file": null
+    },
+    {
+      "id": "flickr-54154254807",
+      "shows": "A tufted boulder in Stellisee",
+      "url": "https://www.flickr.com/photos/39908901@N06/54154254807/",
+      "author": "m01229",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-27 00:54",
+      "section": 6,
+      "groups": [
+        "water",
+        "landmarks"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Time: the camera clock reads 8 hours behind local time, judged from the first lift in the same series.",
+      "file": null
+    },
+    {
+      "id": "flickr-54155572265",
+      "shows": "The red boulder in Stellisee",
+      "url": "https://www.flickr.com/photos/39908901@N06/54155572265/",
+      "author": "m01229",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-27 00:48",
+      "section": 6,
+      "groups": [
+        "water",
+        "landmarks"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Time: the camera clock reads 8 hours behind local time, judged from the first lift in the same series.",
+      "file": null
+    },
+    {
+      "id": "flickr-54214933836",
+      "shows": "The rocky pasture beside Stellisee",
+      "url": "https://www.flickr.com/photos/39908901@N06/54214933836/",
+      "author": "m01229",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-27 01:02",
+      "section": 6,
+      "groups": [
+        "terrain",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Time: the camera clock reads 8 hours behind local time, judged from the first lift in the same series.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-405651441",
+      "shows": "Blue gentians in short grass",
+      "url": "https://www.inaturalist.org/photos/405651441",
+      "author": "hz5879",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "hz5879, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-11 09:58",
+      "section": 6,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-687772719",
+      "shows": "Cottongrass in wet grass near Stellisee",
+      "url": "https://www.inaturalist.org/photos/687772719",
+      "author": "jhooligan",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-28 09:36",
+      "section": 6,
+      "groups": [
+        "vegetation",
+        "light"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-195569879",
+      "shows": "The Findel glacier in 1980, much larger than it is now",
+      "url": "https://commons.wikimedia.org/wiki/File:Walliser-Alpen-02-Rudolf-Knobloch-1980.jpg",
+      "author": "Q140185287",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "1980-09-07",
+      "section": 7,
+      "groups": [
+        "landmarks",
+        "terrain"
+      ],
+      "direction": 120,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees. Taken 200 m from the lap.",
+      "file": null
+    },
+    {
+      "id": "commons-81980746",
+      "shows": "The valley below the moraine, in cloud",
+      "url": "https://commons.wikimedia.org/wiki/File:Zermatt_-_trail_9.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 14:11",
+      "section": 7,
+      "groups": [
+        "terrain",
+        "sky"
+      ],
+      "direction": 260,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-81980746.jpg"
+    },
+    {
+      "id": "commons-81982561",
+      "shows": "The broken edge of the old moraine",
+      "url": "https://commons.wikimedia.org/wiki/File:Landslide_in_Zermatt.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:56",
+      "section": 7,
+      "groups": [
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-81982566",
+      "shows": "The crest of the moraine, steep and grey",
+      "url": "https://commons.wikimedia.org/wiki/File:Landslide_in_Zermatt_2.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 12:55",
+      "section": 7,
+      "groups": [
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "flickr-48614811678",
+      "shows": "Blacknose sheep in tall grass beside water",
+      "url": "https://www.flickr.com/photos/rogertwong/48614811678/",
+      "author": "Roger T Wong",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-08 11:35",
+      "section": 7,
+      "groups": [
+        "details",
+        "vegetation",
+        "water"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "flickr-48615307607",
+      "shows": "Blacknose sheep between boulders",
+      "url": "https://www.flickr.com/photos/rogertwong/48615307607/",
+      "author": "Roger T Wong",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-08 11:25",
+      "section": 7,
+      "groups": [
+        "details",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-183717813",
+      "shows": "The gravel road and larches, in autumn",
+      "url": "https://commons.wikimedia.org/wiki/File:Zermatt_walkers_-_Flickr_-_mendhak.jpg",
+      "author": "mendhak",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "mendhak, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 9 October 2024, 12:27",
+      "section": 8,
+      "groups": [
+        "terrain",
+        "vegetation",
+        "surface"
+      ],
+      "direction": 265,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-183717813.jpg"
+    },
+    {
+      "id": "commons-59442759",
+      "shows": "The gravel road that runs beside the lap",
+      "url": "https://commons.wikimedia.org/wiki/File:T%C3%A4llinen%27s_area%27s_sight_toward_%22Matterhorn%22_on_summer_-_panoramio.jpg",
+      "author": "Picea Abies",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Picea Abies, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 27 July 2015",
+      "section": 8,
+      "groups": [
+        "surface",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 251,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-59442759.jpg"
+    },
+    {
+      "id": "commons-81980779",
+      "shows": "The flat bed of the Findelbach",
+      "url": "https://commons.wikimedia.org/wiki/File:Findelbach.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 14:24",
+      "section": 8,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-81980788",
+      "shows": "The gravel road between rock and larches",
+      "url": "https://commons.wikimedia.org/wiki/File:Zermatt_-_trail_6.jpg",
+      "author": "Tiia Monto",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Tiia Monto, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-19 14:36",
+      "section": 8,
+      "groups": [
+        "surface",
+        "vegetation",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction. Taken 160 m from the lap.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-556387518",
+      "shows": "Tall willowherb beside the path",
+      "url": "https://www.inaturalist.org/photos/556387518",
+      "author": "sophie",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sophie, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2025-08-22 11:17",
+      "section": 8,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": 190,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-667152986",
+      "shows": "A marmot on the path",
+      "url": "https://www.inaturalist.org/photos/667152986",
+      "author": "Dominic More O'Ferrall",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-05-25 10:26",
+      "section": 8,
+      "groups": [
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-697127235",
+      "shows": "Moss and willowherb at a small stream",
+      "url": "https://www.inaturalist.org/photos/697127235",
+      "author": "urbanbotanist",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "urbanbotanist, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-09 12:55",
+      "section": 8,
+      "groups": [
+        "water",
+        "details",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-707810613",
+      "shows": "Willowherb in front of young larches",
+      "url": "https://www.inaturalist.org/photos/707810613",
+      "author": "sweides",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sweides, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-30 16:32",
+      "section": 8,
+      "groups": [
+        "vegetation",
+        "terrain"
+      ],
+      "direction": 190,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "commons-25254581",
+      "shows": "A lackey moth caterpillar",
+      "url": "https://commons.wikimedia.org/wiki/File:Lackey_moth_Malacosoma_neustria_larva_(4827029435).jpg",
+      "author": "Paul Asman and Jill Lenoble",
+      "licence": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "attribution": "Paul Asman and Jill Lenoble, CC BY 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2010-07-06 08:03",
+      "section": 9,
+      "groups": [
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "flickr-54155429349",
+      "shows": "The pale gravel road and the Matterhorn",
+      "url": "https://www.flickr.com/photos/39908901@N06/54155429349/",
+      "author": "m01229",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-27 01:53",
+      "section": 9,
+      "groups": [
+        "surface",
+        "landmarks",
+        "sky",
+        "light"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Time: the camera clock reads 8 hours behind local time, judged from the first lift in the same series.",
+      "file": null
+    },
+    {
+      "id": "flickr-54379784577",
+      "shows": "Grindjisee and the larch wood from the path above",
+      "url": "https://www.flickr.com/photos/133876835@N08/54379784577/",
+      "author": "Michael.Kemper",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2023-07-27 15:24",
+      "section": 9,
+      "groups": [
+        "landmarks",
+        "vegetation",
+        "water"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "flickr-55576124192",
+      "shows": "The larches start to turn, seen from the path",
+      "url": "https://www.flickr.com/photos/ruudi/55576124192/",
+      "author": "ruukivi",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-10-03 12:43",
+      "section": 9,
+      "groups": [
+        "landmarks",
+        "vegetation",
+        "terrain"
+      ],
+      "direction": 250,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-687773199",
+      "shows": "Houseleek in flower among broken stone",
+      "url": "https://www.inaturalist.org/photos/687773199",
+      "author": "jhooligan",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-28 10:50",
+      "section": 9,
+      "groups": [
+        "terrain",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-707816448",
+      "shows": "The layered cliff beside the path",
+      "url": "https://www.inaturalist.org/photos/707816448",
+      "author": "sweides",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sweides, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-30 16:43",
+      "section": 9,
+      "groups": [
+        "terrain",
+        "sky"
+      ],
+      "direction": 90,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-707933740",
+      "shows": "The red-brown soil of the slope",
+      "url": "https://www.inaturalist.org/photos/707933740",
+      "author": "sweides",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sweides, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-30 16:39",
+      "section": 9,
+      "groups": [
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-779289785",
+      "shows": "The dry slope above the path",
+      "url": "https://www.inaturalist.org/photos/779289785",
+      "author": "gehrigmi",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-21 16:39",
+      "section": 9,
+      "groups": [
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 90,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "commons-112663839",
+      "shows": "Larches mirrored in Grindjisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Grindjisee_Matterhorn.jpg",
+      "author": "Markus Bernet",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Markus Bernet, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-06-22 16:07",
+      "section": 10,
+      "groups": [
+        "water",
+        "landmarks",
+        "vegetation",
+        "sky"
+      ],
+      "direction": 249,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-112663839.jpg"
+    },
+    {
+      "id": "commons-112663842",
+      "shows": "The large boulder and the path at Grindjisee",
+      "url": "https://commons.wikimedia.org/wiki/File:Grindjisee_hiking_trail.jpg",
+      "author": "Markus Bernet",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Markus Bernet, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-06-22 16:09",
+      "section": 10,
+      "groups": [
+        "water",
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 80,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-112663842.jpg"
+    },
+    {
+      "id": "commons-124251759",
+      "shows": "Grindjisee in deep shade, at 11:09",
+      "url": "https://commons.wikimedia.org/wiki/File:Grindjisee_20190716_110955.jpg",
+      "author": "Ka23 13",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Ka23 13, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2019-07-16 11:09",
+      "section": 10,
+      "groups": [
+        "water",
+        "landmarks",
+        "vegetation"
+      ],
+      "direction": 249,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "commons-25254583",
+      "shows": "Alpine birdsfoot trefoil",
+      "url": "https://commons.wikimedia.org/wiki/File:Alpine_birdsfoot_trefoil_Lotus_alpinus_(4827638800).jpg",
+      "author": "Paul Asman and Jill Lenoble",
+      "licence": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "attribution": "Paul Asman and Jill Lenoble, CC BY 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2010-07-06 07:45",
+      "section": 10,
+      "groups": [
+        "details",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-59442769",
+      "shows": "The track along the foot of the moraine",
+      "url": "https://commons.wikimedia.org/wiki/File:Grinjesee%27s_area%27s_sight_toward_%22Findelgletscher%22_on_summer_-_panoramio.jpg",
+      "author": "Picea Abies",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Picea Abies, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 27 July 2015",
+      "section": 10,
+      "groups": [
+        "surface",
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 95,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-59442769.jpg"
+    },
+    {
+      "id": "inaturalist-303129414",
+      "shows": "A minnow in the clear shallows of Grindjisee",
+      "url": "https://www.inaturalist.org/photos/303129414",
+      "author": "ssmyers",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "ssmyers, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2023-07-21 10:10",
+      "section": 10,
+      "groups": [
+        "water",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-59442780",
+      "shows": "Boulders and young larches on the valley floor",
+      "url": "https://commons.wikimedia.org/wiki/File:Grinjesee%27s_area%27s_sight_toward_%22Findelgletscher%22_on_summer_-_panoramio_(1).jpg",
+      "author": "Picea Abies",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Picea Abies, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 27 July 2015",
+      "section": 11,
+      "groups": [
+        "terrain",
+        "vegetation",
+        "sky"
+      ],
+      "direction": 95,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-59442780.jpg"
+    },
+    {
+      "id": "flickr-9300411467",
+      "shows": "The grey wall of the moraine, and the ridge above it",
+      "url": "https://www.flickr.com/photos/bohbrus/9300411467/",
+      "author": "Bohbrus",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2013-07-07 11:35",
+      "section": 11,
+      "groups": [
+        "terrain",
+        "vegetation",
+        "landmarks"
+      ],
+      "direction": 15,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "flickr-9300413483",
+      "shows": "The clear stream over coloured boulders",
+      "url": "https://www.flickr.com/photos/bohbrus/9300413483/",
+      "author": "Bohbrus",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2013-07-07 11:30",
+      "section": 11,
+      "groups": [
+        "water",
+        "terrain",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 285,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-696450207",
+      "shows": "Saxifrage and moss in wet ground",
+      "url": "https://www.inaturalist.org/photos/696450207",
+      "author": "Chris Wyse",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-11 14:00",
+      "section": 11,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-696450320",
+      "shows": "Fragrant orchids beside a boulder",
+      "url": "https://www.inaturalist.org/photos/696450320",
+      "author": "Chris Wyse",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-11 14:00",
+      "section": 11,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": "inaturalist-696450320.jpg"
+    },
+    {
+      "id": "inaturalist-112105141",
+      "shows": "Butterwort in larch needles",
+      "url": "https://www.inaturalist.org/photos/112105141",
+      "author": "Bernhard Fischer",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Bernhard Fischer, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-21 09:57",
+      "section": 12,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-112108304",
+      "shows": "A fragrant orchid",
+      "url": "https://www.inaturalist.org/photos/112108304",
+      "author": "Bernhard Fischer",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Bernhard Fischer, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-21 09:59",
+      "section": 12,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-112108676",
+      "shows": "Serrated wintergreen under the trees",
+      "url": "https://www.inaturalist.org/photos/112108676",
+      "author": "Bernhard Fischer",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Bernhard Fischer, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-21 10:08",
+      "section": 12,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-412548629",
+      "shows": "A young larch against shaded rock",
+      "url": "https://www.inaturalist.org/photos/412548629",
+      "author": "Deniz S.",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-18 13:25",
+      "section": 12,
+      "groups": [
+        "vegetation",
+        "light"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-432644339",
+      "shows": "The grey fine gravel of the path",
+      "url": "https://www.inaturalist.org/photos/432644339",
+      "author": "Ege Memiş",
+      "licence": {
+        "name": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "attribution": "Ege Memiş, CC BY-NC-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-09-16 15:14",
+      "section": 12,
+      "groups": [
+        "surface",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-693492976",
+      "shows": "Larch needles on the floor of the wood",
+      "url": "https://www.inaturalist.org/photos/693492976",
+      "author": "lobelialin",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "lobelialin, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-06 13:54",
+      "section": 12,
+      "groups": [
+        "surface",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-167421384",
+      "shows": "The stony shore of Grünsee",
+      "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnsee_20250611.jpg",
+      "author": "VinceRuns",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2025-06-11 13:15",
+      "section": 13,
+      "groups": [
+        "water",
+        "landmarks",
+        "terrain"
+      ],
+      "direction": 290,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees. Section: judged from what it shows; the source gives no position.",
+      "file": null
+    },
+    {
+      "id": "commons-195644585",
+      "shows": "Grünsee in 1983",
+      "url": "https://commons.wikimedia.org/wiki/File:Walliser-Alpen-07-Rudolf-Knobloch-1983.jpg",
+      "author": "Q140185287",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "1983-09-06",
+      "section": 13,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": 100,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "commons-59442792",
+      "shows": "The path and a bench near Grünsee",
+      "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnsee%27s_sight_toward_%22Pointe_de_Zinal%22_on_summer_-_panoramio.jpg",
+      "author": "Picea Abies",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Picea Abies, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 27 July 2015",
+      "section": 13,
+      "groups": [
+        "surface",
+        "landmarks"
+      ],
+      "direction": 285,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-59442792.jpg"
+    },
+    {
+      "id": "flickr-48614813723",
+      "shows": "The green water and the far shore of Grünsee",
+      "url": "https://www.flickr.com/photos/rogertwong/48614813723/",
+      "author": "Roger T Wong",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2019-08-08 12:21",
+      "section": 13,
+      "groups": [
+        "water",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "flickr-54854813841",
+      "shows": "Ober Gabelhorn over Grünsee",
+      "url": "https://www.flickr.com/photos/133876835@N08/54854813841/",
+      "author": "Michael.Kemper",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2023-07-27 16:38",
+      "section": 13,
+      "groups": [
+        "water",
+        "landmarks"
+      ],
+      "direction": 292,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Ober Gabelhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-112104791",
+      "shows": "Yellow saxifrage on rock",
+      "url": "https://www.inaturalist.org/photos/112104791",
+      "author": "Bernhard Fischer",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Bernhard Fischer, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-21 09:51",
+      "section": 13,
+      "groups": [
+        "vegetation",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-141227755",
+      "shows": "A young arolla pine",
+      "url": "https://www.inaturalist.org/photos/141227755",
+      "author": "Gianluca Maissen",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2021-07-05 13:22",
+      "section": 13,
+      "groups": [
+        "vegetation",
+        "sky"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-59442810",
+      "shows": "The pale worn path, with Strahlhorn ahead",
+      "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnsee%27s_area%27s_sight_toward_%22Strahlhorn%22_on_summer_-_panoramio.jpg",
+      "author": "Picea Abies",
+      "licence": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "attribution": "Picea Abies, CC BY-SA 3.0",
+      "seenOn": "2027-01-01",
+      "taken": "aken on 27 July 2015",
+      "section": 14,
+      "groups": [
+        "surface",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 85,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Strahlhorn, which it shows.",
+      "file": "commons-59442810.jpg"
+    },
+    {
+      "id": "flickr-54708044924",
+      "shows": "Walkers on the path west of Grünsee",
+      "url": "https://www.flickr.com/photos/khedara/54708044924/",
+      "author": "කේදාර KhE",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2025-07-26 13:31",
+      "section": 14,
+      "groups": [
+        "surface",
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 270,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-564636924",
+      "shows": "Bearberry on the ground",
+      "url": "https://www.inaturalist.org/photos/564636924",
+      "author": "docsharpe",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "docsharpe, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2025-09-07 10:22",
+      "section": 14,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-693489020",
+      "shows": "Alpine dock in front of the wood",
+      "url": "https://www.inaturalist.org/photos/693489020",
+      "author": "lobelialin",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "lobelialin, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-06 14:14",
+      "section": 14,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-731244944",
+      "shows": "Grey lichen on the ground",
+      "url": "https://www.inaturalist.org/photos/731244944",
+      "author": "schmoond",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "schmoond, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-09-08 11:12",
+      "section": 14,
+      "groups": [
+        "details",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-112128526",
+      "shows": "Kidney vetch at the edge of the track",
+      "url": "https://www.inaturalist.org/photos/112128526",
+      "author": "Bernhard Fischer",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Bernhard Fischer, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-21 16:05",
+      "section": 15,
+      "groups": [
+        "vegetation",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-556387217",
+      "shows": "An old arolla pine beside the gravel track",
+      "url": "https://www.inaturalist.org/photos/556387217",
+      "author": "sophie",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sophie, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2025-08-22 13:57",
+      "section": 15,
+      "groups": [
+        "vegetation",
+        "surface",
+        "sky"
+      ],
+      "direction": 20,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-556387230",
+      "shows": "The split trunk of the old arolla pine",
+      "url": "https://www.inaturalist.org/photos/556387230",
+      "author": "sophie",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sophie, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2025-08-22 13:57",
+      "section": 15,
+      "groups": [
+        "vegetation",
+        "details"
+      ],
+      "direction": 20,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-696450774",
+      "shows": "Red-brown larch needles and wintergreen",
+      "url": "https://www.inaturalist.org/photos/696450774",
+      "author": "Chris Wyse",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-11 14:32",
+      "section": 15,
+      "groups": [
+        "vegetation",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": "inaturalist-696450774.jpg"
+    },
+    {
+      "id": "inaturalist-701650793",
+      "shows": "The stony edge of the track",
+      "url": "https://www.inaturalist.org/photos/701650793",
+      "author": "cassbrooklyn",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "cassbrooklyn, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-19 15:24",
+      "section": 15,
+      "groups": [
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-96573696",
+      "shows": "The Matterhorn between larch branches",
+      "url": "https://commons.wikimedia.org/wiki/File:Zermatt_Tour_10.jpg",
+      "author": "Photoricky",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Photoricky, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-06-21 15:29",
+      "section": 16,
+      "groups": [
+        "landmarks",
+        "vegetation",
+        "sky"
+      ],
+      "direction": 249,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-96573696.jpg"
+    },
+    {
+      "id": "inaturalist-396846489",
+      "shows": "Fresh larch needles in sun",
+      "url": "https://www.inaturalist.org/photos/396846489",
+      "author": "pinglis",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "pinglis, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-06-20 10:25",
+      "section": 16,
+      "groups": [
+        "vegetation",
+        "light"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": true,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-516190157",
+      "shows": "A click beetle on sharp gravel",
+      "url": "https://www.inaturalist.org/photos/516190157",
+      "author": "Spencer",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Spencer, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2025-06-05 14:48",
+      "section": 16,
+      "groups": [
+        "surface",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-693488532",
+      "shows": "The floor of an open wood",
+      "url": "https://www.inaturalist.org/photos/693488532",
+      "author": "lobelialin",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "lobelialin, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-06 14:39",
+      "section": 16,
+      "groups": [
+        "vegetation",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-696453112",
+      "shows": "The gravel verge, overgrown",
+      "url": "https://www.inaturalist.org/photos/696453112",
+      "author": "Chris Wyse",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-07-11 14:42",
+      "section": 16,
+      "groups": [
+        "surface",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-112663838",
+      "shows": "Mosjesee with the larch wood behind it",
+      "url": "https://commons.wikimedia.org/wiki/File:Moosjisee.jpg",
+      "author": "Markus Bernet",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Markus Bernet, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-06-22 14:43",
+      "section": 17,
+      "groups": [
+        "water",
+        "vegetation",
+        "terrain"
+      ],
+      "direction": 110,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-112663838.jpg"
+    },
+    {
+      "id": "commons-112663840",
+      "shows": "The turquoise water of Mosjesee",
+      "url": "https://commons.wikimedia.org/wiki/File:Moosjisee_Matterhorn.jpg",
+      "author": "Markus Bernet",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Markus Bernet, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-06-22 14:51",
+      "section": 17,
+      "groups": [
+        "water",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 248,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-112663840.jpg"
+    },
+    {
+      "id": "flickr-54224464106",
+      "shows": "Mosjesee and the head of the valley",
+      "url": "https://www.flickr.com/photos/39908901@N06/54224464106/",
+      "author": "m01229",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-07-27 03:45",
+      "section": 17,
+      "groups": [
+        "water",
+        "vegetation",
+        "terrain"
+      ],
+      "direction": 110,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "flickr-54708152700",
+      "shows": "The ledge that carries the path past Mosjesee",
+      "url": "https://www.flickr.com/photos/khedara/54708152700/",
+      "author": "කේදාර KhE",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2025-07-26 15:03",
+      "section": 17,
+      "groups": [
+        "surface",
+        "terrain",
+        "vegetation"
+      ],
+      "direction": 260,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "flickr-55480271614",
+      "shows": "Mosjesee from the slope above",
+      "url": "https://www.flickr.com/photos/bcnbits/55480271614/",
+      "author": "MorBCN",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2024-08-22 16:37",
+      "section": 17,
+      "groups": [
+        "water",
+        "vegetation",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-226549229",
+      "shows": "A chamois among blocks at the stream",
+      "url": "https://www.inaturalist.org/photos/226549229",
+      "author": "Toby Orzano",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2022-08-17 16:04",
+      "section": 17,
+      "groups": [
+        "details",
+        "terrain"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-687768128",
+      "shows": "A Blacknose sheep on the path",
+      "url": "https://www.inaturalist.org/photos/687768128",
+      "author": "jhooligan",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2026-06-28 12:38",
+      "section": 17,
+      "groups": [
+        "details",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-97136530",
+      "shows": "A flowering meadow with the Matterhorn",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn._2020-08-08_14-26-18.jpg",
+      "author": "Shesmax",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Shesmax, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-08-08 14:26",
+      "section": 18,
+      "groups": [
+        "landmarks",
+        "vegetation"
+      ],
+      "direction": 247,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-97136530.jpg"
+    },
+    {
+      "id": "flickr-50557498916",
+      "shows": "The track that climbs to Sunnegga",
+      "url": "https://www.flickr.com/photos/goerner/50557498916/",
+      "author": "_SG_",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2020-09-28 13:52",
+      "section": 18,
+      "groups": [
+        "surface",
+        "landmarks",
+        "sky"
+      ],
+      "direction": 246,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "flickr-50565147881",
+      "shows": "Ober Gabelhorn and Wellenkuppe with fresh snow",
+      "url": "https://www.flickr.com/photos/goerner/50565147881/",
+      "author": "_SG_",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2020-09-28 13:52",
+      "section": 18,
+      "groups": [
+        "landmarks",
+        "terrain",
+        "sky"
+      ],
+      "direction": 290,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Ober Gabelhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-602905893",
+      "shows": "Willowherb against a hazy evening Matterhorn",
+      "url": "https://www.inaturalist.org/photos/602905893",
+      "author": "Aspen Shih",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "Aspen Shih, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2022-07-21 18:02",
+      "section": 18,
+      "groups": [
+        "landmarks",
+        "vegetation",
+        "light"
+      ],
+      "direction": 246,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-85337629",
+      "shows": "Great mullein beside the track",
+      "url": "https://www.inaturalist.org/photos/85337629",
+      "author": "James Hardcastle",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "James Hardcastle, CC BY 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-19 13:11",
+      "section": 18,
+      "groups": [
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-105424776",
+      "shows": "The lane in Findeln, about 380 m below the lap",
+      "url": "https://commons.wikimedia.org/wiki/File:Findeln_Zermatt_02.jpg",
+      "author": "Paebi",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Paebi, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2014-09-03 10:51",
+      "section": 19,
+      "groups": [
+        "landmarks",
+        "surface"
+      ],
+      "direction": 245,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows. Section: judged from what it shows; the source gives no position.",
+      "file": null
+    },
+    {
+      "id": "commons-199499069",
+      "shows": "The slopes between Sunnegga and Blauherd, from the air",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_die_Sunnegga.jpg",
+      "author": "Daniel Reust",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Daniel Reust, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-09-13 13:34",
+      "section": 19,
+      "groups": [
+        "terrain",
+        "water"
+      ],
+      "direction": 35,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": null
+    },
+    {
+      "id": "commons-57479367",
+      "shows": "Findeln and its meadows below the path",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_(5902204564).jpg",
+      "author": "Martin Abegglen",
+      "licence": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "attribution": "Martin Abegglen, CC BY-SA 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2011-06-21 10:02",
+      "section": 19,
+      "groups": [
+        "landmarks",
+        "sky",
+        "terrain",
+        "vegetation",
+        "light"
+      ],
+      "direction": 244,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": "commons-57479367.jpg"
+    },
+    {
+      "id": "commons-57479386",
+      "shows": "The Matterhorn in clear morning light",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_(5901648221).jpg",
+      "author": "Martin Abegglen",
+      "licence": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "attribution": "Martin Abegglen, CC BY-SA 2.0",
+      "seenOn": "2027-01-01",
+      "taken": "2011-06-21 10:02",
+      "section": 19,
+      "groups": [
+        "landmarks",
+        "light"
+      ],
+      "direction": 244,
+      "directionFrom": "estimated",
+      "atChosenTime": true,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "flickr-50549784106",
+      "shows": "Findeln and the Matterhorn from the track",
+      "url": "https://www.flickr.com/photos/goerner/50549784106/",
+      "author": "_SG_",
+      "licence": {
+        "name": "All rights reserved",
+        "url": "https://www.flickr.com/help/terms"
+      },
+      "attribution": null,
+      "seenOn": "2027-01-01",
+      "taken": "2020-09-28 13:33",
+      "section": 19,
+      "groups": [
+        "landmarks",
+        "terrain"
+      ],
+      "direction": 245,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-428139134",
+      "shows": "A stemless carline thistle",
+      "url": "https://www.inaturalist.org/photos/428139134",
+      "author": "sueinomaha",
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "attribution": "sueinomaha, CC BY-NC 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2024-09-07 14:06",
+      "section": 19,
+      "groups": [
+        "details",
+        "vegetation"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-199499067",
+      "shows": "Leisee from the air",
+      "url": "https://commons.wikimedia.org/wiki/File:Leisee_Zermatt.jpg",
+      "author": "Daniel Reust",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Daniel Reust, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-09-13 13:36",
+      "section": 20,
+      "groups": [
+        "water",
+        "terrain"
+      ],
+      "direction": 80,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: judged from the slopes, lake or peaks in the picture, to about 30 degrees.",
+      "file": "commons-199499067.jpg"
+    },
+    {
+      "id": "commons-199499068",
+      "shows": "The restaurant and roads at Sunnegga",
+      "url": "https://commons.wikimedia.org/wiki/File:Restaurant_Sunnegga.jpg",
+      "author": "Daniel Reust",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Daniel Reust, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-09-13 13:35",
+      "section": 20,
+      "groups": [
+        "landmarks",
+        "surface"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    },
+    {
+      "id": "commons-199499598",
+      "shows": "Ober Gabelhorn from Sunnegga",
+      "url": "https://commons.wikimedia.org/wiki/File:Ober_Gabelhorn_1.jpg",
+      "author": "Daniel Reust",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Daniel Reust, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2026-09-13 13:39",
+      "section": 20,
+      "groups": [
+        "landmarks",
+        "sky"
+      ],
+      "direction": 290,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Ober Gabelhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "commons-95593860",
+      "shows": "The Matterhorn from Sunnegga in July",
+      "url": "https://commons.wikimedia.org/wiki/File:Le_Cervin,_12_juillet_2020.jpg",
+      "author": "Sfavez1814",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Sfavez1814, CC BY-SA 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2020-07-12 12:07",
+      "section": 20,
+      "groups": [
+        "landmarks",
+        "sky"
+      ],
+      "direction": 243,
+      "directionFrom": "estimated",
+      "atChosenTime": false,
+      "note": "Direction: bearing from the picture's place to Matterhorn, which it shows.",
+      "file": null
+    },
+    {
+      "id": "inaturalist-226447641",
+      "shows": "A grasshopper on grey gravel",
+      "url": "https://www.inaturalist.org/photos/226447641",
+      "author": "rosscotron",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "rosscotron, CC BY 4.0",
+      "seenOn": "2027-01-01",
+      "taken": "2022-08-23 13:43",
+      "section": 20,
+      "groups": [
+        "surface",
+        "details"
+      ],
+      "direction": null,
+      "directionFrom": "none",
+      "atChosenTime": false,
+      "note": "Direction: a close view, or nothing in it that gives the direction.",
+      "file": null
+    }
+  ],
+  "absences": [
+    {
+      "section": 2,
+      "what": "directions",
+      "reason": "The only view found looks at the Matterhorn. The other pictures are close views."
+    },
+    {
+      "section": 3,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    },
+    {
+      "section": 4,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    },
+    {
+      "section": 5,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    },
+    {
+      "section": 12,
+      "what": "directions",
+      "reason": "No wide view was found. All the pictures are close views in the wood."
+    },
+    {
+      "section": 12,
+      "what": "landmarks",
+      "reason": "The path is in the wood. The open ground shows the Matterhorn at 5,950 m, but no picture of it from here was found."
+    },
+    {
+      "section": 12,
+      "what": "sky",
+      "reason": "Only close pictures of plants and ground were found here."
+    },
+    {
+      "section": 12,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    },
+    {
+      "section": 14,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    },
+    {
+      "section": 15,
+      "what": "directions",
+      "reason": "The only wide views found look north past the same old pine."
+    },
+    {
+      "section": 15,
+      "what": "landmarks",
+      "reason": "The path is in the wood, and the pictures found here show trees and ground."
+    },
+    {
+      "section": 15,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    },
+    {
+      "section": 16,
+      "what": "directions",
+      "reason": "The only wide view found looks at the Matterhorn."
+    },
+    {
+      "section": 16,
+      "what": "water",
+      "reason": "The path crosses the Findelbach here, but no picture of the crossing was found. Use the Findelbach pictures of sections 8 and 11."
+    },
+    {
+      "section": 18,
+      "what": "directions",
+      "reason": "The wide views found look west, between the Matterhorn and Ober Gabelhorn, less than 45 degrees apart."
+    },
+    {
+      "section": 18,
+      "what": "water",
+      "reason": "No lake or stream comes within 40 m of the path in the map data."
+    }
+  ]
+}

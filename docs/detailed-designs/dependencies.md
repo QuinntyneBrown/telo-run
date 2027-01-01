@@ -194,7 +194,7 @@ None of these stops the build. Each design follows the "for now" choice of
 | --- | --- | --- | --- |
 | U-01 Hidden audio | The owner, before publishing | [Play music in a run](music/play-music-in-a-run/README.md) | One value shows a small player instead |
 | U-02 Ten times better | The owner's view of the final review | [Draw the place](course/draw-the-place/README.md) | Scores in the course review |
-| U-03 The place | Research in `docs/course/choice.md` | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | Course data, plants, water, landmarks and sources |
+| U-03 The place | Settled in `docs/course/choice.md` | [Choose and evidence the course](course/choose-and-evidence-the-course/README.md) | Course data, plants, water, landmarks and sources |
 | U-04 Bytes of the band | A recording with the real band | [Read the FitPro band](band/read-the-fitpro-band/README.md) | `FITPRO_FACTS` and a new test case |
 | U-05 Standard monitors | The owner keeps or drops them | [Read heart rate](band/read-heart-rate/README.md) | `HeartRateMonitor` stays or is removed |
 | U-06 Distance from a hand-set speed | The owner's first real run | [Match the console's distance](run/match-the-console-distance/README.md) | Perhaps the correction |
