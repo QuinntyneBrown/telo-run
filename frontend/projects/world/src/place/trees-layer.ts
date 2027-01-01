@@ -147,11 +147,11 @@ export class TreesLayer {
     const deep = vertexColor().g;
     const tone = varying(chance).mul(0.6).add(vertexColor().r.mul(0.4));
     const needles = larch
-      ? mix(vec3(0.1, 0.19, 0.045), vec3(0.155, 0.24, 0.065), tone)
-      : mix(vec3(0.046, 0.105, 0.05), vec3(0.074, 0.145, 0.062), tone);
+      ? mix(vec3(0.085, 0.18, 0.038), vec3(0.135, 0.235, 0.05), tone)
+      : mix(vec3(0.034, 0.105, 0.046), vec3(0.056, 0.145, 0.056), tone);
     const colour = mix(
       needles.mul(picture.r.mul(1.5).add(0.42)),
-      far ? vec3(0.055, 0.08, 0.042) : vec3(0.13, 0.085, 0.06),
+      far ? vec3(0.04, 0.085, 0.034) : vec3(0.13, 0.085, 0.06),
       bark,
     )
       .mul(deep.mul(0.75).add(0.25))
@@ -177,14 +177,14 @@ export class TreesLayer {
     );
     m.alphaToCoverage = true;
     m.roughnessNode = float(0.85);
-    m.specularIntensity = 0.2;
+    m.specularIntensity = near ? 0.2 : 0;
     m.aoNode = deep as unknown as Num;
     m.softLight = ({ lightDirection, lightColor }) => {
       const through = dot(positionViewDirection, lightDirection.negate()).clamp(0, 1).pow(3);
       return colour
-        .mul(vec3(1.0, 1.25, 0.6))
+        .mul(vec3(1, 1.3, 0.5))
         .mul(lightColor)
-        .mul(through.mul(0.2).add(0.06))
+        .mul(through.mul(near ? 0.3 : 0.45).add(0.06))
         .mul(float(1).sub(bark))
         .mul(0.318) as unknown as Vec3;
     };

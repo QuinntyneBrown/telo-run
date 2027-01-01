@@ -126,7 +126,7 @@ def skin(look, part, shade, roots, size=2048):
     base = base * (1 + blotch * np.array([0.05, 0.09, 0.09]))
     # Roots darken the scalp, or a parting shines through like a bald spot.
     rooted = Map(part, size // 2, roots[:, None]).spread(6).values[..., 0].repeat(2, 0).repeat(2, 1)[..., None]
-    base = base * (1 - 0.82 * rooted) + hexed(look["hair"]["colour"]) * 0.9 * 0.82 * rooted
+    base = base * (1 - 0.9 * rooted) + hexed(look["hair"]["colour"]) * 0.7 * 0.9 * rooted
     fine = grey[..., 0]
     height = (fine - blur(fine, 9)) * 2.2 + (noise(size, 512, 3) - 0.5) * 0.035 + (noise(size, 300, 5) - 0.5) * 0.03
     normal = normal_from(height, 2.6)

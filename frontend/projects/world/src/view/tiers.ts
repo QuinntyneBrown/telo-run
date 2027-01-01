@@ -39,7 +39,7 @@ export const TIER_FACTS: Record<Tier, TierFacts> = {
   },
   medium: {
     pixels: 1,
-    meadow: 0.3,
+    meadow: 0.275,
     trees: 0.55,
     stones: 0.29,
     ground: 48,
@@ -53,7 +53,7 @@ export const TIER_FACTS: Record<Tier, TierFacts> = {
   },
   high: {
     pixels: 1.5,
-    meadow: 0.44,
+    meadow: 0.42,
     trees: 0.7,
     stones: 0.8,
     ground: 64,
@@ -67,7 +67,7 @@ export const TIER_FACTS: Record<Tier, TierFacts> = {
   },
   ultra: {
     pixels: 2,
-    meadow: 0.8,
+    meadow: 0.77,
     trees: 1,
     stones: 1,
     ground: 96,

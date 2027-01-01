@@ -64,6 +64,8 @@ def shells(body, skeleton, joints, spec, beard=False):
         up = np.clip((p[:, 2] - (s["eye"][2] + 0.01)) / (s["crown"] - s["eye"][2] - 0.02), 0, 1)
         longest = spec["sides"] + (spec["length"] - spec["sides"]) * up ** spec.get("fade", 1.2)
     longest = longest * np.clip((inside + 0.008) / spec.get("edge", 0.020), 0.0, 1) ** 0.7
+    # Even the shortest hair stands clear of the skin, or the two fight for the same dots.
+    longest = np.where(inside > -0.004, np.maximum(longest, 0.0026), longest)
     # Strands run away from a whorl, or back to where the hair is tied.
     tie = np.array(spec.get("tie", (0.0, 0.070, 0.055))) + [0, s["middle"][1], s["eye"][2]]
     if beard:

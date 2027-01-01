@@ -89,7 +89,7 @@ export class Picture {
     }
     if (choices.bloom)
       made = (made as unknown as Node<'vec4'>).add(
-        bloom(made as never, 0.16, 0.7, 1.05),
+        bloom(made as never, 0.07, 0.5, 1.6),
       ) as unknown as Node<'vec4'>;
     const graded = Fn(() => {
       const c = (renderOutput(made) as unknown as Node<'vec4'>).rgb.toVar();

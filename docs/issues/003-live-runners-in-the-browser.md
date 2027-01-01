@@ -53,6 +53,26 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
   side first (L2-114 AC4). The scores are written here instead
 - [ ] 9. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
+## For the app
+
+What issue [002](002-first-running-slice.md) and later issues need to show this world:
+
+- `new CourseWorld({ assets, tier, still, seed })` from `@telo-run/world` implements `CourseScene`. Load it with a
+  dynamic import. `open(host)` answers false when the scene cannot start; show the simple view then.
+- `assets` is an address, `assets/world` unless told otherwise. The app must serve the folders `place` and
+  `runners` of `frontend/projects/world/assets/` there. The project `run` in `frontend/angular.json` does not do so yet.
+- `tier` is `medium` unless told otherwise. Nothing changes it during a run yet.
+- `still` follows the device's wish for less motion unless told otherwise, and keeps one steady Chase.
+- `hold(shot)` keeps a shot, `hold(null)` gives the choice back to the director.
+- The finish gate stands where `raceMetres` ends. In a free run there is none.
+- The app must show the line `attribution` of `place/place.json`, at most one press away.
+- The world is one stretch of 1,120 m that repeats. Do not call it the whole lap.
+
+To look at it alone: `node frontend/projects/world/page/serve.mjs`, then
+`http://127.0.0.1:4300/?shot=finish&at=375&time=10&finish=402&tier=ultra&frozen`. `seed`, `at` (metres), `time`
+(seconds), `shot`, `tier`, `finish` (metres or `none`), `still`, `webgl` and `frozen` fix what is drawn, and
+`window.world` offers `freeze`, `step`, `settled`, `facts` and `measure`.
+
 ## Notes
 
 - The owner approved the runners on 31 December 2026 and said "start building now" on 1 January 2027.
