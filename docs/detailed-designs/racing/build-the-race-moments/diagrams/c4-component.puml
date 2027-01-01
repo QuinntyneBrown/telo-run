@@ -10,7 +10,7 @@ Container_Boundary(b_domain, "domain library") {
 }
 Container_Boundary(b_components, "components library") {
   Component(banner, "MomentBanner", "Angular component", "Short message")
-  Component(fin, "FinishBanner", "Angular component", "Time and place")
+  Component(fin, "FinishResult", "Angular component", "Time and place")
 }
 Container_Boundary(b_world, "world library") {
   Component(cam, "ChaseCamera", "Three.js", "Composed views")

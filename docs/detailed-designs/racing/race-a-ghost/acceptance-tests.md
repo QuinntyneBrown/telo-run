@@ -87,13 +87,13 @@ fixtures, mocks and rules they share.
 
 ### L2-041 AC5
 
-> Given results or a run in the history, when the runner chooses to race it, then race setup opens with it chosen as a ghost.
+> Given results or a run in the history, when the runner presses race it, then the countdown begins with it as a ghost over the same distance. Race setup can also choose it as a ghost.
 
 - **Proof:** Playwright — `frontend/e2e/specs/racing/race-a-ghost.spec.ts`
 - **Test:** "any past run can be raced from where it is"
 - **Arrange:** Results, and a run in the history.
 - **Act:** Press "Race this run" in each.
-- **Assert:** Race setup opens with that run ticked and its distance set.
+- **Assert:** The countdown begins with that run as the ghost over its distance. Race setup did not open.
 
 ## [L2-042](../../../specs/L2.md#l2-042-replaying-the-recorded-pace): Replaying the recorded pace
 

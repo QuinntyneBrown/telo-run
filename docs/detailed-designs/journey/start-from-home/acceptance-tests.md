@@ -15,24 +15,24 @@ fixtures, mocks and rules they share.
 
 ### L2-001 AC1
 
-> Given a new runner with no stored data, when the app opens, then one screen shows the course, the safety notice (L2-015), the console speed and start, with a 5 km race against 7 steady runners already chosen. It offers height and weight (L2-074), the band, music and other races without requiring any of them.
+> Given a new runner with no stored data, when the app opens, then one screen shows the course, the safety notice (L2-015) and three ways to start: a walk at 5, a jog at 8 or a run at 10 km/h, with any other console speed one press away. A 5 km race against 7 steady runners is already chosen. The band, music and other races can be reached and none is required. Height and weight are not asked for.
 
 - **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
 - **Test:** "a new runner sees everything needed to start"
 - **Arrange:** Empty storage, test course mock.
 - **Act:** `home.open()`.
-- **Assert:** The course name, safety notice, "Speed on your console" and "Start" are visible in one viewport. The race reads "5 km" and "7 steady runners". "Add height and weight", "Connect band", "Music" and "Other races" are links or buttons, and none is marked required.
+- **Assert:** The course name, safety notice and the starts "Walk 5", "Jog 8" and "Run 10" are visible in one viewport. The race reads "5 km" and "7 steady runners". Another speed, the band, music and other races can be reached, and none is marked required. Nothing asks for height or weight.
 
 ### L2-001 AC2
 
-> Given that screen, when the runner sets the console speed and presses start, then the countdown begins with no other screen, choice or field.
+> Given that screen, when the runner presses one of the three starts, then the countdown begins at that speed with no other screen, choice or field.
 
 - **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
-- **Test:** "speed and Start are enough"
+- **Test:** "one press starts a first run"
 - **Arrange:** Empty storage.
-- **Act:** `home.speed.preset('Jog')`, then `home.start()`.
-- **Assert:** `run.countdown.digits` shows "5". The address is `/run`. No dialog or form came between.
-- **Failure and recovery:** Pressing Start with no speed keeps Home open and focuses the speed control with "Set the speed on your console first". Setting a speed and pressing Start again works.
+- **Act:** `home.quickStart('Jog')`.
+- **Assert:** `run.countdown.digits` shows "5" and the speed reads 8.0 km/h. The address is `/run`. No dialog or form came between. The same holds for a walk and a run.
+- **Failure and recovery:** With another speed chosen, pressing Start before setting it keeps Home open and focuses the speed control with "Set the speed on your console first". Setting a speed and pressing Start again works.
 
 ### L2-001 AC3
 
@@ -47,13 +47,13 @@ fixtures, mocks and rules they share.
 
 ### L2-001 AC4
 
-> Given those results, when the runner chooses to race that run as a ghost, then race setup opens with the run chosen as a ghost and the same distance set, and the race can be started from there.
+> Given those results, when the runner presses race this run, then the countdown begins at once, with that run as a ghost over the same distance at the same starting speed. Changing the race first is a separate choice.
 
 - **Proof:** Playwright — `frontend/e2e/specs/journey/start-from-home.spec.ts`
 - **Test:** "results lead to a ghost race"
 - **Arrange:** `aRun()` of 5 km finished in the test.
 - **Act:** `results.raceThisRun()`.
-- **Assert:** Race setup shows 5 km and the run ticked as a ghost. `setup.start()` shows the countdown.
+- **Assert:** The countdown shows at once, over 5 km, with that run as the ghost and its starting speed set. Race setup did not open.
 
 ### L2-001 AC5
 

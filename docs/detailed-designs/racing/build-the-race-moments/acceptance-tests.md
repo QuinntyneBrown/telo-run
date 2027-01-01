@@ -78,13 +78,13 @@ whose exact paces are set by the seed hook.
 
 ### L2-046 AC1
 
-> Given a race, when the countdown shows, then the runner and the field stand together at the start line on the course and set off when it reaches zero.
+> Given a race, when the countdown shows, then the runner and the field are already running towards the start line, and all of them cross it together when the countdown reaches zero. Time, distance and calories count from zero.
 
 - **Proof:** Playwright — `frontend/e2e/specs/racing/build-the-race-moments.spec.ts`
-- **Test:** "everyone starts together at the line"
+- **Test:** "everyone crosses the line together at zero"
 - **Arrange:** A race against 7 runners.
 - **Act:** Read the map and the course view's text at countdown 3, then 1 second after zero.
-- **Assert:** All 8 stand at the start, with distance 0. After zero every distance is above 0.
+- **Assert:** At 3 all 8 are running, behind the line, with race distance 0. At zero all 8 are within 0.1 m of the line. A second later every distance is above 0.
 
 ### L2-046 AC2
 
@@ -100,24 +100,24 @@ whose exact paces are set by the seed hook.
 
 ### L2-047 AC1
 
-> Given the runner reaches the race distance, when the finish is recorded, then the time is interpolated between readings to 0.1 second, and a finish line and banner show the time and place for 5 seconds.
+> Given the runner reaches the race distance, when the finish is recorded, then the time is interpolated between readings to 0.1 second, and the run screen itself becomes the result: it shows the finish line, place and time at once and stays until the runner leaves it.
 
 - **Proof:** Playwright — `frontend/e2e/specs/racing/build-the-race-moments.spec.ts`; Unit test — `frontend/projects/domain/src/racing/finish-time.spec.ts`
 - **Test:** "the finish time is exact to a tenth"
 - **Arrange:** 5 km at 11.0 km/h with ticks of 250 ms.
 - **Act:** Run to the finish.
-- **Assert:** The time is 27:16.4. The line, time and place show for 5 seconds.
+- **Assert:** The time is 27:16.4. The line, time and place show on the run screen, and still do a minute later.
 
 ### L2-047 AC2
 
-> Given the finish, when the banner ends, then results open, with a line above them that reminds the runner to slow the belt at the console.
+> Given the finish, when it shows, then a line reminds the runner to slow the belt at the console, race this run is the main action, and the full results are one press away.
 
 - **Proof:** Playwright — `frontend/e2e/specs/racing/build-the-race-moments.spec.ts`
-- **Test:** "results follow with the console line"
+- **Test:** "the finish leads on"
 - **Arrange:** The finish above.
-- **Act:** Run the clock 5 seconds.
-- **Assert:** Results open with "Slow the belt at the console" above them.
-- **Failure and recovery:** With navigation blocked by a failed chunk, "Open results" shows and works when the chunk loads.
+- **Act:** Read the finish, then press "Details".
+- **Assert:** "Slow the belt at the console" and "Race this run" show at once. One press opens the full results.
+- **Failure and recovery:** With navigation blocked by a failed chunk, the finish stays, and the same press works when the chunk loads.
 
 ### L2-047 AC3
 
@@ -148,7 +148,7 @@ is a scenario below, for a failure that no criterion covers in full.
 | --- | --- | --- |
 | F1 | A lost scene drops the composed views. Messages and times go on. | [L2-045 AC1](#l2-045-ac1) |
 | F2 | A hidden tab that wakes after more than one event shows only the newest of the highest rank. | [L2-045 AC5](#l2-045-ac5), [F2](#f2) |
-| F3 | If results cannot open, the banner stays with "Open results". | [L2-047 AC2](#l2-047-ac2) |
+| F3 | If the full results cannot open, the finish stays and the press can be tried again. | [L2-047 AC2](#l2-047-ac2) |
 
 ### F2
 

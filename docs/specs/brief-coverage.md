@@ -31,6 +31,16 @@ When the brief changes, update this file in the same change.
 | "Weight is the burn-down chart, the total lost and Add a weight, with history and goal behind one tap" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
 | "A design round that adds clutter has failed" | [L2-112](L2.md#l2-112-simple-white-and-free-of-filler) |
 
+## The owner's decisions, 1 January 2027
+
+| Brief | Requirements |
+| --- | --- |
+| "The design phase is over" | Context: order of work |
+| "The first run starts with one press. Height and weight are asked for after it" | [L2-001](L2.md#l2-001-first-run-to-results-to-ghost), [L2-074](L2.md#l2-074-height-and-weight-on-first-use) |
+| "Racing a past run goes straight to the countdown" | [L2-001](L2.md#l2-001-first-run-to-results-to-ghost), [L2-041](L2.md#l2-041-choosing-ghosts) |
+| "A race has a moving start" | [L2-046](L2.md#l2-046-race-start) |
+| "The finish screen is the result" | [L2-047](L2.md#l2-047-race-finish) |
+
 ## The app is the design
 
 | Brief | Requirements |
@@ -165,7 +175,7 @@ When the brief changes, update this file in the same change.
 
 | Brief | Requirements |
 | --- | --- |
-| "Collect height and weight in metric or imperial units, on first use and any time later" | [L2-074](L2.md#l2-074-height-and-weight-on-first-use), [L2-075](L2.md#l2-075-weight-over-time), [L2-028](L2.md#l2-028-units) |
+| "Collect height and weight in metric or imperial units, after the first run and any time later" | [L2-074](L2.md#l2-074-height-and-weight-on-first-use), [L2-075](L2.md#l2-075-weight-over-time), [L2-028](L2.md#l2-028-units) |
 | "Track weight over time with a goal, trend and total change" | [L2-075](L2.md#l2-075-weight-over-time), [L2-076](L2.md#l2-076-goal-trend-and-total-change) |
 | "Track performance over time: distance, time, pace, calories, heart rate, best efforts and race results" | [L2-078](L2.md#l2-078-run-history), [L2-079](L2.md#l2-079-performance-over-time), [L2-080](L2.md#l2-080-best-efforts-and-race-results) |
 | "Show both together in clear, kind charts without medical claims" | [L2-079](L2.md#l2-079-performance-over-time), [L2-081](L2.md#l2-081-charts-everyone-can-read), [L2-077](L2.md#l2-077-kind-words-no-medical-claims) |

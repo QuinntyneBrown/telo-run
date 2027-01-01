@@ -15,13 +15,13 @@ fixtures, mocks and rules they share.
 
 ### L2-074 AC1
 
-> Given a new runner's first screen, or settings at any later time, when the runner opens height and weight, then it asks for both, in metric (cm, kg) or imperial (feet and inches, lb), says why each is used and that both stay on this device.
+> Given the results of a new runner's first run, or settings at any time, when the runner opens height and weight, then it asks for both, in metric (cm, kg) or imperial (feet and inches, lb), says why each is used and that both stay on this device. A weight added after the first run also works out that run's calories.
 
 - **Proof:** Playwright — `frontend/e2e/specs/progress/keep-height-and-weight.spec.ts`
 - **Test:** "both are asked for with their reasons"
 - **Arrange:** Empty storage, in metric and in imperial.
-- **Act:** Open the form from Home, then from settings.
-- **Assert:** Height and weight show in cm and kg, or in feet, inches and pounds. Each has its reason, and "Both stay on this device" is visible.
+- **Act:** Finish a first run and open the form from its results, then from settings. Save a weight.
+- **Assert:** Height and weight show in cm and kg, or in feet, inches and pounds. Each has its reason, and "Both stay on this device" is visible. The first run's calories change from "—" to a figure.
 
 ### L2-074 AC2
 

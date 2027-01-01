@@ -15,7 +15,7 @@ box "Frontend — domain library" #ECFDF3
 end box
 box "Frontend — components library" #EFF8FF
   participant "MomentBanner" as ban
-  participant "FinishBanner" as fin
+  participant "FinishResult" as fin
 end box
 box "Frontend — world library" #F4F3FF
   participant "ChaseCamera" as cam
@@ -29,6 +29,5 @@ engine -> engine : Distance reached between ticks (L2-047 AC1)
 engine --> session : finished 27:34.6, place 2
 session -> fin : Show line, time and place
 session -> cam : finish
-fin --> r : 5 seconds
-session --> r : Results, "Slow the belt at the console" (L2-047 AC2)
+fin --> r : Place, time, "Slow the belt at the console",\nrace this run, details (L2-047 AC2)
 @enduml

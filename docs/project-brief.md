@@ -19,6 +19,13 @@ The owner's rules for every screen. They win over any wish to show more, and ove
 - The Home and Weight screens the owner approved as the direction: Home is the place, "5 km race", Start and Change. Weight is the burn-down chart, the total lost and Add a weight, with history and goal behind one tap. The owner loves the weight burn-down. Keep it the hero of that screen and never bury it.
 - A design round that adds clutter has failed, whatever its score.
 
+## The owner's decisions, 1 January 2027
+- The design phase is over. No more design rounds: lock the best design so far and build it now.
+- The first run starts with one press. Height and weight are asked for after it.
+- Racing a past run goes straight to the countdown.
+- A race has a moving start: everyone is already running and crosses the line together at zero.
+- The finish screen is the result, with the details one press away.
+
 ## The app is the design
 The owner's rule: the finished app has 100 % visual parity with the approved design.
 - Every screen, state, size and theme matches the approved Magic Patterns design and its HTML mock with zero differing pixels. No masks, no tolerance, no "close enough".
@@ -83,7 +90,7 @@ The owner's rule: the run must never feel like the same picture for half an hour
 Like ride-one, but even easier. Paste a YouTube link to add it, rename, reorder, remove, choose what plays, skip and repeat, all reachable mid-run in one or two taps. Offer YouTube video, YouTube audio with the picture hidden, and no music. Follow the YouTube player's terms and say when a video is unavailable. Seed the playlist with exactly the same two entries as ride-one, in order: https://www.youtube.com/watch?v=xfgZRgPkoME and https://www.youtube.com/watch?v=uxzgYztkaB4.
 
 ## Body and progress
-Collect height and weight in metric or imperial units, on first use and any time later. Track weight over time with a goal, trend and total change. Track performance over time: distance, time, pace, calories, heart rate, best efforts and race results. Show both together in clear, kind charts without medical claims. Keep all data private on the device, with export, import and delete.
+Collect height and weight in metric or imperial units, after the first run and any time later. Track weight over time with a goal, trend and total change. Track performance over time: distance, time, pace, calories, heart rate, best efforts and race results. Show both together in clear, kind charts without medical claims. Keep all data private on the device, with export, import and delete.
 
 ## Constraints
 A static web app in the style of ride-one: Angular, TypeScript, component folders with separate ts, html and scss files, BEM class names and design tokens. No account and no backend are needed for the MVP. If any backend is added, its tests never use a database. Meet WCAG 2.2 AA, honour reduced motion, and work offline after the first load except for YouTube. No analytics.

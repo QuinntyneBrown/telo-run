@@ -13,9 +13,10 @@ Local terms:
 - **ready race** — run plan already chosen when Home opens, so start needs no further choice
 - **run plan** — distance, opponents, level, ghosts and starting speed of one run
 
-A new runner sees the course, the safety notice, the console speed and Start together. The ready race
-is 5 km against 7 steady simulated runners. The speed is the only input the runner gives. Height and
-weight, the band, music and other races are offered beside it and block nothing.
+A new runner sees the course, the safety notice and three starts: walk at 5, jog at 8 or run at 10 km/h.
+One press picks the speed and starts. The ready race is 5 km against 7 steady simulated runners. Another
+speed is one press away. The band, music and other races block nothing. Height and weight are asked for
+after the first run. Until then its calories read "—".
 
 ## Description
 
@@ -29,7 +30,8 @@ weight, the band, music and other races are offered beside it and block nothing.
   the ready race, and the offers still open.
 - **`readyRace()`** (`domain`) — returns the last run plan, or 5 km, 7 steady runners and no speed.
 - **`FirstRun`** and **`ReadyToRun`** (`components`) — presentational layouts. Both hold
-  `CoursePicture`, `SafetyNotice`, `SpeedControl` and the Start button.
+  `CoursePicture` and `SafetyNotice`. `FirstRun` adds `QuickStarts`, the three starts, and `ReadyToRun` adds
+  `SpeedControl` and the Start button.
 - **`RunStarter`** (`run`) — takes a plan, checks that its speed is above 0 and opens `/run`. Home,
   race setup and results all start a run through it.
 - **`BandStatus`** (`components`) — the band's connection state in words, from `Band.state`.
@@ -51,7 +53,7 @@ or field between the press and the countdown.
 
 ### Failure handling
 
-- A speed that is not set keeps Start on the screen. Pressing it moves focus to the speed control with
+- When another speed is chosen, one that is not set keeps Start on the screen. Pressing it moves focus to the speed control with
   "Set the speed on your console first".
 - Storage that cannot be read gives the new-runner layout and one message (L2-082). A run still starts.
 - A failed course picture leaves its text and a flat outline of the route.
@@ -70,7 +72,7 @@ The feature realizes the level-2 (L2) requirements below. The text is copied fro
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| [`L2-001`](../../../specs/L2.md#l2-001-first-run-to-results-to-ghost) | [`L1-001`](../../../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | **First run to results to ghost.** A new runner completes the brief's whole success path with the simulated band.<br>**AC1.** Given a new runner with no stored data, when the app opens, then one screen shows the course, the safety notice (L2-015), the console speed and start, with a 5 km race against 7 steady runners already chosen. It offers height and weight (L2-074), the band, music and other races without requiring any of them.<br>**AC2.** Given that screen, when the runner sets the console speed and presses start, then the countdown begins with no other screen, choice or field.<br>**AC3.** Given the simulated band, when the runner chooses to enter height and weight, connects it, sets the console speed, chooses a race, starts a YouTube entry, runs the whole distance and finishes, then each step leads to the next without a dead end and the results open.<br>**AC4.** Given those results, when the runner chooses to race that run as a ghost, then race setup opens with the run chosen as a ghost and the same distance set, and the race can be started from there.<br>**AC5.** Given both runs are finished, when the runner opens progress, then both runs appear in the charts and history. |
+| [`L2-001`](../../../specs/L2.md#l2-001-first-run-to-results-to-ghost) | [`L1-001`](../../../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | **First run to results to ghost.** A new runner completes the brief's whole success path with the simulated band.<br>**AC1.** Given a new runner with no stored data, when the app opens, then one screen shows the course, the safety notice (L2-015) and three ways to start: a walk at 5, a jog at 8 or a run at 10 km/h, with any other console speed one press away. A 5 km race against 7 steady runners is already chosen. The band, music and other races can be reached and none is required. Height and weight are not asked for.<br>**AC2.** Given that screen, when the runner presses one of the three starts, then the countdown begins at that speed with no other screen, choice or field.<br>**AC3.** Given the simulated band, when the runner chooses to enter height and weight, connects it, sets the console speed, chooses a race, starts a YouTube entry, runs the whole distance and finishes, then each step leads to the next without a dead end and the results open.<br>**AC4.** Given those results, when the runner presses race this run, then the countdown begins at once, with that run as a ghost over the same distance at the same starting speed. Changing the race first is a separate choice.<br>**AC5.** Given both runs are finished, when the runner opens progress, then both runs appear in the charts and history. |
 | [`L2-002`](../../../specs/L2.md#l2-002-home-and-repeat-runs) | [`L1-001`](../../../specs/L1.md#l1-001-a-complete-run-from-start-to-finish) | **Home and repeat runs.** A returning runner starts a run with almost no effort.<br>**AC1.** Given stored profile data, when the app opens, then Home shows start, race, progress, music, band and settings, each reachable in one action.<br>**AC2.** Given a finished run exists, when Home opens, then one press begins the countdown with the last race and speed, one press opens race setup to change them, and at most two presses race the last run as a ghost.<br>**AC3.** Given Home, when it shows, then it states the band's connection state in words.<br>**AC4.** Given a runner who skipped the profile, when Home opens, then it offers to add height and weight and nothing else is blocked.<br>**AC5.** Given an address inside the app that does not exist, when it opens, then the page says so and offers a link to Home. |
 
 ## Diagrams
@@ -104,7 +106,7 @@ nothing else.
 
 ### Behaviour — a new runner starts from an empty browser
 
-The runner gives one input, the console speed. Start opens the countdown with no other screen
+One press gives the speed and opens the countdown with no other screen
 (L2-001).
 
 ![Sequence diagram: a new runner starts from an empty browser](diagrams/sequence-first-run.png)

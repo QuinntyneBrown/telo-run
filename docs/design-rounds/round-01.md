@@ -221,7 +221,7 @@ repairs, and accessibility was checked as shown above.
 
 ## Requirements this design would change
 
-The requirements are not edited here. Each needs the owner's approval before building:
+The owner approved all four on 1 January 2027, and the requirements now say so:
 
 | Requirement | Today | Proposed |
 | --- | --- | --- |

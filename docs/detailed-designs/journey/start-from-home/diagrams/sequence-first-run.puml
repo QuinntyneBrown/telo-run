@@ -24,8 +24,8 @@ repo --> store : Nothing stored
 store -> view : homeView(no facts)
 view --> store : First run, 5 km against 7 steady (L2-001 AC1)
 store --> page : HomeView
-page --> r : Course, safety notice, speed and Start
-r -> page : Set 9.0 km/h, press Start
+page --> r : Course, safety notice, walk 5, jog 8, run 10
+r -> page : Press Jog 8, or set another speed and press Start
 page -> starter : start(plan)
 alt speed is set
   starter --> r : Countdown opens (L2-001 AC2)
