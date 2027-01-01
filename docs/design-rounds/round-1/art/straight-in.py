@@ -77,6 +77,28 @@ sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferenc
 sc.cycles.samples=SAMPLES; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; sc.cycles.transparent_max_bounces=10; cam.clip_start=.05
 sc.render.use_persistent_data=True; sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.30
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - High Contrast'; sc.view_settings.exposure=.2; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=88
+def outline(path):
+    """Your last run is white on a pale path, so it gets an ink outline, like its dot on the line.
+    The ghost is drawn again alone to find its shape, then the outline is painted around it."""
+    shown=[o for o in bpy.data.objects if not o.hide_render and o not in RUN['ghost']['parts'] and o!=cam]
+    for o in shown: o.hide_render=True
+    mask=path[:-4]+'-mask.png'; fmt=sc.render.image_settings; was=sc.cycles.samples
+    sc.render.film_transparent=True; fmt.file_format='PNG'; fmt.color_mode='RGBA'; sc.cycles.samples=24; sc.render.filepath=mask; bpy.ops.render.render(write_still=True)
+    sc.render.film_transparent=False; fmt.file_format='JPEG'; fmt.color_mode='RGB'; fmt.quality=88; sc.cycles.samples=was
+    for o in shown: o.hide_render=False
+    im=bpy.data.images.load(path); mk=bpy.data.images.load(mask); w,h=im.size
+    px_=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,-1); al=np.array(mk.pixels[:],dtype=np.float32).reshape(h,w,4)[:,:,3]
+    R=max(2.,h*(.0062 if h>w else .0056)); k=int(R)+1; wide=np.zeros_like(al)
+    for dy in range(-k,k+1):
+        for dx in range(-k,k+1):
+            f=min(1.,max(0.,R+.5-math.hypot(dx,dy)))
+            if f: wide=np.maximum(wide,np.roll(al,(dy,dx),(0,1))*f)
+    ink=np.array([.063,.161,.184]); edge=(wide*(1-al))[:,:,None]; rgb=px_[:,:,:3]
+    body=rgb+(1-rgb)*.45*al[:,:,None]
+    px_[:,:,:3]=body*(1-edge)+ink*edge
+    im.pixels[:]=px_.ravel(); im.filepath_raw=path; im.file_format='JPEG'; im.save(quality=88); ys,xs=np.where(al>.5)
+    print('GHOST',os.path.basename(path),'middle',round(float((xs.min()+xs.max())/2/w),4),'head',round(1-float(ys.max())/h,4),flush=True)
+    bpy.data.images.remove(im); bpy.data.images.remove(mk); os.remove(mask)
 jobs=[(n,s) for it in (SCENES if WANT=='all' else WANT.split(',')) for n,_,s1 in [it.partition(':')] for s in ([s1] if s1 else SIZE)]
 last=None; gate=[]
 import time
@@ -92,4 +114,6 @@ for n,shape in jobs:
         look(Vector(p)+d,Vector(t)+d,lens); co.keyframe_insert('location',frame=f); co.keyframe_insert('rotation_euler',frame=f)
     cam.shift_x,cam.shift_y=sx,sy; cam.dof.use_dof=True; cam.dof.focus_distance=fd; cam.dof.aperture_fstop=fs
     sc.render.resolution_x,sc.render.resolution_y=SIZE[shape]; sc.render.resolution_percentage=int(os.environ.get('SCALE','100'))
-    sc.frame_set(F); sc.render.filepath=os.path.join(DEST,n+('' if shape=='tablet' else '-'+shape)+'.jpg'); bpy.ops.render.render(write_still=True); print('SHOT',n,shape,round(time.time()-t0,1),flush=True)
+    sc.frame_set(F); sc.render.filepath=os.path.join(DEST,n+('' if shape=='tablet' else '-'+shape)+'.jpg'); bpy.ops.render.render(write_still=True)
+    if 'ghost' in s['who']: outline(sc.render.filepath)
+    print('SHOT',n,shape,round(time.time()-t0,1),flush=True)

@@ -16,10 +16,12 @@ runners and the space the interface needs. They are not a sample of the app's re
 ## The pictures
 
 [straight-in.py](art/straight-in.py) reuses the coast, the runners and the motion capture of
-[runner and cameras](../runner-and-cameras/README.md), which the owner approved, and changes three things:
+[runner and cameras](../runner-and-cameras/README.md), which the owner approved, and changes four things:
 
 - **Pink is only you** and the finish. The flowers beside the path are white.
 - **Every gap is taken from the race's numbers.** Mateo is 4.2 seconds ahead, so Mateo is drawn 12 metres ahead.
+- **Your last run is white with an ink outline,** like its dot on the line, so it stands out from the pale path. The script draws
+  the ghost a second time, alone, to find its shape, and paints the outline around it.
 - **You stand right of the middle,** so messages and panels open on the left without covering a runner.
   On Home you are on the left, because nothing opens there.
 
