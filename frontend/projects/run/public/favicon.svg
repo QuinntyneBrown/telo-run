@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Telo Run">
-<path fill="#10292F" d="M0 0h64v64H0z"/><g transform="translate(9.6 8.400) scale(.7)"><path fill="#FF6F91" d="M3 7h58v15H3z"/><path fill="#FFFFFF" d="M25 27h14c0 14 5 24 18 34H11C22 50 25 40 25 27z"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><title>Telo Run logo</title><path fill="#10292f" d="M0 0h64v64H0z"/><g transform="translate(9 9) scale(.72)"><path fill="#ffffff" d="M2.7 20L0 33.3L13.8 33.3L8.3 61L21.7 61L24.3 47.6L29.8 20L16 20z"/><path fill="#ff4272" d="M23 3L64 3L61.3 16.4L47.5 16.4L42 44L28.6 44L34.1 16.4L20.3 16.4z"/></g></svg>

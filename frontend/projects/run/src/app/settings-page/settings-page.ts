@@ -11,10 +11,12 @@ import {
   readWeight,
   weightOn,
   type Profile,
+  type Settings,
   type Sex,
   type Units,
 } from '@telo-run/domain';
 import { ProfileRepository, SettingsRepository, WeightRepository } from '@telo-run/infrastructure';
+import { Theme } from '../session/theme';
 
 const today = (): string => {
   const now = new Date();
@@ -32,6 +34,12 @@ const today = (): string => {
 })
 export class SettingsPage implements OnInit {
   private readonly store = inject(LOCAL_STORE);
+  protected readonly theme = inject(Theme);
+  protected readonly themes = [
+    { value: 'device', name: 'As the device' },
+    { value: 'light', name: 'Day' },
+    { value: 'dark', name: 'Night' },
+  ] as const;
   private readonly settings = new SettingsRepository(this.store);
   private readonly profiles = new ProfileRepository(this.store);
   private readonly weights = new WeightRepository(this.store);
@@ -64,6 +72,14 @@ export class SettingsPage implements OnInit {
     if (!this.saved(result)) return;
     this.units.set(units);
     await this.show();
+    this.say('Saved.');
+  }
+
+  protected async chooseTheme(theme: Settings['theme']): Promise<void> {
+    this.say('');
+    const result = await this.settings.save({ ...(await this.settings.read()), theme });
+    if (!this.saved(result)) return;
+    this.theme.apply(theme);
     this.say('Saved.');
   }
 

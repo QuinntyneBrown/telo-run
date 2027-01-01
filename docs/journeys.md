@@ -36,7 +36,7 @@
 | J34: Back up and move data | Export everything, then merge or replace it on another device. | 5 | 55% |
 | J35: Keep data when storage fails | Retry, export or free space when saving is blocked or full. | 2 | 40% |
 | J36: Run with reduced motion | Follow a steady course without sweeps, and keep all race information. | 1 | 0% |
-| J37: Choose day or night colours | Follow the device or fix a light or dark look. | 1 | 0% |
+| J37: Choose day or night colours | Follow the device or fix a light or dark look. | 1 | 55% |
 | J38: Change the camera view | Switch between follow, eyes and wide; enjoy composed race moments. | 5 | 40% |
 | J39: Set the incline | Enter the console incline so later calories include the climb. | 1 | 50% |
 | J40: Switch units | Change between metric and imperial everywhere without altering stored values. | 1 | 45% |

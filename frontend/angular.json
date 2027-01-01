@@ -33,7 +33,11 @@
                 "input": "projects/run/public"
               }
             ],
-            "styles": ["projects/components/src/styles/tokens.scss", "projects/run/src/styles.scss"]
+            "styles": [
+              "node_modules/@fontsource-variable/archivo/wght.css",
+              "projects/components/src/styles/tokens.scss",
+              "projects/run/src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {

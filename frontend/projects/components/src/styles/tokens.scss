@@ -1,13 +1,29 @@
-// First values, read from the round 1 pictures. The design system replaces them.
+// Colours and type of the approved design (shared/approved/telo.css). Sizes are still the first values.
+@mixin night {
+  color-scheme: dark;
+
+  --ground: #0c1f24;
+  --ink: #fff;
+  --ink-muted: #afc2c4;
+  --line: #7d989d;
+  --by-day: none;
+  --by-night: block;
+}
+
 :root {
   color-scheme: light;
 
   --ground: #fff;
-  --ink: #10292e;
-  --ink-muted: #515151;
-  --line: #6b6b6b;
-  --you: #ff6f92;
-  --font: archivo, system-ui, sans-serif;
+  --ink: #10292f;
+  --ink-muted: #555;
+  --line: #757575;
+  --you: #ff4272;
+  --on-you: #10292f;
+
+  // Which of a pair of pictures shows.
+  --by-day: block;
+  --by-night: none;
+  --font: 'Archivo Variable', 'Arial Nova', arial, sans-serif;
   --weight-regular: 400;
   --weight-strong: 700;
   --weight-display: 800;
@@ -33,4 +49,15 @@
   --stroke: 2px;
   --stroke-you: 8px;
   --focus: 3px;
+}
+
+// Night follows the device, unless the runner fixed day or night in settings.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include night;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include night;
 }

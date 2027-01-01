@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { filter, map, tap } from 'rxjs';
 import { MusicBar } from './music-bar/music-bar';
 import { MusicSession } from './session/music-session';
+import { Theme } from './session/theme';
 import { UpdateOffer } from './update-offer/update-offer';
 
 @Component({
@@ -14,6 +15,8 @@ import { UpdateOffer } from './update-offer/update-offer';
 })
 export class App {
   private readonly music = inject(MusicSession);
+  /** Made with the app, so that the chosen colours show from the first screen. */
+  private readonly theme = inject(Theme, { optional: true });
 
   private wasInRun = false;
 

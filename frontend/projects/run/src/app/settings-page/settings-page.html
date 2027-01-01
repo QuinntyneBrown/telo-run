@@ -34,6 +34,21 @@
     Letter shortcuts P and M
   </label>
 
+  <fieldset class="settings-page__choice">
+    <legend>Colours</legend>
+    @for (item of themes; track item.value) {
+      <label class="settings-page__option">
+        <input
+          type="radio"
+          name="theme"
+          [checked]="theme.chosen() === item.value"
+          (change)="chooseTheme(item.value)"
+        />
+        {{ item.name }}
+      </label>
+    }
+  </fieldset>
+
   <form #form class="settings-page__form" (submit)="$event.preventDefault(); save(form)">
     <h2>You</h2>
     <p>Weight gives the calorie estimate. Height and weight stay on this device.</p>
