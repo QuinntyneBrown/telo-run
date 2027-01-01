@@ -22,9 +22,12 @@ import type { Node } from 'three/webgpu';
 import {
   BufferAttribute,
   BufferGeometry,
+  DataTexture,
   Group,
+  LinearFilter,
   Mesh,
   MeshStandardNodeMaterial,
+  RedFormat,
   Sphere,
   Vector3,
   Vector4,
@@ -73,6 +76,7 @@ export class GroundLayer {
     { cells = 96, first = 0.5 }: { cells?: number; first?: number } = {},
   ) {
     this.object.name = 'ground';
+    this.wood = woodland(files);
     const quarters = (hollow: boolean): BufferGeometry[] =>
       [
         [1, 1],
@@ -98,6 +102,7 @@ export class GroundLayer {
   }
 
   private readonly cells: number;
+  private readonly wood: Wood;
 
   private material(
     shape: GroundShape,
@@ -167,12 +172,10 @@ export class GroundLayer {
     const earth = mix(photo.mul(vec3(1, 0.96, 0.78)), own, plants.r.mul(0.92)).mul(
       small.mul(0.16).add(tiny.mul(0.2)).add(0.92),
     );
-    // Steep ground that the photo shows grey lies under trees: needles and moss, not bare rock.
-    const wood = smoothstep(0.35, 0.1, plants.r)
-      .mul(smoothstep(0.3, 0.55, marks.xy.length()))
-      .mul(shape.fine(here));
+    // Under the trees lie needles, moss and shade, which a photo from above cannot show.
+    const wood = texture(this.wood.picture, this.wood.at(here)).r.add(small.mul(0.18)).clamp(0, 1);
     const litter = mix(vec3(0.075, 0.07, 0.035), vec3(0.06, 0.095, 0.03), lush);
-    const floor = mix(earth, litter.mul(small.mul(0.3).add(1)), wood.mul(0.8));
+    const floor = mix(earth, litter.mul(small.mul(0.3).add(1)), wood.mul(0.9));
     const dusty = mix(floor, pale.mul(0.62), verge.mul(0.55));
     const colour = mix(dusty, gravel, path);
     const grain = texture(f.gravelNormal, here.mul(0.62))
@@ -227,3 +230,36 @@ export class GroundLayer {
 }
 const sphere = new Sphere();
 const centre = new Vector3();
+
+interface Wood {
+  readonly picture: DataTexture;
+  at(here: Vec2): Vec2;
+}
+
+/** Where tree crowns cover the ground, drawn once from the real trees. */
+function woodland({ land, trees }: PlaceFiles): Wood {
+  const size = 768;
+  const wide = (land.wide - 1) * land.cell;
+  const deep = (land.deep - 1) * land.cell;
+  const north = land.south + deep;
+  const cover = new Uint8Array(size * size);
+  for (let i = 0; i < trees.length; i += 4) {
+    const u = ((trees[i]! - land.west) / wide) * size;
+    const v = ((trees[i + 2]! + north) / deep) * size;
+    const reach = ((trees[i + 3]! * 0.34 + 1.2) / wide) * size + 0.6;
+    for (let y = Math.max(0, Math.ceil(v - reach)); y < Math.min(size, v + reach); y++)
+      for (let x = Math.max(0, Math.ceil(u - reach)); x < Math.min(size, u + reach); x++) {
+        const near = 1 - Math.hypot(x - u, y - v) / reach;
+        const k = y * size + x;
+        if (near > 0) cover[k] = Math.min(255, cover[k]! + near * 380);
+      }
+  }
+  const picture = new DataTexture(cover, size, size, RedFormat);
+  picture.magFilter = picture.minFilter = LinearFilter;
+  picture.needsUpdate = true;
+  return {
+    picture,
+    at: (here) =>
+      vec2(here.x.sub(land.west).div(wide), here.y.add(north).div(deep)) as unknown as Vec2,
+  };
+}
